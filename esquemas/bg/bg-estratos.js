@@ -4,7 +4,7 @@ Manual.esquemas = Manual.esquemas || {};
 // Esquema bg-estratos: datação relativa num corte geológico gerado (Manual.geologia.gerarCorte): camadas, uma falha e/ou
 // uma intrusão e, por vezes, uma discordância, cada elemento com uma letra sorteada. A aluna ordena os elementos do mais
 // antigo para o mais recente e, ao verificar, vê o princípio aplicado em cada passo (sobreposição, interseção, inclusão)
-// ou, se errar, o princípio que violou (Manual.geologia.relacoesCorte e ordemCorte).
+// ou, se errar, o princípio que violou: o do primeiro par consecutivo da ordem certa que inverteu (Manual.geologia.ordemCorte).
 //
 // O desenho é «realista»: reconstrói a história do corte pela ordem certa. Cada camada deposita-se plana sobre a
 // superfície do momento; a falha (normal) parte tudo o que existe e desce o bloco do lado para onde inclina; a intrusão
@@ -74,12 +74,15 @@ Manual.esquemas.registar('bg-estratos', {
 
     // ---------------------------------------------------------------- geometria do corte
 
-    const W = 320, H = 216;
-    const X0 = 10, X1 = 310, YB = 208;
-    const T = 28; // espessura de cada camada
-    const D = 10; // rejeito da falha (descida do bloco)
+    // A altura da viewBox ajusta-se a cada corte (sem faixa vazia por cima): YB é a base do corte e H = YB + 2.
+    // Camadas de 52 unidades: mesmo a mais erodida (52 − 17) fica com ≥ 40 px numa figura de 375 px de largura.
+    const W = 320;
+    let H = 216, YB = 214;
+    const X0 = 2, X1 = 318;
+    const T = 52; // espessura de cada camada
+    const D = 12; // rejeito da falha (descida do bloco)
     const E = 3; // erosão extra ao aplanar
-    const XC = 160, KF = 0.5, KD = -0.12, MEIO_FILAO = 7;
+    const XC = 150, KF = 0.35, KD = -0.45, MEIO_FILAO = 6; // a falha e o filão inclinam para lados opostos: cruzam-se bem
 
     // Recorte de um polígono pelo semiplano f(p) ≥ 0 (f linear; Sutherland–Hodgman com um só plano).
     function cortarPoligono(pts, f) {
@@ -117,6 +120,32 @@ Manual.esquemas.registar('bg-estratos', {
       }
       return r;
     }
+    // Troços de uma linha poligonal que ficam fora de um polígono convexo (o filão interrompe uma falha mais antiga).
+    function foraDeConvexo(pts, poli) {
+      const cx = poli.reduce((a, p) => a + p[0], 0) / poli.length, cy = poli.reduce((a, p) => a + p[1], 0) / poli.length;
+      const lados = poli.map((A, i) => {
+        const B = poli[(i + 1) % poli.length];
+        const g = (p) => (B[0] - A[0]) * (p[1] - A[1]) - (B[1] - A[1]) * (p[0] - A[0]);
+        const sinal = g([cx, cy]) >= 0 ? 1 : -1;
+        return (p) => sinal * g(p); // ≥ 0 dentro
+      });
+      const r = [];
+      for (let i = 1; i < pts.length; i++) {
+        const P = pts[i - 1], Q = pts[i];
+        let t0 = 0, t1 = 1;
+        for (const f of lados) {
+          const a = f(P), b = f(Q);
+          if (a < 0 && b < 0) { t0 = 1; t1 = 0; break; }
+          if (a < 0) t0 = Math.max(t0, a / (a - b));
+          else if (b < 0) t1 = Math.min(t1, a / (a - b));
+        }
+        const em = (t) => [P[0] + t * (Q[0] - P[0]), P[1] + t * (Q[1] - P[1])];
+        if (t0 >= t1) { r.push([P, Q]); continue; }
+        if (t0 > 0.001) r.push([P, em(t0)]);
+        if (t1 < 0.999) r.push([em(t1), Q]);
+      }
+      return r;
+    }
     const dentro = (itens) => cortarItens(cortarItens(itens, (p) => YB - p[1]), (p) => X1 - p[0]);
 
     // Reconstrói o corte pela ordem cronológica e devolve os itens a desenhar (por ordem de pintura).
@@ -124,15 +153,21 @@ Manual.esquemas.registar('bg-estratos', {
       const ordem = corte.ordem.map((id) => elem(id));
       const temFalha = ordem.some((e) => e.tipo === 'falha');
       // 1.ª passagem: só os níveis (para pôr o cruzamento da falha com o filão na parte que sobrevive à erosão)
-      let S = YB, degrau = 0, perturbado = false;
+      // e a altura do corte. Níveis relativos à base (0); as mesmas regras de erosão da 2.ª passagem.
+      let S = 0, degrau = 0, perturbado = false;
       const topoDe = {};
       for (const e of ordem) {
-        if (e.tipo === 'camada' || e.tipo === 'discordancia') {
-          if (perturbado || e.tipo === 'discordancia') { S += degrau + E; degrau = 0; perturbado = false; }
-          if (e.tipo === 'camada') S -= T;
+        if (e.tipo === 'camada') {
+          if (perturbado) { S += degrau + E; degrau = 0; perturbado = false; }
+          S -= T;
+        } else if (e.tipo === 'discordancia') {
+          S += (perturbado ? degrau : 0) + E + 2; degrau = 0; perturbado = false;
         } else { topoDe[e.id] = S; perturbado = true; if (e.tipo === 'falha') degrau = D; }
       }
-      const topos = Object.values(topoDe);
+      // a superfície final do bloco que não desce é o ponto mais alto: fica 6 unidades abaixo do topo da viewBox
+      YB = -S + 6;
+      H = YB + 2;
+      const topos = Object.values(topoDe).map((v) => YB + v);
       const yc = (YB + Math.max(...topos) + D + E) / 2;
       const xf = (y) => XC + KF * (y - yc);
       const xd = (y) => XC + KD * (y - yc);
@@ -160,7 +195,7 @@ Manual.esquemas.registar('bg-estratos', {
           (e.inclusoes || []).forEach(() => {
             const x0 = xd(base);
             [-22, -10, 9, 21].forEach((dx, k) => {
-              const cx = x0 + dx, cy = base - 5 - (k % 2) * 4, r = 2.6;
+              const cx = x0 + dx * 1.2, cy = base - 7 - (k % 2) * 6, r = 3.6;
               const hex = [];
               for (let a = 0; a < 6; a++) hex.push([cx + r * Math.cos((a * Math.PI) / 3), cy + r * Math.sin((a * Math.PI) / 3)]);
               itens.push({ forma: 'poligono', el: e.id, classe: 'fragmento', pts: hex });
@@ -178,7 +213,10 @@ Manual.esquemas.registar('bg-estratos', {
           perturbado = true;
         } else {
           const topo = temFalha && degrau && xd(S) > xf(S) ? S + degrau : S;
-          itens.push({ forma: 'poligono', el: e.id, classe: 'intrusao', pts: [[xd(YB) - MEIO_FILAO, YB], [xd(YB) + MEIO_FILAO, YB], [xd(topo) + MEIO_FILAO, topo], [xd(topo) - MEIO_FILAO, topo]] });
+          const filao = [[xd(YB) - MEIO_FILAO, YB], [xd(YB) + MEIO_FILAO, YB], [xd(topo) + MEIO_FILAO, topo], [xd(topo) - MEIO_FILAO, topo]];
+          // a falha mais antiga fica interrompida pelo filão (a pintura é por categoria, não pela história)
+          itens = itens.flatMap((it) => (it.classe === 'falha' ? foraDeConvexo(it.pts, filao).map((p) => Object.assign({}, it, { pts: p })) : [it]));
+          itens.push({ forma: 'poligono', el: e.id, classe: 'intrusao', pts: filao });
           perturbado = true;
         }
       }
@@ -240,22 +278,33 @@ Manual.esquemas.registar('bg-estratos', {
     function desenhar() {
       const corte = est.corte;
       const itens = construir(corte);
+      svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
       svg.textContent = '';
+      // Ordem de pintura fixa por categoria e, dentro dela, pela letra: o DOM não guarda a história do corte.
+      // (Funciona porque as camadas nunca se sobrepõem, o filão pinta por cima do que atravessa e a falha mais antiga
+      // do que o filão já vem interrompida por ele.)
+      const CAT = { camada: 0, 'erosao-sem-letra': 1, 'erosao-discordancia': 1, intrusao: 2, fragmento: 2, falha: 3 };
+      const letraDe = (it) => (elem(it.el || it.sob) || {}).rotulo || '';
+      itens.sort((a, b) => CAT[a.classe] - CAT[b.classe] || (letraDe(a) < letraDe(b) ? -1 : letraDe(a) > letraDe(b) ? 1 : 0));
       const caminho = (pts, fechado) => pts.map((p, k) => (k ? 'L' : 'M') + f1(p[0]) + ' ' + f1(p[1])).join(' ') + (fechado ? ' Z' : '');
-      for (const it of itens) {
+      const tracosFalha = itens.filter((it) => it.classe === 'falha');
+      for (const it of itens.filter((x) => x.classe !== 'falha')) {
         const e = it.el ? elem(it.el) : null;
         if (it.forma === 'poligono') {
           const intr = it.classe === 'intrusao' || it.classe === 'fragmento';
           const cor = intr ? 'var(--cor-1)' : COR_ROCHA[e.rocha] || 'var(--cor-2)';
-          svgEl('path', { class: it.classe, d: caminho(it.pts, true), fill: cor, 'fill-opacity': intr ? 0.75 : 0.35,
-            stroke: 'var(--texto)', 'stroke-width': intr ? 0.8 : 0.6, 'stroke-linejoin': 'round' }, svg);
-        } else if (it.classe === 'falha') {
-          svgEl('path', { class: 'falha', d: caminho(it.pts), fill: 'none', stroke: 'var(--texto)', 'stroke-width': 2.2, 'stroke-linecap': 'round' }, svg);
+          svgEl('path', { class: it.classe, d: caminho(it.pts, true), fill: cor, 'fill-opacity': intr ? 0.85 : 0.35,
+            stroke: 'var(--texto)', 'stroke-width': intr ? 1.4 : 0.6, 'stroke-linejoin': 'round' }, svg);
         } else {
-          const atr = { class: it.classe, d: caminho(it.pts), fill: 'none', stroke: 'var(--texto)', 'stroke-width': 1.6, 'stroke-linejoin': 'round' };
-          if (it.sob) atr['data-sob'] = it.sob;
+          const atr = { class: it.classe, d: caminho(it.pts), fill: 'none', stroke: 'var(--texto)', 'stroke-width': 1.8, 'stroke-linejoin': 'round' };
+          if (it.sob && !soVer) atr['data-sob'] = it.sob; // id interno: só fora do modo so-ver (testes)
           svgEl('path', atr, svg);
         }
+      }
+      // a falha (todos os troços num só caminho), por cima, com traço grosso
+      if (tracosFalha.length) {
+        svgEl('path', { class: 'falha', d: tracosFalha.map((it) => caminho(it.pts)).join(' '), fill: 'none', stroke: 'var(--texto)',
+          'stroke-width': 3.2, 'stroke-linecap': 'round' }, svg);
       }
       // letras por ordem alfabética (no desenho e para leitores de ecrã), nunca pela ordem do corte
       const porLetra = corte.elementos.slice().sort((a, b) => (a.rotulo < b.rotulo ? -1 : 1));
@@ -272,8 +321,10 @@ Manual.esquemas.registar('bg-estratos', {
       const notas = semLetra.map((id) => {
         const c = elem(id);
         const truncados = corte.elementos.filter((x) => x.coberta === id).map((x) => x.rotulo + ' (' + curta(x) + ')');
+        // no modo so-ver a nota só identifica a linha: interpretá-la daria um par da ordem
+        if (soVer) return 'Linha ondulada logo abaixo de ' + c.rotulo + ': superfície de erosão (sem letra).';
         return 'Linha ondulada logo abaixo de ' + c.rotulo + ' (superfície de erosão sem letra): a erosão aplanou o topo de ' + truncados.join(' e ')
-          + (soVer ? '.' : ', que fica truncada por ela; não é um elemento a ordenar.');
+          + ', que fica truncada por ela; não é um elemento a ordenar.';
       });
       zLegenda.textContent = '';
       const ul = criar('ul', 'estratos-legenda');
@@ -342,6 +393,7 @@ Manual.esquemas.registar('bg-estratos', {
         ouvir(desce, 'click', () => mover(id, 1, false), ouvintesLista);
         ouvir(li, 'keydown', (ev) => aoTecla(ev, id, i), ouvintesLista);
         ouvir(li, 'dragstart', (ev) => { est.arrastado = id; if (ev.dataTransfer) ev.dataTransfer.setData('text/plain', e.rotulo); }, ouvintesLista);
+        ouvir(li, 'dragend', () => { est.arrastado = null; }, ouvintesLista);
         ouvir(li, 'dragover', (ev) => { if (est.arrastado) ev.preventDefault(); }, ouvintesLista);
         ouvir(li, 'drop', (ev) => {
           ev.preventDefault();

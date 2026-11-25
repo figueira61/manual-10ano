@@ -6,7 +6,8 @@ Manual.dadosGeologia = (function () {
   // Meias-vidas em anos; pai → filho (produto final estável da série).
   const meiasVidas = {
     'C-14': { pai: '¹⁴C', filho: '¹⁴N', anos: 5730 },
-    'K-40': { pai: '⁴⁰K', filho: '⁴⁰Ar', anos: 1.25e9 },
+    // ramificado: ≈ 89 % dá ⁴⁰Ca e ≈ 11 % dá ⁴⁰Ar (o filho usado na datação K–Ar); sem razão filho/pai 2ⁿ − 1
+    'K-40': { pai: '⁴⁰K', filho: '⁴⁰Ar', anos: 1.25e9, outroFilho: '⁴⁰Ca' },
     'U-238': { pai: '²³⁸U', filho: '²⁰⁶Pb', anos: 4.47e9 },
     'U-235': { pai: '²³⁵U', filho: '²⁰⁷Pb', anos: 7.04e8 },
     'Rb-87': { pai: '⁸⁷Rb', filho: '⁸⁷Sr', anos: 4.9e10 },

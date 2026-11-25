@@ -178,6 +178,7 @@ test('bg-ciclo-rochas: escolher um processo mostra que transformações faz; tec
   assert.equal(sed.getAttribute('tabindex'), '0');
   tecla(sed, 'Enter');
   assert.match(resumo(el).textContent, /^Rocha sedimentar/);
+  assert.match(valor(el, 'Para magma'), /fusão/);
   const svg = el.querySelectorAll('svg')[0];
   tecla(svg, 'ArrowRight');
   assert.doesNotMatch(resumo(el).textContent, /^Rocha sedimentar/);
@@ -302,6 +303,53 @@ test('bg-estratos: a falha desloca as camadas que corta; as letras de todos os e
   }
 });
 
+// Ordem de pintura fixa por categoria (camadas, superfícies de erosão, intrusão e fragmentos, falha), sem nada da história.
+const CATEGORIAS = ['camada', 'erosao', 'intrusao', 'falha'];
+function ordemCategorias(el) {
+  const cat = (p) => (p.classes.has('camada') ? 0 : p.classes.has('erosao-sem-letra') || p.classes.has('erosao-discordancia') ? 1
+    : p.classes.has('intrusao') || p.classes.has('fragmento') ? 2 : p.classes.has('falha') ? 3 : -1);
+  const cs = Array.from(el.querySelectorAll('svg')[0].querySelectorAll('path')).map(cat).filter((c) => c >= 0);
+  return CATEGORIAS.length === 4 && cs.every((c, i) => i === 0 || c >= cs[i - 1]);
+}
+
+test('bg-estratos: corte grande e sem faixa vazia: camadas com ≥ 40 px a 375 px de largura, falha bem visível', () => {
+  for (let semente = 1; semente <= 80; semente++) {
+    for (const modo of [undefined, 'so-ver']) {
+      const { el } = montar('bg-estratos', { semente, modo });
+      const svg = el.querySelectorAll('svg')[0];
+      const [, , W, H] = svg.getAttribute('viewBox').split(' ').map(Number);
+      const minimo = (40 * W) / 375; // 40 px quando a figura tem 375 px de largura
+      const camadas = Array.from(svg.querySelectorAll('path')).filter((p) => p.classes.has('camada'));
+      const ys = camadas.flatMap((p) => pontos(p.getAttribute('d')).map((q) => q[1]));
+      assert.ok(Math.min(...ys) <= 0.1 * H, 'semente ' + semente + ': faixa vazia por cima (topo em ' + Math.min(...ys) + ' de ' + H + ')');
+      assert.ok(Math.max(...ys) >= 0.97 * H, 'semente ' + semente + ': faixa vazia por baixo');
+      const xs = camadas.flatMap((p) => pontos(p.getAttribute('d')).map((q) => q[0]));
+      assert.ok(Math.min(...xs) <= 0.02 * W && Math.max(...xs) >= 0.98 * W, 'semente ' + semente + ': não ocupa a largura');
+      // espessura de cada camada no bloco que não se move (x = 24), em unidades da viewBox
+      camadas.forEach((p) => {
+        const pts = pontos(p.getAttribute('d'));
+        const cruz = [];
+        for (let i = 0; i < pts.length; i++) {
+          const [a, b] = [pts[i], pts[(i + 1) % pts.length]];
+          if ((a[0] - 24) * (b[0] - 24) <= 0 && a[0] !== b[0]) cruz.push(a[1] + ((24 - a[0]) * (b[1] - a[1])) / (b[0] - a[0]));
+        }
+        if (cruz.length >= 2) {
+          const e = Math.max(...cruz) - Math.min(...cruz);
+          assert.ok(e >= minimo, 'semente ' + semente + ': camada com ' + e.toFixed(1) + ' < ' + minimo.toFixed(1) + ' (H = ' + H + ')');
+          assert.ok(e / H >= minimo / H, 'proporção');
+        }
+      });
+      const falha = Array.from(svg.querySelectorAll('path')).find((p) => p.classes.has('falha'));
+      if (falha) {
+        assert.ok(Number(falha.getAttribute('stroke-width')) >= 3, 'traço da falha grosso');
+        const fy = pontos(falha.getAttribute('d')).map((q) => q[1]);
+        assert.ok(Math.max(...fy) - Math.min(...fy) >= minimo, 'semente ' + semente + ': a falha atravessa pelo menos uma camada inteira');
+      }
+      if (!modo) assert.ok(ordemCategorias(el), 'semente ' + semente + ': ordem de pintura por categoria');
+    }
+  }
+});
+
 test('bg-estratos em modo «so-ver»: desenha o corte com as letras, sem ordenação e sem nada que revele a ordem', () => {
   for (let semente = 1; semente <= 40; semente++) {
     const { el, M } = montar('bg-estratos', { semente, modo: 'so-ver' });
@@ -310,7 +358,10 @@ test('bg-estratos em modo «so-ver»: desenha o corte com as letras, sem ordena�
     assert.equal(el.querySelectorAll('button').length, 0);
     assert.equal(el.querySelectorAll('ol').length, 0);
     const texto = [ver(el)].concat(rotulosAria(el)).join(' | ');
-    assert.doesNotMatch(texto, /ordem|ordena|antig|recente|princípio|principio|sobreposi|interse|inclus|primeir|últim|depois|antes|posição/i, 'semente ' + semente + ': ' + texto);
+    assert.doesNotMatch(texto, /ordem|ordena|antig|recent|princípio|principio|sobreposi|interse|inclus|primeir|últim|depois|antes|posição|aplan|topo de|trunc|corta|assenta|mais antig|mais recent/i, 'semente ' + semente + ': ' + texto);
+    // nem o DOM dá pistas: sem ids internos (data-sob) e os caminhos por categoria, não pela ordem cronológica
+    assert.ok(!todos(el).some((n) => typeof n.getAttribute === 'function' && n.getAttribute('data-sob') !== null), 'data-sob em so-ver');
+    assert.ok(ordemCategorias(el), 'semente ' + semente + ': caminhos fora da ordem fixa por categoria');
     // as letras aparecem por ordem alfabética (no desenho e no texto), não pela ordem do corte
     const svg = el.querySelectorAll('svg')[0];
     const desenhadas = Array.from(svg.querySelectorAll('text')).map((t) => t.textContent).filter((t) => /^[A-G]$/.test(t));
@@ -344,7 +395,6 @@ test('bg-decaimento: o par e as meias-vidas vêm de Manual.dadosGeologia; o slid
   s.value = '3';
   s.dispatch('input');
   assert.match(valor(el, 'Fração de isótopo-pai (⁴⁰K)'), /^0,125 \(1\/8\)/);
-  assert.match(valor(el, 'Razão isótopo-filho/isótopo-pai (⁴⁰Ar/⁴⁰K)'), /^7\b/);
   assert.match(valor(el, 'Idade'), /3 × 1,25 × 10⁹ anos = 3,75 × 10⁹ anos/);
   const svg = el.querySelectorAll('svg')[0];
   tecla(svg, 'ArrowRight');
@@ -355,6 +405,49 @@ test('bg-decaimento: o par e as meias-vidas vêm de Manual.dadosGeologia; o slid
   assert.equal(s.value, '1');
   assert.match(valor(el, 'Fração de isótopo-pai (⁴⁰K)'), /^0,5 \(1\/2\)/);
   assert.ok(!/NaN|undefined|Infinity/.test(ver(el)));
+});
+
+test('bg-decaimento: o ⁴⁰K é ramificado (também dá ⁴⁰Ca): só fração de pai e idade, sem razão filho/pai, com nota', () => {
+  for (let n = 1; n <= 5; n++) {
+    const { el, M } = montar('bg-decaimento', { par: 'K-40', n });
+    assert.equal(M.dadosGeologia.meiasVidas['K-40'].outroFilho, '⁴⁰Ca');
+    const dts = Array.from(el.querySelectorAll('dt')).map((d) => d.textContent);
+    assert.ok(!dts.some((t) => /Razão|isótopo-filho \(/.test(t)), 'sem razão nem fração de filho: ' + dts.join(' | '));
+    assert.ok(dts.includes('Fração de isótopo-pai (⁴⁰K)') && dts.includes('Idade'));
+    const texto = ver(el) + ' ' + rotulosAria(el).join(' ');
+    assert.ok(!/razão ⁴⁰Ar\/⁴⁰K|⁴⁰Ar\/⁴⁰K =/.test(texto), texto);
+    assert.match(ver(el), /o ⁴⁰K também origina ⁴⁰Ca; por isso não se usa aqui a razão filho\/pai/);
+    assert.equal(Array.from(el.querySelectorAll('path')).filter((p) => p.classes.has('curva-filho')).length, 0);
+  }
+  // os outros pares têm razão e não têm a nota
+  const { el } = montar('bg-decaimento', { par: 'U-238', n: 1 });
+  assert.match(valor(el, 'Razão isótopo-filho/isótopo-pai (²⁰⁶Pb/²³⁸U)'), /^1\b/);
+  assert.doesNotMatch(ver(el), /também origina/);
+});
+
+test('bg-decaimento: mostra a fonte da tabela de meias-vidas (Manual.dadosGeologia.fontes)', () => {
+  const { el, M } = montar('bg-decaimento', {});
+  const p = Array.from(el.querySelectorAll('p')).find((x) => x.classes.has('decaimento-fonte'));
+  assert.ok(p, 'linha da fonte');
+  assert.equal(p.textContent, 'Fonte: ' + M.dadosGeologia.fontes.meiasVidas);
+});
+
+test('SVG focáveis com teclas não são role="img"', () => {
+  for (const id of IDS) {
+    const { el } = montar(id, id === 'bg-estratos' ? { semente: 2 } : {});
+    Array.from(el.querySelectorAll('svg')).forEach((svg) => {
+      if (svg.getAttribute('tabindex') !== null) assert.notEqual(svg.getAttribute('role'), 'img', id);
+    });
+  }
+});
+
+test('bg-estratos: cancelar um arrasto (dragend) não deixa o elemento preso', () => {
+  const { el } = montar('bg-estratos', { semente: 4 });
+  const antes = letras(el);
+  itens(el)[0].dispatch('dragstart', {});
+  itens(el)[0].dispatch('dragend', {});
+  itens(el)[2].dispatch('drop', { preventDefault() {} });
+  assert.deepEqual(letras(el), antes);
 });
 
 // ---------------------------------------------------------------- bg-limites

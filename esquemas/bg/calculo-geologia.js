@@ -24,6 +24,8 @@ Manual.geologia = (function () {
   // ---------- datação radiométrica (n = número de meias-vidas decorridas) ----------
 
   const fracaoPai = (n) => 2 ** -naoNegativo(n, 'n');
+  // Só vale com um único isótopo-filho. Não usar com pares ramificados (campo outroFilho, p. ex. K-40: ⁴⁰K → ⁴⁰Ca ≈ 89 %
+  // e ⁴⁰Ar ≈ 11 %): aí ⁴⁰Ar/⁴⁰K ≠ 2ⁿ − 1. Task 7: os geradores da razão filho/pai excluem o K-40 (só fração de pai e idade).
   const razaoFilhoPai = (n) => 2 ** naoNegativo(n, 'n') - 1;
   function idadeRadiometrica(chave, n) {
     const par = D().meiasVidas[chave];
@@ -226,7 +228,8 @@ Manual.geologia = (function () {
     distanciaDeSP, spDeDistancia, magnitudeNomograma, razaoAmplitude, razaoEnergia,
     taxaExpansao, recebeOndas, descontinuidadeDe,
     gerarCorte, ordemCorte,
-    // relações diretas de idade [mais antigo, mais recente, princípio]: o bg-estratos usa-as para dizer que princípio a aluna violou
+    // relações diretas de idade [mais antigo, mais recente, princípio], para os geradores de corpus/ordenação (Task 7)
+    // explicarem cada relação; o bg-estratos usa só ordemCorte
     relacoesCorte: relacoes,
   };
 })();

@@ -43,6 +43,8 @@ Manual.esquemas.registar('bg-ciclo-rochas', {
       ['sedimentar', 'metamorfica', 'metamorfismo'],
       ['metamorfica', 'magma', 'fusao'],
       ['magmatica', 'magma', 'fusao'],
+      // a rocha sedimentar também pode fundir (em geral depois de metamorfizada): seta por baixo do desenho
+      ['sedimentar', 'magma', 'fusao', 'por-baixo'],
     ];
     const etapa = (id) => ETAPAS.find((e) => e.id === id);
     const nomeMin = (id) => etapa(id).nome.toLowerCase();
@@ -82,7 +84,7 @@ Manual.esquemas.registar('bg-ciclo-rochas', {
     ETAPAS.forEach((e) => botao(zRochas, e.nome, { rocha: e.id, processo: null }));
     Object.keys(PROCESSOS).forEach((p) => botao(zProc, PROCESSOS[p].nome, { rocha: null, processo: p }));
 
-    const L = 320, ALT = 240;
+    const L = 320, ALT = 248;
     const svg = svgEl('svg', { viewBox: '0 0 ' + L + ' ' + ALT, width: '100%', role: 'group', tabindex: '0', class: 'ciclo-svg' }, raiz);
     svg.style.maxWidth = '480px';
     svg.style.height = 'auto';
@@ -102,8 +104,13 @@ Manual.esquemas.registar('bg-ciclo-rochas', {
       const t = Math.min(dx ? MW / Math.abs(dx) : Infinity, dy ? MH / Math.abs(dy) : Infinity);
       return [de.x + dx * t, de.y + dy * t];
     }
-    const geometria = SETAS.map(([a, b]) => {
+    const Y_BAIXO = 237;
+    const geometria = SETAS.map(([a, b, , via]) => {
       const A = etapa(a), B = etapa(b);
+      if (via === 'por-baixo') {
+        const ini = [A.x, A.y + MH], fim = [B.x, B.y + MH];
+        return { ini, fim, pts: [ini, [A.x, Y_BAIXO], [B.x, Y_BAIXO], fim], ux: 0, uy: -1, nx: 1, ny: 0, meio: [(A.x + B.x) / 2, Y_BAIXO] };
+      }
       const par = SETAS.some(([c, d]) => c === b && d === a);
       const len = Math.hypot(B.x - A.x, B.y - A.y);
       const nx = -(B.y - A.y) / len, ny = (B.x - A.x) / len; // normal (à esquerda do sentido da seta)
@@ -118,9 +125,10 @@ Manual.esquemas.registar('bg-ciclo-rochas', {
     // O desenho faz-se uma vez; ao escolher, só mudam as classes, as cores e os atributos ARIA.
     const setas = SETAS.map((s, k) => {
       const g = geometria[k];
-      const [x1, y1] = g.ini.map(f1), [x2, y2] = g.fim.map(f1);
+      const [x2, y2] = g.fim.map(f1);
       const hx = g.fim[0] - g.ux * 7, hy = g.fim[1] - g.uy * 7;
-      const d = 'M' + x1 + ' ' + y1 + ' L' + x2 + ' ' + y2 + ' M' + f1(hx + g.nx * 4) + ' ' + f1(hy + g.ny * 4) + ' L' + x2 + ' ' + y2
+      const corpo = (g.pts || [g.ini, g.fim]).map((p, i) => (i ? 'L' : 'M') + f1(p[0]) + ' ' + f1(p[1])).join(' ');
+      const d = corpo + ' M' + f1(hx + g.nx * 4) + ' ' + f1(hy + g.ny * 4) + ' L' + x2 + ' ' + y2
         + ' L' + f1(hx - g.nx * 4) + ' ' + f1(hy - g.ny * 4);
       const linha = svgEl('path', { class: 'ciclo-seta', d, fill: 'none', 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, svg);
       const [mx, my] = g.meio.map(f1);

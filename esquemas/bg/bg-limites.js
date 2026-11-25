@@ -89,7 +89,7 @@ Manual.esquemas.registar('bg-limites', {
     });
 
     const L = 320, ALT = 200;
-    const svg = svgEl('svg', { viewBox: '0 0 ' + L + ' ' + ALT, width: '100%', role: 'img', tabindex: '0', class: 'limites-svg' }, raiz);
+    const svg = svgEl('svg', { viewBox: '0 0 ' + L + ' ' + ALT, width: '100%', role: 'application', tabindex: '0', class: 'limites-svg' }, raiz);
     svg.style.maxWidth = '520px';
     svg.style.height = 'auto';
     svg.style.display = 'block';

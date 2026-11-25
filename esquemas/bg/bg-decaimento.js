@@ -80,7 +80,7 @@ Manual.esquemas.registar('bg-decaimento', {
     ouvir(slider, 'input', () => { est.n = Math.min(NMAX, Math.max(NMIN, Math.round(Number(slider.value)) || NMIN)); atualizar(); });
 
     const L = 320, ALT = 200;
-    const svg = svgEl('svg', { viewBox: '0 0 ' + L + ' ' + ALT, width: '100%', role: 'img', tabindex: '0', class: 'decaimento-svg' }, raiz);
+    const svg = svgEl('svg', { viewBox: '0 0 ' + L + ' ' + ALT, width: '100%', role: 'application', tabindex: '0', class: 'decaimento-svg' }, raiz);
     svg.style.maxWidth = '480px';
     svg.style.height = 'auto';
     svg.style.display = 'block';
@@ -106,7 +106,9 @@ Manual.esquemas.registar('bg-decaimento', {
       const par = pares[est.par];
       const n = est.n;
       const fp = G.fracaoPai(n);
-      const razao = G.razaoFilhoPai(n);
+      // ⁴⁰K ramificado (outroFilho): o ⁴⁰Ar não é todo o filho, por isso não há razão filho/pai nem curva do filho
+      const ramificado = !!par.outroFilho;
+      const razao = ramificado ? null : G.razaoFilhoPai(n);
       const idade = G.idadeRadiometrica(est.par, n);
       const denom = 2 ** n;
       slider.value = String(n);
@@ -133,24 +135,24 @@ Manual.esquemas.registar('bg-decaimento', {
         return pts.join(' ');
       };
       svgEl('path', { class: 'curva-pai', d: curva((t) => G.fracaoPai(t)), fill: 'none', stroke: 'var(--cor-1)', 'stroke-width': 2.5 }, svg);
-      svgEl('path', { class: 'curva-filho', d: curva((t) => 1 - G.fracaoPai(t)), fill: 'none', stroke: 'var(--cor-2)', 'stroke-width': 2.5, 'stroke-dasharray': '6 3' }, svg);
+      if (!ramificado) svgEl('path', { class: 'curva-filho', d: curva((t) => 1 - G.fracaoPai(t)), fill: 'none', stroke: 'var(--cor-2)', 'stroke-width': 2.5, 'stroke-dasharray': '6 3' }, svg);
       // nomes das curvas junto ao fim (pai em baixo, filho em cima)
       texto(X1 - 2, f1(py(G.fracaoPai(NMAX))) - 5, 'pai (' + par.pai + ')', 'end', 9, { fill: 'var(--cor-1)' });
-      texto(X1 - 2, f1(py(1 - G.fracaoPai(NMAX))) + 12, 'filho (' + par.filho + ')', 'end', 9, { fill: 'var(--cor-2)' });
+      if (!ramificado) texto(X1 - 2, f1(py(1 - G.fracaoPai(NMAX))) + 12, 'filho (' + par.filho + ')', 'end', 9, { fill: 'var(--cor-2)' });
 
       // marca em t = n
       const xn = f1(px(n));
       svgEl('line', { class: 'marca-n', x1: xn, y1: YT, x2: xn, y2: YB, stroke: 'var(--texto)', 'stroke-width': 1, 'stroke-dasharray': '3 2' }, svg);
       svgEl('circle', { cx: xn, cy: f1(py(fp)), r: 4, fill: 'var(--cor-1)', stroke: 'var(--texto)', 'stroke-width': 0.8 }, svg);
-      svgEl('circle', { cx: xn, cy: f1(py(1 - fp)), r: 4, fill: 'var(--cor-2)', stroke: 'var(--texto)', 'stroke-width': 0.8 }, svg);
+      if (!ramificado) svgEl('circle', { cx: xn, cy: f1(py(1 - fp)), r: 4, fill: 'var(--cor-2)', stroke: 'var(--texto)', 'stroke-width': 0.8 }, svg);
       texto(xn - 6, f1(py(fp)) - 6, num(fp), 'end', 9);
 
       const frac = num(fp) + ' (1/' + denom + ')';
-      svg.setAttribute('aria-label', 'Curvas do decaimento de ' + par.pai + ' em ' + par.filho + ' em função do tempo, em meias-vidas. '
-        + 'Ao fim de ' + n + (n === 1 ? ' meia-vida' : ' meias-vidas') + ' resta a fração ' + frac + ' de isótopo-pai e a razão filho/pai é '
-        + num(razao) + '. Setas: mudar o número de meias-vidas.');
+      svg.setAttribute('aria-label', 'Curvas do decaimento de ' + par.pai + ' em ' + par.filho + (ramificado ? ' e ' + par.outroFilho : '') + ' em função do tempo, em meias-vidas. '
+        + 'Ao fim de ' + n + (n === 1 ? ' meia-vida' : ' meias-vidas') + ' resta a fração ' + frac + ' de isótopo-pai'
+        + (ramificado ? '' : ' e a razão filho/pai é ' + num(razao)) + '. Setas: mudar o número de meias-vidas.');
       resumo.textContent = 'Ao fim de ' + n + (n === 1 ? ' meia-vida' : ' meias-vidas') + ' resta ' + frac + ' do ' + par.pai
-        + ' inicial; razão ' + par.filho + '/' + par.pai + ' = ' + num(razao) + '; idade = ' + anos(idade) + '.';
+        + ' inicial' + (ramificado ? '' : '; razão ' + par.filho + '/' + par.pai + ' = ' + num(razao)) + '; idade = ' + anos(idade) + '.';
 
       zonaTexto.textContent = '';
       const dl = criar('dl', 'painel-valores');
@@ -159,12 +161,16 @@ Manual.esquemas.registar('bg-decaimento', {
       linha('Meia-vida', anos(par.anos));
       linha('Meias-vidas decorridas n', String(n));
       linha('Fração de isótopo-pai (' + par.pai + ')', frac + ' = 1/2' + String(n).split('').map((c) => SUP[c]).join(''));
-      linha('Fração de isótopo-filho (' + par.filho + ')', num(1 - fp) + ' (' + (denom - 1) + '/' + denom + ')');
-      linha('Razão isótopo-filho/isótopo-pai (' + par.filho + '/' + par.pai + ')', num(razao) + ' (' + (denom - 1) + ' para 1)');
+      if (!ramificado) {
+        linha('Fração de isótopo-filho (' + par.filho + ')', num(1 - fp) + ' (' + (denom - 1) + '/' + denom + ')');
+        linha('Razão isótopo-filho/isótopo-pai (' + par.filho + '/' + par.pai + ')', num(razao) + ' (' + (denom - 1) + ' para 1)');
+      }
       linha('Idade', 't = n × meia-vida = ' + n + ' × meia-vida = ' + n + ' × ' + anos(par.anos) + ' = ' + anos(idade));
       zonaTexto.appendChild(dl);
       zonaTexto.appendChild(criar('p', 'esq-legenda', 'Em cada meia-vida, metade dos átomos de isótopo-pai que restam decai em isótopo-filho. '
-        + 'A soma pai + filho mantém-se: por isso a curva do filho é o espelho da do pai.'));
+        + (ramificado ? '' : 'A soma pai + filho mantém-se: por isso a curva do filho é o espelho da do pai.')));
+      if (ramificado) zonaTexto.appendChild(criar('p', 'esq-legenda', 'Nota: o ' + par.pai + ' também origina ' + par.outroFilho + '; por isso não se usa aqui a razão filho/pai.'));
+      zonaTexto.appendChild(criar('p', 'esq-legenda decaimento-fonte', 'Fonte: ' + Manual.dadosGeologia.fontes.meiasVidas));
     }
 
     const aoTecla = (ev) => {
