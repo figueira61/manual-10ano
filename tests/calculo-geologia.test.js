@@ -70,9 +70,11 @@ test('dados: nomograma, descontinuidades, sombra, lavas e expansão', () => {
 });
 
 test('dados: camadas da Terra (raio, manto superior/inferior, litosfera e astenosfera)', () => {
-  assert.deepEqual(D.camadas, { raioKm: 6371, mantoSuperiorKm: 670, litosferaKm: 100, astenosferaKm: [100, 350] });
-  assert.equal(D.camadas.astenosferaKm[0], D.camadas.litosferaKm);
-  assert.ok(D.camadas.astenosferaKm[1] < D.camadas.mantoSuperiorKm && D.camadas.mantoSuperiorKm < D.descontinuidades.gutenberg);
+  assert.deepEqual(D.camadas, { raioKm: 6371, mantoSuperiorKm: 670, litosferaKm: 100, astenosferaKm: { topo: 100, base: [250, 350] } });
+  assert.equal(D.camadas.astenosferaKm.topo, D.camadas.litosferaKm);
+  assert.ok(D.camadas.astenosferaKm.base[1] < D.camadas.mantoSuperiorKm && D.camadas.mantoSuperiorKm < D.descontinuidades.gutenberg);
+  assert.match(D.fontes.camadas, /USGS/);
+  assert.match(D.fontes.camadas, /manuais/);
 });
 
 test('dromocrónica: de 0 a pelo menos 90° (≈ 10 008 km), tempos crescentes e S–P crescente', () => {

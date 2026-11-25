@@ -58,21 +58,31 @@ function pontos(d) {
   return pts;
 }
 
-// Caixa (em coordenadas da vista) de tudo o que uma parte desenha, com a translação da parte e do corpo.
+// Caixa (em coordenadas da vista) de tudo o que uma parte (ou o fundo) desenha, com a translação da parte e do corpo
+// e com a espessura do traço.
 function caixaParte(g, corpo) {
   const t = /translate\((-?[\d.]+) (-?[\d.]+)\) scale\(([\d.]+)\)/.exec(corpo.getAttribute('transform'));
   const [tx, ty, s] = [Number(t[1]), Number(t[2]), Number(t[3])];
   const d = /translate\((-?[\d.]+)px, (-?[\d.]+)px\)/.exec(g.style.transform || 'translate(0px, 0px)');
   const [dx, dy] = [Number(d[1]), Number(d[2])];
   const xs = [], ys = [];
-  const pt = (x, y) => { xs.push(tx + s * (x + dx)); ys.push(ty + s * (y + dy)); };
+  let m = 0; // meia espessura do traço do elemento atual
+  const pt = (x, y) => { xs.push(tx + s * (x + dx - m), tx + s * (x + dx + m)); ys.push(ty + s * (y + dy - m), ty + s * (y + dy + m)); };
   const n = (e, k) => Number(e.getAttribute(k));
+  // Traço: o do atributo; sem atributo, o da CSS de .figura-parte (1,5 px; 3 px em foco); o número não tem traço.
+  const meioTraco = (e) => {
+    if (e.getAttribute('stroke') === 'none' || (e.classes && (e.classes.has('figura-num-fundo') || e.classes.has('figura-num')))) return 0;
+    const w = e.getAttribute('stroke-width');
+    return (w === null ? 3 : Number(w)) / 2;
+  };
   const filhos = (no) => (no.childNodes || []).flatMap((c) => [c].concat(filhos(c)));
   let desenhos = 0;
   for (const e of filhos(g)) {
     const tag = String(e.tagName || '').toLowerCase();
     if (['circle', 'ellipse', 'line', 'rect', 'path', 'text', 'polygon', 'polyline'].includes(tag)) desenhos++;
     if (tag === 'polygon' || tag === 'polyline') assert.fail('use path em vez de ' + tag);
+    if (typeof e.getAttribute !== 'function') continue;
+    m = tag === 'text' || tag === 'tspan' ? 0 : meioTraco(e);
     if (tag === 'circle') { const r = n(e, 'r'); pt(n(e, 'cx') - r, n(e, 'cy') - r); pt(n(e, 'cx') + r, n(e, 'cy') + r); }
     else if (tag === 'ellipse') { pt(n(e, 'cx') - n(e, 'rx'), n(e, 'cy') - n(e, 'ry')); pt(n(e, 'cx') + n(e, 'rx'), n(e, 'cy') + n(e, 'ry')); }
     else if (tag === 'line') { pt(n(e, 'x1'), n(e, 'y1')); pt(n(e, 'x2'), n(e, 'y2')); }
@@ -140,6 +150,53 @@ test('figuras de Geologia: cores só do tema (variáveis CSS), sem cores fixas',
     assert.ok(!/rgba?\(|hsla?\(/.test(f), id + ': cor rgb/hsl');
     assert.ok(!/['"](white|black|red|blue|green|gray|grey|orange|brown|yellow)['"]/.test(f), id + ': cor com nome');
     assert.match(f, /var\(--/, id);
+    assert.ok(!/var\(--(errado|certo)/.test(f), id + ': --errado/--certo são cores de feedback, não de desenho');
+  }
+});
+
+test('figuras de Geologia: pelo teclado (Enter e espaço) cada peça mostra a sua descrição; Esc tira o foco', () => {
+  for (const id of IDS) {
+    const { el, montado } = montar(id, {});
+    const desc = () => Array.from(el.querySelectorAll('p')).find((x) => x.classes.has('figura-descricao')).textContent;
+    partesDe(el).forEach((g, i) => {
+      assert.equal(g.getAttribute('tabindex'), '0', id + ': peça focável');
+      g.dispatch('keydown', { key: i % 2 ? ' ' : 'Enter', preventDefault() {} });
+      assert.ok(desc().startsWith((i + 1) + '. ' + ROTULOS[id][i] + ': '), id + ' ' + desc());
+      assert.ok(g.classes.has('figura-foco'));
+    });
+    el.querySelectorAll('div')[0].dispatch('keydown', { key: 'Escape', preventDefault() {}, stopPropagation() {} });
+    assert.equal(montado.estado(), 'montada');
+    assert.equal(desc(), '');
+  }
+});
+
+// Todas as figuras explodidas do manual (Geologia e FQ A): nenhuma legenda lateral é cortada com reticências.
+test('figuras (bg e fqa): nenhuma legenda lateral é cortada; as compridas quebram em duas linhas completas', () => {
+  const FQA = ['esquemas/fqa/calculo-dados.js', 'esquemas/fqa/calculo-quimica.js', 'esquemas/fqa/calculo-dados-fisica.js', 'esquemas/fqa/calculo-fisica.js', 'esquemas/mat-a/formatar.js'];
+  const figs = fs.readdirSync(path.join(__dirname, '..', 'esquemas/fqa')).filter((f) => /^fig-.*\.js$/.test(f)).map((f) => 'esquemas/fqa/' + f)
+    .concat(IDS.map(M_FICHEIRO));
+  assert.ok(figs.length >= IDS.length + 5);
+  for (const ficheiro of figs) {
+    const id = path.basename(ficheiro, '.js');
+    for (const largura of [480, 600, 900]) {
+      globalThis.document = criarDocumento();
+      const M = carregar(...BASE, ...FQA, ficheiro);
+      const el = document.createElement('div');
+      el.clientWidth = largura;
+      M.esquemas.obter(id).montar(el, {});
+      const lgs = Array.from(el.querySelectorAll('g')).filter((g) => g.classes.has('figura-legenda'));
+      const partes = partesDe(el);
+      assert.equal(lgs.length, partes.length, id);
+      lgs.forEach((lg, i) => {
+        const t = lg.querySelectorAll('text')[0];
+        const linhas = Array.from(t.querySelectorAll('tspan'));
+        const visivel = linhas.length ? linhas.map((l) => l.textContent).join(' ') : t.textContent;
+        const rotulo = partes[i].getAttribute('aria-label').replace(/, parte \d+$/, '');
+        assert.ok(!visivel.includes('…'), id + ' ' + largura + ' px: «' + visivel + '»');
+        assert.equal(visivel, (i + 1) + '. ' + rotulo, id + ' ' + largura + ' px');
+        assert.ok(linhas.length <= 2);
+      });
+    }
   }
 });
 
@@ -154,12 +211,16 @@ test('figuras de Geologia: juntas e separadas, tudo o que se desenha fica dentro
         assert.equal(el.querySelectorAll('div')[0].classes.has('figura-explodida'), estado === 'explodida');
         const [, , W, H] = svg.getAttribute('viewBox').split(' ').map(Number);
         assert.equal(W, largura);
-        const coluna = largura >= 480 ? 160 + 4 : 0; // coluna das legendas no modo lateral
-        partesDe(el).forEach((g) => {
+        // Limite à direita: o início das linhas de ligação às legendas laterais (lido da figura), ou a largura toda.
+        const ligacoes = Array.from(el.querySelectorAll('line')).filter((l) => l.classes.has('figura-ligacao'));
+        assert.equal(ligacoes.length > 0, largura >= 480, 'legendas laterais só a partir de 480 px');
+        const limite = ligacoes.length ? Math.min(...ligacoes.map((l) => Number(l.getAttribute('x1')))) : W;
+        const fundos = Array.from(el.querySelectorAll('g')).filter((g) => g.classes.has('figura-fundo'));
+        partesDe(el).concat(fundos).forEach((g) => {
           const c = caixaParte(g, corpo);
-          const ctx = id + ' ' + largura + ' px ' + estado + ' ' + g.getAttribute('aria-label') + ' ' + JSON.stringify(c);
+          const ctx = id + ' ' + largura + ' px ' + estado + ' ' + (g.getAttribute('aria-label') || 'fundo') + ' ' + JSON.stringify(c);
           assert.ok(c.x0 >= 0 && c.y0 >= 0 && c.y1 <= H, ctx);
-          assert.ok(c.x1 <= W - coluna, ctx);
+          assert.ok(c.x1 <= limite, ctx);
         });
       }
     }
@@ -194,7 +255,7 @@ test('fig-interior-terra: camadas à escala (Gutenberg e Lehmann) e crosta conti
 
 test('fig-interior-terra e fig-interior-terra-fisico: os valores em km vêm de Manual.dadosGeologia', () => {
   for (const id of ['fig-interior-terra', 'fig-interior-terra-fisico']) {
-    assert.ok(!/\b(2900|5150|6371|670|350)\b/.test(fonte(id)), id + ': valor de Geologia escrito à mão');
+    assert.ok(!/\b(2900|5150|6371|670|350|250)\b/.test(fonte(id)), id + ': valor de Geologia escrito à mão');
     assert.match(fonte(id), /Manual\.dadosGeologia/);
   }
   const textoFocado = (id, k) => {
@@ -207,7 +268,7 @@ test('fig-interior-terra e fig-interior-terra-fisico: os valores em km vêm de M
   assert.match(textoFocado('fig-interior-terra', 8), /5150 km/);
   assert.match(textoFocado('fig-interior-terra', 6), /5–10 km.*30–70 km|30–70 km.*5–10 km/);
   assert.match(textoFocado('fig-interior-terra', 5), /6371 km/);
-  assert.match(textoFocado('fig-interior-terra-fisico', 1), /100.*350 km/);
+  assert.match(textoFocado('fig-interior-terra-fisico', 1), /100 km até cerca de 250–350 km/);
   assert.match(textoFocado('fig-interior-terra-fisico', 3), /líquido/);
   assert.match(textoFocado('fig-interior-terra-fisico', 4), /sólido/);
 });
@@ -287,4 +348,42 @@ test('fig-vulcao: chaminés a partir da câmara magmática; a secundária chega 
   const lava = pontos(porClasse(el, 'path', 'lava')[0].getAttribute('d'));
   assert.ok(Math.min(...lava.map((p) => p[1])) < cumeCone + 15 && Math.max(...lava.map((p) => p[1])) > cumeCone + 80, 'a escoada desce do cimo ao sopé');
   assert.ok(porClasse(el, 'path', 'fumarola-gases').length >= 2);
+});
+
+test('fig-dorsal-subduccao: a dorsal fica debaixo do nível do mar e o continente acima; faixas de idade simétricas', () => {
+  const { el } = montar('fig-dorsal-subduccao', {});
+  const nivel = pontos(porClasse(el, 'path', 'nivel-mar')[0].getAttribute('d'));
+  assert.ok(nivel.every((p) => p[1] === nivel[0][1]), 'nível do mar horizontal');
+  const mar = nivel[0][1];
+  const rifte = pontos(porClasse(el, 'path', 'rifte')[0].getAttribute('d'));
+  assert.ok(Math.min(...rifte.map((p) => p[1])) > mar + 4, 'a crista da dorsal fica debaixo de água');
+  porClasse(el, 'path', 'faixa-idade').forEach((f) => assert.ok(Math.min(...pontos(f.getAttribute('d')).map((p) => p[1])) > mar, 'o fundo oceânico fica debaixo de água'));
+  const cav = pontos(porClasse(el, 'path', 'placa-cavalgante')[0].getAttribute('d'));
+  assert.ok(Math.min(...cav.map((p) => p[1])) < mar - 4, 'o continente sobe acima do nível do mar');
+  porClasse(el, 'path', 'vulcao').forEach((v) => assert.ok(Math.max(...pontos(v.getAttribute('d')).map((p) => p[1])) < mar, 'os vulcões do arco estão em terra'));
+  // o mar e a placa cavalgante são fundo: não são peças nem se destacam com o arco
+  const fundo = Array.from(el.querySelectorAll('g')).find((g) => g.classes.has('figura-fundo'));
+  assert.ok(fundo && porClasse(fundo, 'path', 'placa-cavalgante').length === 1 && porClasse(fundo, 'path', 'mar').length === 1);
+  const arco = partesDe(el)[4];
+  assert.equal(porClasse(arco, 'path', 'placa-cavalgante').length, 0);
+  // faixas de idade: à mesma distância do eixo do rifte, a mesma idade (opacidade), dos dois lados
+  const xRifte = (Math.min(...rifte.map((p) => p[0])) + Math.max(...rifte.map((p) => p[0]))) / 2;
+  const faixas = porClasse(el, 'path', 'faixa-idade').map((f) => {
+    const xs = pontos(f.getAttribute('d')).map((p) => p[0]);
+    return { d0: Math.min(...xs.map((x) => Math.abs(x - xRifte))), d1: Math.max(...xs.map((x) => Math.abs(x - xRifte))), lado: Math.sign(xs[0] - xRifte), o: Number(f.getAttribute('fill-opacity')) };
+  });
+  const esq = faixas.filter((f) => f.lado < 0);
+  assert.ok(esq.length >= 2);
+  esq.forEach((e) => {
+    const par = faixas.find((f) => f.lado > 0 && f.d0 === e.d0);
+    assert.ok(par, 'faixa simétrica a ' + JSON.stringify(e));
+    assert.equal(par.o, e.o, 'mesma idade à mesma distância');
+  });
+});
+
+test('fig-vulcao: as rochas por baixo do vulcão são fundo, não fazem parte do cone', () => {
+  const { el } = montar('fig-vulcao', {});
+  const fundo = Array.from(el.querySelectorAll('g')).find((g) => g.classes.has('figura-fundo'));
+  assert.ok(fundo && porClasse(fundo, 'rect', 'substrato').length === 1);
+  assert.equal(partesDe(el)[0].querySelectorAll('rect').length, 0);
 });

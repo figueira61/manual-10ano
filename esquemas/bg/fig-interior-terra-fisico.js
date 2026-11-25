@@ -34,14 +34,16 @@ Manual.esquemas = Manual.esquemas || {};
       const escala = R / T; // px por km
       const raio = (profKm) => r2(R - profKm * escala);
       const rLito = r2(R - EXAGERO * D.camadas.litosferaKm * escala);
-      const rAsteno = r2(R - EXAGERO * D.camadas.astenosferaKm[1] * escala);
+      const rAsteno = r2(R - EXAGERO * D.camadas.astenosferaKm.base[1] * escala); // desenha-se a base mais funda da gama
       const rG = raio(D.descontinuidades.gutenberg);
       const rL = raio(D.descontinuidades.lehmann);
       const camada = (cls, ri, re, cor, opac) => (g, cs) => {
         g.appendChild(cs('path', { class: cls, d: setor(ri, re), fill: 'var(' + cor + ')', 'fill-opacity': opac, stroke: 'var(--texto)', 'stroke-width': 1, 'stroke-linejoin': 'round' }));
       };
       const ancora = (r, graus) => { const p = ponto(r, graus); return { x: p[0], y: p[1] }; };
-      const [a0, a1] = D.camadas.astenosferaKm;
+      const a0 = D.camadas.astenosferaKm.topo;
+      const [b0, b1] = D.camadas.astenosferaKm.base;
+      const baseTxt = 'cerca de ' + b0 + '–' + km(b1);
 
       const def = {
         titulo: 'Modelo físico da estrutura interna da Terra (raios à escala; litosfera e astenosfera com o dobro da espessura)',
@@ -52,10 +54,10 @@ Manual.esquemas = Manual.esquemas || {};
             descricao: 'Camada rígida formada pela crosta e pela parte de cima do manto superior, até cerca de ' + km(D.camadas.litosferaKm) + ' de profundidade (é mais fina sob as dorsais). Está dividida em placas litosféricas, que se movem por cima da astenosfera.',
             explodir: { dx: 0, dy: -44 }, ancora: ancora((R + rLito) / 2, 112), desenhar: camada('camada-litosfera', rLito, R, '--cor-3', 0.75) },
           { id: 'astenosfera', rotulo: 'Astenosfera',
-            descricao: 'Por baixo da litosfera, de cerca de ' + a0 + ' a ' + km(a1) + ' de profundidade. As rochas estão perto do ponto de fusão (uma pequena parte está fundida) e comportam-se de forma plástica: por isso a litosfera pode deslocar-se por cima dela.',
+            descricao: 'Por baixo da litosfera, de cerca de ' + km(a0) + ' até ' + baseTxt + ' de profundidade (o valor da base varia conforme a fonte e o lugar). As rochas estão perto do ponto de fusão (uma pequena parte está fundida) e comportam-se de forma plástica: por isso a litosfera pode deslocar-se por cima dela.',
             explodir: { dx: 0, dy: -32 }, ancora: ancora((rLito + rAsteno) / 2, 68), desenhar: camada('camada-astenosfera', rAsteno, rLito, '--cor-2', 0.7) },
           { id: 'mesosfera', rotulo: 'Mesosfera',
-            descricao: 'Vai da base da astenosfera (cerca de ' + km(a1) + ') até à descontinuidade de Gutenberg, a cerca de ' + km(D.descontinuidades.gutenberg) + '. As rochas são sólidas e mais rígidas do que as da astenosfera, por causa da pressão elevada.',
+            descricao: 'Vai da base da astenosfera (' + baseTxt + ') até à descontinuidade de Gutenberg, a cerca de ' + km(D.descontinuidades.gutenberg) + '. As rochas são sólidas e mais rígidas do que as da astenosfera, por causa da pressão elevada. No desenho, a litosfera e a astenosfera têm o dobro da espessura, por isso a mesosfera parece começar mais abaixo do que na realidade.',
             explodir: { dx: 0, dy: -20 }, ancora: ancora((rAsteno + rG) / 2, 118), desenhar: camada('camada-mesosfera', rG, rAsteno, '--cor-2', 0.3) },
           { id: 'nucleo-externo', rotulo: 'Núcleo externo',
             descricao: 'Vai de cerca de ' + km(D.descontinuidades.gutenberg) + ' a cerca de ' + km(D.descontinuidades.lehmann) + ' e está no estado líquido: as ondas S não o atravessam. Os movimentos desta liga de ferro e níquel líquida geram o campo magnético terrestre.',

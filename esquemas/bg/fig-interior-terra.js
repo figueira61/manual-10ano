@@ -45,7 +45,7 @@ Manual.esquemas = Manual.esquemas || {};
         g.appendChild(cs('path', { class: cls, d, fill: 'var(' + cor + ')', 'fill-opacity': opac, stroke: 'var(--texto)', 'stroke-width': 1, 'stroke-linejoin': 'round' }));
       };
       const limite = (cls, pts, texto) => (g, cs) => {
-        g.appendChild(cs('path', { class: cls, d: caminho(pts), fill: 'none', stroke: 'var(--errado)', 'stroke-width': 2.5, 'stroke-dasharray': '6 3', 'stroke-linecap': 'round' }));
+        g.appendChild(cs('path', { class: cls, d: caminho(pts), fill: 'none', stroke: 'var(--cor-6)', 'stroke-width': 2.5, 'stroke-dasharray': '6 3', 'stroke-linecap': 'round' }));
         if (texto) {
           const topo = Math.min(...pts.map((p) => p[1]));
           const t = cs('text', { x: C[0], y: r2(topo - 4), 'text-anchor': 'middle', 'font-size': 9, fill: 'var(--texto)', stroke: 'none' });

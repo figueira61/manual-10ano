@@ -27,8 +27,8 @@ Manual.esquemas = Manual.esquemas || {};
   const hidrosfera = (g, cs) => {
     g.appendChild(cs('path', { d: caminho([[183.33, 128], [296, 128], [296, 150], [190, 140]], true), fill: 'var(--cor-1)', 'fill-opacity': 0.55, stroke: 'var(--texto)', 'stroke-width': 1 }));
     g.appendChild(cs('path', Object.assign({}, TRACO, { d: caminho([[74, 78], [86, 96], [120, 114], [170, 120], [183, 127]]), stroke: 'var(--cor-1)', 'stroke-width': 2.5 })));
-    g.appendChild(cs('path', { d: caminho([[61, 84], [70, 70], [79, 83], [74, 80], [69, 84], [65, 81]], true), fill: 'var(--superficie)', stroke: 'var(--cor-1)', 'stroke-width': 1 }));
-    g.appendChild(cs('path', Object.assign({}, TRACO, { d: caminho([[200, 133], [207, 131], [214, 133], [221, 131], [228, 133]]), stroke: 'var(--superficie)', 'stroke-width': 1.2 })));
+    g.appendChild(cs('path', { d: caminho([[61, 84], [70, 70], [79, 83], [74, 80], [69, 84], [65, 81]], true), fill: 'var(--neve)', stroke: 'var(--cor-1)', 'stroke-width': 1 }));
+    g.appendChild(cs('path', Object.assign({}, TRACO, { d: caminho([[200, 133], [207, 131], [214, 133], [221, 131], [228, 133]]), stroke: 'var(--neve)', 'stroke-width': 1.2 })));
   };
   // Biosfera: duas árvores na planície, uma ave no ar e um peixe no mar.
   const biosfera = (g, cs) => {
@@ -59,7 +59,7 @@ Manual.esquemas = Manual.esquemas || {};
         partes: [
           { id: 'atmosfera', rotulo: 'Atmosfera', descricao: 'Camada de gases que envolve a Terra: sobretudo azoto e oxigénio, com vapor de água e dióxido de carbono. Protege os seres vivos da radiação ultravioleta e ajuda a regular a temperatura à superfície.',
             explodir: { dx: 0, dy: -28 }, ancora: { x: 26, y: 26 }, desenhar: atmosfera },
-          { id: 'geosfera', rotulo: 'Geosfera', descricao: 'Parte sólida da Terra, formada por rochas, minerais e solo, desde a superfície até ao centro: inclui as montanhas, as planícies, os fundos oceânicos e todo o interior da Terra.',
+          { id: 'geosfera', rotulo: 'Geosfera', descricao: 'Parte rochosa e metálica da Terra: as rochas, os minerais e o solo da superfície (montanhas, planícies, fundos oceânicos) e todo o interior da Terra, o manto e o núcleo, que é metálico e tem uma parte líquida (o núcleo externo).',
             explodir: { dx: 0, dy: 26 }, ancora: { x: 40, y: 152 }, desenhar: geosfera },
           { id: 'hidrosfera', rotulo: 'Hidrosfera', descricao: 'Toda a água da Terra, no estado líquido e no estado sólido: oceanos e mares, rios, lagos, águas subterrâneas e gelo (glaciares, calotes polares e a neve no cimo das montanhas).',
             explodir: { dx: 14, dy: 8 }, ancora: { x: 276, y: 138 }, desenhar: hidrosfera },

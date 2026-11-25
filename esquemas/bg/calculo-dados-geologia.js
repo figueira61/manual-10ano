@@ -94,8 +94,9 @@ Manual.dadosGeologia = (function () {
   // Profundidades das descontinuidades (km).
   const descontinuidades = { moho: { oceano: [5, 10], continente: [30, 70] }, gutenberg: 2900, lehmann: 5150 };
 
-  // Camadas (km): raio médio da Terra, limite entre o manto superior e o inferior, base da litosfera e astenosfera (modelo físico).
-  const camadas = { raioKm: 6371, mantoSuperiorKm: 670, litosferaKm: 100, astenosferaKm: [100, 350] };
+  // Camadas (km): raio médio da Terra, limite entre o manto superior e o inferior e, no modelo físico, a espessura média da
+  // litosfera e a astenosfera (topo; base como gama, porque os manuais e as fontes variam).
+  const camadas = { raioKm: 6371, mantoSuperiorKm: 670, litosferaKm: 100, astenosferaKm: { topo: 100, base: [250, 350] } };
 
   // Zonas de sombra, em distância angular ao epicentro (graus): P não chega diretamente entre 103° e 142°; S não chega para lá de 103°.
   const sombra = { P: [103, 142], S: 103 };
@@ -142,9 +143,11 @@ Manual.dadosGeologia = (function () {
       + 'valores típicos dos manuais). Gutenberg (limite manto–núcleo) a ≈ 2900 km (2891 km no PREM) e Lehmann (núcleo externo–interno) '
       + 'a ≈ 5150 km (5150 km no PREM; Dziewonski & Anderson, 1981). Consultadas em 2026-11-25.',
     camadas: 'Raio médio da Terra 6371 km (IUGG; PREM, Dziewonski & Anderson, 1981). Limite entre o manto superior e o inferior a '
-      + '≈ 670 km (descontinuidade dos 670 km do PREM). Modelo físico com os valores médios dos manuais escolares: litosfera até cerca de '
-      + '100 km (mais fina sob as dorsais, mais espessa sob os continentes antigos), astenosfera de cerca de 100 a 350 km e mesosfera daí '
-      + 'até ao núcleo (≈ 2900 km). São valores médios: a espessura da litosfera e a base da astenosfera variam de lugar para lugar. '
+      + '≈ 670 km (descontinuidade dos 670 km do PREM). Litosfera com cerca de 100 km de espessura média (USGS, This Dynamic Earth, '
+      + 'pubs.usgs.gov/gip/dynamic, que dá às placas litosféricas cerca de 100 km de espessura; mais fina sob as dorsais, mais espessa sob os continentes antigos). '
+      + 'Astenosfera do topo, a cerca de 100 km, até uma base a cerca de 250–350 km: gama típica dos manuais escolares do 10.º ano '
+      + '(a base da astenosfera é mal definida e a literatura dá valores de ≈ 200 a ≈ 700 km). A mesosfera vai daí até ao núcleo (≈ 2900 km). '
+      + 'São valores médios, que variam de lugar para lugar. '
       + 'Consultados em 2026-11-25.',
     sombra: 'Zona de sombra das ondas P diretas entre cerca de 103° e 142° de distância epicentral e das ondas S para lá de cerca de 103° '
       + '(valores dos manuais escolares; o glossário do USGS Earthquake Hazards Program, «shadow zone», indica 104°–140°; '

@@ -16,11 +16,14 @@ Manual.esquemas = Manual.esquemas || {};
   const flancoDir = (t) => [175 + 95 * t, 62 + 108 * t];
   const ADV = { base0: flancoDir(0.36), cume: [[219, 90], [225, 90]], base1: flancoDir(0.6) };
 
-  // Cone vulcânico: edifício principal (com o entalhe da cratera) assente nas rochas da crosta, e a linha do solo.
-  const cone = (g, cs) => {
-    g.appendChild(cs('rect', { x: 4, y: SOLO, width: 292, height: 50, fill: 'var(--texto-suave)', 'fill-opacity': 0.12, stroke: 'none' }));
-    g.appendChild(cs('path', { class: 'cone', d: caminho([[40, SOLO], [125, 62], [138, 74], [162, 74], [175, 62], [270, SOLO]], true), fill: 'var(--cor-5)', 'fill-opacity': 0.45, stroke: 'var(--texto)', 'stroke-width': 1.5, 'stroke-linejoin': 'round' }));
+  // Fundo (não é uma peça): rochas da crosta por baixo do vulcão e a linha do solo.
+  const fundo = (g, cs) => {
+    g.appendChild(cs('rect', { class: 'substrato', x: 4, y: SOLO, width: 292, height: 50, fill: 'var(--texto-suave)', 'fill-opacity': 0.12, stroke: 'none' }));
     g.appendChild(cs('path', Object.assign({}, TRACO, { d: caminho([[4, SOLO], [296, SOLO]]), stroke: 'var(--texto)', 'stroke-width': 1.5 })));
+  };
+  // Cone vulcânico: edifício principal, com o entalhe da cratera.
+  const cone = (g, cs) => {
+    g.appendChild(cs('path', { class: 'cone', d: caminho([[40, SOLO], [125, 62], [138, 74], [162, 74], [175, 62], [270, SOLO]], true), fill: 'var(--cor-5)', 'fill-opacity': 0.45, stroke: 'var(--texto)', 'stroke-width': 1.5, 'stroke-linejoin': 'round' }));
     // camadas alternadas de lava e piroclastos no interior do cone
     for (const t of [0.45, 0.72]) {
       const a = flancoEsq(t); const b = flancoDir(t);
@@ -53,7 +56,7 @@ Manual.esquemas = Manual.esquemas || {};
     const n = [-0.786, -0.619];
     const dentro = ts.map(flancoEsq);
     const fora = ts.map((t) => { const p = flancoEsq(t); return [p[0] + 4 * n[0], p[1] + 4 * n[1]]; }).reverse();
-    g.appendChild(cs('path', { class: 'lava', d: caminho(dentro.concat([[40, SOLO], [14, SOLO], [14, SOLO - 4], [36, SOLO - 4]], fora), true), fill: 'var(--errado)', 'fill-opacity': 0.85, stroke: 'var(--texto)', 'stroke-width': 1, 'stroke-linejoin': 'round' }));
+    g.appendChild(cs('path', { class: 'lava', d: caminho(dentro.concat([[40, SOLO], [14, SOLO], [14, SOLO - 4], [36, SOLO - 4]], fora), true), fill: 'var(--cor-6)', 'fill-opacity': 0.85, stroke: 'var(--texto)', 'stroke-width': 1, 'stroke-linejoin': 'round' }));
   };
   // Nuvem de piroclastos: cinzas por cima da cratera, com alguns fragmentos maiores (bombas).
   const nuvem = (g, cs) => {
@@ -81,8 +84,9 @@ Manual.esquemas = Manual.esquemas || {};
         titulo: 'Vulcão em corte (esquema, sem escala)',
         largura: 300,
         altura: 225,
+        fundo,
         partes: [
-          { id: 'cone', rotulo: 'Cone vulcânico', descricao: 'Edifício vulcânico principal, formado pela acumulação de lavas e piroclastos expelidos em erupções sucessivas, à volta da chaminé principal. A sua forma depende do tipo de atividade: mais achatado nas efusivas, mais íngreme nas explosivas.',
+          { id: 'cone', rotulo: 'Cone vulcânico', descricao: 'Edifício vulcânico principal, à superfície, formado pela acumulação de camadas de lava e de piroclastos expelidos em erupções sucessivas, à volta da chaminé principal. A forma depende do tipo de atividade: as erupções efusivas, de lavas fluidas, dão cones baixos e largos; as explosivas, de lavas viscosas, dão cones mais altos e íngremes.',
             explodir: { dx: 0, dy: 0 }, ancora: { x: 96, y: 140 }, desenhar: cone },
           { id: 'cone-adventicio', rotulo: 'Cone adventício', descricao: 'Cone mais pequeno, formado no flanco do cone principal, onde chega uma chaminé secundária. Também se chama cone secundário ou parasita.',
             explodir: { dx: 24, dy: -10 }, ancora: { x: 224, y: 106 }, desenhar: coneAdventicio },
