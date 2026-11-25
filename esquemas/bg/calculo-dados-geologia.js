@@ -94,6 +94,9 @@ Manual.dadosGeologia = (function () {
   // Profundidades das descontinuidades (km).
   const descontinuidades = { moho: { oceano: [5, 10], continente: [30, 70] }, gutenberg: 2900, lehmann: 5150 };
 
+  // Camadas (km): raio médio da Terra, limite entre o manto superior e o inferior, base da litosfera e astenosfera (modelo físico).
+  const camadas = { raioKm: 6371, mantoSuperiorKm: 670, litosferaKm: 100, astenosferaKm: [100, 350] };
+
   // Zonas de sombra, em distância angular ao epicentro (graus): P não chega diretamente entre 103° e 142°; S não chega para lá de 103°.
   const sombra = { P: [103, 142], S: 103 };
 
@@ -138,6 +141,11 @@ Manual.dadosGeologia = (function () {
     descontinuidades: 'Moho a 5–10 km sob os oceanos e 30–70 km sob os continentes (USGS Earthquake Hazards Program; '
       + 'valores típicos dos manuais). Gutenberg (limite manto–núcleo) a ≈ 2900 km (2891 km no PREM) e Lehmann (núcleo externo–interno) '
       + 'a ≈ 5150 km (5150 km no PREM; Dziewonski & Anderson, 1981). Consultadas em 2026-11-25.',
+    camadas: 'Raio médio da Terra 6371 km (IUGG; PREM, Dziewonski & Anderson, 1981). Limite entre o manto superior e o inferior a '
+      + '≈ 670 km (descontinuidade dos 670 km do PREM). Modelo físico com os valores médios dos manuais escolares: litosfera até cerca de '
+      + '100 km (mais fina sob as dorsais, mais espessa sob os continentes antigos), astenosfera de cerca de 100 a 350 km e mesosfera daí '
+      + 'até ao núcleo (≈ 2900 km). São valores médios: a espessura da litosfera e a base da astenosfera variam de lugar para lugar. '
+      + 'Consultados em 2026-11-25.',
     sombra: 'Zona de sombra das ondas P diretas entre cerca de 103° e 142° de distância epicentral e das ondas S para lá de cerca de 103° '
       + '(valores dos manuais escolares; o glossário do USGS Earthquake Hazards Program, «shadow zone», indica 104°–140°; '
       + 'os valores exatos variam ±1–2° conforme a fonte e o modelo). '
@@ -151,5 +159,5 @@ Manual.dadosGeologia = (function () {
       + 'São gamas plausíveis para exercícios. Consultadas em 2026-11-25.',
   };
 
-  return { meiasVidas, escalaTempo, dromocronica, nomograma, velocidades, descontinuidades, sombra, lavas, expansao, fontes };
+  return { meiasVidas, escalaTempo, dromocronica, nomograma, velocidades, descontinuidades, camadas, sombra, lavas, expansao, fontes };
 })();
