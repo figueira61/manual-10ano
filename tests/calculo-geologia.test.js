@@ -69,11 +69,12 @@ test('dados: nomograma, descontinuidades, sombra, lavas e expansão', () => {
   assert.deepEqual(D.expansao.cmPorAno, [2, 15]);
 });
 
-test('dromocrónica: de 0 a 10 000 km, tempos crescentes e S–P crescente', () => {
+test('dromocrónica: de 0 a pelo menos 90° (≈ 10 008 km), tempos crescentes e S–P crescente', () => {
   const t = D.dromocronica;
   assert.ok(t.length >= 10 && t.length <= 25);
   assert.equal(t[0].distanciaKm, 0);
-  assert.equal(t[t.length - 1].distanciaKm, 10000);
+  assert.ok(t.some((p) => p.distanciaKm === 10000));
+  assert.ok(t[t.length - 1].distanciaKm >= 90 * 111.2 && t[t.length - 1].distanciaKm <= 10200);
   for (let i = 1; i < t.length; i++) {
     assert.ok(t[i].distanciaKm > t[i - 1].distanciaKm);
     assert.ok(t[i].tP_min > t[i - 1].tP_min && t[i].tS_min > t[i - 1].tS_min);
@@ -108,12 +109,16 @@ test('dromocrónica: distanciaDeSP(spDeDistancia(d)) ≈ d, monótona, null fora
   assert.equal(G.distanciaDeSP(999), null);
   assert.equal(G.spDeDistancia(-1), null);
   assert.equal(G.spDeDistancia(20000), null);
+  assert.ok(G.spDeDistancia(90 * 111.2) > G.spDeDistancia(10000));
 });
 
 test('magnitude e razões', () => {
   perto(G.magnitudeNomograma(10, 20), 1 + 3 * Math.log10(160) - 2.92, 1e-9);
   assert.equal(G.razaoAmplitude(2), 100);
   perto(G.razaoEnergia(1), 31.62, 0.01);
+  assert.ok(Number.isFinite(G.magnitudeNomograma(1, 75)));
+  assert.throws(() => G.magnitudeNomograma(1, 75.01));
+  assert.throws(() => G.magnitudeNomograma(0, 20));
 });
 
 test('expansão: taxaExpansao(100, 2) ≈ 5 cm/ano', () => {
@@ -128,6 +133,15 @@ test('zonas de sombra e descontinuidades', () => {
   assert.equal(G.descontinuidadeDe(5150), 'lehmann');
   assert.equal(G.descontinuidadeDe(35), 'moho');
   assert.equal(G.descontinuidadeDe(1500), null);
+  // limites: os ângulos 103° e 142° contam como sombra
+  assert.deepEqual(G.recebeOndas(103), { P: false, S: false });
+  assert.deepEqual(G.recebeOndas(142), { P: false, S: false });
+  assert.deepEqual(G.recebeOndas(102.9), { P: true, S: true });
+  assert.deepEqual(G.recebeOndas(142.1), { P: true, S: false });
+  for (const p of [4, 71]) assert.equal(G.descontinuidadeDe(p), null, p);
+  for (const p of [5, 70]) assert.equal(G.descontinuidadeDe(p), 'moho', p);
+  for (const p of [2800, 3000]) assert.equal(G.descontinuidadeDe(p), 'gutenberg', p);
+  for (const p of [5050, 5250]) assert.equal(G.descontinuidadeDe(p), 'lehmann', p);
 });
 
 // ---------- cortes geológicos ----------
@@ -189,4 +203,30 @@ test('gerarCorte: em 2000 sementes, ≤ 7 elementos e ordem única (força bruta
 
 test('gerarCorte: a mesma semente dá o mesmo corte', () => {
   assert.deepEqual(G.gerarCorte(M.aleatorio.criar(42)), G.gerarCorte(M.aleatorio.criar(42)));
+});
+
+test('ordemCorte: só o que corta recebe intersecao; uma camada que só cobre uma falha ou intrusão recebe sobreposicao', () => {
+  let cobertas = 0, porDiscordancia = 0;
+  for (let s = 1; s <= 2000; s++) {
+    const corte = G.gerarCorte(M.aleatorio.criar(s));
+    const el = new Map(corte.elementos.map((e) => [e.id, e]));
+    const { ordem, principios } = G.ordemCorte(corte);
+    principios.forEach((p, i) => {
+      const e = el.get(p.id);
+      const ant = i > 0 ? el.get(ordem[i - 1]) : null;
+      if (p.principio === 'intersecao') {
+        // interseção: ou o elemento corta o anterior (falha/intrusão), ou é a discordância que trunca o anterior
+        const corta = (e.corta || []).concat(e.atravessa || []).includes(ant.id);
+        const trunca = e.tipo === 'discordancia' && ant.coberta === e.id;
+        assert.ok(corta || trunca, `semente ${s}: ${p.id} com intersecao`);
+      }
+      if (e.tipo === 'camada' && ant && ant.coberta === e.id) {
+        cobertas++;
+        const inclui = (e.inclusoes || []).includes(ant.id);
+        assert.equal(p.principio, inclui ? 'inclusao' : 'sobreposicao', `semente ${s}: ${p.id}`);
+      }
+      if (e.tipo === 'discordancia' && ant && ant.coberta === e.id) { porDiscordancia++; assert.equal(p.principio, 'intersecao'); }
+    });
+  }
+  assert.ok(cobertas > 100 && porDiscordancia > 50, `${cobertas} ${porDiscordancia}`);
 });

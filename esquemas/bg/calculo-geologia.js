@@ -73,7 +73,9 @@ Manual.geologia = (function () {
     return { P: a < s.P[0] || a > s.P[1], S: a < s.S };
   }
 
-  // Tolerância (km) à volta de Gutenberg e de Lehmann; a Moho é qualquer profundidade na gama oceano–continente.
+  // Tolerância (km) à volta de Gutenberg e de Lehmann; a Moho é qualquer profundidade na gama oceano–continente (5–70 km,
+  // incluindo 10–30 km: há crosta continental fina). Profundidades sem descontinuidade, mesmo > 6371 km, dão null (sem erro);
+  // os distratores devem usar profundidades longe destas gamas.
   const TOLERANCIA_KM = 100;
   function descontinuidadeDe(profKm) {
     const p = naoNegativo(profKm, 'a profundidade');
@@ -112,7 +114,9 @@ Manual.geologia = (function () {
       if (!e.coberta) continue;
       const cob = els.find((x) => x.id === e.coberta);
       const inclui = cob && (cob.inclusoes || []).includes(e.id);
-      if (!inclui) r.push([e.id, e.coberta, 'intersecao']);
+      // camada por cima: sobreposição (deposita-se sobre a falha ou a intrusão, já truncadas pela erosão);
+      // discordância por cima: interseção (a superfície de erosão corta a falha ou a intrusão)
+      if (!inclui) r.push([e.id, e.coberta, cob && cob.tipo === 'discordancia' ? 'intersecao' : 'sobreposicao']);
     }
     for (const e of els) for (const c of e.inclusoes || []) r.push([c, e.id, 'inclusao']);
     return r;

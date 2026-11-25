@@ -53,7 +53,7 @@ Manual.dadosGeologia = (function () {
     { nome: 'Neogénico', nivel: 'periodo', inicioMa: 23.04, fimMa: 2.58,
       eventos: ['primeiros hominíneos (≈ 7 Ma)', 'expansão das pradarias'] },
     { nome: 'Quaternário', nivel: 'periodo', inicioMa: 2.58, fimMa: 0,
-      eventos: ['glaciações', 'género Homo; Homo sapiens (≈ 0,3 Ma)'] },
+      eventos: ['glaciações', 'expansão do género Homo (Homo erectus)', 'Homo sapiens (≈ 0,3 Ma)'] },
   ];
 
   // Curva tempo–distância global (dromocrónica), foco à superfície. distanciaKm ao longo da superfície (1° ≈ 111,2 km);
@@ -76,6 +76,7 @@ Manual.dadosGeologia = (function () {
     { distanciaKm: 8000, tP_min: 11.42, tS_min: 20.79 },
     { distanciaKm: 9000, tP_min: 12.27, tS_min: 22.44 },
     { distanciaKm: 10000, tP_min: 13.02, tS_min: 23.91 },
+    { distanciaKm: 10100, tP_min: 13.09, tS_min: 24.05 }, // cobre 90° (≈ 10 008 km)
   ];
 
   // Nomograma de Richter para sismos locais: A = amplitude máxima (mm) no sismograma, Δt = intervalo S–P (s), até dtMax_s.
@@ -122,9 +123,9 @@ Manual.dadosGeologia = (function () {
       + 'Consultada em 2026-11-25.',
     dromocronica: 'Modelo, não medição: tempos de primeira chegada das ondas P e S para um foco à superfície, calculados por traçado de '
       + 'raios (camadas esféricas de 1 km) no modelo de velocidades ak135 (Kennett, Engdahl & Buland, 1995, Geophys. J. Int. 122, 108; '
-      + 'tabela em rses.anu.edu.au/seismology/ak135/ak135t.html), sucessor do IASP91 (Kennett & Engdahl, 1991) e igual a ele no manto '
-      + 'superior. Arredondados a 0,01 min. A distância é medida ao longo da superfície, com 1° = 111,2 km (raio médio 6371 km); '
-      + '10 000 km ≈ 90°. Os valores concordam, a poucos segundos, com as tabelas de Jeffreys–Bullen usadas nos manuais '
+      + 'tabela em rses.anu.edu.au/seismology/ak135/ak135t.html), sucessor do IASP91 (Kennett & Engdahl, 1991) e muito próximo '
+      + 'dele no manto. Arredondados a 0,01 min. A distância é medida ao longo da superfície, com 1° = 111,2 km (raio médio 6371 km); '
+      + '90° ≈ 10 008 km; a tabela vai até 10 100 km para cobrir os 90°. Os valores concordam, a poucos segundos, com as tabelas de Jeffreys–Bullen usadas nos manuais '
       + '(por exemplo, P ≈ 13,0 min a 90°). Consultada em 2026-11-25.',
     nomograma: 'Nomograma de Richter para sismos locais (Richter, 1958, Elementary Seismology; Bolt, Earthquakes, W. H. Freeman), na forma '
       + 'analítica usada nas atividades escolares: ML = log₁₀ A + 3 log₁₀(8 Δt) − 2,92, com A em mm (sismógrafo Wood–Anderson) e Δt, '
@@ -134,18 +135,19 @@ Manual.dadosGeologia = (function () {
       + 'Moho, base do manto e núcleo do modelo PREM (Dziewonski & Anderson, 1981, Phys. Earth Planet. Inter. 25, 297): Vp 8,1 e Vs 4,5; '
       + 'na base do manto Vp 13,7 e Vs 7,3; no topo do núcleo externo Vp 8,1 e Vs 0 (líquido); no núcleo interno Vp 11,0 e Vs 3,5 km/s. '
       + 'Consultadas em 2026-11-25.',
-    descontinuidades: 'Moho a 5–10 km sob os oceanos e 30–70 km sob os continentes (USGS, «Crust and Lithosphere», earthquake.usgs.gov; '
+    descontinuidades: 'Moho a 5–10 km sob os oceanos e 30–70 km sob os continentes (USGS Earthquake Hazards Program; '
       + 'valores típicos dos manuais). Gutenberg (limite manto–núcleo) a ≈ 2900 km (2891 km no PREM) e Lehmann (núcleo externo–interno) '
       + 'a ≈ 5150 km (5150 km no PREM; Dziewonski & Anderson, 1981). Consultadas em 2026-11-25.',
     sombra: 'Zona de sombra das ondas P diretas entre cerca de 103° e 142° de distância epicentral e das ondas S para lá de cerca de 103° '
-      + '(USGS Earthquake Hazards Program, glossário «shadow zone»; os valores exatos variam ±1–2° conforme a fonte e o modelo). '
+      + '(valores dos manuais escolares; o glossário do USGS Earthquake Hazards Program, «shadow zone», indica 104°–140°; '
+      + 'os valores exatos variam ±1–2° conforme a fonte e o modelo). '
       + 'Consultadas em 2026-11-25.',
     lavas: 'Teor de SiO₂: classificação TAS da IUGS (Le Bas et al., 1986, J. Petrology 27, 745): básicas (basalto) 45–52 %, intermédias '
       + '(andesito basáltico e andesito) 52–63 %, ácidas (dacito e riólito) > 63 %, até cerca de 77 % nos riólitos. Temperaturas típicas de '
       + 'erupção: basálticas 1000–1200 °C, andesíticas 900–1000 °C, riolíticas 700–900 °C (Winter, 2010, Principles of Igneous and '
       + 'Metamorphic Petrology, 2.ª ed., Pearson; Schmincke, 2004, Volcanism, Springer). Consultadas em 2026-11-25.',
     expansao: 'Taxas de expansão dos fundos oceânicos de cerca de 2 cm/ano (Dorsal Médio-Atlântica, 2–5 cm/ano) a cerca de 15 cm/ano '
-      + '(Dorsal do Pacífico Oriental): USGS, This Dynamic Earth, «Understanding plate motions» (pubs.usgs.gov/gip/dynamic). '
+      + '(Dorsal do Pacífico Oriental): USGS, This Dynamic Earth (pubs.usgs.gov/gip/dynamic), e valores típicos dos manuais. '
       + 'São gamas plausíveis para exercícios. Consultadas em 2026-11-25.',
   };
 
