@@ -16,6 +16,11 @@ self.LISTA_CACHE = [
   "css/base.css",
   "esquemas/bg/calculo-dados-geologia.js",
   "esquemas/bg/calculo-geologia.js",
+  "esquemas/bg/fig-dorsal-subduccao.js",
+  "esquemas/bg/fig-interior-terra-fisico.js",
+  "esquemas/bg/fig-interior-terra.js",
+  "esquemas/bg/fig-subsistemas.js",
+  "esquemas/bg/fig-vulcao.js",
   "esquemas/fqa/calculo-dados-fisica.js",
   "esquemas/fqa/calculo-dados.js",
   "esquemas/fqa/calculo-fisica.js",
@@ -142,4 +147,4 @@ self.LISTA_CACHE = [
   "vendor/supabase/LICENSE.txt",
   "vendor/supabase/supabase.js"
 ];
-self.VERSAO_CACHE = '10fbf72a75';
+self.VERSAO_CACHE = 'e0c5bc7399';
