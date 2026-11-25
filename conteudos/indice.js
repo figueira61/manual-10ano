@@ -300,7 +300,61 @@ Manual.registarIndice([
       },
     ],
   },
-  { id: 'bg', nome: 'Biologia e Geologia', disponivel: false, temas: [] },
+  {
+    id: 'bg',
+    nome: 'Biologia e Geologia',
+    disponivel: false,
+    porFazer: ['Biologia'],
+    temas: [
+      {
+        id: 'geologia-metodos',
+        titulo: 'Geologia e métodos',
+        subtemas: [
+          {
+            id: 'subsistemas',
+            titulo: 'Subsistemas terrestres',
+            palavras: ['Sistema Terra', 'sistema aberto', 'sistema fechado', 'geosfera', 'atmosfera', 'hidrosfera', 'biosfera', 'interações', 'ciclo da água'],
+          },
+          {
+            id: 'ciclo-rochas',
+            titulo: 'Ciclo das rochas',
+            palavras: ['rocha', 'mineral', 'rochas sedimentares', 'meteorização', 'erosão', 'diagénese', 'rochas magmáticas', 'intrusivas', 'extrusivas', 'textura', 'rochas metamórficas', 'foliação', 'ciclo litológico', 'amostras de mão'],
+          },
+          {
+            id: 'raciocinio-tempo',
+            titulo: 'Princípios do raciocínio geológico e idade da Terra',
+            palavras: ['atualismo', 'horizontalidade', 'sobreposição', 'continuidade lateral', 'identidade paleontológica', 'interseção', 'inclusão', 'fósseis de idade', 'fósseis de fácies', 'datação relativa', 'datação numérica', 'datação radiométrica', 'meia-vida', 'isótopo-pai', 'isótopo-filho', 'escala do tempo geológico'],
+          },
+          {
+            id: 'tectonica',
+            titulo: 'Mobilismo e Tectónica de Placas',
+            palavras: ['Deriva Continental', 'Wegener', 'expansão dos fundos oceânicos', 'dorsais', 'paleomagnetismo', 'Tectónica de Placas', 'placas litosféricas', 'limites divergentes', 'limites convergentes', 'limites transformantes', 'rifte', 'subducção', 'fossas', 'cadeias de montanhas', 'convecção mantélica', 'plumas', 'isostasia'],
+          },
+        ],
+      },
+      {
+        id: 'geosfera',
+        titulo: 'Estrutura e dinâmica da geosfera',
+        subtemas: [
+          {
+            id: 'vulcanismo',
+            titulo: 'Vulcanismo',
+            palavras: ['vulcanismo primário', 'câmara magmática', 'chaminé', 'cratera', 'lavas ácidas', 'lavas básicas', 'viscosidade', 'atividade explosiva', 'atividade efusiva', 'piroclastos', 'caldeiras', 'vulcanismo secundário', 'fumarolas', 'géiseres', 'pontos quentes', 'Açores'],
+          },
+          {
+            id: 'sismologia',
+            titulo: 'Sismologia',
+            palavras: ['sismo', 'hipocentro', 'foco', 'epicentro', 'ressalto elástico', 'ondas P', 'ondas S', 'ondas L', 'ondas R', 'sismógrafo', 'sismograma', 'intervalo S–P', 'magnitude', 'intensidade', 'Richter', 'Mercalli', 'isossistas', 'risco sísmico'],
+          },
+          {
+            id: 'estrutura-interna',
+            titulo: 'Estrutura interna da Terra',
+            palavras: ['métodos diretos', 'métodos indiretos', 'geomagnetismo', 'geotermia', 'gravimetria', 'descontinuidade de Mohorovičić', 'descontinuidade de Gutenberg', 'descontinuidade de Lehmann', 'zonas de sombra', 'crosta', 'manto', 'núcleo', 'litosfera', 'astenosfera', 'mesosfera', 'isostasia'],
+          },
+        ],
+      },
+    ],
+  },
   { id: 'port', nome: 'Português', disponivel: false, temas: [] },
   { id: 'fil', nome: 'Filosofia', disponivel: false, temas: [] },
   { id: 'ing', nome: 'Inglês', disponivel: false, temas: [] },

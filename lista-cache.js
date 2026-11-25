@@ -14,6 +14,8 @@ self.LISTA_CACHE = [
   "conteudos/mat-a/geometria-analitica.js",
   "conteudos/mat-a/geometria-sintetica.js",
   "css/base.css",
+  "esquemas/bg/calculo-dados-geologia.js",
+  "esquemas/bg/calculo-geologia.js",
   "esquemas/fqa/calculo-dados-fisica.js",
   "esquemas/fqa/calculo-dados.js",
   "esquemas/fqa/calculo-fisica.js",
@@ -140,4 +142,4 @@ self.LISTA_CACHE = [
   "vendor/supabase/LICENSE.txt",
   "vendor/supabase/supabase.js"
 ];
-self.VERSAO_CACHE = 'f9a4e75952';
+self.VERSAO_CACHE = '10fbf72a75';
