@@ -238,3 +238,20 @@ test('ordemCorte: só o que corta recebe intersecao; uma camada que só cobre um
   }
   assert.ok(cobertas > 100 && porDiscordancia > 50, `${cobertas} ${porDiscordancia}`);
 });
+
+test('relacoesCorte: pares [mais antigo, mais recente, princípio] que cobrem cada passo de ordemCorte', () => {
+  for (let s = 1; s <= 300; s++) {
+    const corte = G.gerarCorte(M.aleatorio.criar(s));
+    const rel = G.relacoesCorte(corte);
+    const { ordem, principios } = G.ordemCorte(corte);
+    const pos = new Map(ordem.map((id, i) => [id, i]));
+    rel.forEach(([a, b, p]) => {
+      assert.ok(pos.get(a) < pos.get(b), `semente ${s}: ${a} antes de ${b}`);
+      assert.ok(['sobreposicao', 'intersecao', 'inclusao'].includes(p));
+    });
+    for (let i = 1; i < ordem.length; i++) {
+      const ps = rel.filter((r) => r[0] === ordem[i - 1] && r[1] === ordem[i]).map((r) => r[2]);
+      assert.ok(ps.includes(principios[i].principio), `semente ${s}: passo ${i}`);
+    }
+  }
+});

@@ -226,5 +226,7 @@ Manual.geologia = (function () {
     distanciaDeSP, spDeDistancia, magnitudeNomograma, razaoAmplitude, razaoEnergia,
     taxaExpansao, recebeOndas, descontinuidadeDe,
     gerarCorte, ordemCorte,
+    // relações diretas de idade [mais antigo, mais recente, princípio]: o bg-estratos usa-as para dizer que princípio a aluna violou
+    relacoesCorte: relacoes,
   };
 })();
