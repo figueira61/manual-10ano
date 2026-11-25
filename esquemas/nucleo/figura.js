@@ -115,11 +115,24 @@ globalThis.Manual = globalThis.Manual || {};
 
   function validarDefinicao(def) {
     if (!def || !Array.isArray(def.partes) || !def.partes.length) throw new Error('Figura sem partes');
+    if (def.fundo !== undefined && typeof def.fundo !== 'function') throw new Error('O fundo tem de ser uma função (g, criarSvg)');
     for (const p of def.partes) {
       if (!p.id || !p.rotulo || !p.explodir) throw new Error('Parte inválida: ' + (p.id || '?'));
       if (typeof p.svg === 'string' && !svgSeguro(p.svg)) throw new Error('SVG inseguro na parte ' + p.id);
       if (typeof p.svg !== 'string' && typeof p.desenhar !== 'function') throw new Error('Parte sem desenho: ' + p.id);
     }
+  }
+
+  // Divide o texto de uma legenda em linhas de até max caracteres, partindo nos espaços (no máximo duas linhas;
+  // só a segunda é cortada, com reticências, se mesmo assim não couber).
+  function linhasLegenda(txt, max) {
+    if (txt.length <= max) return [txt];
+    let corte = txt.lastIndexOf(' ', max);
+    if (corte <= 0) corte = max;
+    const a = txt.slice(0, corte).trimEnd();
+    let b = txt.slice(corte).trimStart();
+    if (b.length > max) b = b.slice(0, max - 1) + '…';
+    return [a, b];
   }
 
   // ---------- DOM ----------
@@ -232,6 +245,12 @@ globalThis.Manual = globalThis.Manual || {};
       const corpo = criarSvg('g', { transform: 'translate(' + (-geo.origem.x * s) + ' ' + (-geo.origem.y * s) + ') scale(' + s + ')' });
       const legendas = criarSvg('g', { class: 'figura-legendas', 'aria-hidden': 'true' });
       svg.appendChild(ligacoes); svg.appendChild(corpo); svg.appendChild(legendas);
+      // Fundo: desenho de contexto, sem interação, que não se desloca, não se destaca nem se esbate.
+      if (def.fundo) {
+        const f = criarSvg('g', { class: 'figura-fundo', 'aria-hidden': 'true' });
+        def.fundo(f, criarSvg);
+        corpo.appendChild(f);
+      }
 
       def.partes.forEach((p, i) => {
         const g = criarSvg('g', { tabindex: '0', role: 'button', 'aria-label': nomeParte(p, i) + (esconder ? '' : ', parte ' + (i + 1)), 'data-parte': i, class: 'figura-parte' });
@@ -264,7 +283,16 @@ globalThis.Manual = globalThis.Manual || {};
           const max = Math.max(6, Math.floor(q.legenda.largura / 6.5));
           const txt = (i + 1) + '. ' + p.rotulo;
           const t = criarSvg('text', { x: q.legenda.x, y: q.legenda.y, 'dominant-baseline': 'central', 'font-size': 12 });
-          t.textContent = txt.length > max ? txt.slice(0, max - 1) + '…' : txt;
+          const linhas = linhasLegenda(txt, max);
+          if (linhas.length === 1) t.textContent = linhas[0];
+          else {
+            const entre = Math.min(13, geo.altura / def.partes.length / 2);
+            linhas.forEach((l, k) => {
+              const ts = criarSvg('tspan', { x: q.legenda.x, y: q.legenda.y + (k ? entre / 2 : -entre / 2) });
+              ts.textContent = l;
+              t.appendChild(ts);
+            });
+          }
           const titulo = criarSvg('title', {});
           titulo.textContent = txt;
           lg.appendChild(titulo);

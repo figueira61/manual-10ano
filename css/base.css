@@ -17,6 +17,8 @@
   --cor-3: #2b8a3e;
   --cor-4: #862e9c;
   --cor-5: #8a6a00;
+  --cor-6: #c92a2a;
+  --neve: #ffffff;
   --cor-eixos: #4a5160;
   --cor-grelha: #dfe2e8;
   --largura-lateral: 260px;
@@ -64,6 +66,8 @@
     --cor-3: #6fd08c;
     --cor-4: #d19be6;
     --cor-5: #e6c34d;
+    --cor-6: #ff8787;
+    --neve: #dfe3ea;
     --cor-eixos: #aab1be;
     --cor-grelha: #2e343e;
     --primario: #5eead4;
@@ -108,6 +112,8 @@
   --cor-3: #6fd08c;
   --cor-4: #d19be6;
   --cor-5: #e6c34d;
+  --cor-6: #ff8787;
+  --neve: #dfe3ea;
   --cor-eixos: #aab1be;
   --cor-grelha: #2e343e;
   --primario: #5eead4;
@@ -676,6 +682,7 @@ a.cartao:hover { transform: translateY(-2px); box-shadow: var(--sombra); border-
 .figura-barra .btn:hover { border-color: var(--destaque); }
 .figura-svg { display: block; max-width: 100%; height: auto; background: var(--superficie); border: 1px solid var(--borda); border-radius: 8px; }
 .figura-parte { cursor: pointer; fill: var(--definicao-fundo); stroke: var(--cor-eixos); stroke-width: 1.5; transition: transform 0.35s ease, opacity 0.2s ease; }
+.figura-fundo { pointer-events: none; }
 .figura-parte:focus { outline: none; }
 .figura-parte:focus-visible { outline: 3px solid var(--destaque); outline-offset: 2px; }
 .figura-parte.figura-esbatida, .figura-legenda.figura-esbatida { opacity: 0.25; }

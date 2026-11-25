@@ -307,3 +307,62 @@ test('svgSeguro: prefixo de espaço de nomes e style/@import', () => {
   assert.equal(figura.svgSeguro('<style>@import "http://x/a.css";</style>'), false);
   assert.equal(figura.svgSeguro('<g style="fill:url(http://x)"/>'), false);
 });
+
+// ---------- ronda de correções (Fase 4A, Task 2) ----------
+
+function montarCom(w, extra) {
+  const M = carregar(...FICHEIROS);
+  globalThis.document = criarDocumento();
+  const el = document.createElement('div');
+  el.clientWidth = w;
+  const inst = M.figura.criarEsquema(def(extra)).montar(el, {});
+  return { M, el, inst };
+}
+const legendas = (el) => Array.from(el.querySelectorAll('g')).filter((g) => g.classList.contains('figura-legenda'));
+
+test('legenda lateral: um rótulo comprido quebra em duas linhas (tspan), sem reticências', () => {
+  const longo = 'Descontinuidade de Mohorovičić';
+  const d = def();
+  d.partes[1].rotulo = longo;
+  const { el } = montarCom(600, { partes: d.partes });
+  const lg = legendas(el)[1];
+  const t = Array.from(lg.childNodes).find((n) => n.tagName === 'TEXT');
+  const linhas = Array.from(t.childNodes).filter((n) => n.tagName === 'TSPAN');
+  assert.equal(linhas.length, 2);
+  assert.equal(linhas.map((l) => l.textContent).join(' '), '2. ' + longo);
+  assert.ok(!t.textContent.includes('…'));
+  const max = Math.floor(160 / 6.5);
+  linhas.forEach((l) => assert.ok(l.textContent.length <= max, l.textContent));
+  // um rótulo curto continua numa só linha, sem tspan
+  const curto = Array.from(legendas(el)[0].childNodes).find((n) => n.tagName === 'TEXT');
+  assert.equal(curto.textContent, '1. Núcleo');
+  assert.equal(Array.from(curto.childNodes).filter((n) => n.tagName === 'TSPAN').length, 0);
+});
+
+test('fundo: desenho não interativo, antes das partes, que não se destaca nem se esbate e não se desloca', () => {
+  let chamado = 0;
+  const fundo = (g, c) => { chamado++; g.appendChild(c('rect', { x: 0, y: 0, width: 200, height: 20 })); };
+  const { el } = montarCom(600, { fundo });
+  assert.ok(chamado >= 1);
+  const svg = el.querySelectorAll('svg')[0];
+  const corpo = svg.childNodes[1];
+  const f = corpo.childNodes[0];
+  assert.ok(f.classList.contains('figura-fundo'));
+  assert.equal(f.getAttribute('aria-hidden'), 'true');
+  assert.equal(f.getAttribute('tabindex'), null);
+  assert.equal(f.getAttribute('role'), null);
+  assert.equal(el.querySelectorAll('.figura-parte').length, 3);
+  const parte = el.querySelectorAll('.figura-parte')[0];
+  parte.dispatch('keydown', { key: 'Enter', preventDefault() {} });
+  assert.ok(!f.classList.contains('figura-esbatida') && !f.classList.contains('figura-foco'));
+  const b = Array.from(el.querySelectorAll('button')).find((x) => x.textContent.includes('Separar'));
+  if (b) b.click();
+  assert.ok(!f.style.transform, 'o fundo não se desloca');
+  // clicar no fundo conta como «fora»
+  svg.dispatch('click', { target: f.childNodes[0] });
+});
+
+test('fundo: tem de ser uma função', () => {
+  const { figura } = carregar(...FICHEIROS);
+  assert.throws(() => figura.criarEsquema(def({ fundo: '<rect/>' })), /fundo/);
+});
