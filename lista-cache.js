@@ -14,6 +14,10 @@ self.LISTA_CACHE = [
   "conteudos/mat-a/geometria-analitica.js",
   "conteudos/mat-a/geometria-sintetica.js",
   "css/base.css",
+  "esquemas/bg/bg-ciclo-rochas.js",
+  "esquemas/bg/bg-decaimento.js",
+  "esquemas/bg/bg-estratos.js",
+  "esquemas/bg/bg-limites.js",
   "esquemas/bg/calculo-dados-geologia.js",
   "esquemas/bg/calculo-geologia.js",
   "esquemas/bg/fig-dorsal-subduccao.js",
@@ -147,4 +151,4 @@ self.LISTA_CACHE = [
   "vendor/supabase/LICENSE.txt",
   "vendor/supabase/supabase.js"
 ];
-self.VERSAO_CACHE = '9e54e46bf6';
+self.VERSAO_CACHE = 'f10faad50a';
