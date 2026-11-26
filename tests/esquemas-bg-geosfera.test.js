@@ -16,12 +16,18 @@ const fonte = (id) => fs.readFileSync(path.join(__dirname, '..', ficheiro(id)), 
 function ambiente(reduzir) {
   const pedidos = [];
   const cancelados = [];
+  const ouvintesMq = [];
+  const mq = { matches: !!reduzir, media: '(prefers-reduced-motion: reduce)',
+    addEventListener(t, fn) { ouvintesMq.push(fn); },
+    removeEventListener(t, fn) { const i = ouvintesMq.indexOf(fn); if (i >= 0) ouvintesMq.splice(i, 1); } };
   globalThis.window = {
-    matchMedia: (q) => ({ matches: /reduce/.test(q) ? !!reduzir : false, media: q, addEventListener() {}, removeEventListener() {} }),
+    matchMedia: (q) => (/reduce/.test(q) ? mq : { matches: false, media: q, addEventListener() {}, removeEventListener() {} }),
   };
   globalThis.requestAnimationFrame = (fn) => { pedidos.push(fn); return pedidos.length; };
   globalThis.cancelAnimationFrame = (id) => { cancelados.push(id); };
-  return { pedidos, cancelados };
+  // muda a preferência depois de montar (como o utilizador nas definições do sistema)
+  const mudar = (r) => { mq.matches = !!r; ouvintesMq.slice().forEach((fn) => fn({ matches: mq.matches })); };
+  return { pedidos, cancelados, mudar, ouvintesMq };
 }
 function semAmbiente() {
   delete globalThis.window;
@@ -54,6 +60,7 @@ const resumo = (el) => Array.from(el.querySelectorAll('p')).find((p) => p.classe
 const todos = (no) => (no.childNodes || []).flatMap((c) => [c].concat(todos(c)));
 const rotulosAria = (el) => todos(el).filter((n) => typeof n.getAttribute === 'function' && n.getAttribute('aria-label')).map((n) => n.getAttribute('aria-label'));
 const comClasse = (el, tag, c) => Array.from(el.querySelectorAll(tag)).filter((x) => x.classes.has(c));
+const movimento = (el) => comClasse(el, 'p', 'ondas-movimento')[0].querySelector('span').textContent;
 const svgDe = (el, c) => Array.from(el.querySelectorAll('svg')).find((s) => s.classes.has(c));
 
 // Pontos absolutos de um caminho com M, L, H, V e Z (só estes comandos).
@@ -253,7 +260,8 @@ test('bg-vulcao-lava: limites e temperaturas vêm de Manual.dadosGeologia.lavas;
   assert.equal(s.value, '64');
   assert.match(valor(el, 'Tipo de lava'), /ácida/);
   const p = Array.from(el.querySelectorAll('p')).find((x) => x.classes.has('vulcao-lava-fonte'));
-  assert.equal(p.textContent, 'Fonte: ' + M.dadosGeologia.fontes.lavas);
+  assert.equal(p.textContent, M.dadosGeologia.fontes.lavas);
+  assert.equal(p.parentNode.tagName, 'DETAILS');
 });
 
 // ---------------------------------------------------------------- bg-epicentro
@@ -314,7 +322,8 @@ test('bg-epicentro: os passos (botões e setas) revelam S–P, depois as distân
   assert.equal(pressionado.length, 1);
   assert.match(pressionado[0].textContent, /^1\./);
   const fonteP = Array.from(el.querySelectorAll('p')).find((x) => x.classes.has('epicentro-fonte'));
-  assert.equal(fonteP.textContent, 'Fonte: ' + carregar(...BASE).dadosGeologia.fontes.dromocronica);
+  assert.equal(fonteP.textContent, carregar(...BASE).dadosGeologia.fontes.dromocronica);
+  assert.equal(fonteP.parentNode.tagName, 'DETAILS');
 });
 
 // Palavras e números que dariam a resposta (distância, epicentro, magnitude) num enunciado.
@@ -405,7 +414,8 @@ test('bg-nomograma: sliders e setas mudam Δt (2–75 s) e A; diz que é o nomog
   assert.match(ver(el), /gráficos diferentes/);
   assert.match(ver(el), /10 vezes/);
   const p = Array.from(el.querySelectorAll('p')).find((x) => x.classes.has('nomograma-fonte'));
-  assert.equal(p.textContent, 'Fonte: ' + M.dadosGeologia.fontes.nomograma);
+  assert.equal(p.textContent, M.dadosGeologia.fontes.nomograma);
+  assert.equal(p.parentNode.tagName, 'DETAILS');
   // Δt acima do limite do nomograma fica no máximo (não rebenta)
   assert.match(valor(montar('bg-nomograma', { dt_s: 200, A_mm: 1 }).el, 'Intervalo S–P (Δt)'), /^75 s/);
 });
@@ -444,7 +454,7 @@ test('bg-ondas: os 4 tipos de onda descrevem o movimento das partículas', () =>
   ambiente(true);
   for (const [tipo, rx] of Object.entries(MOVIMENTO)) {
     const { el } = montar('bg-ondas', { tipo });
-    const mov = valor(el, 'Movimento das partículas');
+    const mov = movimento(el);
     rx.forEach((r) => assert.match(mov, r, tipo + ': ' + mov));
     assert.match(resumo(el).textContent, new RegExp('^Onda ' + tipo));
     assert.match(el.querySelectorAll('svg')[0].getAttribute('aria-label'), /partículas/);
@@ -466,9 +476,9 @@ test('bg-ondas: com prefers-reduced-motion não há animação, mas há imagem p
     assert.equal(amb.pedidos.length, 0, tipo + ': pediu animação');
     assert.ok(comClasse(el, 'circle', 'particula').length >= 20, tipo + ': partículas desenhadas');
     assert.equal(comClasse(el, 'path', 'trajetoria').length, 1, tipo + ': trajetória da partícula marcada');
-    assert.ok(!Array.from(el.querySelectorAll('button')).some((b) => /Pausar|Animar/.test(b.textContent)), 'sem botão de animação');
+    assert.ok(!Array.from(el.querySelectorAll('button')).some((b) => !b.hidden && /Pausar|Animar/.test(b.textContent)), 'sem botão de animação visível');
     assert.match(ver(el), /movimento reduzido/);
-    assert.ok(valor(el, 'Movimento das partículas').length > 40);
+    assert.ok(movimento(el).length > 40);
     // o passo a passo (slider de fase) continua a funcionar
     const s = el.querySelectorAll('input')[0];
     const antes = comClasse(el, 'circle', 'particula-destaque')[0].getAttribute('cx') + ',' + comClasse(el, 'circle', 'particula-destaque')[0].getAttribute('cy');
@@ -553,7 +563,10 @@ test('bg-sombra: 120° dá «zona de sombra das P e das S»; 160° dá «P sim, 
   assert.match(ver(el), /núcleo externo/);
   assert.match(ver(el), /líquido/);
   const p = Array.from(el.querySelectorAll('p')).find((x) => x.classes.has('sombra-fonte'));
-  assert.equal(p.textContent, 'Fonte: ' + M.dadosGeologia.fontes.sombra);
+  assert.equal(p.textContent, M.dadosGeologia.fontes.sombra);
+  assert.equal(p.parentNode.tagName, 'DETAILS');
+  assert.match(ver(el), /desviadas \(refratadas\) pelo núcleo interno/);
+  assert.doesNotMatch(ver(el), /refletidas/);
 });
 
 test('bg-sombra: nenhum raio chega dentro da zona de sombra das P; as S não passam o núcleo; o raio refrata em Gutenberg', () => {
@@ -596,4 +609,125 @@ test('bg-sombra: nenhum raio chega dentro da zona de sombra das P; as S não pas
   const meio = q[Math.floor(q.length / 2)];
   const corda = [(q[0][0] + q[q.length - 1][0]) / 2, (q[0][1] + q[q.length - 1][1]) / 2];
   assert.ok(Math.hypot(meio[0] - corda[0], meio[1] - corda[1]) > 3, 'o raio direto curva');
+});
+
+// ---------------------------------------------------------------- ronda 1 da revisão
+
+test('Geosfera: sem fórmula nem logaritmos no texto mostrado (spec §9.1–9.2) e sem notas de autor na 3.ª pessoa', () => {
+  ambiente(true);
+  const M = carregar(...BASE);
+  for (const [id, op] of estados(M)) {
+    const { el } = montar(id, op);
+    const texto = [ver(el)].concat(rotulosAria(el)).join(' | ');
+    assert.doesNotMatch(texto, /log(₁₀|10)?|log₁₀|2,92/, id + ' ' + JSON.stringify(op)); // «Petrology» nas fontes não conta
+    assert.doesNotMatch(texto, /\ba aluna\b|\bo aluno\b|para exercícios/i, id + ': nota de autor');
+  }
+  assert.match(M.dadosGeologia.fontes.nomogramaFormula, /2,92/, 'a fórmula fica nos dados, para quem audita');
+  semAmbiente();
+});
+
+test('Geosfera: as fontes ficam num <details> com o resumo «Fonte»', () => {
+  ambiente(true);
+  for (const id of IDS) {
+    const { el } = montar(id, {});
+    const ds = Array.from(el.querySelectorAll('details'));
+    assert.ok(ds.length >= 1, id);
+    ds.forEach((d) => assert.equal(d.querySelector('summary').textContent, 'Fonte', id));
+  }
+  semAmbiente();
+});
+
+test('bg-epicentro: vários arranques — com E = (1500, 1750) a ★ fica onde os círculos se cruzam (não num mínimo errado)', () => {
+  const E = { xKm: 1500, yKm: 1750 };
+  const { el } = montar('bg-epicentro', { passo: 3, epicentro: E });
+  const P = comClasse(el, 'path', 'epicentro-intersecao')[0];
+  const d = dist({ xKm: Number(P.getAttribute('data-x-km')), yKm: Number(P.getAttribute('data-y-km')) }, E);
+  assert.ok(d <= 50, '★ a ' + d.toFixed(0) + ' km do epicentro');
+});
+
+test('bg-epicentro: com o S–P exato (sem arredondar), a ★ fica a ≤ 2 % do epicentro em toda a grelha do mapa', () => {
+  let n = 0;
+  for (let x = 250; x < 6000; x += 250) {
+    for (let y = 250; y < 4000; y += 250) {
+      const E = { xKm: x, yKm: y };
+      const { el } = montar('bg-epicentro', { passo: 3, epicentro: E, leitura: 'exata' });
+      const P = comClasse(el, 'path', 'epicentro-intersecao')[0];
+      const raios = comClasse(el, 'path', 'circulo-estacao').map((c) => Number(c.getAttribute('data-raio-km')));
+      const media = raios.reduce((a, b) => a + b, 0) / 3;
+      const d = dist({ xKm: Number(P.getAttribute('data-x-km')), yKm: Number(P.getAttribute('data-y-km')) }, E);
+      assert.ok(d <= 0.02 * media, '(' + x + ', ' + y + '): ★ a ' + d.toFixed(1) + ' km');
+      n++;
+    }
+  }
+  assert.ok(n > 300);
+});
+
+test('bg-epicentro: dromocronicaKm fixa a gama do eixo da dromocrónica', () => {
+  const { el } = montar('bg-epicentro', { modo: 'so-ver', dromocronicaKm: 5000 });
+  assert.match(svgDe(el, 'epicentro-dromocronica').getAttribute('aria-label'), /de 0 a 5000 km/);
+});
+
+test('bg-sombra e bg-ondas: o dl só tem valores curtos (a explicação vai em parágrafos)', () => {
+  ambiente(true);
+  const casos = [['bg-sombra', { angulo: 120 }], ['bg-sombra', { angulo: 160 }], ['bg-ondas', { tipo: 'R' }], ['bg-ondas', { tipo: 'S' }]];
+  for (const [id, op] of casos) {
+    const { el } = montar(id, op);
+    Array.from(el.querySelectorAll('dt')).forEach((dt) => assert.ok(dt.textContent.length <= 16, id + ': rótulo «' + dt.textContent + '»'));
+    Array.from(el.querySelectorAll('dd')).forEach((dd) => assert.ok(dd.textContent.length <= 40, id + ': valor longo «' + dd.textContent + '»'));
+  }
+  const { el } = montar('bg-sombra', { angulo: 120 });
+  assert.match(comClasse(el, 'p', 'sombra-porque')[0].textContent, /^Porquê: /);
+  assert.match(ver(el), /Descontinuidades: Gutenberg/);
+  semAmbiente();
+});
+
+test('bg-sombra: o rótulo do topo diz «epicentro»; entre 103° e 142° a S entra no núcleo e para', () => {
+  const { el } = montar('bg-sombra', { angulo: 120 });
+  assert.ok(Array.from(el.querySelectorAll('text')).some((t) => t.textContent === 'epicentro (0°)'));
+  const svg = el.querySelectorAll('svg')[0];
+  const cx = Number(svg.getAttribute('data-cx')), cy = Number(svg.getAttribute('data-cy')), rc = Number(svg.getAttribute('data-r-nucleo'));
+  const q = pontos(comClasse(el, 'path', 'raio-s-parado')[0].getAttribute('d'));
+  const fim = q[q.length - 1];
+  assert.ok(Math.abs(Math.hypot(fim[0] - cx, fim[1] - cy) - rc) < 0.6, 'acaba em Gutenberg');
+  // não é rasante: chega ao núcleo com um ângulo com a normal bem menor do que 90°
+  const ant = q[q.length - 2], u = [fim[0] - ant[0], fim[1] - ant[1]], n = [cx - fim[0], cy - fim[1]];
+  const ang = Math.acos((u[0] * n[0] + u[1] * n[1]) / (Math.hypot(...u) * Math.hypot(...n))) * 180 / Math.PI;
+  assert.ok(ang < 75, 'ângulo com a normal ' + ang.toFixed(0) + '°');
+});
+
+test('bg-nomograma: o eixo M cobre todos os valores (−1 a 8) e os sliders anunciam o valor (aria-valuetext)', () => {
+  const { el, M } = montar('bg-nomograma', { A_mm: 100, dt_s: 75 });
+  const ts = comClasse(el, 'line', 'tick-m').map((t) => Number(t.getAttribute('data-valor')));
+  assert.ok(Math.min(...ts) <= -1 && Math.max(...ts) >= 8);
+  assert.ok(M.geologia.magnitudeNomograma(100, 75) < 8 && M.geologia.magnitudeNomograma(0.1, 2) > -1);
+  const [sDt, sA] = el.querySelectorAll('input');
+  assert.equal(sA.getAttribute('aria-valuetext'), '100 mm');
+  assert.equal(sDt.getAttribute('aria-valuetext'), '75 s');
+});
+
+test('bg-ondas: mudar a preferência de movimento depois de montar mantém os controlos coerentes', () => {
+  const amb = ambiente(true);
+  const { el, montado } = montar('bg-ondas', { tipo: 'R' });
+  const bAnim = () => Array.from(el.querySelectorAll('button')).find((b) => /Pausar|Animar/.test(b.textContent));
+  assert.ok(bAnim().hidden, 'escondido com movimento reduzido');
+  amb.mudar(false); // passa a permitir movimento
+  assert.ok(!bAnim().hidden, 'aparece');
+  assert.match(bAnim().textContent, /Animar/);
+  assert.doesNotMatch(ver(el), /movimento reduzido/);
+  bAnim().click();
+  assert.ok(amb.pedidos.length >= 1, 'anima');
+  assert.match(bAnim().textContent, /Pausar/);
+  amb.mudar(true); // volta a pedir movimento reduzido
+  assert.ok(bAnim().hidden, 'esconde-se outra vez');
+  assert.ok(amb.cancelados.length >= 1, 'parou a animação');
+  assert.match(ver(el), /movimento reduzido/);
+  montado.destruir();
+  assert.equal(amb.ouvintesMq.length, 0, 'larga o ouvinte do matchMedia');
+  semAmbiente();
+});
+
+test('bg-vulcao-lava: o exemplo de estratovulcão (intermédia) não é o Vesúvio (erupção pliniana)', () => {
+  const { el } = montar('bg-vulcao-lava', { sio2: 58 });
+  assert.doesNotMatch(valor(el, 'Exemplos'), /Vesúvio/);
+  assert.match(valor(el, 'Exemplos'), /Fuji/);
 });
