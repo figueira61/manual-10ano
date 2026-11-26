@@ -37,7 +37,7 @@ Manual.esquemas.registar('bg-vulcao-lava', {
         atividade: 'mista: alternam fases efusivas (escoadas) e fases explosivas',
         materiais: 'escoadas de lava e piroclastos (cinzas, lapilli e bombas), em camadas alternadas',
         edificio: 'estratovulcão: cone de vertentes inclinadas, formado por camadas alternadas de lava e de piroclastos',
-        exemplo: 'Vesúvio (Itália); Fuji (Japão)',
+        exemplo: 'Fuji (Japão); Mayon (Filipinas)',
         forma: 'estratovulcão',
       },
       acida: {
@@ -59,6 +59,13 @@ Manual.esquemas.registar('bg-vulcao-lava', {
       if (classe) e.className = classe;
       if (texto !== undefined) e.textContent = texto;
       return e;
+    }
+    // Fonte (texto longo) num <details> fechado, com o resumo «Fonte».
+    function fonte(classe, t) {
+      const d = criar('details', 'esq-legenda esq-fonte');
+      d.appendChild(criar('summary', '', 'Fonte'));
+      d.appendChild(criar('p', classe, t));
+      return d;
     }
     function svgEl(nome, atributos, pai) {
       const e = document.createElementNS(NS, nome);
@@ -215,7 +222,7 @@ Manual.esquemas.registar('bg-vulcao-lava', {
       zonaTexto.appendChild(dl);
       zonaTexto.appendChild(criar('p', 'esq-legenda', 'Mais sílica → lava mais viscosa → os gases ficam mais retidos → atividade mais violenta. '
         + 'A temperatura também conta: uma lava mais quente é menos viscosa.'));
-      zonaTexto.appendChild(criar('p', 'esq-legenda vulcao-lava-fonte', 'Fonte: ' + D.fontes.lavas));
+      zonaTexto.appendChild(fonte('vulcao-lava-fonte', D.fontes.lavas));
     }
 
     const aoTecla = (ev) => {

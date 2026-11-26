@@ -63,6 +63,13 @@ Manual.esquemas.registar('bg-ondas', {
       if (texto !== undefined) e.textContent = texto;
       return e;
     }
+    // Fonte (texto longo) num <details> fechado, com o resumo «Fonte».
+    function fonte(classe, t) {
+      const d = criar('details', 'esq-legenda esq-fonte');
+      d.appendChild(criar('summary', '', 'Fonte'));
+      d.appendChild(criar('p', classe, t));
+      return d;
+    }
     function svgEl(nome, atributos, pai) {
       const e = document.createElementNS(NS, nome);
       for (const k in atributos) e.setAttribute(k, atributos[k]);
@@ -115,7 +122,7 @@ Manual.esquemas.registar('bg-ondas', {
     svg.style.height = 'auto';
     svg.style.display = 'block';
     svg.style.margin = '8px auto';
-    const nota = criar('p', 'esq-legenda ondas-movimento');
+    const nota = criar('p', 'esq-legenda ondas-nota-animacao');
     raiz.appendChild(nota);
     const resumo = criar('p', 'esq-resumo');
     resumo.setAttribute('aria-live', 'polite');
@@ -209,27 +216,32 @@ Manual.esquemas.registar('bg-ondas', {
       anim.f0 = est.fase;
       anim.id = requestAnimationFrame(quadro);
       if (bAnim) bAnim.textContent = 'Pausar';
+      atualizarNota();
     }
     function parar() {
       if (anim.id && typeof cancelAnimationFrame === 'function') cancelAnimationFrame(anim.id);
       if (anim.id) est.fase = Math.round(est.fase) % NF;
       anim.id = 0;
       if (bAnim) bAnim.textContent = 'Animar';
+      atualizarNota();
     }
-    if (podeAnimar()) {
-      bAnim = criar('button', 'btn', 'Pausar');
-      bAnim.type = 'button';
-      ouvir(bAnim, 'click', () => { if (anim.id) { parar(); posicionar(est.fase); } else arrancar(); });
-      zF.appendChild(bAnim);
-    }
+    // O botão existe sempre; só se mostra quando se pode animar (a preferência pode mudar depois de montar).
+    bAnim = criar('button', 'btn', 'Pausar');
+    bAnim.type = 'button';
+    ouvir(bAnim, 'click', () => { if (anim.id) { parar(); posicionar(est.fase); } else arrancar(); });
+    zF.appendChild(bAnim);
+    const mostrarBotao = () => { bAnim.hidden = !podeAnimar(); bAnim.textContent = anim.id ? 'Pausar' : 'Animar'; };
     const aoMudarMovimento = () => {
       if (!podeAnimar()) { parar(); posicionar(est.fase); }
+      mostrarBotao();
       atualizarNota();
     };
+    mostrarBotao();
     if (mq && typeof mq.addEventListener === 'function') mq.addEventListener('change', aoMudarMovimento);
     function atualizarNota() {
       nota.textContent = podeAnimar()
-        ? 'A animação mostra o movimento das partículas; usa «Pausar» para parar e o slider ou as setas para avançar passo a passo.'
+        ? (anim.id ? 'A animação mostra o movimento das partículas; usa «Pausar» para parar e o slider ou as setas para avançar passo a passo.'
+          : 'Animação em pausa: usa «Animar» para a retomar, ou o slider e as setas para avançar passo a passo.')
         : 'Animação desligada (movimento reduzido): a imagem parada mostra a trajetória da partícula marcada; usa o slider ou as setas '
           + '(esquerda e direita) para avançar passo a passo.';
     }
@@ -245,14 +257,22 @@ Manual.esquemas.registar('bg-ondas', {
       zonaTexto.textContent = '';
       const dl = criar('dl', 'painel-valores');
       const linha = (r, x) => { dl.appendChild(criar('dt', '', r)); dl.appendChild(criar('dd', '', x)); };
-      linha('Tipo', o.nome + ', ' + o.grupo);
-      linha('Movimento das partículas', o.movimento);
-      linha('Meios em que se propaga', o.meios);
-      linha('Velocidade', o.velocidade);
+      // só valores curtos no dl (em telemóvel a coluna dos rótulos fica com a largura do maior); a prosa vai em parágrafos
+      linha('Onda', o.nome);
+      linha('Grupo', o.grupo);
       zonaTexto.appendChild(dl);
+      const par = (rotulo, t, classe) => {
+        const pe = criar('p', 'esq-legenda ' + classe);
+        pe.appendChild(criar('strong', '', rotulo + ': '));
+        pe.appendChild(criar('span', 'ondas-valor', t));
+        zonaTexto.appendChild(pe);
+      };
+      par('Movimento das partículas', o.movimento + '.', 'ondas-movimento');
+      par('Meios em que se propaga', o.meios + '.', 'ondas-meios');
+      par('Velocidade', o.velocidade + '.', 'ondas-velocidade');
       zonaTexto.appendChild(criar('p', 'esq-legenda', 'Ordem de chegada a um sismógrafo: P, depois S, depois as ondas superficiais L e R. '
         + 'As ondas P e S propagam-se no interior da Terra; as L e as R, só junto à superfície.'));
-      zonaTexto.appendChild(criar('p', 'esq-legenda ondas-fonte', 'Fonte: ' + D.fontes.velocidades));
+      zonaTexto.appendChild(fonte('ondas-fonte', D.fontes.velocidades));
       atualizarNota();
     }
 

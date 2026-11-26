@@ -31,6 +31,13 @@ Manual.esquemas.registar('bg-sombra', {
       if (texto !== undefined) e.textContent = texto;
       return e;
     }
+    // Fonte (texto longo) num <details> fechado, com o resumo «Fonte».
+    function fonte(classe, t) {
+      const d = criar('details', 'esq-legenda esq-fonte');
+      d.appendChild(criar('summary', '', 'Fonte'));
+      d.appendChild(criar('p', classe, t));
+      return d;
+    }
     function svgEl(nome, atributos, pai) {
       const e = document.createElementNS(NS, nome);
       for (const k in atributos) e.setAttribute(k, atributos[k]);
@@ -133,7 +140,7 @@ Manual.esquemas.registar('bg-sombra', {
       const [x, y] = ponto(0, R), pts = [];
       for (let k = 0; k < 10; k++) { const a = -Math.PI / 2 + (k * Math.PI) / 5, r = k % 2 ? 2.4 : 6; pts.push([x + r * Math.cos(a), y + r * Math.sin(a)]); }
       svgEl('path', { class: 'foco', d: caminho(pts) + ' Z', fill: 'var(--cor-6)', stroke: 'var(--texto)', 'stroke-width': 0.8 }, svg);
-      texto(x, 20, 'foco do sismo (0°)', 'middle', 8, { 'font-weight': 'bold' });
+      texto(x, 20, 'epicentro (0°)', 'middle', 8, { 'font-weight': 'bold' });
     }
 
     function frase(rec) {
@@ -182,8 +189,9 @@ Manual.esquemas.registar('bg-sombra', {
       if (rec.S) svgEl('path', { class: 'raio-s raio-estacao', 'data-chega': String(a), d: caminho(raioDireto(a, 1)), fill: 'none', stroke: 'var(--cor-2)', 'stroke-width': 1.6, 'stroke-dasharray': '4 3' }, svg);
       if (!rec.S) {
         // a onda S que segue para lá de 103° encontra o núcleo externo, líquido, e não continua
-        const a1 = a > P1 ? (A1MAX * (180 - a)) / (180 - P1) : P0 / 2;
-        const pts = a > P1 ? [ponto(0, R), ponto(a1, RC)] : raioDireto(P0, 1).slice(0, 21); // até tocar em Gutenberg
+        // acima de 142° segue a perna do raio P até ao núcleo; entre 103° e 142°, um raio que entra no núcleo em α₁ máximo
+        const a1 = a > P1 ? (A1MAX * (180 - a)) / (180 - P1) : A1MAX;
+        const pts = [ponto(0, R), ponto(a1, RC)]; // até Gutenberg, onde para
         const fim = pts[pts.length - 1];
         svgEl('path', { class: 'raio-s raio-s-parado', d: caminho(pts), fill: 'none', stroke: 'var(--cor-2)', 'stroke-width': 1.6, 'stroke-dasharray': '4 3' }, svg);
         svgEl('path', { class: 'paragem-s', d: 'M' + f1(fim[0] - 4) + ' ' + f1(fim[1] - 4) + ' L' + f1(fim[0] + 4) + ' ' + f1(fim[1] + 4) + ' M' + f1(fim[0] - 4) + ' ' + f1(fim[1] + 4) + ' L' + f1(fim[0] + 4) + ' ' + f1(fim[1] - 4), fill: 'none', stroke: 'var(--cor-2)', 'stroke-width': 2 }, svg);
@@ -215,21 +223,24 @@ Manual.esquemas.registar('bg-sombra', {
       zonaTexto.textContent = '';
       const dl = criar('dl', 'painel-valores');
       const linha = (r, v) => { dl.appendChild(criar('dt', '', r)); dl.appendChild(criar('dd', '', v)); };
-      linha('Distância angular ao epicentro', a + '°');
+      // só valores curtos no dl (em telemóvel a coluna dos rótulos fica com a largura do maior); a prosa vai em parágrafos
+      linha('Ângulo', a + '°');
       linha('Ondas recebidas', fr);
-      linha('Porquê', porque(rec, a));
-      linha('Zonas de sombra', 'das ondas P: entre cerca de ' + P0 + '° e ' + P1 + '°; das ondas S: para lá de cerca de ' + S0 + '°');
-      linha('Descontinuidades', 'Gutenberg (manto–núcleo) a ≈ ' + D.descontinuidades.gutenberg + ' km; Lehmann (núcleo externo–núcleo interno) a ≈ '
-        + D.descontinuidades.lehmann + ' km');
       zonaTexto.appendChild(dl);
+      const par = (t, classe) => zonaTexto.appendChild(criar('p', 'esq-legenda' + (classe ? ' ' + classe : ''), t));
+      par('Porquê: ' + porque(rec, a), 'sombra-porque');
+      par('Zonas de sombra: das ondas P, entre cerca de ' + P0 + '° e ' + P1 + '°; das ondas S, para lá de cerca de ' + S0 + '°.');
+      par('Descontinuidades: Gutenberg (manto–núcleo) a ≈ ' + D.descontinuidades.gutenberg + ' km; Lehmann (núcleo externo–núcleo interno) a ≈ '
+        + D.descontinuidades.lehmann + ' km.');
       zonaTexto.appendChild(criar('p', 'esq-legenda', 'Os raios curvam no manto porque a velocidade das ondas aumenta com a profundidade, e refratam '
         + '(mudam de direção) nas descontinuidades. Ao entrarem no núcleo externo, líquido, as ondas P abrandam e aproximam-se da normal: '
         + 'por isso não chegam ondas P diretas entre cerca de ' + P0 + '° e ' + P1 + '°. As ondas S não atravessam líquidos: para lá de cerca de '
         + S0 + '° não chegam ondas S. Trajetórias esquemáticas.'));
-      zonaTexto.appendChild(criar('p', 'esq-legenda', 'Na zona de sombra das P, sismógrafos sensíveis registam ondas P fracas, refletidas no núcleo '
-        + 'interno: foi assim que Inge Lehmann descobriu o núcleo interno (1936).'));
-      zonaTexto.appendChild(criar('p', 'esq-legenda sombra-fonte', 'Fonte: ' + D.fontes.sombra));
-      zonaTexto.appendChild(criar('p', 'esq-legenda', 'Fonte das descontinuidades: ' + D.fontes.descontinuidades));
+      zonaTexto.appendChild(criar('p', 'esq-legenda', 'Na zona de sombra das P, sismógrafos sensíveis registam ondas P fracas, desviadas (refratadas) pelo '
+        + 'núcleo interno: foi assim que Inge Lehmann descobriu o núcleo interno (1936).'));
+      const f = fonte('sombra-fonte', D.fontes.sombra);
+      f.appendChild(criar('p', 'sombra-fonte-descontinuidades', 'Descontinuidades: ' + D.fontes.descontinuidades));
+      zonaTexto.appendChild(f);
     }
 
     ouvir(svg, 'keydown', (ev) => {
