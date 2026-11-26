@@ -9,7 +9,8 @@ Manual.esquemas = Manual.esquemas || {};
 //   3. traça no mapa esquemático três círculos com esses raios; o epicentro é o ponto onde se cruzam (o ponto marcado é o
 //      que fica mais perto dos três círculos, por mínimos quadrados).
 // Tudo o que o desenho mostra está também em texto. Sem animação: respeita prefers-reduced-motion.
-// Opções: { passo: 1 | 2 | 3, estacoes: [{ nome, xKm, yKm }] (três, dentro do mapa), epicentro: { xKm, yKm }, modo: 'so-ver' }.
+// Opções: { passo: 1 | 2 | 3, estacoes: [{ nome, xKm, yKm }] (três, dentro do mapa), epicentro: { xKm, yKm }, modo: 'so-ver',
+//   dromocronicaKm: alcance do eixo da dromocrónica (para fixar a gama nos enunciados), leitura: 'exata' (só testes) }.
 // No modo 'so-ver' (figura de enunciado) mostra só os dados: mapa com as estações e a escala, sismogramas com o S–P e a
 // dromocrónica, sem passos, sem distâncias, sem círculos e sem o epicentro.
 (function () {
@@ -38,17 +39,20 @@ Manual.esquemas = Manual.esquemas || {};
       const km10 = (v) => (Math.round(v / 10) * 10).toLocaleString('pt-PT');
 
       // Dados de cada estação: S–P lido no sismograma (a 0,1 min) e a distância que a dromocrónica dá para esse S–P.
+      // leitura: 'exata' (só para testes e auditoria) usa o S–P sem arredondar, para separar o erro do método do da leitura.
+      const exata = opcoes.leitura === 'exata';
       estacoes.forEach((s) => {
         const d = Math.hypot(s.xKm - E.xKm, s.yKm - E.yKm);
         const sp0 = G.spDeDistancia(d);
         if (sp0 === null) throw new Error('bg-epicentro: estação fora da dromocrónica');
-        s.sp = Math.round(sp0 * 10) / 10;
+        s.sp = exata ? sp0 : Math.round(sp0 * 10) / 10;
         s.raio = G.distanciaDeSP(s.sp);
       });
-      // Ponto mais perto dos três círculos (mínimos quadrados, Gauss–Newton a partir do centro das estações).
-      function intersecao() {
-        let x = estacoes.reduce((a, s) => a + s.xKm, 0) / 3, y = estacoes.reduce((a, s) => a + s.yKm, 0) / 3;
-        for (let it = 0; it < 40; it++) {
+      // Ponto mais perto dos três círculos: mínimos quadrados (Gauss–Newton) com vários arranques (o centro das estações e as
+      // interseções de cada par de círculos); fica o de menor resíduo, para não cair num mínimo errado.
+      const residuo = (x, y) => estacoes.reduce((a, s) => a + (Math.hypot(x - s.xKm, y - s.yKm) - s.raio) ** 2, 0);
+      function gaussNewton(x, y) {
+        for (let it = 0; it < 60; it++) {
           let a = 0, b = 0, c = 0, g1 = 0, g2 = 0;
           estacoes.forEach((s) => {
             const d = Math.hypot(x - s.xKm, y - s.yKm) || 1;
@@ -57,10 +61,34 @@ Manual.esquemas = Manual.esquemas || {};
           });
           const det = a * c - b * b;
           if (Math.abs(det) < 1e-12) break;
-          x -= (c * g1 - b * g2) / det;
-          y -= (a * g2 - b * g1) / det;
+          const dx = (c * g1 - b * g2) / det, dy = (a * g2 - b * g1) / det;
+          x -= dx; y -= dy;
+          if (Math.hypot(dx, dy) < 1e-6) break;
         }
         return { xKm: x, yKm: y };
+      }
+      // interseções de dois círculos (ou, se não se cortam, o ponto entre eles na reta dos centros)
+      function cortes(s, t) {
+        const d = Math.hypot(t.xKm - s.xKm, t.yKm - s.yKm);
+        if (!d) return [];
+        const ux = (t.xKm - s.xKm) / d, uy = (t.yKm - s.yKm) / d;
+        const a = (d * d + s.raio * s.raio - t.raio * t.raio) / (2 * d);
+        const h2 = s.raio * s.raio - a * a;
+        const bx = s.xKm + a * ux, by = s.yKm + a * uy;
+        if (h2 <= 0) return [{ x: bx, y: by }];
+        const h = Math.sqrt(h2);
+        return [{ x: bx - h * uy, y: by + h * ux }, { x: bx + h * uy, y: by - h * ux }];
+      }
+      function intersecao() {
+        const arranques = [{ x: estacoes.reduce((a, s) => a + s.xKm, 0) / 3, y: estacoes.reduce((a, s) => a + s.yKm, 0) / 3 }];
+        for (let i = 0; i < 3; i++) for (let j = i + 1; j < 3; j++) arranques.push(...cortes(estacoes[i], estacoes[j]));
+        let melhor = null, rMelhor = Infinity;
+        arranques.forEach((q) => {
+          const r = gaussNewton(q.x, q.y);
+          const e = residuo(r.xKm, r.yKm);
+          if (Number.isFinite(e) && e < rMelhor) { rMelhor = e; melhor = r; }
+        });
+        return melhor;
       }
       const P = intersecao();
 
@@ -69,6 +97,13 @@ Manual.esquemas = Manual.esquemas || {};
         if (classe) e.className = classe;
         if (texto !== undefined) e.textContent = texto;
         return e;
+      }
+      // Fonte (texto longo) num <details> fechado, com o resumo «Fonte».
+      function fonte(classe, t) {
+        const d = criar('details', 'esq-legenda esq-fonte');
+        d.appendChild(criar('summary', '', 'Fonte'));
+        d.appendChild(criar('p', classe, t));
+        return d;
       }
       function svgEl(nome, atributos, pai) {
         const e = document.createElementNS(NS, nome);
@@ -207,7 +242,9 @@ Manual.esquemas = Manual.esquemas || {};
       // ---------------------------------------------------------------- dromocrónica
       const tabela = D.dromocronica;
       const dFim = tabela[tabela.length - 1].distanciaKm;
-      const DX = Math.min(dFim, Math.max(2000, Math.ceil((Math.max(...estacoes.map((s) => s.raio)) + 300) / 1000) * 1000));
+      const dxAuto = Math.max(2000, Math.ceil((Math.max(...estacoes.map((s) => s.raio)) + 300) / 1000) * 1000);
+      const dxPedido = Number.isFinite(opcoes.dromocronicaKm) ? Math.ceil(opcoes.dromocronicaKm / 1000) * 1000 : 0;
+      const DX = Math.min(dFim, Math.max(dxAuto, dxPedido));
       const tCurva = (d, k) => {
         for (let i = 1; i < tabela.length; i++) {
           const a = tabela[i - 1], b = tabela[i];
@@ -283,7 +320,7 @@ Manual.esquemas = Manual.esquemas || {};
         }
         zonaTexto.appendChild(criar('p', 'esq-legenda', 'Usa-se a curva tempo–distância global (dromocrónica), com o intervalo S–P em minutos. '
           + 'É um modelo; não é o nomograma de Richter dos sismos locais (S–P em segundos), que serve para a magnitude.'));
-        zonaTexto.appendChild(criar('p', 'esq-legenda epicentro-fonte', 'Fonte: ' + D.fontes.dromocronica));
+        zonaTexto.appendChild(fonte('epicentro-fonte', D.fontes.dromocronica));
       }
 
       if (!soVer) {
