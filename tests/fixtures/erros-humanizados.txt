@@ -40,6 +40,9 @@ apolares_com_o_mesmo_ponto_de_ebulicao → Julgou que moléculas apolares têm o
 area_como_perimetro → Usou a fórmula do perímetro em vez da da área
 area_sem_metade → Esqueceu de dividir por 2 no cálculo da área
 area_sobre_perimetro → Dividiu a área pelo perímetro em vez do semiperímetro
+argumento_litologico_como_paleontologico → Tomou um argumento litológico por paleontológico
+argumento_morfologico_como_paleontologico → Tomou um argumento morfológico por paleontológico
+argumento_paleoclimatico_como_paleontologico → Tomou um argumento paleoclimático por paleontológico
 arredondou_a_menos_algarismos → Arredondou a menos algarismos significativos do que os dados permitem
 arredondou_as_quotas → Arredondou as quotas proporcionais, e o total não bateu certo
 arredondou_e_somou_um → Arredondou e somou um a mais
@@ -54,6 +57,8 @@ atribuiu_o_escurecimento_ao_ar → Atribuiu o escurecimento do sal de prata ao a
 balao_para_medir_o_volume_a_retirar → Usou o balão volumétrico para medir o volume a retirar
 baricentro → Deu o baricentro em vez do circuncentro
 bateria_como_alternada → Julgou que a bateria do telemóvel fornece corrente alternada
+calcario_metamorfizado_como_quartzito → Julgou que o calcário metamorfizado dá quartzito
+calcario_metamorfizado_como_xisto → Julgou que o calcário metamorfizado dá xisto
 calculadora_em_radianos → Calculou o cosseno com a calculadora em radianos
 calculou_a_concentracao_molar → Calculou a concentração molar em vez da mássica
 calculou_a_percentagem → Calculou a percentagem em vez de partes por milhão
@@ -65,12 +70,14 @@ calculou_oh → Calculou todo o segmento OH em vez de GH
 calor_cedido_com_sinal_positivo → Contou o calor cedido como positivo
 calor_contido_num_corpo → Achou que um corpo contém calor (tem energia interna; calor é energia transferida)
 capitalizacao_anual → Usou capitalização anual quando os juros se juntam várias vezes por ano
+carbono_14_para_datar_rochas → Julgou que o carbono-14 serve para datar rochas
 catorze_meses → Contou os 14 pagamentos como meses de trabalho
 causalidade → Concluiu que x causa y
 centro_de_massa_so_em_repouso → Achou que o modelo do centro de massa só serve para corpos parados
 centro_de_massa_so_para_corpos_pequenos → Achou que o modelo do centro de massa só serve para corpos pequenos
 centro_no_ponto → Tomou o ponto da circunferência como centro
 centro_sinais_trocados → Trocou os sinais do centro
+ciclo_da_agua_movido_pelo_calor_interno → Julgou que o ciclo da água é movido pelo calor interno da Terra
 circuncentro → Deu o circuncentro em vez do ponto pedido
 classe_da_mediana → Deu a classe da mediana em vez da classe modal
 classe_do_valor_mais_frequente → Deu a classe do valor mais repetido em vez da classe modal
@@ -81,6 +88,7 @@ coletor_trocou_com_a_placa → No coletor solar, trocou a função de uma peça 
 coletor_trocou_com_o_isolamento → No coletor solar, trocou a função de uma peça com a do isolamento térmico
 coletor_trocou_com_o_vidro → No coletor solar, trocou a função de uma peça com a da cobertura de vidro
 coletor_trocou_com_os_tubos → No coletor solar, trocou a função de uma peça com a dos tubos com fluido
+colisao_num_limite_divergente → Pôs uma cadeia de colisão num limite divergente
 comparou_distancia_com_r2 → Comparou a distância com r² em vez de r
 completou_o_nivel_ganhando_eletroes → Completou o nível ganhando eletrões em vez de os perder
 comprimento_independente_da_ordem → Achou que o comprimento da ligação não depende do número de pares partilhados
@@ -104,6 +112,7 @@ confundiu_com_a_pipeta → Confundiu a peça assinalada com a pipeta
 confundiu_com_a_pompete → Confundiu a peça assinalada com a pompete
 confundiu_com_a_regeneracao_do_cloro → Confundiu com a regeneração do radical cloro
 confundiu_com_baricentro → Deu o baricentro em vez do centro dos nove pontos
+confundiu_com_colisao_continental → Confundiu a subducção com a colisão entre continentes
 confundiu_com_o_balao_volumetrico → Confundiu a peça assinalada com o balão volumétrico
 confundiu_com_o_eletrao → Confundiu a parte assinalada com o eletrão
 confundiu_com_o_esguicho → Confundiu a peça assinalada com o esguicho
@@ -114,6 +123,7 @@ confundiu_com_o_nucleo → Confundiu a parte assinalada com o núcleo
 confundiu_com_o_protao → Confundiu a parte assinalada com o protão
 confundiu_com_o_trabalho_da_resultante → Confundiu o trabalho das forças não conservativas com o da resultante (ΔEc)
 confundiu_com_o_vidro_de_relogio → Confundiu a peça assinalada com o vidro de relógio
+confundiu_diagenese_com_metamorfismo → Confundiu a diagénese com o metamorfismo
 confundiu_energia_total_com_dissipada → Deu a energia total do gerador em vez da dissipada
 confundiu_formacao_com_ciclo_do_cloro → Confundiu a formação do ozono com a sua destruição pelo cloro
 confundiu_formacao_com_decomposicao → Confundiu a formação do ozono com a sua decomposição
@@ -122,6 +132,7 @@ confundiu_iao_com_isotopo → Tomou um ião do mesmo átomo por outro isótopo
 confundiu_iao_com_radical → Confundiu um ião com um radical
 confundiu_intramolecular_com_intermolecular → Confundiu ligações dentro da molécula com interações entre moléculas
 confundiu_ligacao_com_interacao_intermolecular → Confundiu uma ligação química com uma interação entre moléculas
+confundiu_litosfera_com_crosta → Confundiu a litosfera com a crosta
 confundiu_molecula_com_radical → Tomou uma molécula com eletrões emparelhados por um radical
 confundiu_nm_com_micrometro → Converteu para micrómetros em vez de nanómetros
 confundiu_o2_com_o3 → Confundiu o oxigénio, O₂, com o ozono, O₃
@@ -129,6 +140,7 @@ confundiu_o_prefixo → Usou o prefixo de outro número de átomos de carbono
 confundiu_pm_com_nm → Usou o fator do nanómetro em vez do do picómetro
 confundiu_potencia_com_energia → Confundiu potência com energia
 confundiu_saturado_com_insaturado → Confundiu hidrocarboneto saturado com insaturado
+confundiu_sistema_fechado_com_isolado → Confundiu sistema fechado com sistema isolado
 conjunto_de_chegada → Deu o conjunto de chegada em vez do pedido
 contagem_como_categoria → Tomou a contagem por categoria
 contagem_em_vez_de_percentagem → Deu a contagem em vez da percentagem
@@ -183,6 +195,8 @@ covalente_entre_atomos_iguais → Julgou covalente a ligação entre átomos de 
 covalente_entre_metal_e_nao_metal → Julgou covalente a ligação entre um metal e um não metal
 covalente_polar_entre_metal_e_nao_metal → Julgou covalente polar a ligação entre um metal e um não metal
 cruzou_mal → Multiplicou em cruz os termos errados
+datacao_relativa_como_numerica → Tomou um método de datação relativa por datação numérica
+decaimento_depende_das_condicoes → Julgou que o ritmo do decaimento radioativo depende das condições
 declive_como_r → Tomou o declive por coeficiente de correlação
 declive_e_termo_trocados → Trocou o declive com a ordenada na origem
 declive_igual_a_r → Tomou o declive da reta U–I pela resistência interna (é −r)
@@ -227,6 +241,7 @@ deu_a_terminacao_ino → Deu a terminação -ino sem haver ligação tripla
 deu_a_variacao_de_temperatura → Deu a variação de temperatura em vez da temperatura final
 deu_as_sobras_ao_maior → Repartiu em proporção e deu o que sobrava ao maior grupo
 deu_energia_util_em_vez_de_dissipada → Deu a energia útil em vez da dissipada
+deu_km_por_ma_como_cm_por_ano → Deu km/Ma como se fossem cm/ano
 deu_lambda_em_metros → Deu o comprimento de onda em metros em vez de nanómetros
 deu_n_em_vez_da_massa → Deu a quantidade de matéria em vez da massa
 deu_o_balanco_do_ciclo → Deu a equação global do ciclo em vez do passo pedido
@@ -259,12 +274,14 @@ diferenca_das_normas → Fez a diferença das normas em vez da norma da diferen�
 diferenca_desfasada → Atribuiu cada diferença à classe errada
 dilatacao_contracao_trocadas → Trocou a dilatação com a contração
 dimensao_como_variavel → Tomou a dimensão da amostra por variável
+dinossauros_com_humanos → Julgou que os dinossauros e os humanos viveram ao mesmo tempo
 direcao_trocada → Aplicou o efeito na direção errada
 discreta_como_continua → Tomou uma variável discreta por contínua
 discreta_como_qualitativa → Tomou uma variável discreta por qualitativa
 distancia_do_baricentro → Deu a distância do baricentro ao lado
 dividiu_a_fem_pela_corrente → Dividiu a força eletromotriz pela corrente para obter r
 dividiu_a_massa_molar_por_n → Dividiu a massa molar pela quantidade de matéria
+dividiu_a_meia_vida_pelo_numero_de_meias_vidas → Dividiu a meia-vida pelo número de meias-vidas em vez de multiplicar
 dividiu_a_ordenada → Dividiu a ordenada pelo fator
 dividiu_a_tensao_igualmente → Dividiu a tensão por igual por resistências diferentes
 dividiu_antes → Dividiu antes de isolar o termo em x
@@ -314,6 +331,7 @@ epg_sem_nivel_de_referencia → Esqueceu que a energia potencial gravítica depe
 equilibrio_a_temperatura_do_corpo_frio → Achou que o equilíbrio térmico fica à temperatura do corpo mais frio
 equilibrio_como_energias_internas_iguais → Confundiu equilíbrio térmico com energias internas iguais
 equilibrio_sem_emissao → Julgou que um corpo em equilíbrio térmico deixa de emitir radiação
+erosao_marinha_atribuida_ao_vento → Atribuiu ao vento a erosão feita pelo mar
 errou_o_expoente_na_notacao_cientifica → Errou o expoente ao passar a notação científica
 escalao_errado → Usou a taxa de outro escalão
 escolheu_a_zona_de_maior_comprimento_de_onda → Escolheu a zona vizinha de maior comprimento de onda
@@ -397,6 +415,7 @@ excluiu_extremo → Excluiu o extremo em «no máximo»
 excluiu_pontos_de_igualdade → Deixou de fora os pontos em que f(x) = k, numa desigualdade larga
 exotermica_absorve → Julgou que uma reação exotérmica absorve energia
 expoente_em_anos → Pôs o número de anos no expoente, em vez do de períodos
+extincao_do_permico_com_a_do_cretacico → Trocou a extinção do fim do Pérmico com a do fim do Cretácico
 extremo_errado → Errou o extremo
 extremos_errados → Errou se os zeros pertencem ao conjunto
 extremos_trocados → Trocou os parênteses abertos e fechados
@@ -409,6 +428,8 @@ forca_subestimada → Subestimou a força da relação
 formacao_de_ligacao_absorve_energia → Disse que formar uma ligação absorve energia
 formula_do_alcano → Escreveu a fórmula de um alcano em vez da de um alcino
 formula_do_alceno → Escreveu a fórmula de um alceno em vez da de um alcino
+fossa_num_limite_divergente → Pôs uma fossa oceânica num limite divergente
+fosseis_dao_idade_em_anos → Julgou que os fósseis dão a idade em anos
 fraca_como_nula → Tomou uma correlação fraca por nula
 frequencia_absoluta → Deu a frequência absoluta em vez da relativa
 frio_transferido → Achou que é o frio que se transfere
@@ -424,6 +445,7 @@ ganhou_em_vez_de_perder → Fez o metal ganhar eletrões em vez de os perder
 ganhou_so_um_eletrao → Fez o não metal ganhar só um eletrão
 geometria_pela_formula_no_plano → Tirou a geometria da fórmula de estrutura desenhada no plano
 gobele_para_medir → Usou o gobelé para medir um volume rigoroso
+grao_fino_como_rocha_detritica → Tomou uma rocha magmática de grão fino por detrítica
 grupo_pelos_eletroes_de_valencia → Deu o grupo pelos eletrões de valência no hélio
 grupo_pelos_eletroes_p → Deu o grupo só pelos eletrões p
 grupo_sem_somar_10 → Esqueceu de somar 10 ao grupo no bloco p
@@ -433,6 +455,7 @@ hipotenusa_como_raio → Tomou a hipotenusa por raio
 ignorou_a → Ignorou o número dentro do módulo
 ignorou_a_carga → Ignorou a carga do ião
 ignorou_a_quantidade_de_materia → Ignorou a quantidade de matéria e usou a constante de Avogadro
+ignorou_a_sobreposicao → Ignorou o princípio da sobreposição
 ignorou_fator → Ignorou o fator
 ignorou_o_par_nao_ligante → Ignorou o par de eletrões não ligante
 ignorou_os_pares_nao_ligantes → Ignorou os pares não ligantes do átomo central
@@ -446,6 +469,7 @@ incluiu_extremo → Incluiu o extremo em «menos de»
 incluiu_pontos_de_igualdade → Incluiu os pontos em que f(x) = k, numa desigualdade estrita
 incluiu_quociente_seguinte → Incluiu um quociente a mais
 infravermelho_com_lambda_menor → Julgou o comprimento de onda do infravermelho menor do que o do visível
+interacao_com_um_so_subsistema → Viu uma interação com um só subsistema
 intervalo_aberto → Deixou de fora o extremo, que pertence ao contradomínio
 intervalo_em_vez_de_pontos → Deu um intervalo em vez dos pontos de interseção
 intervalo_entre_extremos → Deu o intervalo entre os extremos em vez do conjunto finito
@@ -454,6 +478,7 @@ inverso_juro_simples → Usou juro simples num caso de juro composto
 inverteu_o_balanco_das_ligacoes → Inverteu o balanço entre ligações quebradas e formadas
 inverteu_o_efeito_da_ordem_de_ligacao → Inverteu o efeito da ordem de ligação na energia e no comprimento
 inverteu_o_fator_de_diluicao → Inverteu o fator de diluição
+inverteu_o_principio_da_intersecao → Inverteu o princípio da interseção
 inverteu_quebradas_e_formadas → Fez formadas − quebradas (sinal de ΔH trocado)
 inverteu_razao → Inverteu a razão
 ionica_entre_nao_metais → Julgou iónica a ligação entre não metais
@@ -483,6 +508,7 @@ ligacoes_polares_logo_molecula_polar → Julgou que ligações polares tornam se
 limites_em_vez_de_partes → Aplicou cada taxa ao limite do escalão
 linear_logo_apolar → Julgou apolar uma molécula linear com pontas diferentes
 madeira_produz_calor → Achou que a madeira produz calor
+magma_empurra_as_placas → Julgou que o magma das dorsais empurra as placas
 maior_comprimento_de_onda_maior_energia → Julgou que maior comprimento de onda dá mais energia
 maior_energia_de_remocao_mais_longe_do_nucleo → Disse que o eletrão mais afastado do núcleo é o mais difícil de remover
 maior_media_maior_dispersao → Julgou que a maior média tem maior dispersão
@@ -520,6 +546,8 @@ metade_do_raio_inscrito → Deu metade do raio inscrito
 metade_nao_chega → Julgou que metade dos votos dá maioria absoluta
 metal_a_temperatura_mais_baixa → Achou que o metal está a uma temperatura mais baixa
 metalica_por_ter_um_metal → Julgou metálica a ligação por haver um metal
+metamorfismo_com_fusao → Julgou que no metamorfismo a rocha funde
+meteorizacao_em_vez_de_diagenese → Indicou a meteorização em vez da diagénese
 metodo_das_metades → Calculou o quartil pelo método das metades
 misturou_ml_e_dm3 → Misturou mL e dm³ no mesmo cálculo
 molecula_apolar_com_dipolo_dipolo → Viu interações dipolo–dipolo entre moléculas apolares
@@ -625,6 +653,7 @@ periodo_pelo_subnivel_3d → Deu o período pelo subnível 3d
 peso_com_trabalho_por_haver_deslocamento → Achou que o peso realiza trabalho só por haver deslocamento
 pilha_como_alternada → Julgou que uma pilha fornece corrente alternada
 piramidal_sem_par_nao_ligante → Deu geometria piramidal sem par não ligante no átomo central
+placa_continental_em_subduccao → Julgou que a placa continental mergulha sob a oceânica
 plano_coordenado → Deu o plano coordenado em vez do plano por P
 ponto_medio_cateto → Deu o ponto médio de um cateto
 ponto_medio_de_am → Deu o ponto médio de AM
@@ -648,6 +677,7 @@ potencia_maxima_em_curto_circuito → Pôs a potência máxima do painel em curt
 preencheu_3d_antes_de_4s → Preencheu o 3d antes do 4s
 prefixo_errado → Usou o prefixo errado para o número de carbonos
 processo_espontaneo_reversivel → Achou que um processo espontâneo se inverte sozinho
+produto_dos_seres_vivos_como_biosfera → Pôs na biosfera um produto dos seres vivos (o oxigénio é da atmosfera)
 produto_sobre_soma_com_tres → Usou o produto sobre a soma com três resistências
 proporcional_restos_maiores → Usou o método dos restos maiores
 proveta_para_volume_rigoroso → Usou a proveta para medir um volume rigoroso
@@ -658,6 +688,8 @@ quadrado_negativo → Errou o sinal ao elevar um número negativo ao quadrado
 quadrado_sem_parenteses → Esqueceu os parênteses no quadrado
 quadrou_coeficiente → Elevou também o coeficiente ao quadrado
 qualitativa_como_quantitativa → Tomou uma variável qualitativa por quantitativa
+quartzito_como_arenito → Tomou um quartzito por arenito
+quartzito_como_marmore → Tomou um quartzito por mármore
 quatro_semanas → Contou 4 semanas por mês
 quebra_de_ligacao_liberta_energia → Disse que quebrar uma ligação liberta energia
 quebra_depende_do_tipo_de_reacao → Achou que a energia da quebra de ligações depende do tipo de reação
@@ -690,6 +722,7 @@ resposta_voluntaria → Julgou aleatória uma amostra de resposta voluntária
 reta_ab → Deu a reta AB em vez da mediatriz
 reta_duas_condicoes → Deu uma reta em vez de um plano
 reta_paralela_ao_eixo → Deu a reta paralela ao eixo em vez do plano
+rocha_biogenica_como_biosfera → Pôs na biosfera uma rocha formada por seres vivos
 rodou_90 → Rodou 90° em vez de dar meia-volta
 saltou_o_divisor_1 → Começou a dividir pelo 2.º divisor (sem a coluna ÷ 1)
 seguiu_o_desenho_no_plano → Seguiu o desenho no plano em vez da geometria no espaço
@@ -762,6 +795,7 @@ somou_dois → Somou um voto a mais do que o necessário
 somou_eletroes_e_neutroes → Somou os eletrões aos neutrões
 somou_em_vez_de_multiplicar → Somou em vez de multiplicar
 somou_lambda → Somou λ a cada coordenada
+somou_os_dois_lados_da_dorsal → Somou os dois lados da dorsal na velocidade de um só lado
 somou_os_eletroes → Somou os eletrões ao número de massa
 somou_pares_ligantes_e_nao_ligantes → Somou os pares ligantes e os não ligantes
 somou_queda_de_tensao_interna → Usou U = ε + rI em vez de U = ε − rI
@@ -769,6 +803,7 @@ somou_resistencias_em_paralelo → Somou as resistências em paralelo
 somou_sem_multiplicar → Somou os valores sem os multiplicar pelas frequências
 somou_termo_quadratico → Somou o termo −5t² em vez de o subtrair
 ss_depois_irs → Aplicou a Segurança Social depois do IRS
+subsistema_como_sistema_fechado → Julgou que os subsistemas terrestres são sistemas fechados
 subtracao_trocada → Fez a subtração pela ordem trocada
 subtraiu_a_carga_ao_numero_de_massa → Contou os eletrões a partir do número de massa
 subtraiu_a_variacao → Subtraiu a variação de temperatura a um corpo que aquece
@@ -793,6 +828,7 @@ tempo_em_minutos_em_vez_de_horas → Usou o tempo em minutos em vez de horas no 
 terminacao_eno_num_alcano → Usou a terminação -eno num alcano
 terminacao_ino_num_alcano → Usou a terminação -ino num alcano
 termografia_com_luz_visivel → Julgou que a termografia usa a luz visível refletida
+terra_como_sistema_aberto → Julgou que a Terra é um sistema aberto
 tirou_3d_antes_de_4s → Tirou os eletrões 3d antes dos 4s
 todos_os_reais → Deu ℝ em vez do contradomínio
 tomada_como_continua → Julgou que a tomada de casa fornece corrente contínua
@@ -811,6 +847,7 @@ trabalho_realizado_com_sinal_positivo → Deu sinal positivo ao trabalho realiza
 tres_meios → Multiplicou por 3/2 em vez de 2/3
 triplicou_a_partir_de_g → Somou 3 vezes OG a partir de G
 trocou_a_ordem_de_2s_e_2p → Trocou a ordem de energia das subcamadas 2s e 2p
+trocou_arrefecimento_lento_com_rapido → Trocou o arrefecimento lento com o rápido do magma
 trocou_as_abundancias → Trocou as abundâncias dos isótopos
 trocou_as_capacidades_termicas → Trocou as capacidades térmicas mássicas dos dois corpos
 trocou_as_concentracoes → Trocou as concentrações na diluição
@@ -822,9 +859,11 @@ trocou_eixos → Trocou os eixos
 trocou_emissao_com_absorcao → Trocou emissão com absorção
 trocou_epsilon_e_r → Trocou a força eletromotriz com a resistência interna
 trocou_formacao_com_decomposicao → Trocou a formação do ozono com a decomposição
+trocou_fossil_de_idade_com_facies → Trocou fóssil de idade com fóssil de fácies
 trocou_h_k → Trocou h com k
 trocou_ligacao_amperimetro_voltimetro → Trocou a ligação do amperímetro com a do voltímetro
 trocou_m_b → Trocou m com b
+trocou_materia_com_energia_no_sistema → Trocou matéria com energia na definição de sistema fechado
 trocou_media_mediana → Trocou a média com a mediana
 trocou_o_eixo → Trocou o eixo
 trocou_o_sentido → Trocou o sentido
@@ -836,6 +875,7 @@ trocou_o_ultimo_quociente → Trocou os dois últimos quocientes na comparação
 trocou_os_indices → Trocou os índices da fórmula na massa molar
 trocou_os_volumes_na_diluicao → Trocou os volumes na diluição (ci·Vf = cf·Vi)
 trocou_periodo_com_grupo → Trocou o período com o grupo
+trocou_puxao_com_empurrao_de_placa → Trocou o puxão de placa com o empurrão de placa
 trocou_q1_q3 → Trocou Q1 com Q3
 trocou_sentido_e_estado_final → Trocou o sentido da transição e o estado final
 trocou_sinal → Trocou o sinal
@@ -878,6 +918,7 @@ usou_n_em_vez_de_n_ao_quadrado → Usou n em vez de n² na energia dos níveis
 usou_o_angulo_com_a_vertical → Usou o ângulo com a vertical em vez do ângulo com o deslocamento
 usou_o_angulo_ideal_dos_pares → Usou o ângulo ideal sem a repulsão dos pares não ligantes
 usou_o_dado_com_mais_algarismos → Usou os algarismos significativos do dado mais preciso
+usou_o_denominador_como_numero_de_meias_vidas → Tomou o denominador da fração pelo número de meias-vidas
 usou_o_ponto → Dividiu as coordenadas do ponto em vez das do vetor diretor
 usou_o_seno_em_vez_do_cosseno → Usou o seno do ângulo em vez do cosseno
 usou_o_volume_de_agua_adicionado → Usou o volume de água adicionado em vez do volume final
