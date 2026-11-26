@@ -38,6 +38,13 @@ Manual.esquemas.registar('bg-nomograma', {
       if (texto !== undefined) e.textContent = texto;
       return e;
     }
+    // Fonte (texto longo) num <details> fechado, com o resumo «Fonte».
+    function fonte(classe, t) {
+      const d = criar('details', 'esq-legenda esq-fonte');
+      d.appendChild(criar('summary', '', 'Fonte'));
+      d.appendChild(criar('p', classe, t));
+      return d;
+    }
     function svgEl(nome, atributos, pai) {
       const e = document.createElementNS(NS, nome);
       for (const k in atributos) e.setAttribute(k, atributos[k]);
@@ -102,12 +109,12 @@ Manual.esquemas.registar('bg-nomograma', {
     const yM = (M) => f1(O - (a / 2) * M);
     const DT_ROT = [2, 3, 4, 6, 8, 10, 15, 20, 30, 40, 50, 75], DT_MENOR = [5, 60];
     const A_ROT = [0.1, 0.2, 0.5, 1, 2, 5, 10, 20, 50, 100];
-    const M_ROT = [0, 1, 2, 3, 4, 5, 6, 7];
+    const M_ROT = [-1, 0, 1, 2, 3, 4, 5, 6, 7, 8]; // cobre todos os M possíveis (de ≈ −0,3 a ≈ 7,4)
 
     function escalas() {
       const eixo = (x, y0, y1) => svgEl('line', { x1: x, y1: y0, x2: x, y2: y1, stroke: 'var(--cor-eixos)', 'stroke-width': 1.6 }, svg);
       eixo(XL, yDt(DTMAX), yDt(DTMIN));
-      eixo(XM, yM(M_ROT[M_ROT.length - 1]), yM(0));
+      eixo(XM, yM(M_ROT[M_ROT.length - 1]), yM(M_ROT[0]));
       eixo(XR, yA(AMAX), yA(AMIN));
       DT_ROT.concat(DT_MENOR).forEach((v) => {
         const rot = DT_ROT.includes(v);
@@ -121,7 +128,7 @@ Manual.esquemas.registar('bg-nomograma', {
       M_ROT.forEach((v) => {
         svgEl('line', { class: 'tick-m', 'data-valor': String(v), x1: XM, y1: yM(v), x2: XM + 5, y2: yM(v), stroke: 'var(--cor-eixos)', 'stroke-width': 1 }, svg);
         if (v < M_ROT[M_ROT.length - 1]) svgEl('line', { class: 'tick-m-meio', x1: XM, y1: yM(v + 0.5), x2: XM + 3, y2: yM(v + 0.5), stroke: 'var(--cor-eixos)', 'stroke-width': 0.8 }, svg);
-        texto(XM - 5, yM(v) + 2.5, String(v), 'end', 8, { 'font-weight': 'bold' });
+        texto(XM - 5, yM(v) + 2.5, v < 0 ? '−' + -v : String(v), 'end', 8, { 'font-weight': 'bold' });
       });
       texto(XL, 10, 'intervalo S–P, Δt (s)', 'middle', 8, { 'font-weight': 'bold' });
       texto(XM, yM(M_ROT[M_ROT.length - 1]) - 10, 'magnitude M', 'middle', 8, { 'font-weight': 'bold' });
@@ -136,6 +143,8 @@ Manual.esquemas.registar('bg-nomograma', {
         oDt.textContent = num(dt) + ' s';
         sA.value = String(kDe(A));
         oA.textContent = num(A) + ' mm';
+        sDt.setAttribute('aria-valuetext', num(dt) + ' s');
+        sA.setAttribute('aria-valuetext', num(A) + ' mm');
       }
       svg.textContent = '';
       escalas();
@@ -161,16 +170,16 @@ Manual.esquemas.registar('bg-nomograma', {
       const linha = (r, v) => { dl.appendChild(criar('dt', '', r)); dl.appendChild(criar('dd', '', v)); };
       linha('Intervalo S–P (Δt)', num(dt) + ' s');
       linha('Amplitude máxima (A)', num(A) + ' mm');
-      if (!soVer) linha('Magnitude (leitura)', 'M ≈ ' + m1(M) + ' (a leitura no gráfico tem uma incerteza de cerca de ±0,2)');
+      if (!soVer) linha('Magnitude (leitura)', 'M ≈ ' + m1(M));
       zonaTexto.appendChild(dl);
       if (!soVer) {
         zonaTexto.appendChild(criar('p', 'esq-legenda', 'Marca Δt na escala da esquerda e A na escala da direita e une os dois pontos com uma reta: '
-          + 'lê-se a magnitude onde a reta corta a escala do meio.'));
+          + 'lê-se a magnitude onde a reta corta a escala do meio. A leitura no gráfico tem uma incerteza de cerca de ±0,2.'));
       }
       zonaTexto.appendChild(criar('p', 'esq-legenda', 'Este é o nomograma local de Richter: o intervalo S–P está em segundos (sismos próximos, até cerca de '
         + DTMAX + ' s). Não é a dromocrónica global, usada para localizar o epicentro, em que o S–P está em minutos: são gráficos diferentes. '
         + 'Cada grau a mais na escala de Richter corresponde a uma amplitude 10 vezes maior (e a cerca de 32 vezes mais energia libertada).'));
-      zonaTexto.appendChild(criar('p', 'esq-legenda nomograma-fonte', 'Fonte: ' + D.fontes.nomograma));
+      zonaTexto.appendChild(fonte('nomograma-fonte', D.fontes.nomograma));
     }
 
     if (!soVer) {

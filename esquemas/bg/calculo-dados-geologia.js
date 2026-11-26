@@ -132,10 +132,13 @@ Manual.dadosGeologia = (function () {
       + 'dele no manto. Arredondados a 0,01 min. A distância é medida ao longo da superfície, com 1° = 111,2 km (raio médio 6371 km); '
       + '90° ≈ 10 008 km; a tabela vai até 10 100 km para cobrir os 90°. Os valores concordam, a poucos segundos, com as tabelas de Jeffreys–Bullen usadas nos manuais '
       + '(por exemplo, P ≈ 13,0 min a 90°). Consultada em 2026-11-25.',
-    nomograma: 'Nomograma de Richter para sismos locais (Richter, 1958, Elementary Seismology; Bolt, Earthquakes, W. H. Freeman), na forma '
-      + 'analítica usada nas atividades escolares: ML = log₁₀ A + 3 log₁₀(8 Δt) − 2,92, com A em mm (sismógrafo Wood–Anderson) e Δt, '
-      + 'o intervalo S–P, em s. Vale para distâncias até cerca de 600 km (Δt até cerca de 75 s). A aluna lê o nomograma; a fórmula '
-      + 'só serve para verificar. Consultado em 2026-11-25.',
+    // Esta linha mostra-se nos esquemas: sem a fórmula (a aluna lê o gráfico, spec §9.1–9.2).
+    nomograma: 'Nomograma de Richter para sismos locais (Richter, 1958, Elementary Seismology; Bolt, Earthquakes, W. H. Freeman), '
+      + 'com a amplitude máxima A em mm (sismógrafo Wood–Anderson) e o intervalo S–P em s. Vale para distâncias até cerca de 600 km '
+      + '(S–P até cerca de 75 s). Consultado em 2026-11-25.',
+    // Só para quem desenvolve e audita (nunca se mostra): a forma analítica com que se constrói e verifica o nomograma.
+    nomogramaFormula: 'Forma analítica do nomograma de Richter usada nas atividades escolares: ML = log₁₀ A + 3 log₁₀(8 Δt) − 2,92, '
+      + 'com A em mm e Δt (S–P) em s; serve só para construir as escalas e verificar as leituras. Consultado em 2026-11-25.',
     velocidades: 'Velocidades típicas das ondas P e S: crosta P ≈ 6 km/s e S ≈ 3,5 km/s (valores médios de manual); manto logo abaixo da '
       + 'Moho, base do manto e núcleo do modelo PREM (Dziewonski & Anderson, 1981, Phys. Earth Planet. Inter. 25, 297): Vp 8,1 e Vs 4,5; '
       + 'na base do manto Vp 13,7 e Vs 7,3; no topo do núcleo externo Vp 8,1 e Vs 0 (líquido); no núcleo interno Vp 11,0 e Vs 3,5 km/s. '
