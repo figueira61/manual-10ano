@@ -16,8 +16,13 @@ self.LISTA_CACHE = [
   "css/base.css",
   "esquemas/bg/bg-ciclo-rochas.js",
   "esquemas/bg/bg-decaimento.js",
+  "esquemas/bg/bg-epicentro.js",
   "esquemas/bg/bg-estratos.js",
   "esquemas/bg/bg-limites.js",
+  "esquemas/bg/bg-nomograma.js",
+  "esquemas/bg/bg-ondas.js",
+  "esquemas/bg/bg-sombra.js",
+  "esquemas/bg/bg-vulcao-lava.js",
   "esquemas/bg/calculo-dados-geologia.js",
   "esquemas/bg/calculo-geologia.js",
   "esquemas/bg/fig-dorsal-subduccao.js",
@@ -151,4 +156,4 @@ self.LISTA_CACHE = [
   "vendor/supabase/LICENSE.txt",
   "vendor/supabase/supabase.js"
 ];
-self.VERSAO_CACHE = 'd0e648ce7a';
+self.VERSAO_CACHE = '64ee6c5059';
