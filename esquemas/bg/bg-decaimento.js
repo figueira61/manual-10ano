@@ -80,7 +80,7 @@ Manual.esquemas.registar('bg-decaimento', {
     ouvir(slider, 'input', () => { est.n = Math.min(NMAX, Math.max(NMIN, Math.round(Number(slider.value)) || NMIN)); atualizar(); });
 
     const L = 320, ALT = 200;
-    const svg = svgEl('svg', { viewBox: '0 0 ' + L + ' ' + ALT, width: '100%', role: 'application', tabindex: '0', class: 'decaimento-svg' }, raiz);
+    const svg = svgEl('svg', { viewBox: '0 0 ' + L + ' ' + ALT, width: '100%', role: 'group', tabindex: '0', class: 'decaimento-svg' }, raiz);
     svg.style.maxWidth = '480px';
     svg.style.height = 'auto';
     svg.style.display = 'block';
@@ -167,7 +167,7 @@ Manual.esquemas.registar('bg-decaimento', {
       }
       linha('Idade', 't = n × meia-vida = ' + n + ' × meia-vida = ' + n + ' × ' + anos(par.anos) + ' = ' + anos(idade));
       zonaTexto.appendChild(dl);
-      zonaTexto.appendChild(criar('p', 'esq-legenda', 'Em cada meia-vida, metade dos átomos de isótopo-pai que restam decai em isótopo-filho. '
+      zonaTexto.appendChild(criar('p', 'esq-legenda', 'Em cada meia-vida, metade dos átomos de isótopo-pai que restam decai' + (ramificado ? ' (em ' + par.outroFilho + ' ou em ' + par.filho + '). ' : ' em isótopo-filho (' + par.filho + '). ')
         + (ramificado ? '' : 'A soma pai + filho mantém-se: por isso a curva do filho é o espelho da do pai.')));
       if (ramificado) zonaTexto.appendChild(criar('p', 'esq-legenda', 'Nota: o ' + par.pai + ' também origina ' + par.outroFilho + '; por isso não se usa aqui a razão filho/pai.'));
       zonaTexto.appendChild(criar('p', 'esq-legenda decaimento-fonte', 'Fonte: ' + Manual.dadosGeologia.fontes.meiasVidas));

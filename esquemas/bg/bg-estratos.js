@@ -318,13 +318,14 @@ Manual.esquemas.registar('bg-estratos', {
 
       // legenda e notas (por ordem alfabética)
       const semLetra = itens.filter((it) => it.classe === 'erosao-sem-letra').map((it) => it.sob).filter((s, i, l) => l.indexOf(s) === i);
-      const notas = semLetra.map((id) => {
+      // A nota visível (e no aria-label) só identifica a linha, em so-ver e antes de «Verificar»: interpretá-la daria um
+      // par da ordem. A interpretação fica guardada e só aparece no feedback depois de «Verificar».
+      const notas = semLetra.map((id) => 'Linha ondulada logo abaixo de ' + elem(id).rotulo + ': superfície de erosão (sem letra).');
+      est.interpretacao = semLetra.map((id) => {
         const c = elem(id);
         const truncados = corte.elementos.filter((x) => x.coberta === id).map((x) => x.rotulo + ' (' + curta(x) + ')');
-        // no modo so-ver a nota só identifica a linha: interpretá-la daria um par da ordem
-        if (soVer) return 'Linha ondulada logo abaixo de ' + c.rotulo + ': superfície de erosão (sem letra).';
-        return 'Linha ondulada logo abaixo de ' + c.rotulo + ' (superfície de erosão sem letra): a erosão aplanou o topo de ' + truncados.join(' e ')
-          + ', que fica truncada por ela; não é um elemento a ordenar.';
+        return 'A linha ondulada logo abaixo de ' + c.rotulo + ' é uma superfície de erosão sem letra: a erosão aplanou o topo de '
+          + truncados.join(' e ') + ', que fica truncada por ela, antes de ' + c.rotulo + ' se depositar. Não é um elemento a ordenar.';
       });
       zLegenda.textContent = '';
       const ul = criar('ul', 'estratos-legenda');
@@ -477,6 +478,7 @@ Manual.esquemas.registar('bg-estratos', {
         const p = principios[violado.i].principio;
         resumo.textContent = 'Errado: ' + a.rotulo + ' tem de ficar antes de ' + b.rotulo + ' — ' + NOME[p] + ': ' + porque(a, b, p) + '.';
       }
+      (est.interpretacao || []).forEach((t) => zPassos.appendChild(criar('p', 'esq-legenda estratos-interpretacao', t)));
       mostrarLista(null);
     }
     ouvir(bVerificar, 'click', verificar);

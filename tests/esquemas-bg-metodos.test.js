@@ -282,7 +282,7 @@ test('bg-estratos: superfície de erosão desenhada onde uma camada assenta numa
     assert.deepEqual([...camadasSemLetra].sort(), [...tops].sort(), 'semente ' + semente);
     if (tops.size) {
       semLetra++;
-      assert.match(ver(el), /superfície de erosão sem letra/, 'semente ' + semente);
+      assert.match(ver(el), /superfície de erosão \(sem letra\)/, 'semente ' + semente);
     } else assert.doesNotMatch(ver(el), /sem letra/);
     if (disc) { comLetra++; assert.ok(linhas('erosao-discordancia').length >= 1, 'semente ' + semente); }
     else assert.equal(linhas('erosao-discordancia').length, 0);
@@ -302,6 +302,9 @@ test('bg-estratos: a falha desloca as camadas que corta; as letras de todos os e
     assert.equal(tracos.length > 0, !!falha, 'semente ' + semente);
   }
 });
+
+// Palavras que interpretam o corte (dariam pistas da ordem).
+const PISTAS = /ordem|ordena|antig|recent|princípio|principio|sobreposi|interse|inclus|primeir|últim|depois|antes|posição|aplan|topo de|trunc|corta|assenta|mais antig|mais recent/i;
 
 // Ordem de pintura fixa por categoria (camadas, superfícies de erosão, intrusão e fragmentos, falha), sem nada da história.
 const CATEGORIAS = ['camada', 'erosao', 'intrusao', 'falha'];
@@ -358,7 +361,7 @@ test('bg-estratos em modo «so-ver»: desenha o corte com as letras, sem ordena�
     assert.equal(el.querySelectorAll('button').length, 0);
     assert.equal(el.querySelectorAll('ol').length, 0);
     const texto = [ver(el)].concat(rotulosAria(el)).join(' | ');
-    assert.doesNotMatch(texto, /ordem|ordena|antig|recent|princípio|principio|sobreposi|interse|inclus|primeir|últim|depois|antes|posição|aplan|topo de|trunc|corta|assenta|mais antig|mais recent/i, 'semente ' + semente + ': ' + texto);
+    assert.doesNotMatch(texto, PISTAS, 'semente ' + semente + ': ' + texto);
     // nem o DOM dá pistas: sem ids internos (data-sob) e os caminhos por categoria, não pela ordem cronológica
     assert.ok(!todos(el).some((n) => typeof n.getAttribute === 'function' && n.getAttribute('data-sob') !== null), 'data-sob em so-ver');
     assert.ok(ordemCategorias(el), 'semente ' + semente + ': caminhos fora da ordem fixa por categoria');
@@ -370,6 +373,26 @@ test('bg-estratos em modo «so-ver»: desenha o corte com as letras, sem ordena�
     assert.deepEqual(noTexto, corte.elementos.map((e) => e.rotulo).sort());
     assert.ok(!todos(el).some((n) => typeof n.getAttribute === 'function' && (n.getAttribute('data-ordem') || n.getAttribute('data-principio'))));
   }
+});
+
+test('bg-estratos a ordenar: antes de «Verificar» a nota da erosão é neutra; a interpretação só aparece depois', () => {
+  let vistos = 0;
+  for (let semente = 1; semente <= 40; semente++) {
+    const { el, M } = montar('bg-estratos', { semente });
+    const corte = M.geologia.gerarCorte(M.aleatorio.criar(semente));
+    const temNota = corte.elementos.some((e) => (e.tipo === 'falha' || e.tipo === 'intrusao') && e.coberta && e.coberta !== 'discordancia');
+    const notas = () => Array.from(el.querySelectorAll('p')).filter((p) => p.classes.has('estratos-nota')).map((p) => p.textContent);
+    const svg = el.querySelectorAll('svg')[0];
+    const antes = notas().concat(svg.getAttribute('aria-label')).join(' | ');
+    assert.doesNotMatch(antes, PISTAS, 'semente ' + semente + ': ' + antes);
+    assert.ok(!/aplanou/.test(ver(el)));
+    verificar(el);
+    const depois = Array.from(el.querySelectorAll('p')).filter((p) => p.classes.has('estratos-interpretacao')).map((p) => p.textContent).join(' ');
+    if (temNota) { vistos++; assert.match(depois, /a erosão aplanou o topo de [A-G] \(/, 'semente ' + semente); }
+    else assert.equal(depois, '');
+    assert.doesNotMatch(svg.getAttribute('aria-label'), PISTAS, 'aria-label continua neutro');
+  }
+  assert.ok(vistos > 10);
 });
 
 // ---------------------------------------------------------------- bg-decaimento
