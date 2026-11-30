@@ -592,15 +592,17 @@ globalThis.Manual = globalThis.Manual || {};
             tipo: 'escolha',
             enunciado: 'Um filão de basalto corta três estratos de arenito, mas não corta o estrato de calcário que o cobre. O filão é…',
             opcoes: [
-              'mais recente do que o arenito e também do que o calcário.',
-              'mais antigo do que o arenito e também do que o calcário.',
-              'mais recente do que o arenito, mas não do que o calcário.',
+              'mais recente do que o arenito e mais recente do que o calcário.',
+              'mais antigo do que o arenito e mais antigo do que o calcário.',
+              'mais antigo do que o arenito e mais recente do que o calcário.',
+              'mais recente do que o arenito e mais antigo do que o calcário.',
             ],
-            correta: 2,
+            correta: 3,
             explicacao: 'Pelo princípio da interseção, o filão é mais recente do que o arenito que corta. O calcário cobre-o sem ser cortado: depositou-se depois (sobreposição).',
             errosTipicos: [
-              { codigo: 'inverteu_o_principio_da_intersecao', opcao: 1, explicacao: 'Disseste que o filão é mais antigo do que o arenito e também do que o calcário. Mas o filão corta o arenito e, para cortar uma rocha, ela tem de já lá estar: quem corta é mais recente do que o que é cortado (interseção).' },
-              { codigo: 'ignorou_a_sobreposicao', opcao: 0, explicacao: 'Disseste que o filão é mais recente do que o arenito e também do que o calcário. Mas o calcário está por cima do filão e não é cortado por ele: depositou-se depois, por isso é mais recente do que o filão.' },
+              { codigo: 'inverteu_o_principio_da_intersecao', opcao: 1, explicacao: 'Disseste que o filão é mais antigo do que o arenito e mais antigo do que o calcário. Quanto ao calcário está certo, mas o filão corta o arenito e, para cortar uma rocha, ela tem de já lá estar: quem corta é mais recente do que o que é cortado (interseção).' },
+              { codigo: 'ignorou_a_sobreposicao', opcao: 0, explicacao: 'Disseste que o filão é mais recente do que o arenito e mais recente do que o calcário. Quanto ao arenito está certo, mas o calcário está por cima do filão e não é cortado por ele: depositou-se depois, por isso é mais recente do que o filão.' },
+              { codigo: 'trocou_intersecao_e_sobreposicao', opcao: 2, explicacao: 'Disseste que o filão é mais antigo do que o arenito e mais recente do que o calcário. Trocaste as duas relações: o filão corta o arenito, por isso é mais recente do que ele (interseção); o calcário cobre-o sem ser cortado, por isso é mais antigo do que o calcário (sobreposição).' },
             ],
           },
           {

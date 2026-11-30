@@ -715,9 +715,9 @@ globalThis.Manual = globalThis.Manual || {};
           {
             id: 'estrutura-interna-q04',
             tipo: 'vf',
-            enunciado: 'A astenosfera é sólida, mas plástica, e as placas litosféricas deslocam-se sobre ela.',
+            enunciado: 'A astenosfera é sólida e plástica, e as placas litosféricas deslocam-se sobre ela.',
             correta: true,
-            explicacao: 'É verdade: a astenosfera é sólida, mas quente e plástica: deforma-se muito lentamente e deixa as placas deslizar. Só uma pequena parte das rochas está fundida; a única camada líquida é o núcleo externo.',
+            explicacao: 'É verdade: a astenosfera é sólida, mas quente e plástica; deforma-se muito lentamente e deixa as placas deslizar. Só uma pequena parte das rochas está fundida; a única camada líquida é o núcleo externo.',
             errosTipicos: [
               { codigo: 'astenosfera_julgada_liquida', explicacao: 'Respondeste falso, mas é verdade: a astenosfera não é rocha fundida nem líquida. É sólida, mas plástica (as ondas S atravessam-na, o que não fariam num líquido), e as placas deslocam-se sobre ela.' },
             ],

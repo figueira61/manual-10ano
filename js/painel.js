@@ -968,6 +968,7 @@ globalThis.Manual = globalThis.Manual || {};
     dividiu_a_meia_vida_pelo_numero_de_meias_vidas: 'Dividiu a meia-vida pelo número de meias-vidas em vez de multiplicar',
     inverteu_o_principio_da_intersecao: 'Inverteu o princípio da interseção',
     ignorou_a_sobreposicao: 'Ignorou o princípio da sobreposição',
+    trocou_intersecao_e_sobreposicao: 'Trocou as relações de idade dadas pela interseção e pela sobreposição',
     trocou_fossil_de_idade_com_facies: 'Trocou fóssil de idade com fóssil de fácies',
     datacao_relativa_como_numerica: 'Tomou um método de datação relativa por datação numérica',
     fosseis_dao_idade_em_anos: 'Julgou que os fósseis dão a idade em anos',

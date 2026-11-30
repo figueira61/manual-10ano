@@ -893,6 +893,7 @@ trocou_fossil_de_idade_com_facies → Trocou fóssil de idade com fóssil de fá
 trocou_gutenberg_com_lehmann → Trocou a descontinuidade de Gutenberg com a de Lehmann
 trocou_gutenberg_com_mohorovicic → Trocou a descontinuidade de Gutenberg com a de Mohorovičić
 trocou_h_k → Trocou h com k
+trocou_intersecao_e_sobreposicao → Trocou as relações de idade dadas pela interseção e pela sobreposição
 trocou_lava_acida_com_basica → Tomou uma lava ácida por básica
 trocou_ligacao_amperimetro_voltimetro → Trocou a ligação do amperímetro com a do voltímetro
 trocou_m_b → Trocou m com b
