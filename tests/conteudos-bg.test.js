@@ -153,6 +153,15 @@ test('bg: as perguntas de escolha não se adivinham pela forma das opções', ()
   assert.ok(taxaMedoide <= 0.35, 'medoide por palavras (Jaccard): ' + taxaMedoide.toFixed(3));
 });
 
+test('bg: as V/F não se adivinham respondendo sempre o mesmo (sempre falso e sempre verdadeiro ≤ 0,6)', () => {
+  const vf = subtemas().flatMap((s) => s.quiz).filter((p) => p.tipo === 'vf');
+  assert.ok(vf.length >= 5);
+  const falsas = vf.filter((p) => p.correta === false).length / vf.length;
+  const verdadeiras = vf.filter((p) => p.correta === true).length / vf.length;
+  assert.ok(falsas <= 0.6, 'sempre falso: ' + falsas.toFixed(2));
+  assert.ok(verdadeiras <= 0.6, 'sempre verdadeiro: ' + verdadeiras.toFixed(2));
+});
+
 test('bg: em cada pergunta de escolha, nenhuma opção se destaca pelo comprimento (0,8 a 1,25 da média das outras)', () => {
   for (const p of subtemas().flatMap((s) => s.quiz).filter((x) => x.tipo === 'escolha')) {
     const L = p.opcoes.map((o) => o.length);

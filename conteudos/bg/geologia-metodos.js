@@ -359,11 +359,11 @@ globalThis.Manual = globalThis.Manual || {};
           {
             id: 'ciclo-rochas-q03',
             tipo: 'vf',
-            enunciado: 'No metamorfismo, a rocha funde e os minerais voltam a cristalizar a partir do líquido.',
-            correta: false,
-            explicacao: 'No metamorfismo a rocha transforma-se no estado sólido, sem fundir. Se fundir, forma magma, e o que cristalizar depois é uma rocha magmática.',
+            enunciado: 'No metamorfismo, a rocha transforma-se no estado sólido, sem fundir: os minerais recristalizam ou dão lugar a minerais novos.',
+            correta: true,
+            explicacao: 'É verdade: no metamorfismo a rocha transforma-se no estado sólido, sem fundir. Se fundir, forma magma, e o que cristalizar depois é uma rocha magmática.',
             errosTipicos: [
-              { codigo: 'metamorfismo_com_fusao', explicacao: 'O metamorfismo dá-se no estado sólido: os minerais recristalizam sem a rocha fundir. A fusão leva ao magma.' },
+              { codigo: 'metamorfismo_com_fusao', explicacao: 'Respondeste falso, mas é verdade: o metamorfismo dá-se no estado sólido, e os minerais recristalizam sem a rocha fundir. Se a rocha fundir, forma-se magma.' },
             ],
           },
           {
@@ -592,15 +592,15 @@ globalThis.Manual = globalThis.Manual || {};
             tipo: 'escolha',
             enunciado: 'Um filão de basalto corta três estratos de arenito, mas não corta o estrato de calcário que o cobre. O filão é…',
             opcoes: [
+              'mais recente do que o arenito e também do que o calcário.',
+              'mais antigo do que o arenito e também do que o calcário.',
               'mais recente do que o arenito, mas não do que o calcário.',
-              'mais antigo do que os estratos de arenito que ele atravessa.',
-              'mais recente do que todos os estratos que estão no corte.',
             ],
-            correta: 0,
+            correta: 2,
             explicacao: 'Pelo princípio da interseção, o filão é mais recente do que o arenito que corta. O calcário cobre-o sem ser cortado: depositou-se depois (sobreposição).',
             errosTipicos: [
-              { codigo: 'inverteu_o_principio_da_intersecao', opcao: 1, explicacao: 'Disseste que o filão é mais antigo do que os estratos de arenito que atravessa. Mas, para cortar uma rocha, ela tem de já lá estar: quem corta é mais recente do que o que é cortado (interseção).' },
-              { codigo: 'ignorou_a_sobreposicao', opcao: 2, explicacao: 'Disseste que o filão é mais recente do que todos os estratos do corte. Mas o calcário está por cima do filão e não é cortado por ele: depositou-se depois, por isso é mais recente do que o filão.' },
+              { codigo: 'inverteu_o_principio_da_intersecao', opcao: 1, explicacao: 'Disseste que o filão é mais antigo do que o arenito e também do que o calcário. Mas o filão corta o arenito e, para cortar uma rocha, ela tem de já lá estar: quem corta é mais recente do que o que é cortado (interseção).' },
+              { codigo: 'ignorou_a_sobreposicao', opcao: 0, explicacao: 'Disseste que o filão é mais recente do que o arenito e também do que o calcário. Mas o calcário está por cima do filão e não é cortado por ele: depositou-se depois, por isso é mais recente do que o filão.' },
             ],
           },
           {
@@ -801,23 +801,25 @@ globalThis.Manual = globalThis.Manual || {};
             opcoes: [
               'Mergulha a placa continental, por ser mais espessa.',
               'Mergulha a placa oceânica, por ser mais densa.',
-              'Nenhuma mergulha: chocam e erguem montanhas sem vulcões.',
+              'Mergulha a placa continental, por ser mais densa.',
+              'Mergulha a placa oceânica, por ser mais espessa.',
             ],
             correta: 1,
             explicacao: 'A litosfera oceânica é mais densa do que a continental e mergulha por baixo dela (subducção), formando uma fossa e uma cordilheira com vulcões, como os Andes.',
             errosTipicos: [
-              { codigo: 'placa_continental_em_subduccao', opcao: 0, explicacao: 'O que decide quem mergulha é a densidade, não a espessura: a litosfera continental é menos densa e fica por cima.' },
-              { codigo: 'confundiu_com_colisao_continental', opcao: 2, explicacao: 'Isso acontece quando chocam dois continentes (Himalaias). Com uma placa oceânica há subducção, fossa e vulcões.' },
+              { codigo: 'placa_continental_em_subduccao', opcao: 0, explicacao: 'Disseste que mergulha a placa continental, por ser mais espessa. O que decide quem mergulha é a densidade, não a espessura: a litosfera continental é menos densa e fica por cima.' },
+              { codigo: 'litosfera_continental_julgada_mais_densa', opcao: 2, explicacao: 'Disseste que mergulha a placa continental, por ser mais densa. A litosfera continental, de rochas graníticas, é menos densa do que a oceânica, de rochas basálticas: fica por cima e é a oceânica que mergulha.' },
+              { codigo: 'subduccao_atribuida_a_espessura', opcao: 3, explicacao: 'Disseste que mergulha a placa oceânica, por ser mais espessa. É a oceânica que mergulha, mas por ser mais densa, não mais espessa: a litosfera oceânica é, em geral, mais fina do que a continental.' },
             ],
           },
           {
             id: 'tectonica-q04',
             tipo: 'vf',
-            enunciado: 'A litosfera é o mesmo que a crosta terrestre.',
-            correta: false,
-            explicacao: 'A litosfera é a crosta mais a parte de cima do manto, que juntas formam uma camada rígida com cerca de ' + LITOSFERA + ' km de espessura média.',
+            enunciado: 'A litosfera inclui a crosta e também a parte de cima do manto.',
+            correta: true,
+            explicacao: 'É verdade: a litosfera é a crosta mais a parte de cima do manto, que juntas formam uma camada rígida com cerca de ' + LITOSFERA + ' km de espessura média.',
             errosTipicos: [
-              { codigo: 'confundiu_litosfera_com_crosta', explicacao: 'A litosfera inclui a crosta e a parte de cima do manto: é definida pela rigidez, não pela composição.' },
+              { codigo: 'confundiu_litosfera_com_crosta', explicacao: 'Respondeste falso, mas é verdade: a litosfera não é só a crosta. Inclui a crosta e a parte de cima do manto: é definida pela rigidez, não pela composição.' },
             ],
           },
           {

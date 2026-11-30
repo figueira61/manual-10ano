@@ -215,14 +215,14 @@ globalThis.Manual = globalThis.Manual || {};
             enunciado: 'A erupção dos Capelinhos (Faial, 1957) começou no mar, junto à costa, com explosões de vapor e muitas cinzas, embora a lava fosse basáltica. Porquê?',
             opcoes: [
               'A lava basáltica é viscosa e reteve os gases.',
+              'O vapor da água do mar fragmentou a lava.',
               'A água arrefeceu a lava e tornou-a ácida.',
-              'O mar vaporizou-se e fragmentou a lava.',
             ],
-            correta: 2,
+            correta: 1,
             explicacao: 'É a interação lava/água: a água do mar, em contacto com a lava, vaporiza-se de repente e aumenta muito de volume; o vapor fragmenta a lava em cinzas e a erupção torna-se explosiva (erupção surtseiana).',
             errosTipicos: [
               { codigo: 'lava_basica_como_viscosa', opcao: 0, explicacao: 'Disseste que a lava basáltica é viscosa e reteve os gases. Mas a lava basáltica é básica e fluida: os gases libertam-se com facilidade. A explosão veio da água do mar.' },
-              { codigo: 'agua_torna_a_lava_acida', opcao: 1, explicacao: 'Disseste que a água arrefeceu a lava e a tornou ácida. Arrefecer não muda o teor de sílica: a lava continuou basáltica. A explosão veio do vapor de água.' },
+              { codigo: 'agua_torna_a_lava_acida', opcao: 2, explicacao: 'Disseste que a água arrefeceu a lava e a tornou ácida. Arrefecer não muda o teor de sílica: a lava continuou basáltica. A explosão veio do vapor de água.' },
             ],
           },
           {
@@ -459,15 +459,15 @@ globalThis.Manual = globalThis.Manual || {};
             opcoes: [
               'As ondas S.',
               'As ondas L.',
-              'As ondas R.',
               'As ondas P.',
+              'As ondas R.',
             ],
-            correta: 3,
+            correta: 2,
             explicacao: 'As ondas P são as mais rápidas (≈ ' + dec(VC.P) + ' km/s na crosta, contra ≈ ' + dec(VC.S) + ' km/s das S): são as primeiras a chegar. As ondas de superfície (L e R) são as mais lentas.',
             errosTipicos: [
               { codigo: 'trocou_ondas_p_com_s', opcao: 0, explicacao: 'Disseste as ondas S. As S são mais lentas do que as P e chegam em segundo lugar; as primeiras são as P.' },
               { codigo: 'ondas_l_como_mais_rapidas', opcao: 1, explicacao: 'Disseste as ondas L. As ondas L são de superfície, mais lentas do que as P e as S: chegam depois, embora com maior amplitude.' },
-              { codigo: 'ondas_r_como_mais_rapidas', opcao: 2, explicacao: 'Disseste as ondas R. As ondas R são de superfície e são as mais lentas de todas: chegam no fim, embora com maior amplitude.' },
+              { codigo: 'ondas_r_como_mais_rapidas', opcao: 3, explicacao: 'Disseste as ondas R. As ondas R são de superfície e são as mais lentas de todas: chegam no fim, embora com maior amplitude.' },
             ],
           },
           {
@@ -715,11 +715,11 @@ globalThis.Manual = globalThis.Manual || {};
           {
             id: 'estrutura-interna-q04',
             tipo: 'vf',
-            enunciado: 'A astenosfera é uma camada de rocha fundida, sobre a qual flutuam as placas litosféricas.',
-            correta: false,
-            explicacao: 'A astenosfera é sólida, mas quente e plástica: deforma-se muito lentamente e deixa as placas deslizar. Só uma pequena parte das rochas está fundida; a única camada líquida é o núcleo externo.',
+            enunciado: 'A astenosfera é sólida, mas plástica, e as placas litosféricas deslocam-se sobre ela.',
+            correta: true,
+            explicacao: 'É verdade: a astenosfera é sólida, mas quente e plástica: deforma-se muito lentamente e deixa as placas deslizar. Só uma pequena parte das rochas está fundida; a única camada líquida é o núcleo externo.',
             errosTipicos: [
-              { codigo: 'astenosfera_como_rocha_fundida', explicacao: 'A astenosfera não é rocha fundida: é sólida, mas plástica. As ondas S atravessam-na, o que não fariam num líquido.' },
+              { codigo: 'astenosfera_julgada_liquida', explicacao: 'Respondeste falso, mas é verdade: a astenosfera não é rocha fundida nem líquida. É sólida, mas plástica (as ondas S atravessam-na, o que não fariam num líquido), e as placas deslocam-se sobre ela.' },
             ],
           },
           {
@@ -737,7 +737,7 @@ globalThis.Manual = globalThis.Manual || {};
             errosTipicos: [
               { codigo: 'manto_no_modelo_fisico', opcao: 0, explicacao: 'Disseste o manto superior, do modelo físico. O manto define-se pela composição: é do modelo composicional. A camada plástica do modelo físico é a astenosfera.' },
               { codigo: 'astenosfera_no_modelo_composicional', opcao: 2, explicacao: 'Disseste a astenosfera, do modelo composicional. A camada é a astenosfera, mas define-se pelo comportamento (plástico), não pela composição: é do modelo físico.' },
-              { codigo: 'manto_superior_como_camada_plastica', opcao: 3, explicacao: 'Disseste o manto superior, do modelo composicional. O manto superior é, de facto, do modelo composicional, mas não é a camada plástica: a camada sólida e plástica por baixo da litosfera é a astenosfera, do modelo físico.' },
+              { codigo: 'manto_superior_como_camada_plastica', opcao: 3, explicacao: 'Disseste o manto superior, do modelo composicional. A astenosfera fica dentro do manto superior, mas o manto superior vai até ≈ ' + C.mantoSuperiorKm + ' km e define-se pela composição; a camada definida pelo comportamento plástico é a astenosfera, do modelo físico.' },
             ],
           },
           {

@@ -54,7 +54,7 @@ as_duas_continuas_como_alternadas → Tomou duas correntes contínuas por altern
 associou_a_zona_errada → Associou a série de riscas à zona errada do espectro
 assumiu_coincidencia → Assumiu que os dois métodos dão o mesmo vencedor
 assumiu_divergencia → Assumiu que os dois métodos dão vencedores diferentes
-astenosfera_como_rocha_fundida → Julgou que a astenosfera é rocha fundida
+astenosfera_julgada_liquida → Julgou que a astenosfera é rocha fundida (líquida)
 astenosfera_no_modelo_composicional → Pôs a astenosfera no modelo composicional (é do físico)
 atomos_iguais_logo_apolar → Julgou apolar a molécula só por ter átomos exteriores iguais
 atribuiu_o_escurecimento_ao_ar → Atribuiu o escurecimento do sal de prata ao ar e não à luz
@@ -115,7 +115,6 @@ confundiu_com_a_pipeta → Confundiu a peça assinalada com a pipeta
 confundiu_com_a_pompete → Confundiu a peça assinalada com a pompete
 confundiu_com_a_regeneracao_do_cloro → Confundiu com a regeneração do radical cloro
 confundiu_com_baricentro → Deu o baricentro em vez do centro dos nove pontos
-confundiu_com_colisao_continental → Confundiu a subducção com a colisão entre continentes
 confundiu_com_o_balao_volumetrico → Confundiu a peça assinalada com o balão volumétrico
 confundiu_com_o_eletrao → Confundiu a parte assinalada com o eletrão
 confundiu_com_o_esguicho → Confundiu a peça assinalada com o esguicho
@@ -522,6 +521,7 @@ ligacao_multipla_mais_comprida → Disse que a ligação múltipla é a mais com
 ligacoes_polares_logo_molecula_polar → Julgou que ligações polares tornam sempre a molécula polar
 limites_em_vez_de_partes → Aplicou cada taxa ao limite do escalão
 linear_logo_apolar → Julgou apolar uma molécula linear com pontas diferentes
+litosfera_continental_julgada_mais_densa → Julgou que a litosfera continental é mais densa do que a oceânica
 madeira_produz_calor → Achou que a madeira produz calor
 magma_empurra_as_placas → Julgou que o magma das dorsais empurra as placas
 magnitude_varia_com_o_local → Julgou que a magnitude muda de local para local
@@ -829,6 +829,7 @@ somou_resistencias_em_paralelo → Somou as resistências em paralelo
 somou_sem_multiplicar → Somou os valores sem os multiplicar pelas frequências
 somou_termo_quadratico → Somou o termo −5t² em vez de o subtrair
 ss_depois_irs → Aplicou a Segurança Social depois do IRS
+subduccao_atribuida_a_espessura → Atribuiu a subducção à espessura da placa, e não à densidade
 subsistema_como_sistema_fechado → Julgou que os subsistemas terrestres são sistemas fechados
 subtracao_trocada → Fez a subtração pela ordem trocada
 subtraiu_a_carga_ao_numero_de_massa → Contou os eletrões a partir do número de massa
