@@ -120,6 +120,8 @@ test('bg: as perguntas de escolha não se adivinham pela forma das opções', ()
     'medoide (2.ª por comprimento)': (p) => porComprimento(p)[1],
     '3.ª por comprimento': (p) => porComprimento(p)[2],
     'comprimento mais afastado da média das outras': desvio,
+    'sem a fora do padrão, a mais curta': (p) => porComprimento(p).filter((i) => i !== desvio(p))[0],
+    'sem a fora do padrão, a mais longa': (p) => porComprimento(p).filter((i) => i !== desvio(p)).pop(),
     'a que contém outra': contem,
     'mais palavras partilhadas com as outras': partilhadas,
     primeira: () => 0,
@@ -128,6 +130,17 @@ test('bg: as perguntas de escolha não se adivinham pela forma das opções', ()
   for (const [nome, f] of Object.entries(adivinhos)) {
     const taxa = ps.filter((p) => f(p) === p.correta).length / ps.length;
     assert.ok(taxa <= 0.35, nome + ': ' + taxa.toFixed(2));
+  }
+});
+
+test('bg: em cada pergunta de escolha, nenhuma opção se destaca pelo comprimento (0,8 a 1,25 da média das outras)', () => {
+  for (const p of subtemas().flatMap((s) => s.quiz).filter((x) => x.tipo === 'escolha')) {
+    const L = p.opcoes.map((o) => o.length);
+    L.forEach((x, i) => {
+      const outras = L.filter((y, j) => j !== i);
+      const razao = x / (outras.reduce((a, b) => a + b, 0) / outras.length);
+      assert.ok(razao >= 0.8 && razao <= 1.25, p.id + ' opção ' + i + ': ' + razao.toFixed(2) + ' (' + L.join(' ') + ')');
+    });
   }
 });
 
