@@ -102,6 +102,7 @@ self.LISTA_CACHE = [
   "js/conta.js",
   "js/fila.js",
   "js/geradores/ajudas.js",
+  "js/geradores/bg/geologia-metodos.js",
   "js/geradores/fqa/elementos.js",
   "js/geradores/fqa/fisica-comum.js",
   "js/geradores/fqa/fisica-eletricidade.js",
@@ -159,4 +160,4 @@ self.LISTA_CACHE = [
   "vendor/supabase/LICENSE.txt",
   "vendor/supabase/supabase.js"
 ];
-self.VERSAO_CACHE = '2d07171013';
+self.VERSAO_CACHE = 'a49b25e609';
