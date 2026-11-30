@@ -110,8 +110,8 @@ const DUPLAS = {
 
 test('em 500 sementes, a resposta de cada gerador de corpus é a da fonte de verdade', () => {
   const NOME_PROC = {
-    cristalizacao: 'Arrefecimento e cristalização do magma.', meteorizacao: 'Meteorização e erosão, à superfície.',
-    diagenese: 'Diagénese: compactação e cimentação.', metamorfismo: 'Metamorfismo, sem a rocha fundir.', fusao: 'Fusão, a temperatura muito alta.',
+    cristalizacao: 'Consolidação, com formação de cristais.', meteorizacao: 'Meteorização e erosão dos materiais.',
+    diagenese: 'Diagénese: compactação e cimentação.', metamorfismo: 'Metamorfismo, no estado sólido.', fusao: 'Fusão, com passagem a estado líquido.',
   };
   for (const id of IDS) {
     const d = G.obter(id);
@@ -127,9 +127,13 @@ test('em 500 sementes, a resposta de cada gerador de corpus é a da fonte de ver
         // corte: a afirmação diz [mais antigo, mais recente, princípio]; certa se coincidir com a relação direta do corte
         const corte = Geo.gerarCorte(M.aleatorio.criar(p.dados.sementeCorte));
         const [x, y, pr] = p.dados.afirma;
-        const rel = Geo.relacoesCorte(corte).filter((r) => (r[0] === p.dados.a && r[1] === p.dados.b) || (r[0] === p.dados.b && r[1] === p.dados.a));
+        const [a, b] = p.dados.pares[0];
+        const rel = Geo.relacoesCorte(corte).filter((r) => (r[0] === a && r[1] === b) || (r[0] === b && r[1] === a));
         assert.equal(rel.length, 1);
         assert.equal(p.correta, rel[0][0] === x && rel[0][1] === y && rel[0][2] === pr, String(p.semente));
+        // a afirmação é sempre coerente com os tipos (uma das duas relações possíveis desse par de tipos)
+        const tipo = (id) => corte.elementos.find((e) => e.id === id).tipo;
+        assert.equal(d.orientacoes[tipo(x) + '<' + tipo(y)], pr, 'afirmação incoerente com os tipos: ' + p.enunciado);
         continue;
       }
       const certa = p.opcoes[p.correta];
@@ -152,16 +156,27 @@ test('em 500 sementes, a resposta de cada gerador de corpus é a da fonte de ver
       } else if (id === 'tectonica-argumento' && ctx === 'wegener') {
         assert.equal(certa, 'Argumento ' + entrada(id, ctx, p.dados.id).certo + '.', String(p.semente));
       } else if (id === 'raciocinio-tempo-corte') {
-        // a ordem e o princípio vêm do corte (Manual.geologia.ordemCorte e relacoesCorte)
+        // a ordem e o princípio de cada par vêm do corte (Manual.geologia.ordemCorte e relacoesCorte)
         const corte = Geo.gerarCorte(M.aleatorio.criar(p.dados.sementeCorte));
         const { ordem } = Geo.ordemCorte(corte);
-        const [a, b] = [p.dados.a, p.dados.b];
-        const velho = ordem.indexOf(a) < ordem.indexOf(b) ? a : b;
-        const novo = velho === a ? b : a;
-        const rel = Geo.relacoesCorte(corte).find((r) => r[0] === velho && r[1] === novo);
         const rot = (x) => corte.elementos.find((e) => e.id === x).rotulo;
-        assert.ok(rel, 'relação direta');
-        assert.equal(certa, rot(velho) + ' é mais antigo do que ' + rot(novo) + ' (princípio da ' + d.rotulos[rel[2]] + ').', String(p.semente));
+        const tipo = (x) => corte.elementos.find((e) => e.id === x).tipo;
+        const partes = p.dados.pares.map(([a, b]) => {
+          const velho = ordem.indexOf(a) < ordem.indexOf(b) ? a : b;
+          const novo = velho === a ? b : a;
+          const rel = Geo.relacoesCorte(corte).find((r) => r[0] === velho && r[1] === novo);
+          assert.ok(rel, 'relação direta');
+          return rot(velho) + ' é mais antiga do que ' + rot(novo) + ' (' + d.rotulos[rel[2]] + ')';
+        });
+        assert.equal(certa, partes.join('; ') + '.', String(p.semente));
+        // todas as opções são coerentes com os tipos: cada afirmação é uma das duas relações possíveis desse par de tipos
+        const porLetra = {};
+        for (const e of corte.elementos) porLetra[e.rotulo] = e.tipo;
+        for (const o of p.opcoes) for (const m of o.matchAll(/([A-G]) é mais antiga do que ([A-G]) \((\S+)\)/g)) {
+          const pr = Object.keys(d.rotulos).find((k) => d.rotulos[k] === m[3]);
+          assert.equal(d.orientacoes[porLetra[m[1]] + '<' + porLetra[m[2]]], pr, 'opção incoerente com os tipos: ' + o);
+        }
+        void tipo;
       } else {
         assert.fail('gerador sem teste de fonte de verdade: ' + id + ' ' + ctx);
       }
@@ -176,9 +191,13 @@ test('nenhuma opção ou afirmação de texto é sempre certa ou sempre errada (
     const visto = {};
     for (const p of itens(id, 1000)) {
       const marca = (t, v) => { const k = p.formato + ' ' + p.contexto + ': ' + t; (visto[k] = visto[k] || new Set()).add(v); };
-      // nas opções de corte, as letras mudam: conta-se só o padrão
-      const tapar = (t) => (id === 'raciocinio-tempo-corte' ? t.replace(/\b[A-G]\b/g, 'X') : t);
-      if (p.formato === 'escolha') p.opcoes.forEach((o, i) => marca(tapar(o), i === p.correta));
+      // nas opções de corte, as letras mudam: conta-se o padrão com os tipos dos elementos no lugar das letras
+      const tapar = (t) => (id === 'raciocinio-tempo-corte' ? t.replace(/\b[A-G]\b/g, (l) => p.dados.tipos[l]) : t);
+      // no corte, cada opção junta duas afirmações: conta-se cada afirmação (certa se for a da opção certa nesse par)
+      if (p.formato === 'escolha' && id === 'raciocinio-tempo-corte') {
+        const certas = p.opcoes[p.correta].replace(/\.$/, '').split('; ');
+        p.opcoes.forEach((o) => o.replace(/\.$/, '').split('; ').forEach((a, k) => marca(tapar(a), a === certas[k])));
+      } else if (p.formato === 'escolha') p.opcoes.forEach((o, i) => marca(tapar(o), i === p.correta));
     }
     for (const [k, v] of Object.entries(visto)) assert.equal(v.size, 2, id + ' ' + k);
   }
@@ -261,7 +280,8 @@ test('os erros típicos da spec aparecem quando os dados os produzem', () => {
   };
   const corte = codigos('raciocinio-tempo-corte');
   for (const c of ['inverteu_o_principio_da_intersecao', 'inverteu_o_principio_da_inclusao', 'inverteu_o_principio_da_sobreposicao',
-    'sobreposicao_em_vez_de_intersecao', 'intersecao_em_vez_de_inclusao', 'inverteu_a_ordem_e_trocou_o_principio']) assert.ok(corte.has(c), c);
+    'tomou_um_corte_por_sobreposicao', 'tomou_a_sobreposicao_por_um_corte', 'tomou_um_corte_por_inclusao', 'errou_as_duas_relacoes_de_idade',
+    'rejeitou_uma_relacao_de_idade_correta']) assert.ok(corte.has(c), c);
   const dat = codigos('raciocinio-tempo-datacao');
   for (const c of ['usou_o_denominador_como_numero_de_meias_vidas', 'dividiu_a_meia_vida_pelo_numero_de_meias_vidas',
     'usou_a_razao_filho_pai_como_numero_de_meias_vidas', 'multiplicou_a_meia_vida_pela_fracao_de_pai']) assert.ok(dat.has(c), c);
@@ -346,6 +366,11 @@ test('escolha: comprimentos de 0,8 a 1,25 da média das outras e nenhuma palavra
 const parte = (p, idx) => (idx.includes(p.correta) ? 1 / idx.length : 0);
 const extremos = (xs, f) => { const m = f(...xs); return xs.map((x, i) => (Math.abs(x - m) < 1e-9 ? i : -1)).filter((i) => i >= 0); };
 const palavras = (t) => new Set(t.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').match(/[a-z0-9]{3,}/g) || []);
+// Palavras de conteúdo: ≥ 3 letras, sem acentos, sem palavras vazias, cortadas a 5 letras.
+const VAZIAS = new Set(('que com dos das por para uma uns umas num numa nos nas aos sem mais muito pouco cada este esta esse essa isto '
+  + 'qual quais como onde quando seu sua seus suas ele ela eles elas ser sao foi era ter tem tinha sobre entre ate desde pela pelo pelas '
+  + 'pelos ao primeiro primeira segundo segunda outro outra ainda tambem nao sim muitos muitas').split(' '));
+const conteudo = (t) => new Set([...palavras(t)].filter((w) => !VAZIAS.has(w) && !/^\d+$/.test(w)).map((w) => w.slice(0, 5)));
 const jaccard = (a, b) => { const i = [...a].filter((k) => b.has(k)).length; const u = new Set([...a, ...b]).size; return u ? i / u : 0; };
 const porPosto = (p, k) => {
   const L = p.opcoes.map((o) => o.length);
@@ -384,12 +409,19 @@ const ADIVINHOS = {
     const c = p.opcoes.map((o, i) => (p.opcoes.some((x, j) => j !== i && x.includes(o.replace(/[.…]$/, ''))) ? i : -1)).filter((i) => i >= 0);
     return c.length ? parte(p, c) : 1 / p.opcoes.length;
   },
+  'eco do enunciado (palavras de conteúdo)': (p) => {
+    const E = conteudo(p.enunciado);
+    return parte(p, extremos(p.opcoes.map((o) => jaccard(conteudo(o), E)), Math.max));
+  },
   'números repetidos': (p) => {
     const ns = p.opcoes.map((o) => o.match(/\d+/g) || []);
     const sc = ns.map((n, i) => n.reduce((s, x) => s + ns.filter((m, j) => j !== i && m.includes(x)).length, 0));
     return parte(p, extremos(sc, Math.max));
   },
 };
+
+// Afirmações de uma opção do corte, com os tipos no lugar das letras: [[tipo do mais antigo, tipo do mais recente, princípio], …].
+const afirmacoesCorte = (p, o) => [...o.matchAll(/([A-G]) é mais antiga do que ([A-G]) \((\S+)\)/g)].map((m) => [p.dados.tipos[m[1]], p.dados.tipos[m[2]], m[3]]);
 
 // Regra de bolso de cada tema: o atalho que uma aluna usaria sem perceber o conceito (com acesso ao corpus do item).
 const opcaoCom = (p, f) => parte(p, p.opcoes.map((o, i) => (f(o) ? i : -1)).filter((i) => i >= 0));
@@ -437,14 +469,11 @@ const REGRAS = {
     },
   },
   'raciocinio-tempo-corte': {
-    'o que está mais acima é mais recente (sobreposição)': (p) => opcaoCom(p, (o) => o.includes('(princípio da sobreposição)') && o.startsWith(p.dados.rotulos[p.dados.baixo])),
-    'a falha ou a intrusão é sempre a mais recente (interseção)': (p) => {
-      const tipos = p.dados.tipos;
-      const estr = ['a', 'b'].filter((k) => ['falha', 'intrusao'].includes(tipos[k]));
-      if (estr.length !== 1) return 1 / 4;
-      const outro = estr[0] === 'a' ? 'b' : 'a';
-      return opcaoCom(p, (o) => o.includes('(princípio da interseção)') && o.startsWith(p.dados.rotulos[p.dados[outro]]));
-    },
+    'a falha ou a intrusão é sempre a mais recente': (p) => opcaoCom(p, (o) => afirmacoesCorte(p, o).every(([x, y]) => {
+      const estr = (t) => t === 'falha' || t === 'intrusao';
+      return estr(x) === estr(y) || estr(y);
+    })),
+    'a camada é sempre a mais recente': (p) => opcaoCom(p, (o) => afirmacoesCorte(p, o).every(([x, y]) => (x === 'camada') === (y === 'camada') || y === 'camada')),
   },
   'raciocinio-tempo-metodos': {
     'se há fósseis é datação relativa; se fala do ambiente é fóssil de fácies': (p) => {
@@ -507,6 +536,48 @@ test('escolha: os adivinhos pela forma das opções e a regra de bolso acertam �
     }
   }
   if (process.env.MOSTRAR_ADIVINHOS) console.log(JSON.stringify(tabela, null, 1));
+});
+
+// Corte: quem vê os tipos dos elementos (no enunciado ou na legenda) e o princípio de cada afirmação, mas não lê a figura.
+// Aprende num lote que padrão (tipos e princípio de cada afirmação) costuma estar certo e aplica-o noutro.
+test('corte: ver só os tipos dos elementos e os princípios não ajuda (escolha ≤ 0,35; vf ≤ 0,6)', () => {
+  const padrao = (p, t) => afirmacoesCorte(p, t).map((a) => a.join(' ')).join(' | ');
+  // escolha: a pontuação de cada opção é a frequência com que o seu padrão foi certo no treino
+  const treino = {};
+  for (const p of lista('raciocinio-tempo-corte', 2000, ['escolha'])) {
+    p.opcoes.forEach((o, i) => {
+      const k = padrao(p, o);
+      const t = (treino[k] = treino[k] || { certo: 0, total: 0 });
+      t.total++;
+      if (i === p.correta) t.certo++;
+    });
+  }
+  const teste = lista('raciocinio-tempo-corte', 2000, ['escolha'], 5001);
+  let acerto = 0;
+  for (const p of teste) {
+    const sc = p.opcoes.map((o) => { const t = treino[padrao(p, o)]; return t ? t.certo / t.total : 0; });
+    acerto += parte(p, extremos(sc, Math.max));
+  }
+  const taxa = acerto / teste.length;
+  // V/F: pelo padrão da afirmação (tipos e princípio), o valor mais frequente no treino
+  const treinoVf = {};
+  const afirmVf = (p) => padrao(p, p.enunciado.split('. Pelo princípio da ')[1].replace(/^(\S+), ([A-G]) é mais antiga do que ([A-G])\.$/, '$2 é mais antiga do que $3 ($1)'));
+  for (const p of lista('raciocinio-tempo-corte', 2000, ['vf'])) {
+    const k = afirmVf(p);
+    const t = (treinoVf[k] = treinoVf[k] || { v: 0, f: 0 });
+    if (p.correta) t.v++; else t.f++;
+  }
+  const testeVf = lista('raciocinio-tempo-corte', 2000, ['vf'], 5001);
+  let acertoVf = 0;
+  for (const p of testeVf) {
+    const t = treinoVf[afirmVf(p)] || { v: 0, f: 0 };
+    const palpite = t.v === t.f ? null : t.v > t.f;
+    acertoVf += palpite === null ? 0.5 : palpite === p.correta ? 1 : 0;
+  }
+  const taxaVf = acertoVf / testeVf.length;
+  if (process.env.MOSTRAR_ADIVINHOS) console.log('corte pelos tipos: escolha ' + taxa.toFixed(3) + ', vf ' + taxaVf.toFixed(3));
+  assert.ok(taxa <= 0.35, 'escolha: ' + taxa.toFixed(3));
+  assert.ok(taxaVf <= 0.6, 'vf: ' + taxaVf.toFixed(3));
 });
 
 // Quem aprende, em 2000 sementes, que opção costuma estar certa em cada conjunto de opções (letras tapadas) e o aplica

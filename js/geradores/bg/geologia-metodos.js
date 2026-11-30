@@ -46,7 +46,7 @@ globalThis.Manual = globalThis.Manual || {};
     { codigo: 'marmore_como_calcario' }, { codigo: 'calcario_como_marmore' }, { codigo: 'marmore_como_quartzito' }, { codigo: 'quartzito_como_marmore' }, { codigo: 'granito_como_gnaisse' }, { codigo: 'gnaisse_como_granito' }, { codigo: 'arenito_como_conglomerado' }, { codigo: 'conglomerado_como_arenito' }, { codigo: 'arenito_como_quartzito' }, { codigo: 'quartzito_como_arenito' }, { codigo: 'xisto_como_argilito' }, { codigo: 'argilito_como_xisto' }, { codigo: 'basalto_como_argilito' }, { codigo: 'argilito_como_basalto' }, { codigo: 'errou_as_duas_amostras' },
     { codigo: 'trocou_o_processo_pela_cristalizacao' }, { codigo: 'trocou_o_processo_pela_meteorizacao' }, { codigo: 'trocou_o_processo_pela_diagenese' }, { codigo: 'trocou_o_processo_pelo_metamorfismo' }, { codigo: 'trocou_o_processo_pela_fusao' }, { codigo: 'nao_reconheceu_o_processo' },
     { codigo: 'intrusiva_como_extrusiva' }, { codigo: 'extrusiva_como_intrusiva' }, { codigo: 'trocou_intrusiva_com_extrusiva' },
-    { codigo: 'inverteu_o_principio_da_intersecao' }, { codigo: 'inverteu_o_principio_da_inclusao' }, { codigo: 'inverteu_o_principio_da_sobreposicao' }, { codigo: 'sobreposicao_em_vez_de_intersecao' }, { codigo: 'inclusao_em_vez_de_intersecao' }, { codigo: 'intersecao_em_vez_de_sobreposicao' }, { codigo: 'inclusao_em_vez_de_sobreposicao' }, { codigo: 'intersecao_em_vez_de_inclusao' }, { codigo: 'sobreposicao_em_vez_de_inclusao' }, { codigo: 'inverteu_a_ordem_e_trocou_o_principio' }, { codigo: 'rejeitou_uma_relacao_de_idade_correta' },
+    { codigo: 'inverteu_o_principio_da_intersecao' }, { codigo: 'inverteu_o_principio_da_inclusao' }, { codigo: 'inverteu_o_principio_da_sobreposicao' }, { codigo: 'rejeitou_uma_relacao_de_idade_correta' }, { codigo: 'tomou_um_corte_por_sobreposicao' }, { codigo: 'tomou_a_sobreposicao_por_um_corte' }, { codigo: 'tomou_um_corte_por_inclusao' }, { codigo: 'errou_as_duas_relacoes_de_idade' },
     { codigo: 'usou_o_denominador_como_numero_de_meias_vidas' }, { codigo: 'multiplicou_a_meia_vida_pela_fracao_de_pai' }, { codigo: 'usou_a_razao_filho_pai_como_numero_de_meias_vidas' }, { codigo: 'dividiu_a_meia_vida_pelo_numero_de_meias_vidas' }, { codigo: 'contou_uma_meia_vida_a_mais' },
     { codigo: 'fossil_de_idade_como_facies' }, { codigo: 'fossil_de_facies_como_idade' }, { codigo: 'trocou_fossil_de_idade_com_facies' }, { codigo: 'datacao_relativa_como_numerica' }, { codigo: 'datacao_numerica_como_relativa' }, { codigo: 'trocou_datacao_relativa_com_numerica' }, { codigo: 'interpretou_como_agua_pouco_funda' }, { codigo: 'interpretou_como_lama_que_secou' }, { codigo: 'interpretou_como_mar_quente' }, { codigo: 'interpretou_como_erupcao_submarina' }, { codigo: 'interpretou_como_glaciar' }, { codigo: 'nao_aplicou_o_atualismo' },
     { codigo: 'situou_no_proterozoico' }, { codigo: 'situou_no_paleozoico' }, { codigo: 'situou_no_mesozoico' }, { codigo: 'situou_no_cenozoico' }, { codigo: 'nao_situou_o_acontecimento' },
@@ -509,13 +509,14 @@ globalThis.Manual = globalThis.Manual || {};
   });
 
   // Processos do ciclo das rochas (os nomes do esquema bg-ciclo-rochas). As opções são 4 dos 5 processos: a certa e 3
-  // dos outros 4, ao acaso (os textos têm comprimentos parecidos).
+  // dos outros 4, ao acaso (os textos têm comprimentos parecidos e não repetem palavras dos enunciados, como «magma»,
+  // «superfície» ou «temperatura», para que a opção certa não ecoe o enunciado).
   const PROCESSOS = {
-    cristalizacao: { opcao: 'Arrefecimento e cristalização do magma.', curto: 'arrefecimento e cristalização', faz: 'O arrefecimento e a cristalização transformam magma em rocha magmática.' },
-    meteorizacao: { opcao: 'Meteorização e erosão, à superfície.', curto: 'meteorização e erosão', faz: 'A meteorização e a erosão desagregam uma rocha à superfície e dão sedimentos soltos.' },
+    cristalizacao: { opcao: 'Consolidação, com formação de cristais.', curto: 'arrefecimento e cristalização', faz: 'O arrefecimento e a cristalização transformam magma em rocha magmática.' },
+    meteorizacao: { opcao: 'Meteorização e erosão dos materiais.', curto: 'meteorização e erosão', faz: 'A meteorização e a erosão desagregam uma rocha à superfície e dão sedimentos soltos.' },
     diagenese: { opcao: 'Diagénese: compactação e cimentação.', curto: 'diagénese', faz: 'A diagénese transforma sedimentos soltos em rocha sedimentar.' },
-    metamorfismo: { opcao: 'Metamorfismo, sem a rocha fundir.', curto: 'metamorfismo', faz: 'O metamorfismo transforma uma rocha noutra, no estado sólido, com o aumento de pressão e de temperatura.' },
-    fusao: { opcao: 'Fusão, a temperatura muito alta.', curto: 'fusão', faz: 'A fusão transforma uma rocha em magma.' },
+    metamorfismo: { opcao: 'Metamorfismo, no estado sólido.', curto: 'metamorfismo', faz: 'O metamorfismo transforma uma rocha noutra, no estado sólido, com o aumento de pressão e de temperatura.' },
+    fusao: { opcao: 'Fusão, com passagem a estado líquido.', curto: 'fusão', faz: 'A fusão transforma uma rocha em magma.' },
   };
   const ID_PROCESSOS = Object.keys(PROCESSOS);
   // Setas do ciclo (as do esquema bg-ciclo-rochas): [de, para, processo]. Método independente da verificação.
@@ -713,26 +714,49 @@ globalThis.Manual = globalThis.Manual || {};
 
   // ================================================================ raciocinio-tempo
   // Corte geológico gerado (Manual.geologia.gerarCorte), mostrado no enunciado em bg-estratos no modo 'so-ver'.
-  // Pergunta-se a relação de idade entre dois elementos com uma relação direta (relacoesCorte) e o princípio.
-  // As opções são a grelha {qual é o mais antigo} × {princípio certo, outro princípio}. Pares de princípios mostrados:
-  // - sobreposição × interseção: uma camada que cobre uma falha ou intrusão (certa a sobreposição, 1/4 dos itens) ou
-  //   uma estrutura que corta outra (certa a interseção, 1/4);
-  // - inclusão × interseção: uma camada com fragmentos de uma intrusão (certa a inclusão, 1/4) ou uma estrutura que
-  //   corta outra (certa a interseção, 1/4).
-  // A inclusão nunca se põe contra a sobreposição (a camada com fragmentos também está por cima da intrusão).
-  // Em cada par mostrado, cada princípio é o certo com a mesma probabilidade. Nas interseções, 40 % das vezes a
-  // estrutura mais recente corta uma camada ou a discordância, e 60 % das vezes a mais antiga é uma falha ou intrusão
-  // (cortada por outra estrutura ou pela discordância): assim, «a falha ou a intrusão é a mais recente» não resolve.
+  // Pergunta-se a relação de idade entre elementos com uma relação direta (relacoesCorte) e o princípio que a mostra.
+  //
+  // Só se oferecem afirmações coerentes com os tipos dos elementos. Cada par de tipos tem duas relações possíveis
+  // (ORIENTACOES), e a afirmação errada é sempre a outra relação do mesmo par de tipos:
+  // - camada + falha: a falha corta a camada (interseção) ou a camada cobre a falha (sobreposição);
+  // - camada + intrusão: a intrusão atravessa a camada (interseção) ou a camada tem fragmentos dela (inclusão);
+  // - falha + intrusão: uma corta a outra (interseção, nos dois sentidos);
+  // - discordância + falha ou intrusão: a discordância trunca a estrutura ou a estrutura atravessa a discordância
+  //   (interseção, nos dois sentidos);
+  // - camada + discordância: a camada está por baixo ou por cima da superfície de erosão (sobreposição, nos dois sentidos;
+  //   nunca se oferece a interseção, que também se podia defender para a camada truncada por baixo).
+  // A camada que cobre uma intrusão sem ter fragmentos dela fica de fora (seria sobreposição contra inclusão).
+  // Sorteia-se primeiro o par de tipos e depois a relação (1/2 cada): assim, quem vê os tipos não sabe qual das duas
+  // afirmações coerentes é a certa, e tem de ler a figura.
+  // escolha: dois pares do mesmo corte, e as 4 opções são as combinações {certa, outra} × {certa, outra}.
+  // vf: um par, e a afirmação é a relação certa ou a outra, por igual.
   const PRINCIPIOS = { sobreposicao: 'sobreposição', intersecao: 'interseção', inclusao: 'inclusão' };
   const DIZ = {
     sobreposicao: 'o que se formou por cima é mais recente do que o que está por baixo',
     intersecao: 'quem corta é mais recente do que o que é cortado',
     inclusao: 'os fragmentos incluídos numa rocha são mais antigos do que a rocha que os contém',
   };
-  const NAO_SE_APLICA = {
-    sobreposicao: 'nenhum dos dois se depositou por cima do outro',
-    intersecao: 'nenhum dos dois corta o outro',
-    inclusao: 'não há fragmentos de um dentro do outro',
+  // «mais antigo» → «mais recente», pelo par de tipos: o princípio de cada relação possível.
+  const ORIENTACOES = {
+    'camada<falha': 'intersecao', 'falha<camada': 'sobreposicao',
+    'camada<intrusao': 'intersecao', 'intrusao<camada': 'inclusao',
+    'intrusao<falha': 'intersecao', 'falha<intrusao': 'intersecao',
+    'falha<discordancia': 'intersecao', 'discordancia<falha': 'intersecao',
+    'intrusao<discordancia': 'intersecao', 'discordancia<intrusao': 'intersecao',
+    'camada<discordancia': 'sobreposicao', 'discordancia<camada': 'sobreposicao',
+  };
+  const FAMILIAS = [
+    ['camada<falha', 'falha<camada'], ['camada<intrusao', 'intrusao<camada'], ['intrusao<falha', 'falha<intrusao'],
+    ['falha<discordancia', 'discordancia<falha'], ['intrusao<discordancia', 'discordancia<intrusao'], ['camada<discordancia', 'discordancia<camada'],
+  ];
+  // Código do erro de quem toma a relação certa (chave «mais antigo<mais recente») pela outra do mesmo par de tipos.
+  const CODIGO_RELACAO = {
+    'camada<falha': 'tomou_um_corte_por_sobreposicao', 'falha<camada': 'tomou_a_sobreposicao_por_um_corte',
+    'camada<intrusao': 'tomou_um_corte_por_inclusao', 'intrusao<camada': 'inverteu_o_principio_da_inclusao',
+    'intrusao<falha': 'inverteu_o_principio_da_intersecao', 'falha<intrusao': 'inverteu_o_principio_da_intersecao',
+    'falha<discordancia': 'inverteu_o_principio_da_intersecao', 'discordancia<falha': 'inverteu_o_principio_da_intersecao',
+    'intrusao<discordancia': 'inverteu_o_principio_da_intersecao', 'discordancia<intrusao': 'inverteu_o_principio_da_intersecao',
+    'camada<discordancia': 'inverteu_o_principio_da_sobreposicao', 'discordancia<camada': 'inverteu_o_principio_da_sobreposicao',
   };
   const curtaEl = (e) => (e.tipo === 'camada' ? 'camada de ' + e.rocha : e.tipo === 'intrusao' ? 'intrusão de ' + e.rocha : e.tipo === 'falha' ? 'falha' : 'discordância');
   const nomeEl = (e) => e.rotulo + ' (' + curtaEl(e) + ')';
@@ -744,16 +768,9 @@ globalThis.Manual = globalThis.Manual || {};
     if (a.tipo === 'discordancia') return 'a ' + curtaEl(b) + ' ' + b.rotulo + ' depositou-se sobre a superfície de erosão (discordância) ' + a.rotulo;
     return 'a ' + curtaEl(b) + ' ' + b.rotulo + ' formou-se por cima da ' + curtaEl(a) + ' ' + a.rotulo + ', sem ser cortada por ela';
   }
-  const opcaoCorte = (velho, novo, pr) => velho.rotulo + ' é mais antigo do que ' + novo.rotulo + ' (princípio da ' + PRINCIPIOS[pr] + ').';
-  // Altura no corte (para a regra de bolso «o que está mais acima é mais recente»): camada pelo nível, discordância
-  // entre as duas camadas, falha ou intrusão pelo topo do que corta.
-  function altura(corte, e) {
-    const els = corte.elementos;
-    if (e.tipo === 'camada') return e.nivel;
-    if (e.tipo === 'discordancia') return els.find((x) => x.id === e.entre[0]).nivel + 0.5;
-    const cortados = (e.corta || e.atravessa || []).map((id) => els.find((x) => x.id === id)).filter((x) => x.tipo !== 'falha' && x.tipo !== 'intrusao');
-    return Math.max(...cortados.map((x) => altura(corte, x))) + 0.1;
-  }
+  // Os quatro tipos de elemento são femininos (camada, falha, intrusão, discordância): «mais antiga».
+  const afirmacaoCorte = (velho, novo, pr) => velho.rotulo + ' é mais antiga do que ' + novo.rotulo + ' (' + PRINCIPIOS[pr] + ')';
+  const chaveRel = (velho, novo) => velho.tipo + '<' + novo.tipo;
   // Princípio de uma relação direta lido só dos campos dos elementos (método independente da verificação).
   function principioDe(a, b) {
     if ((b.corta || []).includes(a.id) || (b.atravessa || []).includes(a.id)) return 'intersecao';
@@ -761,113 +778,108 @@ globalThis.Manual = globalThis.Manual || {};
     if (b.tipo === 'discordancia' && (a.coberta === b.id)) return 'intersecao';
     return 'sobreposicao';
   }
-  const CODIGO_INVERTEU = { intersecao: 'inverteu_o_principio_da_intersecao', inclusao: 'inverteu_o_principio_da_inclusao', sobreposicao: 'inverteu_o_principio_da_sobreposicao' };
-  const CODIGO_TROCOU = {
-    sobreposicao_em_vez_de_intersecao: 'sobreposicao>intersecao', inclusao_em_vez_de_intersecao: 'inclusao>intersecao',
-    intersecao_em_vez_de_sobreposicao: 'intersecao>sobreposicao', inclusao_em_vez_de_sobreposicao: 'inclusao>sobreposicao',
-    intersecao_em_vez_de_inclusao: 'intersecao>inclusao', sobreposicao_em_vez_de_inclusao: 'sobreposicao>inclusao',
-  };
-  const codigoTrocou = (dado, certo) => Object.keys(CODIGO_TROCOU).find((k) => CODIGO_TROCOU[k] === dado + '>' + certo);
-  function erroCorte(velho, novo, pr, ordemCerta, prDado) {
-    const rel = relacaoTxt(velho, novo, pr);
-    if (!ordemCerta && prDado === pr) {
-      return { codigo: CODIGO_INVERTEU[pr], explicacao: 'Pelo princípio da ' + PRINCIPIOS[pr] + ', é ao contrário. ' + maiuscula(DIZ[pr]) + ', e ' + rel + '. Logo, ' + velho.rotulo + ' é mais antigo do que ' + novo.rotulo + '.' };
-    }
-    if (ordemCerta) {
-      return { codigo: codigoTrocou(prDado, pr), explicacao: 'A ordem está certa, mas o princípio não é o da ' + PRINCIPIOS[prDado] + ', porque ' + NAO_SE_APLICA[prDado] + '. É o da ' + PRINCIPIOS[pr] + ', porque ' + rel + '.' };
-    }
-    return { codigo: 'inverteu_a_ordem_e_trocou_o_principio', explicacao: 'Erraste a ordem e o princípio. ' + maiuscula(rel) + '. Pelo princípio da ' + PRINCIPIOS[pr] + ' (' + DIZ[pr] + '), ' + velho.rotulo + ' é mais antigo do que ' + novo.rotulo + '.' };
+  // Relação certa de um par (pela ordem completa do corte) e a afirmação coerente oposta (o outro sentido do par de tipos).
+  function certaEOutra(corte, idA, idB) {
+    const el = (id) => corte.elementos.find((e) => e.id === id);
+    const { ordem } = Geo().ordemCorte(corte);
+    const a = el(idA), b = el(idB);
+    const velho = ordem.indexOf(a.id) < ordem.indexOf(b.id) ? a : b;
+    const novo = velho === a ? b : a;
+    return { velho, novo, pr: principioDe(velho, novo), outraPr: ORIENTACOES[chaveRel(novo, velho)] };
   }
+  // Pares do corte com uma só relação direta, cujo sentido é a chave pedida (e com o princípio que essa chave tem).
+  function paresCom(corte, chave) {
+    const todas = Geo().relacoesCorte(corte);
+    const tipoDe = (id) => corte.elementos.find((e) => e.id === id).tipo;
+    return todas.filter((x) => tipoDe(x[0]) + '<' + tipoDe(x[1]) === chave && x[2] === ORIENTACOES[chave]
+      && todas.filter((y) => new Set([x[0], x[1], y[0], y[1]]).size === 2).length === 1);
+  }
+  const sortearRelacao = (rng) => escolher(rng, escolher(rng, FAMILIAS));
 
   registar({
-    subtema: 'raciocinio-tempo', tipo: 'corte', nome: 'Ordem de dois elementos num corte geológico e princípio usado',
-    formatos: ['escolha', 'vf'], rotulos: PRINCIPIOS,
+    subtema: 'raciocinio-tempo', tipo: 'corte', nome: 'Ordem de elementos num corte geológico e princípio usado',
+    formatos: ['escolha', 'vf'], rotulos: PRINCIPIOS, orientacoes: ORIENTACOES,
     gerar(semente, { formato, rng }) {
       return tentar(() => {
-        const r = rng();
-        const pr = r < 0.25 ? 'sobreposicao' : r < 0.75 ? 'intersecao' : 'inclusao';
-        const outro = pr === 'intersecao' ? (rng() < 0.5 ? 'sobreposicao' : 'inclusao') : 'intersecao';
-        const estrutura = (t) => t === 'falha' || t === 'intrusao';
-        const velhaEstrutura = rng() < 0.6; // nas interseções: a mais antiga é uma falha ou intrusão?
-        let corte, sementeCorte, rel;
-        for (let k = 0; k < 40 && !rel; k++) {
+        const chaves = formato === 'vf' ? [sortearRelacao(rng)] : [sortearRelacao(rng), sortearRelacao(rng)];
+        let corte, sementeCorte, rels;
+        for (let k = 0; k < 4000 && !rels; k++) {
           sementeCorte = inteiro(rng, 1, 2147483646);
           corte = Geo().gerarCorte(Manual.aleatorio.criar(sementeCorte));
-          const tipoDe = (id) => corte.elementos.find((e) => e.id === id).tipo;
-          const todas = Geo().relacoesCorte(corte);
-          // só pares com uma única relação direta; na sobreposição, só os que envolvem uma falha, intrusão ou discordância
-          const candidatas = todas.filter((x) => x[2] === pr && todas.filter((y) => new Set([x[0], x[1], y[0], y[1]]).size === 2).length === 1
-            && (pr !== 'sobreposicao' || tipoDe(x[0]) !== 'camada' || tipoDe(x[1]) !== 'camada')
-            && (pr !== 'intersecao' || estrutura(tipoDe(x[0])) === velhaEstrutura));
-          if (candidatas.length) rel = escolher(rng, candidatas);
+          const c1 = paresCom(corte, chaves[0]);
+          if (!c1.length) continue;
+          const r1 = escolher(rng, c1);
+          if (chaves.length === 1) { rels = [r1]; break; }
+          // o segundo par é outro par (pode partilhar um elemento com o primeiro)
+          const c2b = paresCom(corte, chaves[1]).filter((x) => new Set([x[0], x[1], r1[0], r1[1]]).size > 2);
+          if (c2b.length) rels = [r1, escolher(rng, c2b)];
         }
-        if (!rel) return null;
+        if (!rels) return null;
         const el = (id) => corte.elementos.find((e) => e.id === id);
-        const velho = el(rel[0]), novo = el(rel[1]);
-        const [a, b] = [velho, novo].sort((x, y) => (x.rotulo < y.rotulo ? -1 : 1));
-        const baixo = altura(corte, a) <= altura(corte, b) ? a : b;
+        const pares = rels.map((r) => [el(r[0]), el(r[1])].sort((x, y) => (x.rotulo < y.rotulo ? -1 : 1)));
         const { ordem } = Geo().ordemCorte(corte);
-        const velhoV = ordem.indexOf(a.id) < ordem.indexOf(b.id) ? a : b;
-        const novoV = velhoV === a ? b : a;
-        const prV = principioDe(velhoV, novoV);
+        const info = rels.map((r) => ({ velho: el(r[0]), novo: el(r[1]), pr: r[2], outraPr: ORIENTACOES[chaveRel(el(r[1]), el(r[0]))] }));
+        const verif = pares.map(([a, b]) => certaEOutra(corte, a.id, b.id));
+        const explica = (i) => maiuscula(relacaoTxt(i.velho, i.novo, i.pr)) + ': pelo princípio da ' + PRINCIPIOS[i.pr] + ', ' + i.velho.rotulo + ' é mais antiga do que ' + i.novo.rotulo + '.';
+        const tipos = {};
+        const rotulos = {};
+        for (const [a, b] of pares) { tipos[a.rotulo] = a.tipo; tipos[b.rotulo] = b.tipo; rotulos[a.id] = a.rotulo; rotulos[b.id] = b.rotulo; }
         const ex = {
-          enunciado: 'No corte geológico da figura, ' + nomeEl(a) + ' e ' + nomeEl(b) + ' têm uma relação de idade direta. ',
-          resolucao: [
-            { passo: 'Ver a relação entre os dois', porque: maiuscula(relacaoTxt(velho, novo, rel[2])) + '.' },
-            { passo: 'Aplicar o princípio', porque: 'Pelo princípio da ' + PRINCIPIOS[pr] + ', ' + DIZ[pr] + ': ' + velho.rotulo + ' é mais antigo do que ' + novo.rotulo + '.' },
-          ],
-          dados: {
-            sementeCorte, a: a.id, b: b.id, baixo: baixo.id,
-            rotulos: { [a.id]: a.rotulo, [b.id]: b.rotulo }, tipos: { a: a.tipo, b: b.tipo },
-          },
-          verificacao: { passo: 'Pela ordem completa do corte, do mais antigo para o mais recente (as letras pela ordem), e pelo campo que liga os dois', calculo: ordem.map((id) => el(id).rotulo).join(' \\to ') + '\\ ;\\ ' + txt(PRINCIPIOS[prV]) },
+          enunciado: '',
+          resolucao: info.map((i, k) => ({ passo: 'Par ' + pares[k][0].rotulo + ' e ' + pares[k][1].rotulo, porque: explica(i) + ' ' + maiuscula(DIZ[i.pr]) + '.' })),
+          dados: { sementeCorte, pares: pares.map(([a, b]) => [a.id, b.id]), rotulos, tipos },
+          verificacao: { passo: 'Pela ordem completa do corte, do mais antigo para o mais recente (as letras pela ordem), e pelo campo que liga cada par', calculo: ordem.map((id) => el(id).rotulo).join(' \\to ') + '\\ ;\\ ' + verif.map((v) => txt(PRINCIPIOS[v.pr])).join(',\\ ') },
           figuraEnunciado: { id: 'bg-estratos', opcoes: { semente: sementeCorte, modo: 'so-ver' } },
           esquema: { id: 'bg-estratos', opcoes: { semente: sementeCorte } },
         };
         if (formato === 'vf') {
+          const i = info[0];
           const verdadeira = rng() < 0.5;
-          // falsa: ordem invertida, princípio trocado ou as duas coisas, por igual
-          const tipoFalsa = verdadeira ? null : escolher(rng, ['ordem', 'principio', 'ambos']);
-          const inverte = tipoFalsa === 'ordem' || tipoFalsa === 'ambos';
-          const prDito = tipoFalsa === 'principio' || tipoFalsa === 'ambos' ? outro : pr;
-          const [x, y] = inverte ? [novo, velho] : [velho, novo];
-          ex.enunciado += 'Pelo princípio da ' + PRINCIPIOS[prDito] + ', ' + x.rotulo + ' é mais antigo do que ' + y.rotulo + '.';
+          const [x, y, pp] = verdadeira ? [i.velho, i.novo, i.pr] : [i.novo, i.velho, i.outraPr];
+          ex.enunciado = 'No corte geológico da figura, considera ' + nomeEl(pares[0][0]) + ' e ' + nomeEl(pares[0][1]) + '. Pelo princípio da ' + PRINCIPIOS[pp] + ', ' + x.rotulo + ' é mais antiga do que ' + y.rotulo + '.';
           ex.correta = verdadeira;
           ex.errosTipicos = [verdadeira
-            ? { codigo: 'rejeitou_uma_relacao_de_idade_correta', explicacao: respondeuFalso(maiuscula(relacaoTxt(velho, novo, pr)) + ': pelo princípio da ' + PRINCIPIOS[pr] + ', ' + velho.rotulo + ' é mais antigo do que ' + novo.rotulo + '.') }
-            : erroCorte(velho, novo, pr, !inverte, prDito)];
-          ex.dados.afirma = [x.id, y.id, prDito];
-          ex.verificacao.valor = x.id === velhoV.id && prDito === prV;
+            ? { codigo: 'rejeitou_uma_relacao_de_idade_correta', explicacao: respondeuFalso(explica(i)) }
+            : { codigo: CODIGO_RELACAO[chaveRel(i.velho, i.novo)], explicacao: 'É ao contrário. ' + explica(i) }];
+          ex.dados.afirma = [x.id, y.id, pp];
+          const v = verif[0];
+          ex.verificacao.valor = x.id === v.velho.id && pp === v.pr;
           return ex;
         }
+        const slot = (i, certa) => (certa ? afirmacaoCorte(i.velho, i.novo, i.pr) : afirmacaoCorte(i.novo, i.velho, i.outraPr));
+        const texto = (c1, c2) => slot(info[0], c1) + '; ' + slot(info[1], c2) + '.';
         const erros = [];
-        for (const [vv, nn] of [[velho, novo], [novo, velho]]) for (const pp of [pr, outro]) {
-          const ordemCerta = vv === velho;
-          if (ordemCerta && pp === pr) continue;
-          const texto = opcaoCorte(vv, nn, pp);
-          const e = erroCorte(velho, novo, pr, ordemCerta, pp);
-          erros.push({ codigo: e.codigo, texto, explicacao: 'Escolheste «' + texto.replace(/\.$/, '') + '». ' + e.explicacao });
+        for (const c1 of [true, false]) for (const c2 of [true, false]) {
+          if (c1 && c2) continue;
+          const t = texto(c1, c2);
+          const partes = [c1 ? '' : 'No primeiro par, é ao contrário. ' + explica(info[0]), c2 ? '' : 'No segundo par, é ao contrário. ' + explica(info[1])].filter(Boolean);
+          erros.push({
+            codigo: !c1 && !c2 ? 'errou_as_duas_relacoes_de_idade' : CODIGO_RELACAO[chaveRel(c1 ? info[1].velho : info[0].velho, c1 ? info[1].novo : info[0].novo)],
+            texto: t,
+            explicacao: 'Escolheste «' + t.replace(/\.$/, '') + '». ' + partes.join(' '),
+          });
         }
-        ex.enunciado += 'Qual é o mais antigo, e que princípio o mostra?';
-        return A.fecharTexto(rng, ex, opcaoCorte(velho, novo, pr), erros, opcaoCorte(velhoV, novoV, prV));
+        ex.enunciado = 'No corte geológico da figura, considera dois pares de elementos com uma relação de idade direta. Primeiro par: '
+          + nomeEl(pares[0][0]) + ' e ' + nomeEl(pares[0][1]) + '. Segundo par: ' + nomeEl(pares[1][0]) + ' e ' + nomeEl(pares[1][1])
+          + '. Em cada par, qual é o elemento mais antigo, e por que princípio?';
+        const textoV = afirmacaoCorte(verif[0].velho, verif[0].novo, verif[0].pr) + '; ' + afirmacaoCorte(verif[1].velho, verif[1].novo, verif[1].pr) + '.';
+        return A.fecharTexto(rng, ex, texto(true, true), erros, textoV);
       });
     },
     verificarIndependente(p) {
       const d = p.dados;
       const corte = Geo().gerarCorte(Manual.aleatorio.criar(d.sementeCorte));
       const el = (id) => corte.elementos.find((e) => e.id === id);
-      const a = el(d.a), b = el(d.b);
-      if (!a || !b || a.rotulo !== d.rotulos[d.a] || b.rotulo !== d.rotulos[d.b]) return false;
-      const { ordem } = Geo().ordemCorte(corte);
-      const velho = ordem.indexOf(a.id) < ordem.indexOf(b.id) ? a : b;
-      const novo = velho === a ? b : a;
-      const pr = principioDe(velho, novo);
-      if (p.formato === 'vf') return p.correta === (d.afirma[0] === velho.id && d.afirma[1] === novo.id && d.afirma[2] === pr);
-      return p.opcoes[p.correta] === opcaoCorte(velho, novo, pr);
+      if (d.pares.some(([a, b]) => !el(a) || !el(b) || el(a).rotulo !== d.rotulos[a] || el(b).rotulo !== d.rotulos[b])) return false;
+      const v = d.pares.map(([a, b]) => certaEOutra(corte, a, b));
+      if (p.formato === 'vf') return p.correta === (d.afirma[0] === v[0].velho.id && d.afirma[1] === v[0].novo.id && d.afirma[2] === v[0].pr);
+      return p.opcoes[p.correta] === v.map((x) => afirmacaoCorte(x.velho, x.novo, x.pr)).join('; ') + '.';
     },
     limites(p) {
       const d = p.dados;
-      return Number.isInteger(d.sementeCorte) && d.sementeCorte > 0 && d.a !== d.b && p.figuraEnunciado.opcoes.modo === 'so-ver';
+      const ids = d.pares.flat();
+      return Number.isInteger(d.sementeCorte) && d.sementeCorte > 0 && d.pares.every(([a, b]) => a !== b)
+        && (d.pares.length === 1 || new Set(ids).size >= 3) && p.figuraEnunciado.opcoes.modo === 'so-ver';
     },
   });
 
@@ -933,14 +945,17 @@ globalThis.Manual = globalThis.Manual || {};
         };
         const certoTxt = numTxt(resposta) + ' ' + u;
         if (contexto === 'fracao') {
-          add('usou_o_denominador_como_numero_de_meias_vidas', 2 ** n * T, (t) => 'Usaste $n = ' + 2 ** n + '$, o denominador da fração, e obtiveste ' + t + '. Mas $' + fracTex(n) + ' = \\tfrac{1}{2^{' + n + '}}$: passaram ' + n + ' ' + (n === 1 ? 'meia-vida' : 'meias-vidas') + ', e a idade é ' + certoTxt + '.');
+          add('usou_o_denominador_como_numero_de_meias_vidas', 2 ** n * T, (t) => 'Usaste $n = ' + 2 ** n + '$, o denominador da fração, e obtiveste ' + t + '. Mas $' + fracTex(n) + ' = \\tfrac{1}{2^{' + n + '}}$: ' + (n === 1 ? 'passou 1 meia-vida' : 'passaram ' + n + ' meias-vidas') + ', e a idade é ' + certoTxt + '.');
           if (1 / 2 ** n >= 0.02 * n) add('multiplicou_a_meia_vida_pela_fracao_de_pai', T / 2 ** n, (t) => 'Multiplicaste a meia-vida pela fração de pai e obtiveste ' + t + '. A fração serve para contar as meias-vidas ($n = ' + n + '$); a idade é $n \\times$ meia-vida, ' + certoTxt + '.');
         } else {
           add('usou_o_denominador_como_numero_de_meias_vidas', (r + 1) * T, (t) => 'Usaste $n = ' + (r + 1) + '$, o denominador da fração $\\tfrac{1}{' + (r + 1) + '}$, e obtiveste ' + t + '. Mas $\\tfrac{1}{' + (r + 1) + '} = \\tfrac{1}{2^{' + n + '}}$: $n = ' + n + '$ e a idade é ' + certoTxt + '.');
           if (n >= 2) add('usou_a_razao_filho_pai_como_numero_de_meias_vidas', r * T, (t) => 'Tomaste a razão filho/pai (' + r + ') pelo número de meias-vidas e obtiveste ' + t + '. A razão diz quantos filhos há por cada pai: resta $\\tfrac{1}{' + (r + 1) + '}$ do pai, logo $n = ' + n + '$ e a idade é ' + certoTxt + '.');
         }
         if (n >= 2) add('dividiu_a_meia_vida_pelo_numero_de_meias_vidas', T / n, (t) => 'Dividiste a meia-vida por ' + n + ' e obtiveste ' + t + '. Cada meia-vida que passa soma tempo: a idade é $' + n + ' \\times$ meia-vida, ' + certoTxt + '.');
-        add('contou_uma_meia_vida_a_mais', (n + 1) * T, (t) => 'Contaste ' + (n + 1) + ' meias-vidas e obtiveste ' + t + '. De 1 a $' + fracTex(n) + '$ a quantidade de pai cai para metade ' + n + ' ' + (n === 1 ? 'vez' : 'vezes') + ': $n = ' + n + '$ e a idade é ' + certoTxt + '.');
+        // com n = 1 (e com n = 2 na razão), contar uma meia-vida a mais dá o mesmo valor que outro erro: junta-se à explicação dele
+        const igual = erros.find((e) => Math.abs(e.valor - mostra((n + 1) * T).valor) < 1e-9);
+        if (igual) igual.explicacao += ' É também o que dá contar ' + (n + 1) + ' meias-vidas em vez de ' + n + '.';
+        else add('contou_uma_meia_vida_a_mais', (n + 1) * T, (t) => 'Contaste ' + (n + 1) + ' meias-vidas e obtiveste ' + t + '. De 1 a $' + fracTex(n) + '$ a quantidade de pai cai para metade ' + n + ' ' + (n === 1 ? 'vez' : 'vezes') + ': $n = ' + n + '$ e a idade é ' + certoTxt + '.');
         // verificação: metades sucessivas até à fração (ou até a razão 2ᵏ − 1), sem a fórmula
         const passos = [];
         let f = 1, k = 0;
@@ -1010,13 +1025,14 @@ globalThis.Manual = globalThis.Manual || {};
   ];
   for (const s of DATACOES) { s.certo = s.quer === 'anos' ? 'numérica' : 'relativa'; s.errado = s.certo === 'numérica' ? 'relativa' : 'numérica'; }
   const tipoDatacao = (s) => (s.quer === 'anos' ? 'numérica' : 'relativa');
-  // Conclusões do atualismo (quadro da página), com textos de comprimento parecido.
+  // Conclusões do atualismo (quadro da página), com textos de comprimento parecido e sem as palavras das evidências
+  // («ondulação», «vale», «corais», «almofadas»…), para que a opção certa não ecoe o enunciado.
   const CONCLUSOES = {
-    'agua-pouco-funda': { opcao: 'Depósito em água pouco funda, com ondulação.', frase: 'deposição de areia em água pouco funda, com ondulação', atual: 'a água das praias e dos rios pouco fundos ondula a areia do fundo' },
+    'agua-pouco-funda': { opcao: 'Depósito em água pouco funda e agitada.', frase: 'deposição de areia em água pouco funda, com ondulação', atual: 'a água das praias e dos rios pouco fundos ondula a areia do fundo' },
     'lama-seca': { opcao: 'Lama exposta ao ar, que secou ao sol.', frase: 'lama exposta ao ar, que secou ao sol', atual: 'a lama que seca ao sol abre fendas em polígonos' },
     'mar-quente': { opcao: 'Mar quente, pouco fundo e de águas limpas.', frase: 'um mar quente, pouco fundo e de águas limpas', atual: 'os corais atuais vivem em mares quentes, pouco fundos e de águas limpas' },
     'erupcao-submarina': { opcao: 'Erupção de lava debaixo de água, no mar.', frase: 'uma erupção de lava debaixo de água', atual: 'a lava que sai debaixo de água arrefece em formas arredondadas, como almofadas' },
-    glaciar: { opcao: 'Vale escavado e polido por um glaciar.', frase: 'um glaciar a escavar e a polir o vale', atual: 'os glaciares atuais escavam vales em U e riscam e polem as rochas' },
+    glaciar: { opcao: 'Erosão e polimento por um glaciar.', frase: 'um glaciar a escavar e a polir o vale', atual: 'os glaciares atuais escavam vales em U e riscam e polem as rochas' },
   };
   const EVIDENCIA = { ondulacao: 'agua-pouco-funda', dessecacao: 'lama-seca', corais: 'mar-quente', almofadas: 'erupcao-submarina', 'vale-u': 'glaciar' };
   const ATUALISMO = [
@@ -1170,15 +1186,21 @@ globalThis.Manual = globalThis.Manual || {};
   // acontecimento. Os acontecimentos vêm de Manual.dadosGeologia.escalaTempo (sem as idades entre parênteses; sem os
   // genéricos «glaciações» e «trilobites» e sem as frases que não são um acontecimento). Nunca se pedem idades de limites.
   const DIVISOES = ['Proterozoico', 'Paleozoico', 'Mesozoico', 'Cenozoico'];
-  const EXCLUIR = /^termina|^glaciações$|^trilobites$|^diversificação dos animais com partes duras/;
+  // Sem quase-duplicados: fica um acontecimento de cada par parecido.
+  const EXCLUIR = /^termina|^glaciações$|^trilobites$|^diversificação dos animais com partes duras|^Pangeia formada|^era dos dinossauros|^abertura do Atlântico Central|^colisão da Índia|^radiação dos mamíferos/;
+  // Fonte de verdade (regra 19): a divisão de cada unidade da carta, escrita à mão.
+  const DIVISAO_DA_UNIDADE = {
+    Proterozoico: 'Proterozoico',
+    Paleozoico: 'Paleozoico', 'Câmbrico': 'Paleozoico', 'Ordovícico': 'Paleozoico', 'Silúrico': 'Paleozoico', 'Devónico': 'Paleozoico', 'Carbónico': 'Paleozoico', 'Pérmico': 'Paleozoico',
+    Mesozoico: 'Mesozoico', 'Triásico': 'Mesozoico', 'Jurássico': 'Mesozoico', 'Cretácico': 'Mesozoico',
+    Cenozoico: 'Cenozoico', 'Paleogénico': 'Cenozoico', 'Neogénico': 'Cenozoico', 'Quaternário': 'Cenozoico',
+  };
   function acontecimentos() {
     const esc = D().escalaTempo;
     const r = [];
     for (const u of esc) {
-      if (!['Proterozoico'].includes(u.nome) && u.nivel === 'eon') continue;
-      const div = u.nivel === 'eon' ? u.nome : u.nivel === 'era' ? u.nome
-        : esc.find((e) => e.nivel === 'era' && e.inicioMa >= u.inicioMa && e.fimMa <= u.fimMa).nome;
-      if (!DIVISOES.includes(div)) continue;
+      const div = DIVISAO_DA_UNIDADE[u.nome];
+      if (!div) continue;
       for (const ev of u.eventos) {
         if (EXCLUIR.test(ev)) continue;
         const texto = ev.replace(/\s*\(≈?\s*[\d,]+ Ma\)/g, '').replace(/: (desaparecem|aparecem)/, ', em que $1').replace(/: /, ', com ');

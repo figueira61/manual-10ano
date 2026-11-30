@@ -360,6 +360,7 @@ equilibrio_como_energias_internas_iguais → Confundiu equilíbrio térmico com 
 equilibrio_sem_emissao → Julgou que um corpo em equilíbrio térmico deixa de emitir radiação
 erosao_marinha_atribuida_ao_vento → Atribuiu ao vento a erosão feita pelo mar
 errou_as_duas_amostras → Errou as duas amostras de mão
+errou_as_duas_relacoes_de_idade → Errou as duas relações de idade do corte
 errou_o_expoente_na_notacao_cientifica → Errou o expoente ao passar a notação científica
 errou_os_dois_elementos → Errou o subsistema dos dois elementos
 escalao_errado → Usou a taxa de outro escalão
@@ -517,8 +518,6 @@ incluiu_a_hidrosfera_sem_intervir → Incluiu a hidrosfera numa interação em q
 incluiu_extremo → Incluiu o extremo em «menos de»
 incluiu_pontos_de_igualdade → Incluiu os pontos em que f(x) = k, numa desigualdade estrita
 incluiu_quociente_seguinte → Incluiu um quociente a mais
-inclusao_em_vez_de_intersecao → Invocou a inclusão onde se aplica a interseção
-inclusao_em_vez_de_sobreposicao → Invocou a inclusão onde se aplica a sobreposição
 infravermelho_com_lambda_menor → Julgou o comprimento de onda do infravermelho menor do que o do visível
 interacao_com_um_so_subsistema → Julgou que a interação envolve um só subsistema
 interpretou_como_agua_pouco_funda → Interpretou a marca como depósito em água pouco funda
@@ -526,15 +525,12 @@ interpretou_como_erupcao_submarina → Interpretou a marca como erupção submar
 interpretou_como_glaciar → Interpretou a marca como ação de um glaciar
 interpretou_como_lama_que_secou → Interpretou a marca como lama que secou ao ar
 interpretou_como_mar_quente → Interpretou a marca como mar quente e pouco fundo
-intersecao_em_vez_de_inclusao → Invocou a interseção onde se aplica a inclusão
-intersecao_em_vez_de_sobreposicao → Invocou a interseção onde se aplica a sobreposição
 intervalo_aberto → Deixou de fora o extremo, que pertence ao contradomínio
 intervalo_em_vez_de_pontos → Deu um intervalo em vez dos pontos de interseção
 intervalo_entre_extremos → Deu o intervalo entre os extremos em vez do conjunto finito
 intrusiva_como_extrusiva → Tomou uma rocha intrusiva (arrefecimento lento) por extrusiva
 inverso_composto → Usou juro composto num caso de juro simples
 inverso_juro_simples → Usou juro simples num caso de juro composto
-inverteu_a_ordem_e_trocou_o_principio → Inverteu a ordem de idade e trocou o princípio
 inverteu_o_balanco_das_ligacoes → Inverteu o balanço entre ligações quebradas e formadas
 inverteu_o_efeito_da_ordem_de_ligacao → Inverteu o efeito da ordem de ligação na energia e no comprimento
 inverteu_o_fator_de_diluicao → Inverteu o fator de diluição
@@ -868,8 +864,6 @@ so_um_lado → Ficou só com um dos lados
 so_um_mes → Deu o desconto de um só mês
 so_uma_coordenada → Alterou só uma coordenada
 so_uma_solucao → Deu só uma das soluções
-sobreposicao_em_vez_de_inclusao → Invocou a sobreposição onde se aplica a inclusão
-sobreposicao_em_vez_de_intersecao → Invocou a sobreposição onde se aplica a interseção
 soma_catetos → Somou os catetos em vez de aplicar o teorema de Pitágoras
 soma_componentes → Somou as componentes em vez de usar o teorema de Pitágoras
 soma_das_normas → Somou as normas em vez de calcular a norma da soma
@@ -933,11 +927,14 @@ tomou_a_como_numero_de_neutroes → Tomou o número de massa como número de neu
 tomou_a_diferenca_de_alturas_como_percentagem → Tomou a diferença das alturas como percentagem
 tomou_a_energia_dissipada_como_rendimento → Tomou a energia dissipada pelo rendimento
 tomou_a_frequencia_por_comprimento_de_onda → Tomou a frequência por comprimento de onda
+tomou_a_sobreposicao_por_um_corte → Tomou uma camada que cobre uma estrutura por uma camada cortada por ela
 tomou_o_hidrogenio_por_metal → Tomou o hidrogénio por um metal
 tomou_o_limite_por_colisao → Tomou um limite de outro tipo por colisão continental
 tomou_o_limite_por_divergente → Tomou um limite de outro tipo por divergente
 tomou_o_limite_por_subduccao → Tomou um limite de outro tipo por convergente com subducção
 tomou_o_limite_por_transformante → Tomou um limite de outro tipo por transformante
+tomou_um_corte_por_inclusao → Tomou uma intrusão que atravessa uma camada por fragmentos incluídos nela
+tomou_um_corte_por_sobreposicao → Tomou uma estrutura que corta uma camada por uma camada que a cobre
 tomou_uma_molecula_polar_por_apolar → Tomou uma molécula polar por apolar
 trabalho_dissipativo_com_sinal_positivo → Deu sinal positivo ao trabalho das forças dissipativas
 trabalho_do_atrito_nulo → Achou nulo o trabalho da força de atrito
