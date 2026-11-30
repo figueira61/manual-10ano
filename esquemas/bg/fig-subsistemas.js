@@ -63,7 +63,7 @@ Manual.esquemas = Manual.esquemas || {};
             explodir: { dx: 0, dy: 26 }, ancora: { x: 40, y: 152 }, desenhar: geosfera },
           { id: 'hidrosfera', rotulo: 'Hidrosfera', descricao: 'Toda a água da Terra, no estado líquido e no estado sólido: oceanos e mares, rios, lagos, águas subterrâneas e gelo (glaciares, calotes polares e a neve no cimo das montanhas).',
             explodir: { dx: 14, dy: 8 }, ancora: { x: 276, y: 138 }, desenhar: hidrosfera },
-          { id: 'biosfera', rotulo: 'Biosfera', descricao: 'Conjunto dos seres vivos (plantas, animais, fungos e microrganismos) e dos locais onde vivem: na geosfera, na hidrosfera e na atmosfera.',
+          { id: 'biosfera', rotulo: 'Biosfera', descricao: 'O conjunto de todos os seres vivos: plantas, animais (também os seres humanos), fungos e microrganismos. Os locais onde vivem (o solo, a água, o ar) pertencem aos outros subsistemas, com os quais a biosfera interage.',
             explodir: { dx: -8, dy: -14 }, ancora: { x: 140, y: 98 }, desenhar: biosfera },
           { id: 'interacao', rotulo: 'Seta de interação', descricao: 'Os subsistemas interagem, trocando matéria e energia. Aqui, a água do mar evapora-se com a energia do Sol e passa da hidrosfera para a atmosfera, como vapor de água. Outros exemplos: uma erupção lança gases da geosfera para a atmosfera; as plantas retiram dióxido de carbono da atmosfera na fotossíntese; a água e o vento desgastam as rochas (erosão).',
             explodir: { dx: 16, dy: -14 }, ancora: { x: 256, y: 64 }, desenhar: interacao },
