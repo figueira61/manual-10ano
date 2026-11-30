@@ -583,8 +583,8 @@ globalThis.Manual = globalThis.Manual || {};
             ],
             verificar: () => G.idadeRadiometrica('K-40', 3) / 1e6,
             errosTipicos: [
-              { codigo: 'usou_o_denominador_como_numero_de_meias_vidas', valor: G.idadeRadiometrica('K-40', 8) / 1e6, explicacao: 'Usaste $n = 8$, o denominador da fração. Mas $\\tfrac{1}{8} = \\tfrac{1}{2^3}$, por isso $n = 3$ e $t = ' + G.idadeRadiometrica('K-40', 3) / 1e6 + '$ Ma.' },
-              { codigo: 'dividiu_a_meia_vida_pelo_numero_de_meias_vidas', valor: Math.round(tMeia('K-40') / 3 / 1e5) / 10, explicacao: 'Dividiste a meia-vida por 3. Cada meia-vida soma tempo: a idade é $3 \\times$ meia-vida $= ' + G.idadeRadiometrica('K-40', 3) / 1e6 + '$ Ma.' },
+              { codigo: 'usou_o_denominador_como_numero_de_meias_vidas', valor: G.idadeRadiometrica('K-40', 8) / 1e6, explicacao: 'Usaste $n = 8$, o denominador da fração, e obtiveste ' + inteiro(G.idadeRadiometrica('K-40', 8) / 1e6) + ' Ma. Mas $\\tfrac{1}{8} = \\tfrac{1}{2^3}$, por isso $n = 3$ e $t = ' + G.idadeRadiometrica('K-40', 3) / 1e6 + '$ Ma.' },
+              { codigo: 'dividiu_a_meia_vida_pelo_numero_de_meias_vidas', valor: Math.round(tMeia('K-40') / 3 / 1e5) / 10, explicacao: 'Dividiste a meia-vida por 3 e obtiveste ≈ ' + dec(Math.round(tMeia('K-40') / 3 / 1e5) / 10) + ' Ma. Cada meia-vida soma tempo: a idade é $3 \\times$ meia-vida $= ' + G.idadeRadiometrica('K-40', 3) / 1e6 + '$ Ma.' },
             ],
           },
           {
@@ -592,15 +592,15 @@ globalThis.Manual = globalThis.Manual || {};
             tipo: 'escolha',
             enunciado: 'Um filão de basalto corta três estratos de arenito, mas não corta o estrato de calcário que o cobre. O filão é…',
             opcoes: [
-              'mais recente do que o arenito e mais antigo do que o calcário.',
+              'mais recente do que o arenito, mas não do que o calcário.',
               'mais antigo do que os estratos de arenito que ele atravessa.',
-              'mais recente do que todos os estratos, incluindo o calcário.',
+              'mais recente do que todos os estratos que estão no corte.',
             ],
             correta: 0,
             explicacao: 'Pelo princípio da interseção, o filão é mais recente do que o arenito que corta. O calcário cobre-o sem ser cortado: depositou-se depois (sobreposição).',
             errosTipicos: [
-              { codigo: 'inverteu_o_principio_da_intersecao', opcao: 1, explicacao: 'Para cortar uma rocha, ela tem de já lá estar: quem corta é mais recente do que o que é cortado (interseção).' },
-              { codigo: 'ignorou_a_sobreposicao', opcao: 2, explicacao: 'O calcário está por cima do filão e não é cortado por ele: depositou-se depois, por isso é mais recente do que o filão.' },
+              { codigo: 'inverteu_o_principio_da_intersecao', opcao: 1, explicacao: 'Disseste que o filão é mais antigo do que os estratos de arenito que atravessa. Mas, para cortar uma rocha, ela tem de já lá estar: quem corta é mais recente do que o que é cortado (interseção).' },
+              { codigo: 'ignorou_a_sobreposicao', opcao: 2, explicacao: 'Disseste que o filão é mais recente do que todos os estratos do corte. Mas o calcário está por cima do filão e não é cortado por ele: depositou-se depois, por isso é mais recente do que o filão.' },
             ],
           },
           {
@@ -650,15 +650,15 @@ globalThis.Manual = globalThis.Manual || {};
             tipo: 'escolha',
             enunciado: 'Quando se deu a extinção em massa que eliminou os dinossauros não avianos?',
             opcoes: [
-              'No fim do Paleozoico, com a extinção do Pérmico.',
-              'No fim do Mesozoico, no limite com o Cenozoico.',
-              'No Cenozoico, quando surgiram os primeiros humanos.',
+              'No Paleozoico, com a extinção do fim do Pérmico.',
+              'No limite entre o Mesozoico e o Cenozoico.',
+              'No Cenozoico, com o aparecimento dos primeiros humanos.',
             ],
             correta: 1,
             explicacao: 'A extinção do fim do Cretácico (' + aprox(CRETACICO.fimMa) + ') marca o fim do Mesozoico e o início do Cenozoico. Os primeiros humanos surgiram dezenas de milhões de anos depois.',
             errosTipicos: [
-              { codigo: 'extincao_do_permico_com_a_do_cretacico', opcao: 0, explicacao: 'A extinção do fim do Paleozoico (fim do Pérmico, ≈ 252 Ma) foi a maior de todas, mas foi antes dos dinossauros, que surgiram no Triásico.' },
-              { codigo: 'dinossauros_com_humanos', opcao: 2, explicacao: 'Os dinossauros não avianos extinguiram-se há ' + aprox(CRETACICO.fimMa) + '; os primeiros hominíneos só surgiram há uns 7 Ma. Nunca viveram ao mesmo tempo.' },
+              { codigo: 'extincao_do_permico_com_a_do_cretacico', opcao: 0, explicacao: 'Disseste no Paleozoico, com a extinção do fim do Pérmico. Essa extinção (≈ 252 Ma) foi a maior de todas, mas foi antes dos dinossauros, que surgiram no Triásico.' },
+              { codigo: 'dinossauros_com_humanos', opcao: 2, explicacao: 'Disseste no Cenozoico, com o aparecimento dos primeiros humanos. Mas os dinossauros não avianos extinguiram-se há ' + aprox(CRETACICO.fimMa) + '; os primeiros hominíneos só surgiram há uns 7 Ma. Nunca viveram ao mesmo tempo.' },
             ],
           },
         ],
@@ -791,7 +791,7 @@ globalThis.Manual = globalThis.Manual || {};
             verificar: () => G.taxaExpansao(300, 10),
             errosTipicos: [
               { codigo: 'deu_km_por_ma_como_cm_por_ano', valor: 300 / 10, explicacao: 'Calculaste 30 km/Ma e deste-o como cm/ano. Converte: 1 km/Ma = 0,1 cm/ano, logo 30 km/Ma = ' + dec(G.taxaExpansao(300, 10)) + ' cm/ano.' },
-              { codigo: 'somou_os_dois_lados_da_dorsal', valor: 2 * G.taxaExpansao(300, 10), explicacao: 'Duplicaste a velocidade, como se fosse a abertura total do oceano. A pergunta é a velocidade de afastamento desta rocha, de um só lado: ' + dec(G.taxaExpansao(300, 10)) + ' cm/ano.' },
+              { codigo: 'somou_os_dois_lados_da_dorsal', valor: 2 * G.taxaExpansao(300, 10), explicacao: 'Duplicaste a velocidade (' + dec(2 * G.taxaExpansao(300, 10)) + ' cm/ano), como se fosse a abertura total do oceano. A pergunta é a velocidade de afastamento desta rocha, de um só lado: ' + dec(G.taxaExpansao(300, 10)) + ' cm/ano.' },
             ],
           },
           {

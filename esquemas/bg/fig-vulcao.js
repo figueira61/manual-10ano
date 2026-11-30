@@ -98,7 +98,7 @@ Manual.esquemas = Manual.esquemas || {};
             explodir: { dx: 14, dy: 14 }, ancora: { x: 196, y: 150 }, desenhar: chamineSecundaria },
           { id: 'cratera', rotulo: 'Cratera', descricao: 'Abertura em forma de funil no topo da chaminé principal, por onde saem a lava, os piroclastos e os gases.',
             explodir: { dx: 0, dy: -16 }, ancora: { x: 150, y: 66 }, desenhar: cratera },
-          { id: 'lava', rotulo: 'Escoada de lava', descricao: 'Lava (magma que perdeu grande parte dos gases) que corre pelo flanco do vulcão e, ao arrefecer, forma rochas magmáticas extrusivas, como o basalto. As lavas básicas, pouco viscosas, formam escoadas mais longas.',
+          { id: 'lava', rotulo: 'Escoada de lava', descricao: 'Lava (magma que chegou à superfície e perdeu parte dos gases) que corre pelo flanco do vulcão e, ao arrefecer, forma rochas magmáticas extrusivas, como o basalto. As lavas básicas, pouco viscosas, formam escoadas mais longas.',
             explodir: { dx: -16, dy: -6 }, ancora: { x: 77, y: 114 }, desenhar: lava },
           { id: 'piroclastos', rotulo: 'Nuvem de piroclastos', descricao: 'Fragmentos de lava e de rocha projetados na erupção, com os gases: cinzas (os mais finos), lapilli e bombas vulcânicas (os maiores). É mais abundante nas erupções explosivas, de lavas ácidas e viscosas.',
             explodir: { dx: 0, dy: -24 }, ancora: { x: 150, y: 27 }, desenhar: nuvem },

@@ -135,6 +135,22 @@ test('bg: as perguntas de escolha não se adivinham pela forma das opções', ()
     const taxa = ps.filter((p) => f(p) === p.correta).length / ps.length;
     assert.ok(taxa <= 0.35, nome + ': ' + taxa.toFixed(2));
   }
+  // Medoide por palavras: a opção mais parecida com as outras (soma das semelhanças de Jaccard entre conjuntos de palavras);
+  // num empate entre k opções, o adivinho acerta 1/k. Apanha a opção certa que é a «interseção» dos distratores.
+  const jaccard = (a, b) => {
+    const i = [...a].filter((k) => b.has(k)).length;
+    const u = new Set([...a, ...b]).size;
+    return u ? i / u : 0;
+  };
+  const acertoMedoide = (p) => {
+    const W = p.opcoes.map(palavras);
+    const sc = W.map((w, i) => W.reduce((n, x, j) => n + (j === i ? 0 : jaccard(w, x)), 0));
+    const max = Math.max(...sc);
+    const topo = sc.map((v, i) => i).filter((i) => sc[i] > max - 1e-9);
+    return topo.includes(p.correta) ? 1 / topo.length : 0;
+  };
+  const taxaMedoide = ps.reduce((n, p) => n + acertoMedoide(p), 0) / ps.length;
+  assert.ok(taxaMedoide <= 0.35, 'medoide por palavras (Jaccard): ' + taxaMedoide.toFixed(3));
 });
 
 test('bg: em cada pergunta de escolha, nenhuma opção se destaca pelo comprimento (0,8 a 1,25 da média das outras)', () => {

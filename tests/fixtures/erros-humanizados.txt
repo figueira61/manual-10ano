@@ -535,6 +535,7 @@ mais_hidrogenios_insaturado → Chamou insaturado ao composto com o máximo de h
 mais_quente_emite_menos → Julgou que um corpo mais quente emite menos radiação
 mais_votos_nao_chega → Julgou que ter mais votos dá maioria absoluta
 manto_no_modelo_fisico → Pôs o manto no modelo físico (é do composicional)
+manto_superior_como_camada_plastica → Tomou o manto superior pela camada plástica (é a astenosfera)
 massa_em_gramas → Usou a massa em gramas em vez de quilogramas
 media_das_frequencias → Fez a média das frequências em vez da média dos valores
 media_das_temperaturas_sem_massas → Fez a média das temperaturas sem ter em conta as massas
@@ -633,8 +634,9 @@ nao_viu_o_limite_de_eletroes → Não viu que um subnível tem eletrões a mais
 nao_viu_resposta_voluntaria → Não viu que a amostra era de resposta voluntária
 o_proprio_eixo → Deu o próprio eixo em vez da paralela por P
 oh_como_og → Tomou OH como OG
-ondas_de_superficie_como_mais_rapidas → Julgou que as ondas de superfície são as mais rápidas
-ondas_s_alem_da_sombra_das_s → Julgou que as ondas S chegam para lá de 103° de distância epicentral
+ondas_l_como_mais_rapidas → Julgou que as ondas L chegam antes das ondas P
+ondas_r_como_mais_rapidas → Julgou que as ondas R chegam antes das ondas P
+ondas_s_alem_da_sombra_das_s → Julgou que as ondas S chegam para lá do início da zona de sombra
 ordem_das_operacoes → Fez a soma antes da multiplicação
 ordem_invertida → Deu os pontos pela ordem inversa
 ordem_trocada → Subtraiu os pontos pela ordem trocada

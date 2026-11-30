@@ -115,17 +115,17 @@ globalThis.Manual = globalThis.Manual || {};
             texto: '**Vulcanismo secundário.** São manifestações do calor de um magma que está em profundidade, sem saída de magma nem de lava: a água do subsolo e os gases aquecem e sobem por fendas. As **fumarolas** são saídas de gases e de vapor de água a temperatura elevada (as sulfataras são ricas em compostos de enxofre; as mofetas, em CO₂). Os **géiseres** são jatos intermitentes de água quente e vapor (Islândia, Yellowstone). As **nascentes termais** são águas quentes e ricas em sais minerais. Nas Furnas (São Miguel) há fumarolas, nascentes termais e as «caldeiras» onde se coze o cozido no calor do solo.',
           },
           {
+            tipo: 'texto',
+            texto: '**Vulcões e Tectónica de Placas.** A maioria dos vulcões está nos limites das placas, e o contexto decide o tipo de magma. Nos **limites divergentes** (dorsais e riftes), o magma vem do manto e é básico: atividade efusiva (Islândia, dorsal médio-atlântica). Nas **zonas de subducção** (limites convergentes), o magma é intermédio a ácido: atividade mista ou explosiva, em cordilheiras e arcos de ilhas (Andes, Japão, o «Anel de Fogo» do Pacífico). Os **pontos quentes**, por cima das plumas mantélicas que viste no tema anterior, dão vulcões no interior das placas, de lava básica (Havai).',
+          },
+          {
             tipo: 'quadro',
             cabecalho: ['Vulcão', 'Como se reconhece', 'Exemplos'],
             linhas: [
               ['**Ativo**', 'está em erupção ou teve erupções em tempos históricos (com registos escritos), e pode voltar a ter', 'Etna (Itália), Kilauea (Havai), vulcão do Fogo (Cabo Verde, 2014–2015); nos Açores, os Capelinhos (1957–1958) e a Serreta (erupção submarina ao largo da Terceira, 1998–2001)'],
-              ['**Adormecido**', 'não tem erupções há muito tempo (séculos ou milhares de anos), mas ainda há magma em profundidade: fumarolas, águas quentes, pequenos sismos; pode voltar a entrar em erupção', 'o monte Santa Helena (EUA) estava adormecido desde meados do século XIX e teve uma grande erupção explosiva em 1980'],
+              ['**Adormecido**', 'não tem erupções há muito tempo (séculos ou milhares de anos), mas ainda há magma em profundidade: fumarolas, águas quentes, pequenos sismos; pode voltar a entrar em erupção', 'o Pinatubo (Filipinas) não tinha nenhuma erupção registada por escrito (a anterior foi há cerca de 500 anos) e teve uma enorme erupção explosiva em 1991'],
               ['**Extinto**', 'não tem atividade há muitos milhares ou milhões de anos e já não tem magma por baixo: não se espera que volte a entrar em erupção', 'o Complexo Vulcânico de Lisboa, do fim do Cretácico'],
             ],
-          },
-          {
-            tipo: 'texto',
-            texto: '**Vulcões e Tectónica de Placas.** A maioria dos vulcões está nos limites das placas, e o contexto decide o tipo de magma. Nos **limites divergentes** (dorsais e riftes), o magma vem do manto e é básico: atividade efusiva (Islândia, dorsal médio-atlântica). Nas **zonas de subducção** (limites convergentes), o magma é intermédio a ácido: atividade mista ou explosiva, em cordilheiras e arcos de ilhas (Andes, Japão, o «Anel de Fogo» do Pacífico). Os **pontos quentes**, por cima das plumas mantélicas que viste no tema anterior, dão vulcões no interior das placas, de lava básica (Havai).',
           },
           {
             tipo: 'texto',
@@ -204,7 +204,7 @@ globalThis.Manual = globalThis.Manual || {};
             tipo: 'vf',
             enunciado: 'Um vulcão que não tem erupções há mais de cem anos é um vulcão extinto.',
             correta: false,
-            explicacao: 'Um vulcão sem erupções há muito tempo, mas com magma em profundidade, está adormecido e pode reativar-se: o monte Santa Helena teve uma grande erupção em 1980, depois de mais de cem anos sem atividade. Extinto é o que já não tem magma por baixo.',
+            explicacao: 'Um vulcão sem erupções há muito tempo, mas com magma em profundidade, está adormecido e pode reativar-se: o Pinatubo (Filipinas) teve uma enorme erupção em 1991, depois de cerca de 500 anos sem atividade. Extinto é o que já não tem magma por baixo.',
             errosTipicos: [
               { codigo: 'adormecido_como_extinto', explicacao: 'Cem anos sem erupções não chegam para dizer que um vulcão está extinto: se ainda há magma em profundidade, está adormecido e pode voltar a entrar em erupção.' },
             ],
@@ -216,7 +216,7 @@ globalThis.Manual = globalThis.Manual || {};
             opcoes: [
               'A lava basáltica é viscosa e reteve os gases.',
               'A água arrefeceu a lava e tornou-a ácida.',
-              'A água vaporizou-se e fragmentou a lava.',
+              'O mar vaporizou-se e fragmentou a lava.',
             ],
             correta: 2,
             explicacao: 'É a interação lava/água: a água do mar, em contacto com a lava, vaporiza-se de repente e aumenta muito de volume; o vapor fragmenta a lava em cinzas e a erupção torna-se explosiva (erupção surtseiana).',
@@ -246,14 +246,14 @@ globalThis.Manual = globalThis.Manual || {};
             tipo: 'escolha',
             enunciado: 'Na simulação de uma erupção com papa de farinha, o que representa a papa com pouca água, que forma um monte alto e estreito?',
             opcoes: [
-              'Uma lava básica, pobre em sílica e fluida.',
+              'Uma lava básica, com pouca sílica e fluida.',
               'Os gases que saem do magma pela cratera.',
               'Uma lava ácida, rica em sílica e viscosa.',
             ],
             correta: 2,
             explicacao: 'A papa com pouca água é espessa: representa uma lava viscosa, rica em sílica (ácida), que escorre pouco e forma um edifício alto e íngreme.',
             errosTipicos: [
-              { codigo: 'papa_espessa_como_lava_basica', opcao: 0, explicacao: 'Disseste que representa uma lava básica, pobre em sílica e fluida. Essa é a papa com muita água, que se espalha; a papa espessa representa a lava ácida.' },
+              { codigo: 'papa_espessa_como_lava_basica', opcao: 0, explicacao: 'Disseste que representa uma lava básica, com pouca sílica e fluida. Essa é a papa com muita água, que se espalha; a papa espessa representa a lava ácida.' },
               { codigo: 'papa_como_gases_do_magma', opcao: 1, explicacao: 'Disseste que representa os gases que saem do magma pela cratera. No modelo, os gases são a espuma de CO₂; a papa representa a lava.' },
             ],
           },
@@ -348,6 +348,14 @@ globalThis.Manual = globalThis.Manual || {};
             verificar: () => Math.round(G.distanciaDeSP(3.35)),
           },
           {
+            tipo: 'texto',
+            texto: '**Sismicidade e Tectónica de Placas.** Num mapa do mundo, os sismos e os vulcões concentram-se nos limites das placas: no Anel de Fogo do Pacífico, na faixa que vai do Mediterrâneo aos Himalaias e ao longo das dorsais. Nos limites divergentes e transformantes, os sismos são pouco profundos; nas zonas de subducção, os focos ficam cada vez mais profundos ao longo do plano de Benioff. No interior das placas há menos sismos, ligados a falhas antigas.',
+          },
+          {
+            tipo: 'texto',
+            texto: '**Portugal.** Portugal fica perto do limite entre as placas Euroasiática e Africana, que vai dos Açores a Gibraltar. Nos **Açores**, na junção de três placas, há sismos frequentes e vulcanismo ativo (sismos de 1980, na Terceira, e de 1998, no Faial). O **continente** tem sismicidade moderada, com sismos em falhas ativas (como a do vale inferior do Tejo: Benavente, 1909) e, sobretudo, no mar, a sudoeste do cabo de São Vicente, onde se deu o sismo de **1755**, seguido de um tsunami e de incêndios que destruíram Lisboa.',
+          },
+          {
             tipo: 'definicao',
             texto: 'A **magnitude** mede a energia libertada no foco de um sismo. Calcula-se a partir da amplitude máxima das ondas no sismograma e da distância ao epicentro, e cada sismo tem **uma só magnitude**. A escala de magnitudes de Richter é aberta (não tem máximo). Hoje os sismólogos usam sobretudo a magnitude de momento, com a mesma ideia.',
           },
@@ -411,14 +419,6 @@ globalThis.Manual = globalThis.Manual || {};
           ].map((texto) => ({ tipo: 'texto', texto })),
           {
             tipo: 'texto',
-            texto: '**Sismicidade e Tectónica de Placas.** Num mapa do mundo, os sismos e os vulcões concentram-se nos limites das placas: no Anel de Fogo do Pacífico, na faixa que vai do Mediterrâneo aos Himalaias e ao longo das dorsais. Nos limites divergentes e transformantes, os sismos são pouco profundos; nas zonas de subducção, os focos ficam cada vez mais profundos ao longo do plano de Benioff. No interior das placas há menos sismos, ligados a falhas antigas.',
-          },
-          {
-            tipo: 'texto',
-            texto: '**Portugal.** Portugal fica perto do limite entre as placas Euroasiática e Africana, que vai dos Açores a Gibraltar. Nos **Açores**, na junção de três placas, há sismos frequentes e vulcanismo ativo (sismos de 1980, na Terceira, e de 1998, no Faial). O **continente** tem sismicidade moderada, com sismos em falhas ativas (como a do vale inferior do Tejo: Benavente, 1909) e, sobretudo, no mar, a sudoeste do cabo de São Vicente, onde se deu o sismo de **1755**, seguido de um tsunami e de incêndios que destruíram Lisboa.',
-          },
-          {
-            tipo: 'texto',
             texto: '**Avaliação e prevenção do risco.** Ainda não é possível prever o dia e a hora de um sismo. O **risco** depende da perigosidade (a probabilidade de ocorrer um sismo forte ou uma erupção), da vulnerabilidade (a fragilidade das construções e das pessoas) e da exposição (quanta gente e quantos bens estão no local). A prevenção atua em todos estes fatores: vigilância sísmica e vulcânica permanente (IPMA; nos Açores, também o CIVISA); mapas de perigosidade; construção antissísmica e reforço dos edifícios antigos; não construir em aterros, leitos de cheia ou arribas instáveis; planos de emergência e exercícios («A Terra Treme»); e saber o que fazer: durante o sismo, **baixar, proteger e aguardar**; junto à costa, se o mar recuar de repente, afastar-se para um lugar alto, por causa do tsunami.',
           },
           {
@@ -466,8 +466,8 @@ globalThis.Manual = globalThis.Manual || {};
             explicacao: 'As ondas P são as mais rápidas (≈ ' + dec(VC.P) + ' km/s na crosta, contra ≈ ' + dec(VC.S) + ' km/s das S): são as primeiras a chegar. As ondas de superfície (L e R) são as mais lentas.',
             errosTipicos: [
               { codigo: 'trocou_ondas_p_com_s', opcao: 0, explicacao: 'Disseste as ondas S. As S são mais lentas do que as P e chegam em segundo lugar; as primeiras são as P.' },
-              { codigo: 'ondas_de_superficie_como_mais_rapidas', opcao: 1, explicacao: 'Disseste as ondas L. As ondas L são de superfície, mais lentas do que as P e as S: chegam depois, embora com maior amplitude.' },
-              { codigo: 'ondas_de_superficie_como_mais_rapidas', opcao: 2, explicacao: 'Disseste as ondas R. As ondas R são de superfície e são as mais lentas de todas: chegam no fim, embora com maior amplitude.' },
+              { codigo: 'ondas_l_como_mais_rapidas', opcao: 1, explicacao: 'Disseste as ondas L. As ondas L são de superfície, mais lentas do que as P e as S: chegam depois, embora com maior amplitude.' },
+              { codigo: 'ondas_r_como_mais_rapidas', opcao: 2, explicacao: 'Disseste as ondas R. As ondas R são de superfície e são as mais lentas de todas: chegam no fim, embora com maior amplitude.' },
             ],
           },
           {
@@ -484,7 +484,7 @@ globalThis.Manual = globalThis.Manual || {};
             ],
             verificar: () => Math.round(G.distanciaDeSP(1.7)),
             errosTipicos: [
-              { codigo: 'leu_minutos_e_segundos_como_decimal', valor: Math.round(G.distanciaDeSP(1.42)), explicacao: 'Escreveste 1 min 42 s como 1,42 min. Mas 42 s = 42/60 min = 0,70 min: o S–P é 1,70 min e a distância é 1000 km.' },
+              { codigo: 'leu_minutos_e_segundos_como_decimal', valor: Math.round(G.distanciaDeSP(1.42)), explicacao: 'Escreveste 1 min 42 s como 1,42 min e obtiveste ≈ ' + Math.round(G.distanciaDeSP(1.42)) + ' km. Mas 42 s = 42/60 min = 0,70 min: o S–P é 1,70 min e a distância é 1000 km.' },
             ],
           },
           {
@@ -500,7 +500,7 @@ globalThis.Manual = globalThis.Manual || {};
             ],
             verificar: () => G.magnitudeNomograma(20, 40),
             errosTipicos: [
-              { codigo: 'trocou_as_escalas_do_nomograma', valor: lerM(40, 20), explicacao: 'Marcaste 40 na escala da amplitude e 20 na do S–P, trocando as escalas. O S–P (40 s) vai à esquerda e a amplitude (20 mm) à direita: M ≈ ' + dec(lerM(20, 40)) + '.' },
+              { codigo: 'trocou_as_escalas_do_nomograma', valor: lerM(40, 20), explicacao: 'Marcaste 40 na escala da amplitude e 20 na do S–P, trocando as escalas, e leste M ≈ ' + dec(lerM(40, 20)) + '. O S–P (40 s) vai à esquerda e a amplitude (20 mm) à direita: M ≈ ' + dec(lerM(20, 40)) + '.' },
             ],
           },
           {
@@ -508,21 +508,21 @@ globalThis.Manual = globalThis.Manual || {};
             tipo: 'escolha',
             enunciado: 'Um sismo teve magnitude 6,0. Em Lisboa a intensidade foi V e em Faro foi VII. O que podes concluir?',
             opcoes: [
-              'O sismo teve duas magnitudes: uma em Lisboa e outra em Faro.',
-              'Foi libertada uma só energia; em Faro os efeitos foram maiores.',
+              'Em Faro, a magnitude do sismo foi maior do que em Lisboa.',
+              'Em Faro, os efeitos do sismo foram maiores do que em Lisboa.',
               'Em Faro, a energia libertada no foco foi maior do que em Lisboa.',
             ],
             correta: 1,
             explicacao: 'A magnitude mede a energia libertada no foco: é uma só para o sismo. A intensidade mede os efeitos em cada local: foi maior em Faro, talvez por estar mais perto do epicentro ou por ter um substrato ou construções mais vulneráveis.',
             errosTipicos: [
-              { codigo: 'magnitude_varia_com_o_local', opcao: 0, explicacao: 'Disseste que o sismo teve duas magnitudes, uma em Lisboa e outra em Faro. Mas a magnitude é uma só para cada sismo; o que muda de local para local é a intensidade.' },
-              { codigo: 'confundiu_intensidade_com_magnitude', opcao: 2, explicacao: 'Disseste que em Faro a energia libertada no foco foi maior. A energia libertada no foco é uma só (magnitude 6,0); a intensidade VII diz só que os efeitos em Faro foram maiores.' },
+              { codigo: 'magnitude_varia_com_o_local', opcao: 0, explicacao: 'Disseste que em Faro a magnitude do sismo foi maior do que em Lisboa. Mas a magnitude é uma só para cada sismo (6,0), a mesma em todo o lado; o que muda de local para local é a intensidade.' },
+              { codigo: 'confundiu_intensidade_com_magnitude', opcao: 2, explicacao: 'Disseste que em Faro a energia libertada no foco foi maior do que em Lisboa. A energia libertada no foco é uma só (magnitude 6,0); a intensidade VII diz só que os efeitos em Faro foram maiores.' },
             ],
           },
           {
             id: 'sismologia-q06',
             tipo: 'vf',
-            enunciado: 'Num mesmo sismo, dois edifícios iguais, à mesma distância do epicentro, sofrem sempre os mesmos danos, seja qual for o terreno onde estão.',
+            enunciado: 'Num mesmo sismo, dois edifícios iguais, à mesma distância do epicentro, um sobre rocha dura e o outro sobre um aterro, sofrem os mesmos danos.',
             correta: false,
             explicacao: 'O substrato conta: um edifício sobre sedimentos soltos, aterros ou solos encharcados oscila mais (as ondas são amplificadas e pode haver liquefação) do que um igual assente em rocha dura.',
             errosTipicos: [
@@ -699,17 +699,17 @@ globalThis.Manual = globalThis.Manual || {};
             tipo: 'escolha',
             enunciado: 'Uma estação sismográfica fica a 120° de distância epicentral de um sismo. Que ondas diretas regista?',
             opcoes: [
-              'Só ondas P diretas, sem as S.',
-              'Nem ondas P nem ondas S diretas.',
-              'Ondas P e S, ambas diretas.',
-              'Só ondas S diretas, sem as P.',
+              'Ondas P diretas, mas não ondas S.',
+              'Nem ondas P diretas nem ondas S diretas.',
+              'Ondas P diretas e ondas S diretas.',
+              'Ondas S diretas, mas não ondas P.',
             ],
             correta: 1,
             explicacao: 'Entre ' + SOMBRA.P[0] + '° e ' + SOMBRA.P[1] + '° fica a zona de sombra das ondas P, e para lá de ' + SOMBRA.S + '° não chegam ondas S: a 120° não chega nenhuma das duas diretamente.',
             errosTipicos: [
-              { codigo: 'sombra_das_p_como_so_das_s', opcao: 0, explicacao: 'Disseste só ondas P diretas, sem as S. As S não chegam, mas 120° está também na zona de sombra das P (' + SOMBRA.P[0] + '°–' + SOMBRA.P[1] + '°): as P só voltam a chegar para lá de ' + SOMBRA.P[1] + '°.' },
-              { codigo: 'ignorou_a_zona_de_sombra', opcao: 2, explicacao: 'Disseste ondas P e S, ambas diretas. Isso só acontece abaixo de ' + SOMBRA.P[0] + '°; a 120° a estação está na zona de sombra das P e das S.' },
-              { codigo: 'ondas_s_alem_da_sombra_das_s', opcao: 3, explicacao: 'Disseste só ondas S diretas, sem as P. As ondas S nunca chegam para lá de ' + SOMBRA.S + '°, porque não atravessam o núcleo externo, que é líquido; e a 120° também não chegam ondas P diretas.' },
+              { codigo: 'sombra_das_p_como_so_das_s', opcao: 0, explicacao: 'Disseste ondas P diretas, mas não ondas S. As S não chegam, mas 120° está também na zona de sombra das P (' + SOMBRA.P[0] + '°–' + SOMBRA.P[1] + '°): as P só voltam a chegar para lá de ' + SOMBRA.P[1] + '°.' },
+              { codigo: 'ignorou_a_zona_de_sombra', opcao: 2, explicacao: 'Disseste ondas P diretas e ondas S diretas. Isso só acontece abaixo de ' + SOMBRA.P[0] + '°; a 120° a estação está na zona de sombra das P e das S.' },
+              { codigo: 'ondas_s_alem_da_sombra_das_s', opcao: 3, explicacao: 'Disseste ondas S diretas, mas não ondas P. As ondas S nunca chegam para lá de ' + SOMBRA.S + '°, porque não atravessam o núcleo externo, que é líquido; e a 120° também não chegam ondas P diretas.' },
             ],
           },
           {
@@ -730,12 +730,14 @@ globalThis.Manual = globalThis.Manual || {};
               'O manto superior, do modelo físico.',
               'A astenosfera, do modelo físico.',
               'A astenosfera, do modelo composicional.',
+              'O manto superior, do modelo composicional.',
             ],
             correta: 1,
             explicacao: 'A astenosfera define-se pelo comportamento (plástico), por isso pertence ao modelo físico. O manto superior é uma camada do modelo composicional.',
             errosTipicos: [
               { codigo: 'manto_no_modelo_fisico', opcao: 0, explicacao: 'Disseste o manto superior, do modelo físico. O manto define-se pela composição: é do modelo composicional. A camada plástica do modelo físico é a astenosfera.' },
               { codigo: 'astenosfera_no_modelo_composicional', opcao: 2, explicacao: 'Disseste a astenosfera, do modelo composicional. A camada é a astenosfera, mas define-se pelo comportamento (plástico), não pela composição: é do modelo físico.' },
+              { codigo: 'manto_superior_como_camada_plastica', opcao: 3, explicacao: 'Disseste o manto superior, do modelo composicional. O manto superior é, de facto, do modelo composicional, mas não é a camada plástica: a camada sólida e plástica por baixo da litosfera é a astenosfera, do modelo físico.' },
             ],
           },
           {
