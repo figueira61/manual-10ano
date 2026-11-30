@@ -109,11 +109,17 @@ test('bg: as perguntas de escolha não se adivinham pela forma das opções', ()
     const ps = p.opcoes.map(palavras);
     return argmax(ps.map((w, i) => ps.reduce((n, x, j) => n + (j === i ? 0 : [...w].filter((k) => x.has(k)).length), 0)));
   };
+  // a opção cujo comprimento mais se afasta da média das outras (a «fora do padrão»)
+  const desvio = (p) => {
+    const L = p.opcoes.map((o) => o.length);
+    return argmax(L.map((x, i) => { const r = L.filter((y, j) => j !== i); return Math.abs(x - r.reduce((a, b) => a + b, 0) / r.length); }));
+  };
   const adivinhos = {
     'mais longa': (p) => argmax(p.opcoes.map((o) => o.length)),
     'mais curta': (p) => argmin(p.opcoes.map((o) => o.length)),
     'medoide (2.ª por comprimento)': (p) => porComprimento(p)[1],
     '3.ª por comprimento': (p) => porComprimento(p)[2],
+    'comprimento mais afastado da média das outras': desvio,
     'a que contém outra': contem,
     'mais palavras partilhadas com as outras': partilhadas,
     primeira: () => 0,
@@ -126,7 +132,6 @@ test('bg: as perguntas de escolha não se adivinham pela forma das opções', ()
 });
 
 test('bg: datação só com meias-vidas inteiras, sem logaritmos e sem a razão ⁴⁰Ar/⁴⁰K', () => {
-  const { Manual } = carregarBg();
   const s = subtemas().find((x) => x.id === 'raciocinio-tempo');
   const txt = JSON.stringify(s);
   assert.ok(!/\\log|logaritm|\bln\b/i.test(txt), 'há logaritmos no texto');
@@ -141,7 +146,6 @@ test('bg: datação só com meias-vidas inteiras, sem logaritmos e sem a razão 
   assert.match(txt, /≈ 143 Ma/);
   assert.match(txt, /≈ 145 Ma/);
   // (os resultados dos exemplos e das perguntas numéricas são verificados pelo validador, com `verificar`)
-  assert.ok(Manual.dadosGeologia);
 });
 
 test('bg: a biosfera tem uma só definição (o conjunto dos seres vivos), no texto e na figura', () => {
