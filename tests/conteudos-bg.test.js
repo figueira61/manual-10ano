@@ -101,10 +101,21 @@ test('bg: as perguntas de escolha não se adivinham pela forma das opções', ()
   const argmax = (xs) => xs.indexOf(Math.max(...xs));
   const argmin = (xs) => xs.indexOf(Math.min(...xs));
   const contem = (p) => p.opcoes.findIndex((o, i) => p.opcoes.some((x, j) => j !== i && o.includes(x.replace(/[.…]$/, ''))));
+  // índices das opções por ordem de comprimento (empates pela ordem do ficheiro)
+  const porComprimento = (p) => p.opcoes.map((o, i) => i).sort((a, b) => p.opcoes[a].length - p.opcoes[b].length || a - b);
+  const palavras = (t) => new Set(t.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').match(/[a-z0-9]{3,}/g) || []);
+  // a opção que partilha mais palavras com as outras (a «mais parecida com todas»)
+  const partilhadas = (p) => {
+    const ps = p.opcoes.map(palavras);
+    return argmax(ps.map((w, i) => ps.reduce((n, x, j) => n + (j === i ? 0 : [...w].filter((k) => x.has(k)).length), 0)));
+  };
   const adivinhos = {
     'mais longa': (p) => argmax(p.opcoes.map((o) => o.length)),
     'mais curta': (p) => argmin(p.opcoes.map((o) => o.length)),
+    'medoide (2.ª por comprimento)': (p) => porComprimento(p)[1],
+    '3.ª por comprimento': (p) => porComprimento(p)[2],
     'a que contém outra': contem,
+    'mais palavras partilhadas com as outras': partilhadas,
     primeira: () => 0,
     'última': (p) => p.opcoes.length - 1,
   };
@@ -127,10 +138,19 @@ test('bg: datação só com meias-vidas inteiras, sem logaritmos e sem a razão 
   }
   // a escala do tempo: idades aproximadas e a nota da base do Cretácico (≈ 143 Ma na carta atual; ≈ 145 Ma em muitos manuais)
   assert.match(txt, /≈ 66 Ma/);
-  assert.match(txt, /143/);
-  assert.match(txt, /145/);
-  // as idades radiométricas dos exemplos e das perguntas batem com Manual.geologia
-  assert.ok(Manual.geologia.idadeRadiometrica('K-40', 3) > 0);
+  assert.match(txt, /≈ 143 Ma/);
+  assert.match(txt, /≈ 145 Ma/);
+  // (os resultados dos exemplos e das perguntas numéricas são verificados pelo validador, com `verificar`)
+  assert.ok(Manual.dadosGeologia);
+});
+
+test('bg: a biosfera tem uma só definição (o conjunto dos seres vivos), no texto e na figura', () => {
+  const { Manual } = carregarBg();
+  const s = subtemas().find((x) => x.id === 'subsistemas');
+  assert.ok(!/locais onde vivem'|e os locais onde vivem/.test(JSON.stringify(s)), 'o quadro inclui os locais na biosfera');
+  const fig = fs.readFileSync(path.join(RAIZ, 'esquemas/bg/fig-subsistemas.js'), 'utf8');
+  assert.match(fig, /id: 'biosfera'[^\n]*O conjunto de todos os seres vivos/);
+  assert.ok(Manual.painel);
 });
 
 test('bg: a atividade de identificação de rochas em amostras de mão está em ciclo-rochas, com as 10 rochas', () => {

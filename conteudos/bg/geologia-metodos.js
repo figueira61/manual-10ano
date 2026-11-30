@@ -58,6 +58,8 @@ globalThis.Manual = globalThis.Manual || {};
   ]);
   const IDADE_TERRA_GA = dec((ESC[0].inicioMa / 1000).toFixed(2)); // 4,57
   const evento = (texto) => ESC.flatMap((u) => u.eventos).find((e) => e.includes(texto));
+  // idade (Ma) escrita num evento da escala, como «(gnaisses de Acasta, Canadá, ≈ 4000 Ma)»
+  const idadeDe = (texto) => evento(texto).match(/≈ (\d+) Ma/)[1];
   const PRE_CAMBRICO = Math.round(((ESC[0].inicioMa - FANEROZOICO.inicioMa) / ESC[0].inicioMa) * 100); // ≈ 88 %
 
   // ---------- tectónica ----------
@@ -105,7 +107,7 @@ globalThis.Manual = globalThis.Manual || {};
               ['**Geosfera**', 'a parte rochosa e metálica da Terra: rochas, minerais e solo da superfície e todo o interior (crosta, manto e núcleo)', 'montanhas, fundos oceânicos, magma, núcleo de ferro e níquel'],
               ['**Atmosfera**', 'a camada de gases que envolve a Terra', 'azoto, oxigénio, vapor de água, dióxido de carbono, nuvens'],
               ['**Hidrosfera**', 'toda a água da Terra, líquida e sólida', 'oceanos, rios, lagos, águas subterrâneas, glaciares, neve'],
-              ['**Biosfera**', 'todos os seres vivos e os locais onde vivem', 'plantas, animais (também os seres humanos), fungos, bactérias'],
+              ['**Biosfera**', 'o conjunto de todos os seres vivos (os locais onde vivem, como o solo, a água e o ar, pertencem aos outros subsistemas)', 'plantas, animais (também os seres humanos), fungos, bactérias'],
             ],
           },
           {
@@ -137,14 +139,14 @@ globalThis.Manual = globalThis.Manual || {};
             enunciado: 'Estudo de caso: em junho de 1991, o vulcão Pinatubo (Filipinas) lançou para a alta atmosfera cinzas e milhões de toneladas de dióxido de enxofre. Nos meses seguintes, chuvas tropicais arrastaram as cinzas soltas pelas encostas, em escoadas de lama (lahars) que destruíram campos de cultivo. Em 1992, a temperatura média à superfície da Terra baixou cerca de 0,5 °C. Identifica as interações entre subsistemas.',
             resolucao: [
               '**Geosfera → atmosfera:** o magma (geosfera) libertou gases e cinzas para a atmosfera.',
-              '**Atmosfera → todo o planeta:** o dióxido de enxofre formou gotículas que refletiram parte da radiação solar, e a superfície arrefeceu (afetou a hidrosfera e a biosfera de todo o planeta).',
+              '**Atmosfera → hidrosfera e biosfera:** o dióxido de enxofre formou gotículas que refletiram parte da radiação solar; a superfície, os oceanos e os seres vivos de todo o planeta ficaram um pouco mais frios.',
               '**Hidrosfera → geosfera:** a água da chuva misturou-se com as cinzas (material da geosfera) e formou escoadas de lama, que erodiram as encostas.',
               '**Geosfera e hidrosfera → biosfera:** as cinzas e a lama soterraram plantas e campos de cultivo.',
             ],
           },
           {
             tipo: 'erro-frequente',
-            texto: 'Não confundas **fechado** com **isolado**: a Terra não é isolada, porque troca energia com o espaço (recebe a do Sol). E não troques o tipo de sistema: a Terra, no seu todo, é **fechada**, mas cada subsistema é **aberto**, porque troca matéria com os outros (a água passa da hidrosfera para a atmosfera quando se evapora). Atenção também ao que pertence a cada subsistema: o oxigénio libertado pelas plantas é parte da **atmosfera**, e um calcário feito de conchas é parte da **geosfera**; só os seres vivos são biosfera.',
+            texto: 'Não confundas **fechado** com **isolado**: a Terra não é isolada, porque troca energia com o espaço (recebe a do Sol). E não troques o tipo de sistema: a Terra, no seu todo, é **fechada**, mas cada subsistema é **aberto**, porque troca matéria com os outros (a água passa da hidrosfera para a atmosfera quando se evapora). Atenção também ao que pertence a cada subsistema: o oxigénio libertado pelas plantas é parte da **atmosfera**, e um calcário feito de conchas é parte da **geosfera**; a biosfera é só o conjunto dos seres vivos.',
           },
         ],
         resumo: [
@@ -160,10 +162,10 @@ globalThis.Manual = globalThis.Manual || {};
             tipo: 'escolha',
             enunciado: 'Que tipo de sistema é o Sistema Terra, e porquê?',
             opcoes: [
-              'Fechado: troca energia com o espaço, mas quase não troca matéria.',
-              'Isolado: não troca matéria nem energia com o espaço exterior.',
-              'Fechado: troca matéria com o espaço, mas não troca energia nenhuma.',
-              'Aberto: troca muita matéria e muita energia com o espaço.',
+              'Fechado: recebe a energia do Sol e emite radiação para o espaço, mas quase não troca matéria.',
+              'Isolado: não troca matéria nem energia com o espaço.',
+              'Troca matéria com o espaço, mas não troca energia.',
+              'Aberto: troca muita matéria e energia com o espaço.',
             ],
             correta: 0,
             explicacao: 'A Terra recebe a energia do Sol e emite radiação para o espaço, mas a matéria que entra (poeira cósmica, meteoritos) ou sai (hidrogénio, hélio) é desprezável face à sua massa: é um sistema fechado.',
@@ -188,14 +190,14 @@ globalThis.Manual = globalThis.Manual || {};
             tipo: 'escolha',
             enunciado: 'Qual destes elementos pertence à biosfera?',
             opcoes: [
-              'Um coral vivo num recife de coral.',
-              'O oxigénio que as plantas libertam.',
-              'Um calcário feito de conchas.',
+              'Um coral vivo.',
+              'O oxigénio libertado pelas algas de um recife.',
+              'Um calcário formado por conchas de animais marinhos.',
             ],
             correta: 0,
-            explicacao: 'A biosfera é o conjunto dos seres vivos. O coral vivo é um ser vivo; o oxigénio que as plantas libertam passa a fazer parte da atmosfera, e o calcário feito de conchas é uma rocha (geosfera).',
+            explicacao: 'A biosfera é o conjunto dos seres vivos. O coral vivo é um ser vivo; o oxigénio que as algas libertam é um gás, que passa a fazer parte da atmosfera (e da água do mar, onde se dissolve), e o calcário feito de conchas é uma rocha (geosfera).',
             errosTipicos: [
-              { codigo: 'produto_dos_seres_vivos_como_biosfera', opcao: 1, explicacao: 'O oxigénio é produzido pelas plantas, mas, depois de libertado, é um gás da atmosfera, não um ser vivo.' },
+              { codigo: 'produto_dos_seres_vivos_como_biosfera', opcao: 1, explicacao: 'O oxigénio é produzido pelas algas, mas é um gás, não um ser vivo: pertence à atmosfera (ou à hidrosfera, dissolvido na água).' },
               { codigo: 'rocha_biogenica_como_biosfera', opcao: 2, explicacao: 'O calcário formou-se a partir de restos de seres vivos, mas é uma rocha: pertence à geosfera.' },
             ],
           },
@@ -267,10 +269,10 @@ globalThis.Manual = globalThis.Manual || {};
             tipo: 'texto',
             texto: 'A composição do magma também conta: o granito (intrusivo) e o riólito (extrusivo) vêm de um magma rico em sílica e são claros; o gabro (intrusivo) e o basalto (extrusivo) vêm de um magma pobre em sílica e rico em ferro e magnésio, e são escuros.',
           },
-          ...textos('**Rochas metamórficas.** Formam-se quando uma rocha que já existia (de qualquer tipo) é sujeita a **aumento de pressão e de temperatura**, em profundidade, e se transforma **no estado sólido, sem fundir**: os minerais recristalizam ou dão lugar a minerais novos, e a textura muda. Além da pressão e da temperatura, contam os fluidos que circulam e o tempo.\n• Com **pressão dirigida** (mais forte numa direção, como numa colisão de placas), os minerais achatados orientam-se em planos paralelos: a rocha fica com **foliação** e parte em placas ou mostra bandas. Exemplos: xisto (de argilitos), gnaisse (com bandas claras e escuras, de grau mais elevado).\n• Sem pressão dirigida, as rochas ficam **não foliadas**, com cristais engrenados. Exemplos: mármore (de calcário), quartzito (de arenito rico em quartzo).'),
+          ...textos('**Rochas metamórficas.** Formam-se quando uma rocha que já existia (de qualquer tipo) é sujeita a **aumento de pressão e de temperatura**, em profundidade, e se transforma **no estado sólido, sem fundir**: os minerais recristalizam ou dão lugar a minerais novos, e a textura muda. Além da pressão e da temperatura, contam os fluidos que circulam e o tempo.\n• Com **pressão dirigida** (mais forte numa direção, como numa colisão de placas), os minerais achatados orientam-se em planos paralelos: a rocha fica com **foliação** e parte em placas ou mostra bandas. Exemplos: xisto (de argilitos), gnaisse (com bandas claras e escuras, de grau mais elevado).\n• Rochas **não foliadas**, com cristais engrenados, sem orientação. Acontece quando não há pressão dirigida, mas também quando a rocha é quase só de um mineral de grãos equidimensionais, que não se achatam: é o caso do mármore (de calcário, quase só calcite) e do quartzito (de arenito rico em quartzo), que não mostram foliação mesmo no metamorfismo regional. O mármore de Estremoz, por exemplo, formou-se por metamorfismo regional, na orogenia varisca.'),
           {
             tipo: 'texto',
-            texto: 'O **metamorfismo regional** afeta grandes áreas, com pressão e temperatura altas, nas zonas de colisão de placas onde se formam cadeias de montanhas, e dá rochas foliadas. O **metamorfismo de contacto** dá-se à volta de uma intrusão de magma, sobretudo por aumento de temperatura, e dá rochas não foliadas.',
+            texto: 'O **metamorfismo regional** afeta grandes áreas, com pressão e temperatura altas, nas zonas de colisão de placas onde se formam cadeias de montanhas, e dá, em geral, rochas foliadas (mas o mármore e o quartzito também se formam assim). O **metamorfismo de contacto** dá-se à volta de uma intrusão de magma, sobretudo por aumento de temperatura, sem pressão dirigida, e dá rochas não foliadas.',
           },
           {
             tipo: 'esquema',
@@ -291,9 +293,9 @@ globalThis.Manual = globalThis.Manual || {};
               ['**Basalto**', 'escuro (negro ou cinzento-escuro), de grão muito fino, sem cristais visíveis à vista desarmada; pode ter vesículas', 'lava pobre em sílica que arrefece depressa, à superfície', 'magmática extrusiva'],
               ['**Calcário**', 'claro (branco, bege ou cinzento), de grão fino; faz efervescência com o ácido; risca-se com um canivete; pode ter fósseis', 'precipitação de carbonato de cálcio na água, ou acumulação de conchas e esqueletos, seguida de diagénese', 'sedimentar quimiogénica ou biogénica'],
               ['**Arenito**', 'grãos de areia visíveis, colados por um cimento; áspero ao tato, como uma lixa; pode largar grãos quando se esfrega', 'areias transportadas e depositadas, depois compactadas e cimentadas', 'sedimentar detrítica'],
-              ['**Argilito**', 'grão muito fino, invisível, suave ao tato; risca-se com facilidade; cheira a barro quando humedecido; parte em lâminas paralelas aos estratos', 'argila depositada em águas calmas (lagos, fundo do mar), depois compactada', 'sedimentar detrítica'],
+              ['**Argilito**', 'grão muito fino, invisível, suave ao tato; risca-se com facilidade; cheira a barro quando humedecido; pode partir em lâminas paralelas aos estratos', 'argila depositada em águas calmas (lagos, fundo do mar), depois compactada', 'sedimentar detrítica'],
               ['**Xisto**', 'foliação bem marcada: parte em placas finas; brilho acetinado das micas orientadas', 'metamorfismo regional (pressão dirigida e temperatura) de rochas argilosas, como o argilito', 'metamórfica foliada'],
-              ['**Mármore**', 'cristais de calcite visíveis e engrenados, com aspeto de açúcar, sem orientação; claro, às vezes com veios; faz efervescência com o ácido; risca-se com um canivete', 'metamorfismo de um calcário (a calcite recristaliza)', 'metamórfica não foliada'],
+              ['**Mármore**', 'cristais de calcite visíveis e engrenados, com aspeto de açúcar, sem orientação; claro, às vezes com veios; faz efervescência com o ácido; risca-se com um canivete', 'metamorfismo, regional ou de contacto, de um calcário (a calcite recristaliza)', 'metamórfica não foliada'],
               ['**Gnaisse**', 'bandas alternadas claras (quartzo e feldspato) e escuras (micas); grão médio a grosseiro', 'metamorfismo de grau elevado (pressão e temperatura altas) de granitos ou de rochas argilosas', 'metamórfica foliada'],
               ['**Conglomerado**', 'fragmentos grandes (> 2 mm), arredondados (seixos), unidos por um cimento de grão fino', 'balastros rolados por rios ou pelas ondas, depositados e depois cimentados', 'sedimentar detrítica'],
               ['**Quartzito**', 'claro, muito duro (risca o vidro), com grãos de quartzo soldados (parte através dos grãos); não faz efervescência; sem orientação', 'metamorfismo de um arenito rico em quartzo', 'metamórfica não foliada'],
@@ -305,7 +307,7 @@ globalThis.Manual = globalThis.Manual || {};
             resolucao: [
               'A efervescência mostra que tem calcite: é calcário ou mármore.',
               'Os cristais de calcite veem-se e estão engrenados, porque recristalizaram; num calcário, o grão é fino e não se veem cristais. Logo, é **mármore**.',
-              'Sem orientação: rocha metamórfica não foliada. Formou-se pelo metamorfismo de um calcário, cuja calcite recristalizou com o aumento de pressão e de temperatura, sem fundir.',
+              'Sem orientação, porque é quase só calcite: rocha metamórfica não foliada. Formou-se pelo metamorfismo de um calcário, cuja calcite recristalizou com o aumento de pressão e de temperatura, sem fundir.',
             ],
           },
           {
@@ -317,7 +319,7 @@ globalThis.Manual = globalThis.Manual || {};
           'Mineral: substância natural, sólida, com composição química definida e estrutura cristalina; rocha: agregado de minerais (ou de outros materiais).',
           'Sedimentares: meteorização, erosão, transporte e sedimentação, seguidas de diagénese (compactação e cimentação); detríticas, quimiogénicas e biogénicas; têm estratos e podem ter fósseis.',
           'Magmáticas: arrefecimento e cristalização do magma; intrusivas (devagar, em profundidade, cristais visíveis) e extrusivas (depressa, à superfície, cristais invisíveis).',
-          'Metamórficas: aumento de pressão e de temperatura, no estado sólido; foliadas (pressão dirigida: xisto, gnaisse) e não foliadas (mármore, quartzito).',
+          'Metamórficas: aumento de pressão e de temperatura, no estado sólido; foliadas (pressão dirigida: xisto, gnaisse) e não foliadas (quase de um só mineral, ou sem pressão dirigida: mármore, quartzito).',
           'Ciclo litológico: qualquer rocha pode transformar-se noutra, por caminhos diferentes.',
           'Amostras de mão: cor, tamanho do grão, arranjo, foliação, fósseis, vesículas, dureza e efervescência com ácido.',
         ],
@@ -327,7 +329,7 @@ globalThis.Manual = globalThis.Manual || {};
             tipo: 'escolha',
             enunciado: 'O basalto tem cristais tão pequenos que não se veem à vista desarmada. Porquê?',
             opcoes: [
-              'A lava arrefeceu depressa, já à superfície.',
+              'A lava arrefeceu depressa, à superfície, e os cristais não tiveram tempo para crescer.',
               'O magma arrefeceu devagar, em profundidade.',
               'Formou-se a partir de grãos finos compactados.',
             ],
@@ -342,7 +344,7 @@ globalThis.Manual = globalThis.Manual || {};
             id: 'ciclo-rochas-q02',
             tipo: 'escolha',
             enunciado: 'Que processo transforma sedimentos soltos em rocha sedimentar?',
-            opcoes: ['A meteorização, à superfície.', 'A diagénese, a pouca profundidade.', 'O metamorfismo, a grande profundidade.'],
+            opcoes: ['A meteorização, à superfície.', 'A diagénese.', 'O metamorfismo, a grande profundidade.'],
             correta: 1,
             explicacao: 'A diagénese (compactação e cimentação) transforma os sedimentos depositados em rocha sedimentar.',
             errosTipicos: [
@@ -376,7 +378,7 @@ globalThis.Manual = globalThis.Manual || {};
             id: 'ciclo-rochas-q05',
             tipo: 'escolha',
             enunciado: 'Que rocha se forma pelo metamorfismo de um calcário?',
-            opcoes: ['Quartzito.', 'Mármore.', 'Xisto.'],
+            opcoes: ['Quartzito, de grãos de quartzo.', 'Mármore, de cristais de calcite.', 'Xisto, de micas orientadas.'],
             correta: 1,
             explicacao: 'A calcite do calcário recristaliza e forma o mármore, que continua a fazer efervescência com o ácido.',
             errosTipicos: [
@@ -442,7 +444,7 @@ globalThis.Manual = globalThis.Manual || {};
           {
             tipo: 'esquema',
             id: 'bg-estratos',
-            legenda: 'Um corte geológico gerado ao acaso, com estratos, uma falha ou uma intrusão e, às vezes, uma discordância. Ordena os elementos do mais antigo para o mais recente e verifica: vês o princípio usado em cada passo. «Novo corte» dá outro exercício.',
+            legenda: 'Um corte geológico gerado ao acaso, com estratos, uma falha, uma intrusão ou as duas e, às vezes, uma discordância. Ordena os elementos do mais antigo para o mais recente e verifica: vês o princípio usado em cada passo. «Novo corte» dá outro exercício.',
           },
           {
             tipo: 'erro-frequente',
@@ -523,7 +525,7 @@ globalThis.Manual = globalThis.Manual || {};
           },
           {
             tipo: 'texto',
-            texto: '**A idade da Terra.** As rochas terrestres mais antigas não guardam a idade da Terra, porque a crosta primitiva foi erodida, fundida e reciclada pela dinâmica do planeta. São mais novas: ' + evento('Acasta') + '; ' + evento('Jack Hills') + '. A idade da Terra vem da datação radiométrica de **rochas extraterrestres**: os meteoritos mais primitivos formaram-se com o Sistema Solar e nunca foram transformados. Dão cerca de **' + IDADE_TERRA_GA + ' Ga** (mil milhões de anos), a idade que se dá à Terra. As rochas da Lua, trazidas pelas missões Apollo, também são muito antigas e confirmam esta história.',
+            texto: '**A idade da Terra.** As rochas terrestres mais antigas não guardam a idade da Terra, porque a crosta primitiva foi erodida, fundida e reciclada pela dinâmica do planeta. Os gnaisses de Acasta (Canadá), as rochas mais antigas conhecidas, têm ≈ ' + idadeDe('Acasta') + ' Ma, e os grãos de zircão de Jack Hills (Austrália), os minerais mais antigos conhecidos, ≈ ' + idadeDe('Jack Hills') + ' Ma: menos do que a Terra. A idade da Terra vem da datação radiométrica de **rochas extraterrestres**: os meteoritos mais primitivos formaram-se com o Sistema Solar e nunca foram transformados. Dão cerca de **' + IDADE_TERRA_GA + ' Ga** (mil milhões de anos), a idade que se dá à Terra. As rochas da Lua, trazidas pelas missões Apollo, também são muito antigas e confirmam esta história.',
           },
           {
             tipo: 'texto',
@@ -579,7 +581,7 @@ globalThis.Manual = globalThis.Manual || {};
             enunciado: 'Um filão de basalto corta três estratos de arenito, mas não corta o estrato de calcário que o cobre. O filão é…',
             opcoes: [
               'mais recente do que o arenito e mais antigo do que o calcário.',
-              'mais antigo do que os três estratos de arenito que corta.',
+              'mais antigo do que os estratos de arenito, que se depositaram à volta dele.',
               'mais recente do que todos os estratos, incluindo o de calcário que o cobre.',
             ],
             correta: 0,
@@ -604,8 +606,8 @@ globalThis.Manual = globalThis.Manual || {};
             tipo: 'escolha',
             enunciado: 'Que método permite saber a idade, em anos, de uma escoada de basalto?',
             opcoes: [
-              'O princípio da sobreposição aplicado aos estratos.',
-              'A datação radiométrica de minerais do basalto.',
+              'O princípio da sobreposição.',
+              'A datação radiométrica de minerais do basalto, pelo decaimento de isótopos radioativos.',
               'Os fósseis de idade dos estratos vizinhos.',
             ],
             correta: 1,
@@ -620,14 +622,14 @@ globalThis.Manual = globalThis.Manual || {};
             tipo: 'escolha',
             enunciado: 'Porque é que não se usa o ¹⁴C para datar um osso de dinossauro com cerca de 70 Ma?',
             opcoes: [
-              'O ¹⁴C só serve para datar rochas, e não restos de seres vivos.',
+              'A meia-vida do ¹⁴C é tão longa que, em 70 Ma, quase não decaiu.',
               'O ¹⁴C decai mais depressa depois de o osso ficar enterrado no solo.',
-              'A meia-vida do ¹⁴C é curta: ao fim de 70 Ma quase não resta ¹⁴C.',
+              'Em 70 Ma passaram milhares de meias-vidas: quase não resta ¹⁴C.',
             ],
             correta: 2,
             explicacao: 'Com uma meia-vida de ' + anos(tMeia('C-14')) + ', ao fim de umas dezenas de milhares de anos já quase não resta ¹⁴C para medir. Para idades de milhões de anos usam-se pares de meia-vida longa, em rochas vizinhas.',
             errosTipicos: [
-              { codigo: 'carbono_14_para_datar_rochas', opcao: 0, explicacao: 'É ao contrário: o ¹⁴C serve para datar restos de seres vivos (que o incorporaram em vida), e só os recentes.' },
+              { codigo: 'meia_vida_curta_vista_como_longa', opcao: 0, explicacao: 'A meia-vida do ¹⁴C é de ' + anos(tMeia('C-14')) + ', muito curta face a 70 Ma: passaram milhares de meias-vidas e o ¹⁴C desapareceu quase todo.' },
               { codigo: 'decaimento_depende_das_condicoes', opcao: 1, explicacao: 'O ritmo do decaimento é constante: não depende da temperatura, da pressão nem do enterramento. O problema é a meia-vida curta.' },
             ],
           },
@@ -636,9 +638,9 @@ globalThis.Manual = globalThis.Manual || {};
             tipo: 'escolha',
             enunciado: 'Quando se deu a extinção em massa que eliminou os dinossauros não avianos?',
             opcoes: [
-              'No fim do Paleozoico (Pérmico).',
-              'No fim do Mesozoico (Cretácico).',
-              'No Cenozoico, com os primeiros humanos.',
+              'No fim do Paleozoico, com a extinção do Pérmico.',
+              'No fim do Mesozoico.',
+              'No Cenozoico, quando surgiram os primeiros humanos.',
             ],
             correta: 1,
             explicacao: 'A extinção do fim do Cretácico (' + aprox(CRETACICO.fimMa) + ') marca o fim do Mesozoico e o início do Cenozoico. Os primeiros humanos surgiram dezenas de milhões de anos depois.',
@@ -689,7 +691,7 @@ globalThis.Manual = globalThis.Manual || {};
           },
           {
             tipo: 'texto',
-            texto: '**Taxa de expansão.** Se uma rocha do fundo tem uma idade conhecida e está a uma distância conhecida do eixo da dorsal, a sua velocidade média de afastamento é a distância a dividir pela idade. Como 1 km = 100 000 cm e 1 Ma = 1 000 000 de anos, **1 km/Ma = 0,1 cm/ano** (e 1 cm/ano = 10 km/Ma). A abertura total de um oceano, somando os dois lados da dorsal, vai de cerca de ' + EXP_MIN + ' cm/ano a cerca de ' + EXP_MAX + ' cm/ano, conforme a dorsal: mais ou menos o ritmo a que crescem as unhas.',
+            texto: '**Taxa de expansão.** Se uma rocha do fundo tem uma idade conhecida e está a uma distância conhecida do eixo da dorsal, a sua velocidade média de afastamento é a distância a dividir pela idade. Como 1 km = 100 000 cm e 1 Ma = 1 000 000 de anos, **1 km/Ma = 0,1 cm/ano** (e 1 cm/ano = 10 km/Ma). A abertura total de um oceano, somando os dois lados da dorsal, vai de cerca de ' + EXP_MIN + ' cm/ano a cerca de ' + EXP_MAX + ' cm/ano, conforme a dorsal; nas dorsais lentas, é mais ou menos o ritmo a que crescem as unhas.',
           },
           {
             tipo: 'exemplo',
@@ -716,7 +718,7 @@ globalThis.Manual = globalThis.Manual || {};
             linhas: [
               ['**Divergente** (construtivo)', 'as placas afastam-se', 'rifte e dorsal; forma-se litosfera oceânica nova; vulcanismo basáltico e sismos pouco profundos', 'dorsal médio-atlântica (Açores, Islândia); rifte da África Oriental, num continente'],
               ['**Convergente** (destrutivo): oceânica–continental', 'aproximam-se; a placa oceânica, mais densa, mergulha (subducção)', 'fossa; plano de Benioff com sismos cada vez mais profundos; cordilheira com vulcões explosivos', 'Andes'],
-              ['**Convergente**: oceânica–oceânica', 'aproximam-se; mergulha a placa oceânica mais antiga e densa', 'fossa; arco de ilhas vulcânicas; sismos profundos', 'Marianas, Japão'],
+              ['**Convergente**: oceânica–oceânica', 'aproximam-se; mergulha a placa oceânica mais antiga e densa', 'fossa; arco de ilhas vulcânicas; sismos profundos', 'fossa e ilhas Marianas; ilhas Tonga'],
               ['**Convergente**: continental–continental', 'chocam; nenhuma mergulha muito, porque a litosfera continental é pouco densa', 'colisão e **orogénese**: cadeia de montanhas com dobras e falhas; muitos sismos, quase sem vulcões', 'Himalaias, Alpes'],
               ['**Transformante** (conservativo)', 'deslizam lado a lado, em sentidos opostos', 'falha transformante; sismos pouco profundos; sem vulcanismo; não se cria nem se destrói litosfera', 'falha de Santo André (Califórnia); falha Glória (entre os Açores e Gibraltar)'],
             ],
@@ -752,7 +754,7 @@ globalThis.Manual = globalThis.Manual || {};
             enunciado: 'Qual destes argumentos de Wegener é paleontológico?',
             opcoes: [
               'Depósitos de glaciares antigos em zonas hoje tropicais.',
-              'O encaixe das costas da América do Sul e de África.',
+              'O encaixe das linhas de costa da América do Sul e de África.',
               'Fósseis de Mesosaurus no Brasil e na África do Sul.',
               'Montanhas antigas que continuam noutro continente.',
             ],
@@ -785,8 +787,8 @@ globalThis.Manual = globalThis.Manual || {};
             tipo: 'escolha',
             enunciado: 'Num limite convergente entre uma placa oceânica e uma placa continental, o que acontece?',
             opcoes: [
-              'Mergulha a placa continental, por ser a mais espessa das duas.',
-              'Mergulha a placa oceânica, por ser a mais densa das duas.',
+              'Mergulha a placa continental, por ser mais espessa.',
+              'Mergulha a placa oceânica, mais densa, e formam-se uma fossa e uma cordilheira com vulcões.',
               'Nenhuma mergulha: chocam e formam montanhas sem vulcões.',
             ],
             correta: 1,
@@ -823,12 +825,12 @@ globalThis.Manual = globalThis.Manual || {};
             tipo: 'escolha',
             enunciado: 'O que é o puxão de placa (slab-pull)?',
             opcoes: [
-              'A litosfera nova, alta na dorsal, desliza e afasta-se.',
-              'A placa fria e densa que mergulha arrasta o resto da placa.',
+              'A litosfera nova, quente e alta na dorsal, desliza pela encosta e afasta-se dela.',
+              'A placa que mergulha arrasta o resto da placa.',
               'O magma que sobe na dorsal empurra as duas placas para os lados.',
             ],
             correta: 1,
-            explicacao: 'No puxão de placa, a litosfera oceânica fria e densa afunda-se no manto, na zona de subducção, e puxa o resto da placa atrás de si.',
+            explicacao: 'No puxão de placa, a litosfera oceânica, fria e mais densa do que a astenosfera, afunda-se no manto, na zona de subducção, e puxa o resto da placa atrás de si.',
             errosTipicos: [
               { codigo: 'trocou_puxao_com_empurrao_de_placa', opcao: 0, explicacao: 'Isso é o empurrão de placa (ridge-push), que atua na dorsal; o puxão atua na zona de subducção.' },
               { codigo: 'magma_empurra_as_placas', opcao: 2, explicacao: 'O magma sobe para ocupar o espaço que se abre entre as placas; não é ele que as empurra.' },

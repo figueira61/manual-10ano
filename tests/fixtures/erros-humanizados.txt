@@ -70,7 +70,6 @@ calculou_oh → Calculou todo o segmento OH em vez de GH
 calor_cedido_com_sinal_positivo → Contou o calor cedido como positivo
 calor_contido_num_corpo → Achou que um corpo contém calor (tem energia interna; calor é energia transferida)
 capitalizacao_anual → Usou capitalização anual quando os juros se juntam várias vezes por ano
-carbono_14_para_datar_rochas → Julgou que o carbono-14 serve para datar rochas
 catorze_meses → Contou os 14 pagamentos como meses de trabalho
 causalidade → Concluiu que x causa y
 centro_de_massa_so_em_repouso → Achou que o modelo do centro de massa só serve para corpos parados
@@ -469,7 +468,7 @@ incluiu_extremo → Incluiu o extremo em «menos de»
 incluiu_pontos_de_igualdade → Incluiu os pontos em que f(x) = k, numa desigualdade estrita
 incluiu_quociente_seguinte → Incluiu um quociente a mais
 infravermelho_com_lambda_menor → Julgou o comprimento de onda do infravermelho menor do que o do visível
-interacao_com_um_so_subsistema → Viu uma interação com um só subsistema
+interacao_com_um_so_subsistema → Julgou que a interação envolve um só subsistema
 intervalo_aberto → Deixou de fora o extremo, que pertence ao contradomínio
 intervalo_em_vez_de_pontos → Deu um intervalo em vez dos pontos de interseção
 intervalo_entre_extremos → Deu o intervalo entre os extremos em vez do conjunto finito
@@ -532,6 +531,7 @@ mediana_em_vez_de_quartil → Deu a mediana em vez do quartil
 medias_diferentes_nao_comparam → Julgou que médias diferentes impedem a comparação
 mediatriz_horizontal → Escolheu a mediatriz horizontal
 mediatriz_vertical → Escolheu a mediatriz vertical
+meia_vida_curta_vista_como_longa → Tomou a meia-vida curta do carbono-14 por longa
 meia_volta → Trocou o sinal das duas coordenadas, como numa meia-volta
 menor_frequencia_maior_energia → Julgou que menor frequência dá mais energia
 menos_dentro_do_quadrado → Pôs o sinal de menos dentro do quadrado
