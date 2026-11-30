@@ -7,8 +7,11 @@ const { carregar } = require('./ajuda.js');
 const RAIZ = path.join(__dirname, '..');
 const existeFicheiro = (c) => fs.existsSync(path.join(RAIZ, c));
 
-// Temas de Biologia e Geologia já escritos e os seus subtemas. A Task 6 acrescenta «geosfera».
-const TEMAS = { 'geologia-metodos': ['subsistemas', 'ciclo-rochas', 'raciocinio-tempo', 'tectonica'] };
+// Temas de Biologia e Geologia já escritos e os seus subtemas (os 7 subtemas de Geologia).
+const TEMAS = {
+  'geologia-metodos': ['subsistemas', 'ciclo-rochas', 'raciocinio-tempo', 'tectonica'],
+  geosfera: ['vulcanismo', 'sismologia', 'estrutura-interna'],
+};
 
 // Carrega como o validador (tools/validar-conteudos.js): núcleo, índice, cálculo de Geologia, ficheiros de tema e ae.js.
 function carregarBg() {
@@ -38,7 +41,8 @@ test('bg: o validador não dá erros com a disciplina forçada a disponível (te
 
 test('bg: cada frase AE de Geologia está num subtema, e os subtemas seguem a ordem do índice', () => {
   const { Manual, disc, temas } = carregarBg();
-  assert.ok(Array.isArray(Manual.ae.bg) && Manual.ae.bg.length >= 9);
+  // todas as frases de Geologia das AE: 4 de «Geologia e métodos» e 18 de «Estrutura e dinâmica da geosfera»
+  assert.ok(Array.isArray(Manual.ae.bg) && Manual.ae.bg.length === 22, 'frases AE: ' + (Manual.ae.bg || []).length);
   assert.equal(new Set(Manual.ae.bg).size, Manual.ae.bg.length, 'frases AE repetidas');
   const cobertas = new Set(temas.flatMap((t) => t.subtemas.flatMap((s) => s.ae)));
   for (const f of Manual.ae.bg) assert.ok(cobertas.has(f), 'não coberta: ' + f);
@@ -180,4 +184,89 @@ test('bg: a atividade de identificação de rochas em amostras de mão está em 
   for (const r of rochas) assert.ok(nomes.some((n) => n.startsWith(r)), 'falta ' + r);
   assert.equal(q.linhas.length, rochas.length);
   for (const l of q.linhas) assert.ok(l.every((c) => typeof c === 'string' && c.trim().length > 0), l[0]);
+});
+
+test('bg: as frases AE da geosfera tratadas no Domínio 2 estão todas, pela ordem do texto oficial, no subtema certo', () => {
+  const { Manual } = carregarBg();
+  const s = Object.fromEntries(subtemas().map((x) => [x.id, x]));
+  const esperado = [
+    ['vulcanismo', 'Relacionar a composição de lavas'],
+    ['vulcanismo', 'Distinguir, com exemplos, vulcanismo ativo'],
+    ['vulcanismo', 'Localizar evidências de atividade vulcânica atual em Portugal'],
+    ['vulcanismo', 'Planificar e realizar atividades laboratoriais de simulação'],
+    ['sismologia', 'Caracterizar as ondas sísmicas de volume'],
+    ['sismologia', 'Relacionar as características das ondas sísmicas, do substrato e do edificado'],
+    ['sismologia', 'Compreender formas de avaliar os sismos'],
+    ['sismologia', 'Interpretar sismogramas simplificados'],
+    ['estrutura-interna', 'Interpretar dados de propagação de ondas sísmicas'],
+    ['estrutura-interna', 'Relacionar a existência de zonas de sombra'],
+    ['sismologia', 'Analisar dados de vulcanismo e sismicidade em Portugal'],
+    ['estrutura-interna', 'Distinguir métodos diretos e indiretos'],
+    ['estrutura-interna', 'Interpretar modelos da estrutura interna da Terra'],
+  ];
+  const dominio2 = Manual.ae.bg.slice(9);
+  assert.equal(dominio2.length, esperado.length);
+  esperado.forEach(([sub, inicio], i) => {
+    assert.ok(dominio2[i].startsWith(inicio), 'frase ' + (i + 1) + ': ' + dominio2[i]);
+    assert.ok(s[sub].ae.includes(dominio2[i]), sub + ' não tem: ' + dominio2[i]);
+  });
+});
+
+test('bg: cada subtema da geosfera tem os seus esquemas e figuras', () => {
+  const s = Object.fromEntries(subtemas().map((x) => [x.id, x]));
+  const ids = (id) => s[id].essencial.filter((b) => b.tipo === 'esquema').map((b) => b.id);
+  for (const id of ['fig-vulcao', 'bg-vulcao-lava']) assert.ok(ids('vulcanismo').includes(id), 'vulcanismo sem ' + id);
+  for (const id of ['bg-ondas', 'bg-epicentro', 'bg-nomograma']) assert.ok(ids('sismologia').includes(id), 'sismologia sem ' + id);
+  for (const id of ['bg-sombra', 'fig-interior-terra', 'fig-interior-terra-fisico']) assert.ok(ids('estrutura-interna').includes(id), 'estrutura-interna sem ' + id);
+});
+
+test('bg: vulcanismo tem a interação lava/água e a simulação de uma erupção (procedimento, analogias, escalas)', () => {
+  const s = subtemas().find((x) => x.id === 'vulcanismo');
+  const txt = JSON.stringify(s.essencial);
+  assert.match(txt, /hidromagmátic/);
+  assert.match(txt, /surtseian/i);
+  assert.match(txt, /Atividade prática: simular uma erupção/);
+  assert.match(txt, /[Pp]rocedimento/);
+  assert.match(txt, /[Aa]nalogias/);
+  assert.match(txt, /escala temporal/);
+  assert.match(txt, /escala espacial/);
+  for (const t of ['ativo', 'adormecido', 'extinto', 'Açores', 'geotérmic', 'caldeira', 'fumarola', 'géiser']) assert.ok(txt.includes(t), 'falta ' + t);
+});
+
+test('bg: sismologia — substrato e edificado; epicentro pela dromocrónica e magnitude pelo nomograma, nunca misturados', () => {
+  const s = subtemas().find((x) => x.id === 'sismologia');
+  const txt = JSON.stringify(s);
+  assert.match(txt, /substrato/);
+  assert.match(txt, /edificado/);
+  // a nota que diz que são dois gráficos diferentes
+  assert.ok(s.essencial.some((b) => /dromocrónica/.test(b.texto || '') && /nomograma/.test(b.texto || '') && /dois gráficos diferentes/.test(b.texto || '')), 'falta a nota dos dois gráficos');
+  // nenhuma pergunta (enunciado, opções, resolução, explicações) mistura os dois modelos
+  for (const p of s.quiz) {
+    const t = JSON.stringify(p);
+    assert.ok(!(/dromocrónica|curva tempo–distância/.test(t) && /nomograma/.test(t)), p.id + ' mistura a dromocrónica com o nomograma');
+  }
+  // o epicentro usa S–P em minutos; a magnitude, S–P em segundos
+  const bEp = s.essencial.find((b) => b.tipo === 'esquema' && b.id === 'bg-epicentro');
+  const bNo = s.essencial.find((b) => b.tipo === 'esquema' && b.id === 'bg-nomograma');
+  assert.match(bEp.legenda, /minutos/);
+  assert.match(bNo.legenda, /segundos/);
+});
+
+test('bg: geosfera sem logaritmos nem a fórmula do nomograma; zona de sombra 103°–142° em distâncias epicentrais', () => {
+  const geo = subtemas().filter((x) => TEMAS.geosfera.includes(x.id));
+  const txt = JSON.stringify(geo);
+  assert.ok(!/\\log|logaritm|log₁₀|log10|\bln\b|2,92|2\.92/i.test(txt), 'há logaritmos ou a fórmula do nomograma');
+  const ei = JSON.stringify(geo.find((x) => x.id === 'estrutura-interna'));
+  assert.match(ei, /103°/);
+  assert.match(ei, /142°/);
+  assert.match(ei, /distância epicentral/);
+});
+
+test('bg: na geosfera, a litosfera, a astenosfera e o magma não têm definições novas', () => {
+  const geo = subtemas().filter((x) => TEMAS.geosfera.includes(x.id));
+  for (const s of geo) {
+    for (const b of s.essencial.filter((x) => x.tipo === 'definicao')) {
+      assert.ok(!/^\*\*(Litosfera|Astenosfera|Magma)\*\*/.test(b.texto), s.id + ': redefine ' + b.texto.slice(0, 30));
+    }
+  }
 });
