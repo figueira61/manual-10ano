@@ -298,12 +298,12 @@ globalThis.Manual = globalThis.Manual || {};
     { id: 'santa-helena', lugar: 'América', nome: 'o monte Santa Helena', texto: 'o monte Santa Helena (EUA), com erupções em 1980 e em 2004–2008, e desde então só com pequenos sismos', prova: 'as erupções de 1980 e de 2004–2008', registo: true, magma: true, certo: 'ativo', errado: 'adormecido', fonte: USGS },
     { id: 'vesuvio', lugar: 'Europa', nome: 'o Vesúvio', texto: 'o Vesúvio (Itália), com dezenas de erupções descritas por escrito desde a que destruiu Pompeia, e a última em 1944', prova: 'a erupção de 1944', registo: true, magma: true, certo: 'ativo', errado: 'adormecido', fonte: GVP },
     { id: 'yellowstone', lugar: 'América', nome: 'Yellowstone', texto: 'Yellowstone (EUA), com géiseres e fontes termais, onde desde 1872 se registaram milhares de pequenos sismos, mas nenhuma erupção; as últimas escoadas de lava têm cerca de 70 000 anos', prova: 'géiseres e sismos', registo: false, magma: true, certo: 'adormecido', errado: 'ativo', fonte: USGS + ' (o USGS chama-lhe «active»; «adormecido» é a classificação pela definição da página: sem erupções com registos escritos, mas com magma)' },
-    { id: 'laacher-see', lugar: 'Europa', nome: 'o Laacher See', texto: 'o Laacher See (Alemanha), um lago numa caldeira onde sobem bolhas de dióxido de carbono do fundo, sem erupções registadas por escrito; a última foi há cerca de 13 000 anos', prova: 'o dióxido de carbono que sobe do fundo', registo: false, magma: true, certo: 'adormecido', errado: 'ativo', fonte: GVP },
+    { id: 'laacher-see', lugar: 'Europa', nome: 'o Laacher See', texto: 'o Laacher See (Alemanha), um lago numa caldeira onde sobem bolhas de dióxido de carbono do fundo, sem erupções registadas por escrito; a última foi há cerca de 13 000 anos', prova: 'o dióxido de carbono que sobe do fundo', registo: false, magma: true, certo: 'adormecido', errado: 'extinto', fonte: GVP },
     { id: 'kilimanjaro', lugar: 'ilhas e África', nome: 'o Kilimanjaro', texto: 'o Kilimanjaro (Tanzânia), cujo cone mais alto, o Kibo, tem fumarolas na cratera, mas sem nenhuma erupção registada por escrito', prova: 'as fumarolas da cratera', registo: false, magma: true, certo: 'adormecido', errado: 'ativo', fonte: GVP },
     { id: 'pinatubo-1990', lugar: 'ilhas e África', nome: 'o Pinatubo antes de 1991', texto: 'o Pinatubo (Filipinas) antes de 1991, sem nenhuma erupção registada por escrito (a anterior fora há cerca de 500 anos), mas com nascentes termais', prova: 'as nascentes termais', registo: false, magma: true, certo: 'adormecido', errado: 'extinto', fonte: GVP + '; exemplo da página' },
-    { id: 'puys', lugar: 'Europa', nome: 'a cadeia dos Puys', texto: 'a cadeia dos Puys (França), com a última erupção há cerca de 7000 anos, mas com nascentes de água gaseificada pelo dióxido de carbono do magma', prova: 'o dióxido de carbono das nascentes', registo: false, magma: true, certo: 'adormecido', errado: 'extinto', fonte: GVP },
+    { id: 'puys', lugar: 'Europa', nome: 'a cadeia dos Puys', texto: 'a cadeia dos Puys (França), com a última erupção há cerca de 7000 anos, mas com nascentes de água gaseificada pelo dióxido de carbono do magma', prova: 'o dióxido de carbono das nascentes', registo: false, magma: true, certo: 'adormecido', errado: 'ativo', fonte: GVP },
     { id: 'el-chichon', lugar: 'América', nome: 'o El Chichón antes de 1982', texto: 'o El Chichón (México) antes de 1982, coberto de floresta e sem nenhuma erupção registada por escrito (a anterior fora há cerca de 600 anos), mas com fumarolas e nascentes quentes', prova: 'as fumarolas e as nascentes quentes', registo: false, magma: true, certo: 'adormecido', errado: 'extinto', fonte: GVP },
-    { id: 'santa-maria', lugar: 'ilhas e África', nome: 'a ilha de Santa Maria', texto: 'a ilha de Santa Maria (Açores), a mais antiga do arquipélago, cuja atividade vulcânica terminou há mais de 3 milhões de anos e que já não tem magma por baixo', prova: '', registo: false, magma: false, certo: 'extinto', errado: 'adormecido', fonte: 'Ramalho et al. (2017), GSA Bulletin 129, 372–391; IVAR (Universidade dos Açores)' },
+    { id: 'santa-maria', lugar: 'ilhas e África', nome: 'o maciço vulcânico de Santa Maria', texto: 'o maciço vulcânico da ilha de Santa Maria (Açores), o mais antigo do arquipélago, cuja atividade terminou há cerca de 2 milhões de anos e que já não tem magma por baixo', prova: '', registo: false, magma: false, certo: 'extinto', errado: 'adormecido', fonte: 'Formação das Feteiras, os cones mais recentes da ilha, com ≈ 2 a 1,8 Ma (cartografia geológica de Santa Maria; Ramalho et al., 2017, GSA Bulletin 129, 372–391, sobre a emersão e a evolução da ilha)' },
     { id: 'lisboa', lugar: 'Europa', nome: 'o Complexo Vulcânico de Lisboa', texto: 'o Complexo Vulcânico de Lisboa, com erupções no fim do Cretácico, há cerca de 70 milhões de anos, e sem magma por baixo', prova: '', registo: false, magma: false, certo: 'extinto', errado: 'adormecido', fonte: 'LNEG, Carta Geológica de Portugal; exemplo da página' },
     { id: 'ship-rock', lugar: 'América', nome: 'o Ship Rock', texto: 'o Ship Rock (EUA), a chaminé de um vulcão com cerca de 27 milhões de anos, posta à vista pela erosão e sem magma por baixo', prova: '', registo: false, magma: false, certo: 'extinto', errado: 'adormecido', fonte: 'USGS (pubs.usgs.gov), consultado em 2026-12-01' },
   ];
@@ -337,7 +337,8 @@ globalThis.Manual = globalThis.Manual || {};
 
   // ---------------------------------------------------------------- contexto tectónico
   // gvp: o contexto tectónico da ficha do Global Volcanism Program (fonte de verdade e método independente):
-  // Sem a Islândia, os Açores e Afar, que ficam ao mesmo tempo num rifte e sobre uma pluma. lugar: a região.
+  // Sem a Islândia, os Açores, Afar e o Axial Seamount (ponto quente de Cobb), que ficam ao mesmo tempo num rifte e sobre
+  // uma pluma; os divergentes são o Nyiragongo e dois segmentos da dorsal Juan de Fuca sem pluma (CoAxial e Cleft). lugar: a região.
   // «Rift zone» → limite divergente; «Subduction zone» → subducção; «Intraplate» → ponto quente (os quatro do corpus
   // estão sobre pontos quentes conhecidos). Famílias de confusões: ponto quente/divergente (vulcões basálticos no oceano)
   // e ponto quente/subducção (ilhas e estratovulcões), cada uma nos dois sentidos.
@@ -350,7 +351,8 @@ globalThis.Manual = globalThis.Manual || {};
     { id: 'fournaise', lugar: 'África', nome: 'o Piton de la Fournaise', texto: 'o Piton de la Fournaise, na ilha da Reunião, no meio da placa Africana, no fim de uma cadeia de relevos submarinos cada vez mais antigos', gvp: 'Intraplate', certo: 'ponto quente', errado: 'divergente', fonte: GVP },
     { id: 'kamaehu', lugar: 'Pacífico', nome: 'o Kamaʻehuakanaloa', texto: 'o Kamaʻehuakanaloa (antigo Lōʻihi), um vulcão submarino de lava basáltica a sudeste do Havai, a meio da placa do Pacífico', gvp: 'Intraplate', certo: 'ponto quente', errado: 'divergente', fonte: USGS },
     { id: 'nyiragongo', lugar: 'África', nome: 'o Nyiragongo', texto: 'o Nyiragongo (República Democrática do Congo), num vale de rifte do leste de África, onde o continente se está a abrir', gvp: 'Rift zone', certo: 'divergente', errado: 'ponto quente', fonte: GVP },
-    { id: 'axial', lugar: 'América', nome: 'o Axial Seamount', texto: 'o Axial Seamount, um vulcão submarino no eixo da dorsal Juan de Fuca, ao largo dos EUA, onde duas placas se afastam', gvp: 'Rift zone', certo: 'divergente', errado: 'ponto quente', fonte: GVP },
+    { id: 'coaxial', lugar: 'América', nome: 'o segmento CoAxial', texto: 'o segmento CoAxial, no eixo da dorsal Juan de Fuca, ao largo dos EUA, onde em 1993 uma erupção submarina abriu fissuras no fundo enquanto as duas placas se afastavam', gvp: 'Rift zone', certo: 'divergente', errado: 'ponto quente', fonte: GVP + ' (Coaxial Segment, «Rift zone»; longe do ponto quente de Cobb, que fica no Axial Seamount)' },
+    { id: 'cleft', lugar: 'América', nome: 'o segmento Cleft', texto: 'o segmento Cleft, no extremo sul da dorsal Juan de Fuca, um vale de rifte submarino onde as placas se afastam e saiu lava basáltica nos anos 1980', gvp: 'Rift zone', certo: 'divergente', errado: 'ponto quente', fonte: GVP + ' (Cleft Segment, «Rift zone»; sem pluma)' },
     { id: 'montserrat', lugar: 'América', nome: 'o Soufrière Hills', texto: 'o Soufrière Hills, na ilha de Montserrat (Antilhas), numa fiada de ilhas vulcânicas paralela a uma fossa oceânica', gvp: 'Subduction zone', certo: 'subducção', errado: 'ponto quente', fonte: GVP },
     { id: 'hunga-tonga', lugar: 'Pacífico', nome: 'o Hunga Tonga–Hunga Haʻapai', texto: 'o Hunga Tonga–Hunga Haʻapai, nas ilhas Tonga, ao lado da fossa de Tonga, onde a placa do Pacífico desce sob outra placa oceânica', gvp: 'Subduction zone', certo: 'subducção', errado: 'ponto quente', fonte: GVP },
     { id: 'pinatubo', lugar: 'Pacífico', nome: 'o Pinatubo', texto: 'o Pinatubo, na ilha de Luzon (Filipinas), de lava rica em sílica, ao lado de uma fossa oceânica', gvp: 'Subduction zone', certo: 'subducção', errado: 'ponto quente', fonte: GVP },
@@ -392,18 +394,19 @@ globalThis.Manual = globalThis.Manual || {};
   // ---------------------------------------------------------------- vulcanismo primário ou secundário
   // saiMagma: a manifestação lança material com origem no magma (lava, piroclastos) → primário (método independente).
   // Cada lugar (Açores, Itália, EUA, Islândia) tem tantas primárias como secundárias, e há primárias com água ou vapor
-  // (interação lava/água), para que nem o lugar nem a água deixem adivinhar o tipo.
+  // (interação lava/água), para que nem o lugar nem a água deixem adivinhar o tipo. Metade das primárias e metade das
+  // secundárias têm um ano no texto, para que «um acontecimento datado é uma erupção» também não ajude.
   const MANIFESTACOES = [
     { id: 'escoada-kilauea', lugar: 'EUA', texto: 'uma escoada de lava que desce a encosta do Kilauea (Havai)', sai: 'lava', saiMagma: true },
-    { id: 'domo-santa-helena', lugar: 'EUA', texto: 'o domo de lava que cresceu na cratera do monte Santa Helena (EUA) depois de 1980', sai: 'lava muito viscosa', saiMagma: true },
-    { id: 'old-faithful', lugar: 'EUA', texto: 'os jatos de água quente do géiser Old Faithful, em Yellowstone (EUA), que se repetem há mais de um século', sai: 'água quente e vapor', saiMagma: false },
-    { id: 'mammoth', lugar: 'EUA', texto: 'as nascentes de água quente de Mammoth Hot Springs, em Yellowstone (EUA), que depositam terraços de calcário', sai: 'água quente, rica em sais minerais', saiMagma: false },
+    { id: 'domo-santa-helena', lugar: 'EUA', texto: 'o domo de lava que cresceu na cratera do monte Santa Helena (EUA), depois da grande erupção que lhe destruiu o topo', sai: 'lava muito viscosa', saiMagma: true },
+    { id: 'old-faithful', lugar: 'EUA', texto: 'os jatos de água quente do géiser Old Faithful, em Yellowstone (EUA), observados e cronometrados desde 1870', sai: 'água quente e vapor', saiMagma: false },
+    { id: 'mammoth', lugar: 'EUA', texto: 'as nascentes de água quente de Mammoth Hot Springs, em Yellowstone (EUA), descritas em 1871 e que depositam terraços de calcário', sai: 'água quente, rica em sais minerais', saiMagma: false },
     { id: 'bombas-stromboli', lugar: 'Itália', texto: 'as bombas e os lapilli projetados a cada poucos minutos pelo Stromboli (Itália)', sai: 'piroclastos', saiMagma: true },
     { id: 'escoadas-etna', lugar: 'Itália', texto: 'as escoadas de lava do Etna (Itália) que chegaram a aldeias da encosta', sai: 'lava', saiMagma: true },
     { id: 'solfatara', lugar: 'Itália', texto: 'os gases ricos em enxofre que saem do solo na Solfatara, perto de Nápoles (Itália)', sai: 'gases', saiMagma: false },
-    { id: 'fumarolas-vesuvio', lugar: 'Itália', texto: 'o vapor de água quente que sai das fumarolas da cratera do Vesúvio (Itália)', sai: 'vapor de água e gases', saiMagma: false },
+    { id: 'fumarolas-vesuvio', lugar: 'Itália', texto: 'o vapor de água quente que sai das fumarolas que se abriram na cratera do Vesúvio (Itália) depois de 1944', sai: 'vapor de água e gases', saiMagma: false },
     { id: 'cinzas-eyjafjallajokull', lugar: 'Islândia', texto: 'a nuvem de cinzas e vapor do Eyjafjallajökull (Islândia), que em 2010 fechou o espaço aéreo europeu', sai: 'cinzas, que são piroclastos', saiMagma: true },
-    { id: 'strokkur', lugar: 'Islândia', texto: 'os jatos de água a ferver e vapor que o géiser Strokkur (Islândia) lança a cada poucos minutos', sai: 'água quente e vapor', saiMagma: false },
+    { id: 'strokkur', lugar: 'Islândia', texto: 'os jatos de água a ferver e vapor que o géiser Strokkur (Islândia) lança a cada poucos minutos desde o sismo de 1789', sai: 'água quente e vapor', saiMagma: false },
     { id: 'cinzas-capelinhos', lugar: 'Açores', texto: 'as cinzas negras e as bombas lançadas no meio de uma coluna de vapor de água pelo vulcão dos Capelinhos (Faial), em 1957', sai: 'cinzas e bombas, que são piroclastos', saiMagma: true },
     { id: 'pomes-fogo', lugar: 'Açores', texto: 'a pedra-pomes que cobriu grande parte de São Miguel na erupção do vulcão do Fogo, em 1563', sai: 'pedra-pomes, que é um piroclasto', saiMagma: true },
     { id: 'baloes-serreta', lugar: 'Açores', texto: 'os «balões» de lava, cheios de gás, que flutuavam no mar na erupção da Serreta, ao largo da Terceira (1998–2001)', sai: 'lava', saiMagma: true },
@@ -490,7 +493,7 @@ globalThis.Manual = globalThis.Manual || {};
         enunciado += quadro + ' A que distância da estação está o epicentro, em km?';
         const s0 = Number(spTxt(k0)), s1 = Number(spTxt(k1));
         const resolucao = [];
-        if (contexto === 'horas') resolucao.push({ passo: 'Intervalo S–P', porque: 'É a diferença entre a hora de chegada das ondas S e a das ondas P.', calculo: hTex(tS) + ' - ' + hTex(tP) + ' = ' + mS + '\\ ' + txt('min') + '\\ ' + sS + '\\ ' + txt('s') });
+        if (contexto === 'horas') resolucao.push({ passo: 'Intervalo S–P', porque: 'É a diferença entre a hora de chegada das ondas S e a das ondas P.', calculo: hTex(tS) + ' - ' + hTex(tP) + ' = ' + mS + '\\ ' + txt('min') + (sS ? '\\ ' + sS + '\\ ' + txt('s') : '') });
         resolucao.push({ passo: 'S–P em minutos', porque: 'A dromocrónica usa minutos, e 1 min = 60 s.', calculo: sS === 0 ? mS + '\\ ' + txt('min') : sS + '\\ ' + txt('s') + ' = \\dfrac{' + sS + '}{60}\\ ' + txt('min') + ' = ' + A.tex(sS / 60, 2) + '\\ ' + txt('min') + ' \\Rightarrow ' + txt('S–P') + ' = ' + A.tex(sp, 2) + '\\ ' + txt('min') });
         const exata = Math.abs(distDe(sp) - resposta) < 1e-9;
         resolucao.push({ passo: 'Ler a distância na dromocrónica', porque: 'O S–P (' + minTxt(sp) + ' min) fica entre ' + dec(spTxt(k0)) + ' min (' + milhares(k0) + ' km) e ' + dec(spTxt(k1)) + ' min (' + milhares(k1) + ' km): a distância fica entre as duas, na mesma proporção (interpolação).', calculo: 'd = ' + A.tex(k0) + ' + \\dfrac{' + A.tex(sp, 2) + ' - ' + A.tex(s0, 2) + '}{' + A.tex(s1, 2) + ' - ' + A.tex(s0, 2) + '} \\times ' + A.tex(k1 - k0) + (exata ? ' = ' : ' \\approx ') + A.tex(resposta) + '\\ ' + txt('km') });
@@ -545,20 +548,36 @@ globalThis.Manual = globalThis.Manual || {};
   const AMPLITUDES = [2, 3, 4, 5, 6, 8, 10, 12, 15, 20, 25, 30, 40, 50, 60, 70];
   const ENERGIA = { 1: 32, 2: 1000, 3: 32000 };
   const leitura = (A_mm, dt) => Math.round(Geo().magnitudeNomograma(A_mm, dt) * 10) / 10;
-  // Verificação (regra 5), por outro caminho: as escalas laterais do nomograma estão graduadas em potências de 10 (a marca
-  // de um valor v fica à altura y com 10^y = v). Acha-se a altura de cada marca por bissecção nessa graduação; a reta que
-  // une as duas marcas corta a escala do meio no ponto médio, que vale a soma das duas leituras laterais (a do S–P já com
-  // os fatores da construção, Manual.dadosGeologia.fontes.nomogramaFormula). Nunca se mostra à aluna.
-  function alturaGraduada(v) {
-    let a = -3, b = 5;
-    for (let i = 0; i < 80; i++) { const m = (a + b) / 2; if (10 ** m < v) a = m; else b = m; }
-    return (a + b) / 2;
+  // Verificação (regra 5), por outro caminho: a leitura gráfica da figura bg-nomograma, como a faria a aluna com uma
+  // régua. Usa só as marcas desenhadas na figura (posição y de cada marca com valor, lidas no SVG montado; um teste
+  // confirma que esta cópia é igual à figura): acha-se a altura de Δt e de A por interpolação linear entre as duas marcas
+  // vizinhas, traça-se a reta entre a escala do S–P (x = 70) e a da amplitude (x = 250), lê-se a altura onde ela corta a
+  // escala do meio (x = 160) e converte-se pelas marcas de M. Sem fórmula: a leitura difere da resposta no máximo ≈ 0,12
+  // (a interpolação linear numa escala logarítmica), dentro da tolerância de ±0,2.
+  const NOMOGRAMA_DESENHADO = {
+    x: { dt: 70, M: 160, A: 250 },
+    dt: [[2, 169.8], [3, 152.9], [4, 140.9], [5, 131.6], [6, 124], [8, 112], [10, 102.7], [15, 85.8], [20, 73.8], [30, 56.9], [40, 44.9], [50, 35.6], [60, 28], [75, 18.7]],
+    A: [[0.1, 224], [0.2, 214.4], [0.5, 201.6], [1, 192], [2, 182.4], [5, 169.6], [10, 160], [20, 150.4], [50, 137.6], [100, 128]],
+    M: [[-1, 208], [0, 192], [1, 176], [2, 160], [3, 144], [4, 128], [5, 112], [6, 96], [7, 80], [8, 64]],
+  };
+  function entreMarcas(marcas, v, de, para) {
+    const l = marcas.slice().sort((p, q) => p[de] - q[de]);
+    for (let k = 1; k < l.length; k++) {
+      if (v <= l[k][de] + 1e-9) return l[k - 1][para] + ((l[k][para] - l[k - 1][para]) * (v - l[k - 1][de])) / (l[k][de] - l[k - 1][de]);
+    }
+    return null;
   }
-  const pontoMedioNomograma = (A_mm, dt) => alturaGraduada(A_mm) + 3 * alturaGraduada(8 * dt) - 2.92;
+  function leituraGrafica(A_mm, dt) {
+    const N = NOMOGRAMA_DESENHADO;
+    const y1 = entreMarcas(N.dt, dt, 0, 1), y2 = entreMarcas(N.A, A_mm, 0, 1);
+    if (y1 === null || y2 === null) return null;
+    const y = y1 + ((N.x.M - N.x.dt) * (y2 - y1)) / (N.x.A - N.x.dt);
+    return entreMarcas(N.M, y, 1, 0);
+  }
   const m1 = (v) => dec(v.toFixed(1));
 
   registar({
-    subtema: 'sismologia', tipo: 'magnitude', nome: 'Magnitude pelo nomograma e razões de amplitude e de energia',
+    subtema: 'sismologia', tipo: 'magnitude', nomogramaDesenhado: NOMOGRAMA_DESENHADO, nome: 'Magnitude pelo nomograma e razões de amplitude e de energia',
     formatos: ['numerica'], contextos: ['nomograma', 'amplitude', 'energia'],
     gerar(semente, { formato, contexto, rng }) {
       return tentar(() => {
@@ -586,7 +605,7 @@ globalThis.Manual = globalThis.Manual || {};
           const verificacao = {
             passo: 'Confirmar no nomograma: a escala do meio está a meio caminho entre as outras duas, por isso a reta corta-a no ponto médio entre as marcas de ' + dt + ' s e de ' + a + ' mm',
             calculo: txt('ponto médio da reta') + ' \\Rightarrow M \\approx ' + A.tex(M, 1),
-            valor: pontoMedioNomograma(a, dt),
+            valor: leituraGrafica(a, dt),
           };
           return A.fechar(rng, formato, ex, { resposta: M, tolerancia: 0.2, unidade: '', erros, verificacao });
         }
@@ -632,9 +651,10 @@ globalThis.Manual = globalThis.Manual || {};
     verificarIndependente(p) {
       const d = p.dados;
       if (d.contexto === 'nomograma') {
-        // ponto médio das marcas nas duas escalas laterais (a construção do nomograma), sem o arredondamento da leitura
+        // leitura gráfica nas marcas desenhadas da figura (outro caminho que não a fórmula)
         if (!(d.dt_s <= Manual.dadosGeologia.nomograma.dtMax_s)) return false;
-        return A.confere(p, pontoMedioNomograma(d.A_mm, d.dt_s));
+        const v = leituraGrafica(d.A_mm, d.dt_s);
+        return v !== null && A.confere(p, v);
       }
       const m = p.enunciado.match(/magnitude (\d+,\d) e o segundo magnitude (\d+,\d)/);
       if (!m) return false;

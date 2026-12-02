@@ -12,6 +12,7 @@ require('../js/painel.js');
 const G = M.geradores;
 const Geo = M.geologia;
 const D = M.dadosGeologia;
+const TEM_ANO = /\b(1[5-9]\d\d|20\d\d)\b/;
 
 const IDS = [
   'vulcanismo-lava', 'vulcanismo-estado', 'vulcanismo-contexto', 'vulcanismo-tipo',
@@ -238,6 +239,63 @@ test('magnitude: nomograma com S–P em segundos e A em mm (nunca a dromocrónic
   }
 });
 
+// Regra 5 no nomograma (N3 da revisão): a verificação lê a figura desenhada. Monta-se o bg-nomograma com o DOM falso e:
+// 1) as marcas que o gerador usa (def.nomogramaDesenhado) são as da figura;
+// 2) em cada item, a reta desenhada na figura corta a escala do meio, lida pelas marcas de M, a ≤ 0,2 da resposta.
+test('nomograma: a verificação usa as marcas da figura desenhada, e a reta da figura dá a resposta (±0,2)', () => {
+  // os itens geram-se antes de carregar o esquema, que monta um Manual novo; no fim repõe-se o Manual dos geradores
+  const itensNomograma = lista('sismologia-magnitude', 150).filter((p) => p.contexto === 'nomograma');
+  const N = G.obter('sismologia-magnitude').nomogramaDesenhado;
+  const Manual0 = globalThis.Manual;
+  const { carregar } = require('./ajuda.js');
+  const { criarDocumento } = require('./dom-minimo.js');
+  globalThis.window = { matchMedia: () => ({ matches: true, addEventListener() {}, removeEventListener() {} }) };
+  globalThis.requestAnimationFrame = () => 1;
+  globalThis.cancelAnimationFrame = () => {};
+  globalThis.document = criarDocumento();
+  const F = carregar('js/aleatorio.js', 'esquemas/bg/calculo-dados-geologia.js', 'esquemas/bg/calculo-geologia.js', 'js/nucleo.js',
+    'esquemas/nucleo/controlos.js', 'esquemas/nucleo/figura.js', 'esquemas/bg/bg-nomograma.js');
+  const montar = (opcoes) => { const el = document.createElement('div'); F.esquemas.obter('bg-nomograma').montar(el, opcoes); return el; };
+  const linhas = (el, c) => Array.from(el.querySelectorAll('line')).filter((x) => x.classes.has(c));
+  const marcas = (el, c) => linhas(el, c).map((x) => [Number(x.getAttribute('data-valor')), Number(x.getAttribute('y1'))]).sort((p, q) => p[0] - q[0]);
+  const el0 = montar({ A_mm: 10, dt_s: 20 });
+  assert.deepEqual(marcas(el0, 'tick-dt'), N.dt);
+  assert.deepEqual(marcas(el0, 'tick-a'), N.A);
+  assert.deepEqual(marcas(el0, 'tick-m'), N.M);
+  assert.equal(Number(linhas(el0, 'tick-dt')[0].getAttribute('x2')), N.x.dt);
+  assert.equal(Number(linhas(el0, 'tick-m')[0].getAttribute('x1')), N.x.M);
+  assert.equal(Number(linhas(el0, 'tick-a')[0].getAttribute('x1')), N.x.A);
+  let n = 0;
+  for (const p of itensNomograma) {
+    const el = montar({ A_mm: p.dados.A_mm, dt_s: p.dados.dt_s });
+    const reta = Array.from(el.querySelectorAll('path')).find((x) => x.classes.has('reta-nomograma'));
+    const v = reta.getAttribute('d').match(/-?\d+(?:\.\d+)?/g).map(Number);
+    const [x1, y1, x2, y2] = v;
+    const y = y1 + ((N.x.M - x1) * (y2 - y1)) / (x2 - x1);
+    const mk = marcas(el, 'tick-m');
+    const k = mk.findIndex((m) => m[1] <= y) ;
+    const [m0, ya] = mk[k - 1], [, yb] = mk[k];
+    const lido = m0 + (ya - y) / (ya - yb);
+    assert.ok(Math.abs(lido - p.resposta) <= 0.2 + 1e-9, p.semente + ': figura ' + lido + ' vs ' + p.resposta);
+    n++;
+  }
+  assert.ok(n >= 100, String(n));
+  delete globalThis.window; delete globalThis.requestAnimationFrame; delete globalThis.cancelAnimationFrame; delete globalThis.document;
+  globalThis.Manual = Manual0;
+});
+
+// N2 da revisão: «um ano no texto ⇒ primário» também no V/F (≤ 0,6).
+test('vulcanismo-tipo: um ano no texto não diz se é primário (V/F ≤ 0,6)', () => {
+  const ps = lista('vulcanismo-tipo', 1600, ['vf']);
+  const taxa = ps.reduce((s, p) => {
+    const ano = TEM_ANO.test(entrada('vulcanismo-tipo', null, p.dados.id).texto);
+    const palpite = (p.dados.afirma === 'primário') === ano;
+    return s + (palpite === p.correta ? 1 : 0);
+  }, 0) / ps.length;
+  if (process.env.MOSTRAR_ADIVINHOS) console.log('ano ⇒ primário, V/F: ' + taxa.toFixed(3));
+  assert.ok(taxa <= 0.6, taxa.toFixed(3));
+});
+
 test('a fórmula do nomograma e os logaritmos nunca aparecem', () => {
   for (const id of IDS) for (const p of itens(id, 60)) {
     const t = JSON.stringify(p);
@@ -451,6 +509,8 @@ const REGRAS = {
   },
   'vulcanismo-tipo': {
     'o que é lançado em jato é vulcanismo primário': regraDupla('vulcanismo-tipo', (e) => (/lança|jato/.test(e.texto) ? 'primário' : 'secundário')),
+    // N2 da revisão: «um acontecimento datado é uma erupção»
+    'o que tem um ano no texto é vulcanismo primário': regraDupla('vulcanismo-tipo', (e) => (TEM_ANO.test(e.texto) ? 'primário' : 'secundário')),
   },
   'sismologia-escala': {
     'o que tem números ou valores é magnitude': regraDupla('sismologia-escala', (e) => (/\d|valor|grau/.test(e.texto) ? 'magnitude' : 'intensidade')),
