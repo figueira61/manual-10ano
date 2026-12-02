@@ -303,7 +303,7 @@ Manual.registarIndice([
   {
     id: 'bg',
     nome: 'Biologia e Geologia',
-    disponivel: false,
+    disponivel: true,
     porFazer: ['Biologia'],
     temas: [
       {

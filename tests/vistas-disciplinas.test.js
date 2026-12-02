@@ -191,3 +191,59 @@ test('app: disciplina desconhecida (#/xyz/a/b, #/xyz/a) dá "Página não encont
     assert.match(principal.textContent, /Página não encontrada/, hash);
   }
 });
+
+// Fase 4A, tarefa 9: Biologia e Geologia disponível só com a componente de Geologia (porFazer: ['Biologia']).
+function juntarBg() {
+  const bg = Manual.indice.find((d) => d.id === 'bg');
+  assert.equal(bg.disponivel, true);
+  for (const t of bg.temas) {
+    for (const s of t.subtemas) {
+      Manual.geradores.registar({
+        id: 'bg-teste-' + s.id, disciplina: 'bg', tema: t.id, subtema: s.id, tipo: 'teste', nome: 'Falso',
+        formatos: ['numerica'], gerar: () => ({}), verificarIndependente: () => true, limites: () => true,
+      });
+    }
+  }
+  return bg;
+}
+
+test('bg: índice disponível, com 2 temas, 7 subtemas e Biologia por fazer', () => {
+  const bg = Manual.indice.find((d) => d.id === 'bg');
+  assert.equal(bg.disponivel, true);
+  assert.deepEqual(bg.porFazer, ['Biologia']);
+  assert.deepEqual(bg.temas.map((t) => [t.id, t.subtemas.length]), [['geologia-metodos', 4], ['geosfera', 3]]);
+});
+
+test('app: a página da disciplina bg mostra os 2 temas e "Biologia — em breve" sem ligação', () => {
+  const principal = abrirApp('#/bg');
+  assert.match(principal.textContent, /Biologia e Geologia/);
+  assert.match(principal.textContent, /Geologia e métodos/);
+  assert.match(principal.textContent, /Estrutura e dinâmica da geosfera/);
+  const itens = Array.from(principal.querySelectorAll('li')).filter((li) => li.textContent === 'Biologia — em breve');
+  assert.equal(itens.length, 1);
+  assert.equal(itens[0].querySelectorAll('a').length, 0);
+});
+
+test('teste: com a disciplina bg escolhida, só aparecem os 2 temas de Geologia', () => {
+  juntarBg();
+  const principal = document.createElement('main');
+  const v = Manual.vistasEstudo.teste(principal);
+  const radios = Array.from(principal.querySelectorAll('input')).filter((i) => i.type === 'radio' && i.name === 'teste-disciplina');
+  assert.ok(radios.some((r) => r.value === 'bg'));
+  escolherDisciplina(principal, 'bg');
+  const ids = Array.from(principal.querySelectorAll('input')).filter((i) => i.type === 'checkbox' && /teste-tema/.test(i.id)).map((i) => i.id);
+  assert.deepEqual(ids, ['teste-tema-bg-geologia-metodos', 'teste-tema-bg-geosfera']);
+  assert.doesNotMatch(principal.textContent, /Biologia — em breve/);
+  v.destruir();
+});
+
+test('treino: a escolha livre agrupa bg com os 7 subtemas', () => {
+  juntarBg();
+  const principal = document.createElement('main');
+  const v = Manual.vistasEstudo.treino(principal, {});
+  const titulos = Array.from(principal.querySelectorAll('h3')).map((h) => h.textContent);
+  assert.ok(titulos.includes('Biologia e Geologia'), titulos.join('|'));
+  const caixas = Array.from(principal.querySelectorAll('input')).filter((i) => i.type === 'checkbox' && /^treino-bg-/.test(i.id || ''));
+  assert.equal(caixas.length, 7);
+  v.destruir();
+});
