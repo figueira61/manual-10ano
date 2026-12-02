@@ -981,6 +981,7 @@ trocou_as_abundancias → Trocou as abundâncias dos isótopos
 trocou_as_capacidades_termicas → Trocou as capacidades térmicas mássicas dos dois corpos
 trocou_as_concentracoes → Trocou as concentrações na diluição
 trocou_as_condicoes → Trocou as condições dos dois ramos
+trocou_as_duas_lavas → Trocou as duas lavas: tomou a ácida por básica e a básica por ácida
 trocou_as_escalas_do_nomograma → Trocou as escalas do S–P e da amplitude no nomograma
 trocou_as_massas → Trocou as massas no balanço
 trocou_astenosfera_com_mesosfera → Trocou a astenosfera com a mesosfera

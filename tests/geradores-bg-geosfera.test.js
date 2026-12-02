@@ -288,7 +288,7 @@ test('os erros típicos da spec aparecem quando os dados os produzem', () => {
   for (const c of ['trocou_as_escalas_do_nomograma', 'usou_o_fator_da_energia', 'multiplicou_10_pela_diferenca', 'usou_o_fator_da_amplitude', 'multiplicou_32_pela_diferenca']) assert.ok(mag.has(c), c);
   assert.ok(codigos('sismologia-ondas').has('trocou_ondas_p_com_s'));
   assert.ok(codigos('sismologia-escala').has('confundiu_intensidade_com_magnitude'));
-  assert.ok(codigos('vulcanismo-lava').has('trocou_lava_acida_com_basica'));
+  assert.ok(codigos('vulcanismo-lava').has('trocou_as_duas_lavas'));
   assert.ok(codigos('estrutura-interna-camada').has('confundiu_litosfera_com_crosta'));
   const sombra = codigos('estrutura-interna-sombra');
   for (const c of ['ignorou_a_zona_de_sombra', 'esqueceu_que_as_p_voltam_a_chegar', 'ondas_s_alem_da_sombra_das_s', 'negou_as_ondas_s_antes_da_sombra']) assert.ok(sombra.has(c), c);
@@ -442,7 +442,8 @@ const REGRAS = {
   'vulcanismo-estado': {
     'fumarolas, gases ou nascentes ⇒ ativo; milhões de anos ⇒ extinto; o resto ⇒ adormecido': regraDupla('vulcanismo-estado', (e) => (
       /fumarol|gases|dióxido|nascente|géiser|termais/.test(e.texto) ? 'ativo' : /milhões/.test(e.texto) ? 'extinto' : 'adormecido')),
-    'sem erupções há muito tempo ⇒ extinto': regraDupla('vulcanismo-estado', (e) => (/anos/.test(e.texto) && !/\d{4}/.test(e.texto) ? 'extinto' : 'ativo')),
+    // (As regras pelas datas e pelos «milhões de anos» do texto são a própria definição de ativo e de extinto: são matéria,
+    // como diz a revisão da Task 8, e não entram aqui. O lugar mede-se no teste do adivinho de lugar.)
   },
   'vulcanismo-contexto': {
     'uma ilha no oceano é um ponto quente; lava rica em sílica é subducção': regraDupla('vulcanismo-contexto', (e) => (
@@ -505,7 +506,7 @@ test('escolha: os adivinhos pela forma das opções e a regra de bolso acertam �
         const q = ps.filter((p) => p.contexto === c);
         const tc = q.reduce((s, p) => s + f(p), 0) / q.length;
         tabela[id][nome + ' [' + c + ']'] = Number(tc.toFixed(3));
-        assert.ok(tc <= 0.37, id + ' ' + c + ', ' + nome + ': ' + tc.toFixed(3));
+        assert.ok(tc <= 0.35, id + ' ' + c + ', ' + nome + ': ' + tc.toFixed(3));
       }
     }
   }
@@ -534,6 +535,58 @@ test('escolha: decorar que opção está certa em cada conjunto de opções (tip
     const taxa = certos / teste.length;
     if (process.env.MOSTRAR_ADIVINHOS) console.log('decorar conjuntos, ' + id + ': ' + taxa.toFixed(3));
     assert.ok(taxa <= 0.35, id + ': ' + taxa.toFixed(3));
+  }
+});
+
+// Adivinho de lugar (I3 da revisão): vê só a região de cada situação (Açores, Itália, EUA…), aprende num lote que valor
+// costuma ser o certo em cada região e aplica-o noutro. No estado e no tipo o lugar não é matéria: ≤ 0,35 em escolha e
+// ≤ 0,6 em V/F. Também as regras fixas «Açores ⇒ secundário» e «Açores ou Itália ⇒ ativo».
+test('vulcanismo: ver só o lugar de cada situação não ajuda (escolha ≤ 0,35; V/F ≤ 0,6)', () => {
+  for (const id of ['vulcanismo-estado', 'vulcanismo-tipo']) {
+    const d = G.obter(id);
+    const f = DUPLAS[id].default;
+    const lugar = (x) => entrada(id, null, x).lugar;
+    for (const e of corpusDe(id, null)) assert.ok(e.lugar, id + ' ' + e.id + ': sem lugar');
+    // escolha: frequência de cada valor certo por lugar; a opção com mais pontos (produto das duas frequências)
+    const freq = {};
+    for (const p of lista(id, 1500, ['escolha'])) p.dados.ids.forEach((x) => {
+      const t = (freq[lugar(x)] = freq[lugar(x)] || {});
+      const v = entrada(id, null, x).certo;
+      t[v] = (t[v] || 0) + 1;
+    });
+    const prob = (l, v) => { const t = freq[l] || {}; const n = Object.values(t).reduce((a, b) => a + b, 0); return n ? (t[v] || 0) / n : 0; };
+    const valores = [...new Set(corpusDe(id, null).map((e) => e.certo))];
+    let acerto = 0;
+    const teste = lista(id, 1500, ['escolha'], 5001);
+    for (const p of teste) {
+      const [l1, l2] = p.dados.ids.map(lugar);
+      const sc = p.opcoes.map((o) => {
+        let melhor = 0;
+        for (const a of valores) for (const b of valores) if (f(a, b, d.rotulos || {}) === o) melhor = Math.max(melhor, prob(l1, a) * prob(l2, b));
+        return melhor;
+      });
+      acerto += parte(p, extremos(sc, Math.max));
+    }
+    const taxa = acerto / teste.length;
+    // regra fixa de lugar
+    const regra = id === 'vulcanismo-tipo'
+      ? (x) => (lugar(x) === 'Açores' ? 'secundário' : 'primário')
+      : (x) => (['Açores', 'Europa'].includes(lugar(x)) && /Açores|Itália/.test(entrada(id, null, x).texto) ? 'ativo' : 'adormecido');
+    const fixa = teste.reduce((s, p) => {
+      const [a, b] = p.dados.ids.map(regra);
+      const alvo = f(a, b, d.rotulos || {});
+      return s + (p.opcoes.includes(alvo) ? parte(p, [p.opcoes.indexOf(alvo)]) : 1 / p.opcoes.length);
+    }, 0) / teste.length;
+    // V/F: P(verdadeira | lugar, valor afirmado)
+    const tv = {};
+    const chave = (p) => lugar(p.dados.id) + ' ' + p.dados.afirma;
+    for (const p of lista(id, 1500, ['vf'])) { const t = (tv[chave(p)] = tv[chave(p)] || { v: 0, f: 0 }); if (p.correta) t.v++; else t.f++; }
+    const testeVf = lista(id, 1500, ['vf'], 5001);
+    const taxaVf = testeVf.reduce((s, p) => { const t = tv[chave(p)] || { v: 0, f: 0 }; return s + (t.v === t.f ? 0.5 : (t.v > t.f) === p.correta ? 1 : 0); }, 0) / testeVf.length;
+    if (process.env.MOSTRAR_ADIVINHOS) console.log('lugar, ' + id + ': escolha ' + taxa.toFixed(3) + ', regra fixa ' + fixa.toFixed(3) + ', V/F ' + taxaVf.toFixed(3));
+    assert.ok(taxa <= 0.35, id + ' (lugar, escolha): ' + taxa.toFixed(3));
+    assert.ok(fixa <= 0.35, id + ' (regra fixa de lugar): ' + fixa.toFixed(3));
+    assert.ok(taxaVf <= 0.6, id + ' (lugar, V/F): ' + taxaVf.toFixed(3));
   }
 });
 

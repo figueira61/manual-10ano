@@ -1111,6 +1111,7 @@ globalThis.Manual = globalThis.Manual || {};
     prova_da_expansao_como_da_deriva: 'Tomou uma prova da Expansão dos Fundos Oceânicos por argumento da Deriva Continental',
     trocou_deriva_com_expansao: 'Trocou a Deriva Continental com a Expansão dos Fundos Oceânicos',
     // Geologia — Estrutura e dinâmica da geosfera: códigos dos geradores (js/geradores/bg/geosfera.js).
+    trocou_as_duas_lavas: 'Trocou as duas lavas: tomou a ácida por básica e a básica por ácida',
     ativo_como_adormecido: 'Tomou um vulcão ativo por adormecido',
     adormecido_como_ativo: 'Tomou um vulcão adormecido por ativo',
     extinto_como_adormecido: 'Tomou um vulcão extinto por adormecido',
