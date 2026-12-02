@@ -273,7 +273,8 @@ test('nomograma: a verificação usa as marcas da figura desenhada, e a reta da 
     const [x1, y1, x2, y2] = v;
     const y = y1 + ((N.x.M - x1) * (y2 - y1)) / (x2 - x1);
     const mk = marcas(el, 'tick-m');
-    const k = mk.findIndex((m) => m[1] <= y) ;
+    const k = mk.findIndex((m) => m[1] <= y);
+    assert.ok(k > 0, p.semente + ': a reta corta a escala do meio fora das marcas de M');
     const [m0, ya] = mk[k - 1], [, yb] = mk[k];
     const lido = m0 + (ya - y) / (ya - yb);
     assert.ok(Math.abs(lido - p.resposta) <= 0.2 + 1e-9, p.semente + ': figura ' + lido + ' vs ' + p.resposta);
@@ -648,6 +649,103 @@ test('vulcanismo: ver só o lugar de cada situação não ajuda (escolha ≤ 0,3
     assert.ok(fixa <= 0.35, id + ' (regra fixa de lugar): ' + fixa.toFixed(3));
     assert.ok(taxaVf <= 0.6, id + ' (lugar, V/F): ' + taxaVf.toFixed(3));
   }
+});
+
+// N4 da revisão: nenhuma palavra do enunciado, sozinha, deixa adivinhar a resposta. Para cada gerador de escolha e V/F com
+// corpus, cada palavra de conteúdo dos textos das situações (≥ 3 letras, sem acentos, sem palavras vazias, cortada a 5
+// letras) e cada valor v dá a regra «palavra presente ⇒ v». Numa situação com a palavra e em que v é uma das duas
+// respostas oferecidas, a regra escolhe v; nas outras, escolhe ao acaso. Escolha: fica com as opções que batem nas
+// situações decididas (ao acaso entre elas). V/F: «verdadeiro» se a afirmação disser v, senão ao acaso.
+// Têm de dar ≤ 0,35 em escolha e ≤ 0,6 em V/F, menos as palavras que são a própria definição (lista abaixo, com o porquê).
+const DEFINICAO = {
+  'vulcanismo-lava': {
+    ricas: 'lava rica em sílica: é o dado que decide (ácida, viscosa)', pobre: 'lava pobre em sílica: é o dado que decide (básica, fluida)',
+    basal: 'o basalto é a lava básica (a rocha é o dado)', dacit: 'o dacito é uma lava ácida (a rocha é o dado)', rioli: 'o riólito é uma lava ácida (a rocha é o dado)',
+    muito: '«muito ricas em sílica»: o teor de sílica é o dado',
+  },
+  'vulcanismo-estado': {
+    regis: 'ativo = erupções com registos escritos (definição da página)', escri: 'idem, «registada por escrito»',
+    magma: 'extinto = sem magma por baixo; adormecido = com magma (definição)', milho: 'extinto = sem atividade há milhões de anos (definição)',
+    baixo: '«sem magma por baixo» (definição de extinto)', nenhu: '«nenhuma erupção registada» (definição de adormecido)',
+  },
+  'vulcanismo-contexto': {
+    meio: 'no meio da placa = interior de placa (definição de ponto quente)', antig: 'cadeia de ilhas cada vez mais antigas (rasto do ponto quente)',
+    vez: 'idem, «cada vez mais antigas»', fim: 'idem, «no fim de uma cadeia»', cadei: 'idem, «uma cadeia de ilhas»',
+    mergu: 'uma placa mergulha sob outra (definição de subducção)', fossa: 'a fossa é o sinal da subducção', afast: 'as placas afastam-se (definição de divergente)',
+    rifte: 'o rifte é o sinal do limite divergente',
+  },
+  'vulcanismo-tipo': {
+    agua: 'sai água quente (definição de secundário, página)', quent: 'idem, «água quente»', vapor: 'idem, vapor de água',
+    lava: 'sai lava (definição de primário)', erupc: 'uma erupção lança material do magma (definição de primário)', jatos: 'os géiseres lançam jatos de água quente (definição de secundário)',
+  },
+  'sismologia-escala': {
+    maxim: 'a magnitude calcula-se pela amplitude máxima (definição)', ampli: 'idem, a amplitude das ondas', energ: 'a magnitude mede a energia (definição)',
+    efeit: 'a intensidade avalia os efeitos (definição)',
+  },
+  'sismologia-ondas': {
+    horiz: 'L: oscilação horizontal (definição)', lado: 'L: de um lado para o outro (definição)', elips: 'R: elipses (definição)', verti: 'R: plano vertical (definição)',
+    super: 'L e R são de superfície (definição)', solid: 'S: só nos sólidos (definição)', liqui: 'P atravessa líquidos; S não (definição)',
+  },
+  'estrutura-interna-descontinuidade': {
+    deixa: 'Gutenberg: as S deixam de se propagar (definição)', propa: 'idem', acele: 'Lehmann e Moho: as ondas aceleram (definição)',
+    solid: 'Lehmann: passa a meio sólido (definição)', liqui: 'Gutenberg: entra num meio líquido (definição)', centr: 'distância ao centro = a profundidade dada',
+  },
+  'estrutura-interna-camada': {
+    rigid: 'litosfera e mesosfera rígidas (definição do modelo físico)', plast: 'astenosfera plástica (definição)', liqui: 'núcleo externo líquido (definição)',
+    solid: 'núcleo interno sólido (definição)',
+  },
+  'estrutura-interna-metodo': {
+    campo: 'campo gravítico ou magnético: medem-se propriedades físicas (método indireto)', medir: 'medir uma propriedade física (definição de indireto)',
+  },
+};
+test('nenhuma palavra do enunciado, sozinha, deixa adivinhar a resposta (escolha ≤ 0,35; V/F ≤ 0,6), fora as da definição', () => {
+  const ids = ['vulcanismo-lava', 'vulcanismo-estado', 'vulcanismo-contexto', 'vulcanismo-tipo', 'sismologia-escala', 'sismologia-ondas',
+    'estrutura-interna-descontinuidade', 'estrutura-interna-camada', 'estrutura-interna-metodo'];
+  const tabela = {};
+  const falhas = [];
+  for (const id of ids) {
+    const d = G.obter(id);
+    const r = d.rotulos || {};
+    for (const ctx of G.contextosDe(d)) {
+      const corpus = corpusDe(id, ctx);
+      const por = Object.fromEntries(corpus.map((e) => [e.id, e]));
+      const W = Object.fromEntries(corpus.map((e) => [e.id, conteudo(e.texto)]));
+      const valores = [...new Set(corpus.map((e) => e.certo))];
+      const f = id !== 'sismologia-ondas' && (DUPLAS[id][ctx] || DUPLAS[id].default);
+      // texto da opção → [valor da 1.ª situação, valor da 2.ª]
+      const valoresDe = {};
+      if (f) for (const a of valores) for (const b of valores) valoresDe[f(a, b, r)] = [a, b];
+      const esc = lista(id, 1500, ['escolha']).filter((p) => p.contexto === ctx);
+      const vf = lista(id, 1500, ['vf']).filter((p) => p.contexto === ctx);
+      const possivel = (x, v) => id === 'sismologia-ondas' || v === por[x].certo || v === por[x].errado;
+      const regras = [];
+      for (const w of new Set(corpus.flatMap((e) => [...W[e.id]]))) {
+        if (DEFINICAO[id] && w in DEFINICAO[id]) continue;
+        for (const v of valores) regras.push([w, v, (x) => W[x].has(w) && possivel(x, v)]);
+      }
+      // a regra pedida pela revisão: «ilha(s) ⇒ subducção»
+      if (id === 'vulcanismo-contexto') regras.push(['ilha(s)', 'subducção', (x) => /\bilhas?\b/.test(por[x].texto)]);
+      let pior = ['', '', 0, 0];
+      for (const [w, v, decide] of regras) {
+        let a = 0;
+        for (const p of esc) {
+          if (!f) { a += decide(p.dados.id) ? (p.opcoes[p.correta] === 'Ondas ' + v + '.' ? 1 : 0) : 1 / p.opcoes.length; continue; }
+          const dec = p.dados.ids.map((x) => (decide(x) ? v : null));
+          const comp = p.opcoes.map((o, i) => (dec.every((dv, k) => dv === null || valoresDe[o][k] === dv) ? i : -1)).filter((i) => i >= 0);
+          a += comp.length ? parte(p, comp) : 1 / p.opcoes.length;
+        }
+        let b = 0;
+        for (const p of vf) b += decide(p.dados.id) ? ((p.dados.afirma === v) === p.correta ? 1 : 0) : 0.5;
+        const ta = a / esc.length, tb = b / vf.length;
+        if (Math.max(ta / 0.35, tb / 0.6) > Math.max(pior[2] / 0.35, pior[3] / 0.6)) pior = [w, v, ta, tb];
+        if (ta > 0.35) falhas.push(id + ' [' + ctx + '] «' + w + '» ⇒ ' + v + ', escolha: ' + ta.toFixed(3));
+        if (tb > 0.6) falhas.push(id + ' [' + ctx + '] «' + w + '» ⇒ ' + v + ', V/F: ' + tb.toFixed(3));
+      }
+      tabela[id + ' [' + ctx + ']'] = pior[0] ? '«' + pior[0] + '» ⇒ ' + pior[1] + ': ' + pior[2].toFixed(3) + ' / ' + pior[3].toFixed(3) : '—';
+    }
+  }
+  if (process.env.MOSTRAR_ADIVINHOS) console.log('palavras: ' + JSON.stringify(tabela, null, 1));
+  assert.deepEqual(falhas, []);
 });
 
 test('V/F: «sempre verdadeiro», «sempre falso» e um adivinho que aprende pelo valor afirmado acertam ≤ 0,6', () => {
