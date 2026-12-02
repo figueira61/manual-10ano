@@ -14,6 +14,7 @@ achou_radical_qualquer_atomo_isolado → Julgou radical qualquer átomo isolado
 achou_radical_uma_molecula_estavel → Tomou uma molécula estável por um radical
 acido_por_ter_oh → Julgou ácido carboxílico um composto só por ter −OH
 acido_sem_oh → Escolheu ácido carboxílico sem haver −OH no carbono do C=O
+adormecido_como_ativo → Tomou um vulcão adormecido por ativo
 adormecido_como_extinto → Tomou um vulcão adormecido por extinto
 ag_como_metade → Tomou AG como metade da mediana
 ag_como_terco → Tomou AG como um terço da mediana
@@ -61,6 +62,7 @@ assumiu_coincidencia → Assumiu que os dois métodos dão o mesmo vencedor
 assumiu_divergencia → Assumiu que os dois métodos dão vencedores diferentes
 astenosfera_julgada_liquida → Julgou que a astenosfera é rocha fundida (líquida)
 astenosfera_no_modelo_composicional → Pôs a astenosfera no modelo composicional (é do físico)
+ativo_como_adormecido → Tomou um vulcão ativo por adormecido
 atmosfera_como_biosfera → Pôs na biosfera um gás da atmosfera
 atmosfera_como_geosfera → Pôs na geosfera um gás libertado pelo interior da Terra (é da atmosfera)
 atmosfera_como_hidrosfera → Pôs o vapor de água na hidrosfera (é da atmosfera)
@@ -301,6 +303,7 @@ dilatacao_contracao_trocadas → Trocou a dilatação com a contração
 dimensao_como_variavel → Tomou a dimensão da amostra por variável
 dinossauros_com_humanos → Julgou que os dinossauros e os humanos viveram ao mesmo tempo
 direcao_trocada → Aplicou o efeito na direção errada
+direto_como_indireto → Tomou um método direto por indireto
 discreta_como_continua → Tomou uma variável discreta por contínua
 discreta_como_qualitativa → Tomou uma variável discreta por qualitativa
 distancia_do_baricentro → Deu a distância do baricentro ao lado
@@ -360,9 +363,14 @@ equilibrio_como_energias_internas_iguais → Confundiu equilíbrio térmico com 
 equilibrio_sem_emissao → Julgou que um corpo em equilíbrio térmico deixa de emitir radiação
 erosao_marinha_atribuida_ao_vento → Atribuiu ao vento a erosão feita pelo mar
 errou_as_duas_amostras → Errou as duas amostras de mão
+errou_as_duas_camadas → Errou as duas camadas
+errou_as_duas_descontinuidades → Errou as duas descontinuidades
+errou_as_duas_estacoes → Errou a receção das ondas nas duas estações
 errou_as_duas_relacoes_de_idade → Errou as duas relações de idade do corte
 errou_o_expoente_na_notacao_cientifica → Errou o expoente ao passar a notação científica
+errou_os_dois_contextos → Errou o contexto tectónico dos dois vulcões
 errou_os_dois_elementos → Errou o subsistema dos dois elementos
+errou_os_dois_vulcoes → Errou o estado dos dois vulcões
 escalao_errado → Usou a taxa de outro escalão
 escolheu_a_zona_de_maior_comprimento_de_onda → Escolheu a zona vizinha de maior comprimento de onda
 escolheu_a_zona_de_menor_comprimento_de_onda → Escolheu a zona vizinha de menor comprimento de onda
@@ -423,6 +431,7 @@ esqueceu_ponto_isolado → Esqueceu o ponto isolado em que o gráfico toca a ret
 esqueceu_potencia_dissipada_no_gerador → Esqueceu a potência dissipada no gerador
 esqueceu_quadrado → Esqueceu o quadrado
 esqueceu_quadrado_da_corrente → Esqueceu o quadrado da corrente em RI²
+esqueceu_que_as_p_voltam_a_chegar → Esqueceu que as ondas P voltam a chegar para lá da zona de sombra
 esqueceu_que_cos_90_e_zero → Esqueceu que cos 90° é zero
 esqueceu_raiz → Esqueceu a raiz quadrada
 esqueceu_reflexao → Esqueceu a reflexão
@@ -446,6 +455,7 @@ excluiu_pontos_de_igualdade → Deixou de fora os pontos em que f(x) = k, numa d
 exotermica_absorve → Julgou que uma reação exotérmica absorve energia
 expoente_em_anos → Pôs o número de anos no expoente, em vez do de períodos
 extincao_do_permico_com_a_do_cretacico → Trocou a extinção do fim do Pérmico com a do fim do Cretácico
+extinto_como_adormecido → Tomou um vulcão extinto por adormecido
 extremo_errado → Errou o extremo
 extremos_errados → Errou se os zeros pertencem ao conjunto
 extremos_trocados → Trocou os parênteses abertos e fechados
@@ -518,7 +528,9 @@ incluiu_a_hidrosfera_sem_intervir → Incluiu a hidrosfera numa interação em q
 incluiu_extremo → Incluiu o extremo em «menos de»
 incluiu_pontos_de_igualdade → Incluiu os pontos em que f(x) = k, numa desigualdade estrita
 incluiu_quociente_seguinte → Incluiu um quociente a mais
+indireto_como_direto → Tomou um método indireto por direto
 infravermelho_com_lambda_menor → Julgou o comprimento de onda do infravermelho menor do que o do visível
+intensidade_como_magnitude → Tomou uma característica da intensidade pela da magnitude
 interacao_com_um_so_subsistema → Julgou que a interação envolve um só subsistema
 interpretou_como_agua_pouco_funda → Interpretou a marca como depósito em água pouco funda
 interpretou_como_erupcao_submarina → Interpretou a marca como erupção submarina
@@ -567,11 +579,13 @@ ligacao_de_hidrogenio_com_h_ligado_a_cl → Viu ligações de hidrogénio com H 
 ligacao_de_hidrogenio_sem_h → Viu ligações de hidrogénio numa molécula sem hidrogénio
 ligacao_multipla_mais_comprida → Disse que a ligação múltipla é a mais comprida
 ligacoes_polares_logo_molecula_polar → Julgou que ligações polares tornam sempre a molécula polar
+limite_divergente_como_ponto_quente → Pôs num ponto quente um vulcão de limite divergente
 limites_em_vez_de_partes → Aplicou cada taxa ao limite do escalão
 linear_logo_apolar → Julgou apolar uma molécula linear com pontas diferentes
 litosfera_continental_julgada_mais_densa → Julgou que a litosfera continental é mais densa do que a oceânica
 madeira_produz_calor → Achou que a madeira produz calor
 magma_empurra_as_placas → Julgou que o magma das dorsais empurra as placas
+magnitude_como_intensidade → Tomou uma característica da magnitude pela da intensidade
 magnitude_varia_com_o_local → Julgou que a magnitude muda de local para local
 maior_comprimento_de_onda_maior_energia → Julgou que maior comprimento de onda dá mais energia
 maior_energia_de_remocao_mais_longe_do_nucleo → Disse que o eletrão mais afastado do núcleo é o mais difícil de remover
@@ -625,6 +639,8 @@ monotonia_pelo_b → Deduziu a monotonia a partir de b
 mudou_as_duas → Trocou o sinal das duas coordenadas
 mudou_os_protoes_com_a_carga → Mudou o número de protões com a carga do ião
 multiplicou → Multiplicou em vez de dividir
+multiplicou_10_pela_diferenca → Multiplicou 10 pela diferença de magnitude, em vez de multiplicar por 10 em cada grau
+multiplicou_32_pela_diferenca → Multiplicou 32 pela diferença de magnitude, em vez de multiplicar por 32 em cada grau
 multiplicou_a_meia_vida_pela_fracao_de_pai → Multiplicou a meia-vida pela fração de isótopo-pai
 multiplicou_abcissa → Multiplicou também a abcissa, que devia ficar igual
 multiplicou_c_por_lambda → Multiplicou c pelo comprimento de onda
@@ -665,6 +681,7 @@ nao_dividiu_por_2 → Não dividiu por 2
 nao_dividiu_por_3 → Não dividiu por 3
 nao_dividiu_por_g → Não dividiu por g ao isolar a altura
 nao_dividiu_por_na → Não dividiu pela constante de Avogadro
+nao_interpolou → Ficou com a linha mais próxima da dromocrónica, sem interpolar
 nao_isolou_o_modulo → Não isolou o módulo
 nao_maximizou_os_desemparelhados → Não maximizou os eletrões desemparelhados (regra de Hund)
 nao_multiplicou_boletins → Contou cada tipo de boletim uma só vez
@@ -677,6 +694,7 @@ nao_reconheceu_o_estado_excitado → Não reconheceu um estado excitado
 nao_reconheceu_o_processo → Não reconheceu o processo do ciclo das rochas
 nao_reconheceu_o_tipo_de_argumento → Não reconheceu o tipo de argumento de Wegener
 nao_reconheceu_o_tipo_de_limite → Não reconheceu o tipo de limite de placas
+nao_reconheceu_o_tipo_de_onda → Não reconheceu o tipo de onda sísmica
 nao_rejeitou_negativa → Não rejeitou a solução negativa
 nao_situou_o_acontecimento → Não situou o acontecimento na escala do tempo geológico
 nao_somou_os_eletroes_do_aniao → Não somou os eletrões ganhos pelo anião
@@ -689,6 +707,7 @@ nao_viu_absoluta → Disse maioria simples quando havia maioria absoluta
 nao_viu_conveniencia → Não viu que a amostra era por conveniência
 nao_viu_o_limite_de_eletroes → Não viu que um subnível tem eletrões a mais
 nao_viu_resposta_voluntaria → Não viu que a amostra era de resposta voluntária
+negou_as_ondas_s_antes_da_sombra → Julgou que as ondas S não chegam antes do início da zona de sombra
 o_proprio_eixo → Deu o próprio eixo em vez da paralela por P
 oh_como_og → Tomou OH como OG
 ondas_l_como_mais_rapidas → Julgou que as ondas L chegam antes das ondas P
@@ -742,6 +761,8 @@ ponto_medio_lado → Deu o ponto médio de um lado
 ponto_medio_mediana → Deu o ponto médio da mediana
 ponto_medio_og → Deu o ponto médio de OG
 ponto_medio_outro_cateto → Deu o ponto médio do outro cateto
+ponto_quente_como_limite_divergente → Pôs num limite divergente um vulcão de ponto quente
+ponto_quente_como_subduccao → Pôs numa zona de subducção um vulcão de ponto quente
 pontos_como_vetores → Usou as coordenadas dos pontos como se fossem vetores
 pontos_desde_zero → Deu pontos a partir de 0 em vez de a partir de 1
 populacao_alargada → Escolheu a população alargada
@@ -757,6 +778,7 @@ potencia_maxima_em_circuito_aberto → Pôs a potência máxima do painel em cir
 potencia_maxima_em_curto_circuito → Pôs a potência máxima do painel em curto-circuito
 preencheu_3d_antes_de_4s → Preencheu o 3d antes do 4s
 prefixo_errado → Usou o prefixo errado para o número de carbonos
+primario_como_secundario → Tomou vulcanismo primário por secundário
 processo_espontaneo_reversivel → Achou que um processo espontâneo se inverte sozinho
 produto_dos_seres_vivos_como_biosfera → Pôs na biosfera um produto dos seres vivos (o oxigénio é da atmosfera)
 produto_sobre_soma_com_tres → Usou o produto sobre a soma com três resistências
@@ -809,6 +831,7 @@ reta_paralela_ao_eixo → Deu a reta paralela ao eixo em vez do plano
 rocha_biogenica_como_biosfera → Pôs na biosfera uma rocha formada por seres vivos
 rodou_90 → Rodou 90° em vez de dar meia-volta
 saltou_o_divisor_1 → Começou a dividir pelo 2.º divisor (sem a coluna ÷ 1)
+secundario_como_primario → Tomou vulcanismo secundário por primário
 seguiu_o_desenho_no_plano → Seguiu o desenho no plano em vez da geometria no espaço
 segundo_com_absoluta → Deu maioria absoluta ao segundo mais votado
 segundo_com_simples → Deu maioria simples ao segundo mais votado
@@ -894,6 +917,7 @@ somou_sem_multiplicar → Somou os valores sem os multiplicar pelas frequências
 somou_termo_quadratico → Somou o termo −5t² em vez de o subtrair
 ss_depois_irs → Aplicou a Segurança Social depois do IRS
 subduccao_atribuida_a_espessura → Atribuiu a subducção à espessura da placa, e não à densidade
+subduccao_como_ponto_quente → Pôs num ponto quente um vulcão de zona de subducção
 subsistema_como_sistema_fechado → Julgou que os subsistemas terrestres são sistemas fechados
 subtracao_trocada → Fez a subtração pela ordem trocada
 subtraiu_a_carga_ao_numero_de_massa → Contou os eletrões a partir do número de massa
@@ -903,6 +927,7 @@ subtraiu_as_massas_molares → Subtraiu as massas molares em vez de as dividir
 subtraiu_coordenadas → Subtraiu as coordenadas em vez de as somar
 subtraiu_em_vez_de_somar → Subtraiu em vez de somar
 subtraiu_o_vetor → Subtraiu o vetor ao ponto em vez de o somar
+subtraiu_os_segundos_ao_contrario → Subtraiu os segundos ao contrário ao calcular o intervalo S–P
 subtraiu_percentagem → Retirou a percentagem ao montante em vez de dividir
 subtraiu_quadrados → Subtraiu os quadrados em vez de os somar
 subtraiu_sempre_a_mesma_altura → Tirou sempre a mesma altura em cada ressalto
@@ -933,6 +958,10 @@ tomou_o_limite_por_colisao → Tomou um limite de outro tipo por colisão contin
 tomou_o_limite_por_divergente → Tomou um limite de outro tipo por divergente
 tomou_o_limite_por_subduccao → Tomou um limite de outro tipo por convergente com subducção
 tomou_o_limite_por_transformante → Tomou um limite de outro tipo por transformante
+tomou_por_ondas_l → Tomou outras ondas sísmicas por ondas L
+tomou_por_ondas_p → Tomou outras ondas sísmicas por ondas P
+tomou_por_ondas_r → Tomou outras ondas sísmicas por ondas R
+tomou_por_ondas_s → Tomou outras ondas sísmicas por ondas S
 tomou_um_corte_por_inclusao → Tomou uma intrusão que atravessa uma camada por fragmentos incluídos nela
 tomou_um_corte_por_sobreposicao → Tomou uma estrutura que corta uma camada por uma camada que a cobre
 tomou_uma_molecula_polar_por_apolar → Tomou uma molécula polar por apolar
@@ -954,6 +983,7 @@ trocou_as_concentracoes → Trocou as concentrações na diluição
 trocou_as_condicoes → Trocou as condições dos dois ramos
 trocou_as_escalas_do_nomograma → Trocou as escalas do S–P e da amplitude no nomograma
 trocou_as_massas → Trocou as massas no balanço
+trocou_astenosfera_com_mesosfera → Trocou a astenosfera com a mesosfera
 trocou_continua_com_alternada → Trocou a corrente contínua com a alternada
 trocou_coordenadas → Trocou as coordenadas
 trocou_crosta_oceanica_com_continental → Trocou a crosta oceânica com a continental
@@ -972,9 +1002,12 @@ trocou_intersecao_e_sobreposicao → Trocou as relações de idade dadas pela in
 trocou_intrusiva_com_extrusiva → Trocou rocha intrusiva com extrusiva
 trocou_lava_acida_com_basica → Tomou uma lava ácida por básica
 trocou_ligacao_amperimetro_voltimetro → Trocou a ligação do amperímetro com a do voltímetro
+trocou_litosfera_com_astenosfera → Trocou a litosfera com a astenosfera
 trocou_m_b → Trocou m com b
 trocou_materia_com_energia_no_sistema → Trocou matéria com energia na definição de sistema fechado
 trocou_media_mediana → Trocou a média com a mediana
+trocou_metodo_direto_com_indireto → Trocou os métodos diretos com os indiretos
+trocou_nucleo_externo_com_interno → Trocou o núcleo externo com o núcleo interno
 trocou_o_eixo → Trocou o eixo
 trocou_o_processo_pela_cristalizacao → Atribuiu ao arrefecimento e cristalização uma transformação de outro processo
 trocou_o_processo_pela_diagenese → Atribuiu à diagénese uma transformação de outro processo
@@ -987,11 +1020,13 @@ trocou_o_significado_do_sinal → Trocou o significado do sinal de ΔH
 trocou_o_sinal_da_carga → Trocou o sinal da carga do ião
 trocou_o_sinal_do_expoente → Trocou o sinal do expoente
 trocou_o_ultimo_quociente → Trocou os dois últimos quocientes na comparação
+trocou_ondas_l_com_r → Trocou as ondas L com as ondas R
 trocou_ondas_p_com_s → Trocou as ondas P com as ondas S
 trocou_os_dois_subsistemas_da_interacao → Indicou dois subsistemas que não intervêm na interação
 trocou_os_indices → Trocou os índices da fórmula na massa molar
 trocou_os_volumes_na_diluicao → Trocou os volumes na diluição (ci·Vf = cf·Vi)
 trocou_periodo_com_grupo → Trocou o período com o grupo
+trocou_primario_com_secundario → Trocou o vulcanismo primário com o secundário
 trocou_puxao_com_empurrao_de_placa → Trocou o puxão de placa com o empurrão de placa
 trocou_q1_q3 → Trocou Q1 com Q3
 trocou_sentido_e_estado_final → Trocou o sentido da transição e o estado final
@@ -1039,6 +1074,8 @@ usou_o_angulo_com_a_vertical → Usou o ângulo com a vertical em vez do ângulo
 usou_o_angulo_ideal_dos_pares → Usou o ângulo ideal sem a repulsão dos pares não ligantes
 usou_o_dado_com_mais_algarismos → Usou os algarismos significativos do dado mais preciso
 usou_o_denominador_como_numero_de_meias_vidas → Tomou o denominador da fração pelo número de meias-vidas
+usou_o_fator_da_amplitude → Usou na energia o fator da amplitude (10 por grau)
+usou_o_fator_da_energia → Usou na amplitude o fator da energia (cerca de 32 por grau)
 usou_o_ponto → Dividiu as coordenadas do ponto em vez das do vetor diretor
 usou_o_seno_em_vez_do_cosseno → Usou o seno do ângulo em vez do cosseno
 usou_o_volume_de_agua_adicionado → Usou o volume de água adicionado em vez do volume final
