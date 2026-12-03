@@ -33,9 +33,9 @@ Manual.esquemas = Manual.esquemas || {};
     }
   };
   const lamela = (g, cs) => {
-    for (const [a, b] of [[0, 1], [1, 2], [0, 3], [3, 4], [2, 4], [3, 1]]) {
-      const p = GRANA[a]; const q = GRANA[b];
-      g.appendChild(cs('path', Object.assign({}, TRACO, { d: caminho([[p[0] + (q[0] > p[0] ? 20 : -20), p[1]], [q[0] + (q[0] > p[0] ? -20 : 20), q[1]]]), stroke: 'var(--cor-3)', 'stroke-width': 2.5 })));
+    // ligações entre os grana (de borda a borda, sem atravessar as pilhas)
+    for (const seg of [[[100, 95], [130, 70]], [[170, 70], [195, 105]], [[100, 95], [100, 145]], [[140, 145], [170, 150]], [[195, 105], [210, 150]], [[122, 127], [146, 92]]]) {
+      g.appendChild(cs('path', Object.assign({}, TRACO, { d: caminho(seg), stroke: 'var(--cor-3)', 'stroke-width': 2.5 })));
     }
   };
   const dna = (g, cs) => {
@@ -43,12 +43,12 @@ Manual.esquemas = Manual.esquemas || {};
     g.appendChild(cs('path', { d: caminho(pts, true), fill: 'none', stroke: 'var(--cor-4)', 'stroke-width': 2, 'stroke-linejoin': 'round' }));
   };
   const ribossomas = (g, cs) => {
-    for (const [cx, cy] of [[48, 110], [100, 60], [170, 112], [250, 120], [230, 70], [150, 110], [90, 125], [165, 175]]) {
+    for (const [cx, cy] of [[48, 110], [100, 60], [170, 112], [250, 120], [262, 100], [165, 125], [90, 125], [165, 175]]) {
       g.appendChild(cs('circle', { cx, cy, r: 2.5, fill: T, stroke: 'none' }));
     }
   };
   const amido = (g, cs) => {
-    for (const [cx, cy, rx, ry] of [[236, 150, 10, 7], [240, 50, 9, 6]]) {
+    for (const [cx, cy, rx, ry] of [[236, 150, 10, 7], [225, 75, 9, 6]]) {
       g.appendChild(cs('ellipse', { cx, cy, rx, ry, fill: 'var(--cor-5)', 'fill-opacity': 0.55, stroke: T, 'stroke-width': 1.2 }));
     }
   };
@@ -65,7 +65,7 @@ Manual.esquemas = Manual.esquemas || {};
           { id: 'interna', rotulo: 'Membrana interna', descricao: 'Membrana mais seletiva, por dentro da externa, que delimita o estroma e controla as substâncias que o atravessam.',
             explodir: { dx: 0, dy: 16 }, ancora: { x: 150, y: 192 }, desenhar: interna },
           { id: 'estroma', rotulo: 'Estroma', descricao: 'Fluido que envolve os tilacoides, onde ocorre a fase química da fotossíntese (fixação do CO₂ e síntese de glícidos).',
-            explodir: { dx: 0, dy: 0 }, ancora: { x: 120, y: 118 }, desenhar: estroma },
+            explodir: { dx: 0, dy: 0 }, ancora: { x: 160, y: 112 }, desenhar: estroma },
           { id: 'tilacoide', rotulo: 'Tilacoide', descricao: 'Saco achatado cuja membrana tem clorofilas e transportadores de eletrões: é onde ocorre a fase fotoquímica da fotossíntese.',
             explodir: { dx: 0, dy: -12 }, ancora: { x: 150, y: 70 }, desenhar: tilacoide },
           { id: 'granum', rotulo: 'Granum', descricao: 'Pilha de tilacoides, que aumenta a superfície disponível para absorver a luz.',

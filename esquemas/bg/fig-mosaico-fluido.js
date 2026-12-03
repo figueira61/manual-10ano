@@ -7,8 +7,12 @@ Manual.esquemas = Manual.esquemas || {};
   const caminho = (pts, fechar) => pts.map((p, i) => (i ? 'L' : 'M') + p[0] + ' ' + p[1]).join(' ') + (fechar ? ' Z' : '');
   const T = 'var(--texto)';
   const TRACO = { fill: 'none', 'stroke-linejoin': 'round', 'stroke-linecap': 'round' };
-  const XS = []; // posições (x) dos fosfolípidos
-  for (let k = 0; k < 23; k++) XS.push(14 + 12 * k);
+  const XS = []; // posições (x) dos fosfolípidos (sem os que as proteínas de membrana tapam)
+  for (let k = 0; k < 23; k++) {
+    const x = 14 + 12 * k;
+    if ((x >= 78 && x <= 108) || (x >= 226 && x <= 254)) continue;
+    XS.push(x);
+  }
   const Y_CIMA = 70; const Y_BAIXO = 150;
 
   const cabecas = (g, cs) => {
@@ -31,10 +35,13 @@ Manual.esquemas = Manual.esquemas || {};
   const periferica = (g, cs) => {
     g.appendChild(cs('ellipse', { cx: 190, cy: 52, rx: 22, ry: 11, fill: 'var(--cor-4)', 'fill-opacity': 0.7, stroke: T, 'stroke-width': 1.5 }));
   };
+  // Colesterol: o grupo OH (círculo) fica junto às cabeças polares, o anel e a cauda entre as caudas dos fosfolípidos.
   const colesterol = (g, cs) => {
-    for (const [x, y] of [[150, 92], [176, 128]]) {
-      g.appendChild(cs('circle', { cx: x, cy: y - 10, r: 3, fill: 'var(--cor-6)', stroke: T, 'stroke-width': 1 }));
-      g.appendChild(cs('path', Object.assign({}, TRACO, { d: caminho([[x - 4, y - 6], [x + 4, y - 6], [x + 6, y + 2], [x, y + 8], [x - 6, y + 2]], true), stroke: 'var(--cor-6)', 'stroke-width': 1.8 })));
+    for (const [x, y, virado] of [[150, 92, false], [176, 128, true]]) {
+      const v = virado ? -1 : 1;
+      const py = (dy) => y + v * dy;
+      g.appendChild(cs('circle', { cx: x, cy: py(-10), r: 3, fill: 'var(--cor-6)', stroke: T, 'stroke-width': 1 }));
+      g.appendChild(cs('path', Object.assign({}, TRACO, { d: caminho([[x - 4, py(-6)], [x + 4, py(-6)], [x + 6, py(2)], [x, py(8)], [x - 6, py(2)]], true), stroke: 'var(--cor-6)', 'stroke-width': 1.8 })));
     }
   };
   // Cadeias de glícidos: um tronco com ramos e círculos nas pontas.

@@ -40,7 +40,7 @@ Manual.esquemas = Manual.esquemas || {};
         altura: 200,
         fundo,
         partes: [
-          { id: 'boca', rotulo: 'Boca', descricao: 'Única abertura do tubo digestivo: por ela entra o alimento e saem os resíduos não digeridos.',
+          { id: 'boca', rotulo: 'Boca', descricao: 'Única abertura da cavidade gastrovascular: por ela entra o alimento e saem os resíduos não digeridos.',
             explodir: { dx: 0, dy: -14 }, ancora: { x: 150, y: 46 }, desenhar: boca },
           { id: 'tentaculos', rotulo: 'Tentáculos', descricao: 'Prolongamentos com células urticantes, que capturam as presas e as levam à boca.',
             explodir: { dx: 0, dy: -24 }, ancora: { x: 78, y: 26 }, desenhar: tentaculos },

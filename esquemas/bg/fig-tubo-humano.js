@@ -28,11 +28,13 @@ Manual.esquemas = Manual.esquemas || {};
     g.appendChild(cs('rect', { x: 128, y: 144, width: 70, height: 10, rx: 5, fill: 'var(--cor-4)', 'fill-opacity': 0.6, stroke: T, 'stroke-width': 1.5 }));
   };
   const delgado = (g, cs) => {
-    const pts = [[120, 170], [180, 170], [120, 180], [180, 180], [120, 190], [180, 190], [120, 200], [180, 200], [120, 210], [180, 210]];
+    // duodeno (a partir da saída do estômago) e ansas do intestino delgado, que acabam junto ao ceco
+    const pts = [[120, 170], [180, 170], [180, 180], [120, 180], [120, 190], [180, 190], [180, 200], [120, 200], [120, 210], [108, 222]];
     g.appendChild(cs('path', Object.assign({}, TRACO, { d: caminho(pts), stroke: 'var(--cor-3)', 'stroke-width': 5 })));
+    g.appendChild(cs('path', Object.assign({}, TRACO, { d: caminho([[164, 142], [164, 170]]), stroke: 'var(--cor-3)', 'stroke-width': 5 })));
   };
   const grosso = (g, cs) => {
-    g.appendChild(cs('path', Object.assign({}, TRACO, { d: caminho([[108, 224], [108, 162], [192, 162], [192, 222], [170, 232]]), stroke: 'var(--cor-6)', 'stroke-width': 7 })));
+    g.appendChild(cs('path', Object.assign({}, TRACO, { d: caminho([[108, 224], [108, 162], [192, 162], [192, 222], [150, 234]]), stroke: 'var(--cor-6)', 'stroke-width': 7 })));
   };
   const anus = (g, cs) => {
     g.appendChild(cs('circle', { cx: 150, cy: 238, r: 5, fill: 'var(--cor-6)', 'fill-opacity': 0.8, stroke: T, 'stroke-width': 1.5 }));

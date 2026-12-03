@@ -207,3 +207,37 @@ test('lista-cache.js inclui as figuras de Biologia', () => {
   const lista = fs.readFileSync(path.join(__dirname, '..', 'lista-cache.js'), 'utf8');
   for (const id of IDS) assert.ok(lista.includes(FICHEIRO(id)), id);
 });
+
+test('figuras de Biologia: os números das peças nunca se tocam (montadas e separadas, 375 e 480 px)', () => {
+  for (const id of IDS) {
+    for (const largura of [375, 480]) {
+      const { el } = montar(id, largura);
+      const corpo = el.querySelectorAll('svg')[0].childNodes[1];
+      const s = Number(/scale\(([\d.]+)\)/.exec(corpo.getAttribute('transform'))[1]);
+      for (const estado of ['montada', 'explodida']) {
+        if (estado === 'explodida') botao(el, 'Separar as partes');
+        const centros = partesDe(el).map((g) => {
+          const c = Array.from(g.querySelectorAll('circle')).find((e) => e.classes.has('figura-num-fundo'));
+          const d = /translate\((-?[\d.]+)px, (-?[\d.]+)px\)/.exec(g.style.transform || 'translate(0px, 0px)');
+          return { x: Number(c.getAttribute('cx')) + Number(d[1]), y: Number(c.getAttribute('cy')) + Number(d[2]), r: Number(c.getAttribute('r')) * s };
+        });
+        for (let i = 0; i < centros.length; i++) {
+          for (let j = i + 1; j < centros.length; j++) {
+            const dist = Math.hypot(centros[i].x - centros[j].x, centros[i].y - centros[j].y) * s;
+            assert.ok(dist >= centros[i].r + centros[j].r, id + ' ' + largura + ' ' + estado + ': números ' + (i + 1) + ' e ' + (j + 1) + ' a ' + dist.toFixed(1) + ' px');
+          }
+        }
+      }
+    }
+  }
+});
+
+test('fig-celula-animal e fig-celula-vegetal: o texto do citoplasma é o pedido', () => {
+  const t = 'Conteúdo da célula entre a membrana e o núcleo: o citosol, meio gelatinoso, e os organelos nele mergulhados.';
+  assert.equal(descricao('fig-celula-animal', 1), t);
+  assert.equal(descricao('fig-celula-vegetal', 1), t);
+});
+
+test('fig-tubo-hidra: a boca é a única abertura da cavidade gastrovascular', () => {
+  assert.match(descricao('fig-tubo-hidra', 0), /^Única abertura da cavidade gastrovascular/);
+});

@@ -73,7 +73,7 @@ Manual.esquemas = Manual.esquemas || {};
         partes: [
           { id: 'membrana', rotulo: 'Membrana plasmática', descricao: 'Película fina de fosfolípidos e proteínas que limita a célula e controla as trocas de substâncias com o meio exterior, por ser seletivamente permeável.',
             explodir: { dx: 0, dy: 0 }, ancora: { x: 150, y: 10 }, desenhar: membrana },
-          { id: 'citoplasma', rotulo: 'Citoplasma', descricao: 'Meio gelatinoso (o citosol) onde estão mergulhados os organelos e onde decorrem muitas das reações químicas da célula.',
+          { id: 'citoplasma', rotulo: 'Citoplasma', descricao: 'Conteúdo da célula entre a membrana e o núcleo: o citosol, meio gelatinoso, e os organelos nele mergulhados.',
             explodir: { dx: 0, dy: 0 }, ancora: { x: 130, y: 52 }, desenhar: citoplasma },
           { id: 'involucro', rotulo: 'Invólucro nuclear', descricao: 'Dupla membrana com poros que separa o material genético do citoplasma e regula as substâncias que entram e saem do núcleo.',
             explodir: { dx: -22, dy: -6 }, ancora: { x: 80, y: 90 }, desenhar: involucro },

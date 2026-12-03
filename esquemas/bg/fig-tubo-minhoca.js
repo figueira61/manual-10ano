@@ -9,9 +9,13 @@ Manual.esquemas = Manual.esquemas || {};
 
   const fundo = (g, cs) => {
     g.appendChild(cs('rect', { x: 8, y: 50, width: 284, height: 60, rx: 28, fill: 'var(--cor-6)', 'fill-opacity': 0.14, stroke: T, 'stroke-width': 1.5 }));
+    tubo(g, cs);
     for (let x = 40; x < 270; x += 20) {
       g.appendChild(cs('path', { d: caminho([[x, 54], [x, 106]]), fill: 'none', stroke: 'var(--texto-suave)', 'stroke-width': 0.8, 'stroke-dasharray': '2 3' }));
     }
+  };
+  const tubo = (g, cs) => {
+    g.appendChild(cs('path', { d: caminho([[20, 80], [280, 80]]), fill: 'none', stroke: 'var(--cor-4)', 'stroke-width': 3, 'stroke-linecap': 'round' }));
   };
   const boca = (g, cs) => {
     g.appendChild(cs('ellipse', { cx: 20, cy: 80, rx: 8, ry: 10, fill: 'var(--cor-6)', 'fill-opacity': 0.75, stroke: T, 'stroke-width': 1.5 }));
