@@ -153,6 +153,29 @@ test('bg: as perguntas de escolha não se adivinham pela forma das opções', ()
   assert.ok(taxaMedoide <= 0.35, 'medoide por palavras (Jaccard): ' + taxaMedoide.toFixed(3));
 });
 
+// N2 da revisão final: o «eco do enunciado» (a opção que repete mais palavras do enunciado) não pode passar de 0,35.
+// Quatro variantes: contagem ou Jaccard, com todas as palavras (≥ 3 letras) ou só as de conteúdo (sem palavras vazias,
+// cortadas a 5 letras). Num empate entre k opções, o adivinho acerta 1/k.
+test('bg: as perguntas de escolha não se adivinham pelo eco do enunciado (≤ 0,35)', () => {
+  const ps = subtemas().flatMap((s) => s.quiz).filter((p) => p.tipo === 'escolha');
+  const palavras = (t) => new Set(t.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').match(/[a-z0-9]{3,}/g) || []);
+  const VAZIAS = new Set(('que com dos das por para uma uns umas num numa nos nas aos sem mais muito pouco cada este esta esse essa isto '
+    + 'qual quais como onde quando seu sua seus suas ele ela eles elas ser sao foi era ter tem tinha sobre entre ate desde pela pelo pelas '
+    + 'pelos ainda tambem nao sim').split(' '));
+  const conteudo = (t) => new Set([...palavras(t)].filter((w) => !VAZIAS.has(w)).map((w) => w.slice(0, 5)));
+  const jaccard = (a, b) => { const i = [...a].filter((k) => b.has(k)).length; const u = new Set([...a, ...b]).size; return u ? i / u : 0; };
+  const comuns = (a, b) => [...a].filter((k) => b.has(k)).length;
+  const acerto = (sc, certa) => { const m = Math.max(...sc); const topo = sc.map((v, i) => i).filter((i) => sc[i] > m - 1e-9); return topo.includes(certa) ? 1 / topo.length : 0; };
+  const variantes = {
+    'contagem, todas as palavras': [palavras, comuns], 'contagem, palavras de conteúdo': [conteudo, comuns],
+    'Jaccard, todas as palavras': [palavras, jaccard], 'Jaccard, palavras de conteúdo': [conteudo, jaccard],
+  };
+  for (const [nome, [w, f]] of Object.entries(variantes)) {
+    const taxa = ps.reduce((n, p) => { const E = w(p.enunciado); return n + acerto(p.opcoes.map((o) => f(w(o), E)), p.correta); }, 0) / ps.length;
+    assert.ok(taxa <= 0.35, 'eco do enunciado (' + nome + '): ' + taxa.toFixed(3));
+  }
+});
+
 test('bg: as V/F não se adivinham respondendo sempre o mesmo (sempre falso e sempre verdadeiro ≤ 0,6)', () => {
   const vf = subtemas().flatMap((s) => s.quiz).filter((p) => p.tipo === 'vf');
   assert.ok(vf.length >= 5);

@@ -325,7 +325,7 @@ Manual.esquemas.registar('bg-estratos', {
         const c = elem(id);
         const truncados = corte.elementos.filter((x) => x.coberta === id).map((x) => x.rotulo + ' (' + curta(x) + ')');
         return 'A linha ondulada logo abaixo de ' + c.rotulo + ' é uma superfície de erosão sem letra: a erosão aplanou o topo de '
-          + truncados.join(' e ') + ', que fica truncada por ela, antes de ' + c.rotulo + ' se depositar. Não é um elemento a ordenar.';
+          + truncados.join(' e ') + (truncados.length > 1 ? ', que ficam truncadas' : ', que fica truncada') + ' por ela, antes de ' + c.rotulo + ' se depositar. Não é um elemento a ordenar.';
       });
       zLegenda.textContent = '';
       const ul = criar('ul', 'estratos-legenda');

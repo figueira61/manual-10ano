@@ -76,8 +76,8 @@ biosfera_como_atmosfera → Pôs na atmosfera um ser vivo (é da biosfera)
 biosfera_como_geosfera → Pôs na geosfera um ser vivo (é da biosfera)
 biosfera_como_hidrosfera → Pôs na hidrosfera um ser vivo que vive na água (é da biosfera)
 calcario_como_marmore → Tomou um calcário por mármore
+calcario_metamorfizado_como_ardosia → Julgou que o calcário metamorfizado dá ardósia
 calcario_metamorfizado_como_quartzito → Julgou que o calcário metamorfizado dá quartzito
-calcario_metamorfizado_como_xisto → Julgou que o calcário metamorfizado dá xisto
 calculadora_em_radianos → Calculou o cosseno com a calculadora em radianos
 calculou_a_concentracao_molar → Calculou a concentração molar em vez da mássica
 calculou_a_percentagem → Calculou a percentagem em vez de partes por milhão

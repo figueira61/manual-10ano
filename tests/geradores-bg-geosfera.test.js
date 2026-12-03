@@ -494,6 +494,10 @@ const regraDupla = (id, regra) => (p) => {
   const idx = p.opcoes.map((o, i) => (metade(0)(o) || metade(1)(o) ? i : -1)).filter((i) => i >= 0);
   return idx.length ? parte(p, idx) : 1 / p.opcoes.length;
 };
+// Regras fixas da revisão final (I1 e I2): o valor que cada uma dá a uma situação. Entram nas REGRAS de escolha e no teste
+// de V/F abaixo.
+const PACIFICO = (e) => (e.lugar === 'Pacífico' ? 'subducção' : /leste de África/.test(e.texto) ? 'divergente' : 'ponto quente');
+const KM = (e) => (/km/.test(e.texto) ? 'direto' : 'indireto');
 const REGRAS = {
   'vulcanismo-lava': {
     'os vulcões são explosivos': (p) => opcaoCom(p, (o) => !/efusiva|escudo/.test(o)),
@@ -507,6 +511,8 @@ const REGRAS = {
   'vulcanismo-contexto': {
     'uma ilha no oceano é um ponto quente; lava rica em sílica é subducção': regraDupla('vulcanismo-contexto', (e) => (
       /sílica|explosiv/.test(e.texto) ? 'subducção' : /ilha|submarino/.test(e.texto) ? 'ponto quente' : 'divergente')),
+    // I2 da revisão final: a regra geográfica de três partes
+    'Pacífico ⇒ subducção; leste de África ⇒ divergente; o resto ⇒ ponto quente': regraDupla('vulcanismo-contexto', PACIFICO),
   },
   'vulcanismo-tipo': {
     'o que é lançado em jato é vulcanismo primário': regraDupla('vulcanismo-tipo', (e) => (/lança|jato/.test(e.texto) ? 'primário' : 'secundário')),
@@ -545,6 +551,8 @@ const REGRAS = {
   },
   'estrutura-interna-metodo': {
     'o que se faz numa mina, numa sondagem ou com rochas é direto': regraDupla('estrutura-interna-metodo', (e) => (/mina|sondagem|rocha|meteorito|lava/.test(e.texto) ? 'direto' : 'indireto')),
+    // I1 da revisão final: «km ⇒ direto; senão, indireto»
+    'uma profundidade em km ⇒ direto; senão, indireto': regraDupla('estrutura-interna-metodo', KM),
   },
 };
 
@@ -596,6 +604,19 @@ test('escolha: decorar que opção está certa em cada conjunto de opções (tip
     const taxa = certos / teste.length;
     if (process.env.MOSTRAR_ADIVINHOS) console.log('decorar conjuntos, ' + id + ': ' + taxa.toFixed(3));
     assert.ok(taxa <= 0.35, id + ': ' + taxa.toFixed(3));
+  }
+});
+
+// Revisão final (I1, I2): as mesmas regras fixas em V/F. «Verdadeiro» quando a afirmação diz o valor da regra.
+test('V/F: «Pacífico ⇒ subducção…» e «km ⇒ direto; senão, indireto» acertam ≤ 0,6 (e ≤ 0,35 em escolha)', () => {
+  for (const [id, regra] of [['vulcanismo-contexto', PACIFICO], ['estrutura-interna-metodo', KM]]) {
+    const esc = lista(id, 1500, ['escolha']);
+    const ta = esc.reduce((s, p) => s + regraDupla(id, regra)(p), 0) / esc.length;
+    const vf = lista(id, 1500, ['vf']);
+    const tb = vf.reduce((s, p) => s + ((p.dados.afirma === regra(entrada(id, p.contexto, p.dados.id))) === p.correta ? 1 : 0), 0) / vf.length;
+    if (process.env.MOSTRAR_ADIVINHOS) console.log('regra fixa, ' + id + ': escolha ' + ta.toFixed(3) + ', V/F ' + tb.toFixed(3));
+    assert.ok(ta <= 0.35, id + ' (escolha): ' + ta.toFixed(3));
+    assert.ok(tb <= 0.6, id + ' (V/F): ' + tb.toFixed(3));
   }
 });
 
@@ -657,6 +678,14 @@ test('vulcanismo: ver só o lugar de cada situação não ajuda (escolha ≤ 0,3
 // respostas oferecidas, a regra escolhe v; nas outras, escolhe ao acaso. Escolha: fica com as opções que batem nas
 // situações decididas (ao acaso entre elas). V/F: «verdadeiro» se a afirmação disser v, senão ao acaso.
 // Têm de dar ≤ 0,35 em escolha e ≤ 0,6 em V/F, menos as palavras que são a própria definição (lista abaixo, com o porquê).
+// T4 da revisão final: além das palavras, entram os números («12», «1957»), as unidades de 2 letras (km, Ma, cm…) e os
+// pares de termos seguidos (bigramas, depois de tirar as palavras vazias: «12 km», «placa pacif»). Um bigrama com uma palavra
+// da definição fica de fora pela mesma razão que essa palavra (não há exclusões só de bigramas).
+const UNIDADES2 = new Set(['km', 'ma', 'ga', 'cm', 'mm', 'kg', 'ms', 'hz']);
+const termos = (t) => (t.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').match(/[a-z0-9]+/g) || [])
+  .filter((w) => /^\d+$/.test(w) || (w.length >= 3 ? !VAZIAS.has(w) : UNIDADES2.has(w)))
+  .map((w) => (/^\d+$/.test(w) ? w : w.slice(0, 5)));
+const tokens = (t) => { const s = termos(t); return new Set([...s, ...s.slice(1).map((w, i) => s[i] + ' ' + w)]); };
 const DEFINICAO = {
   'vulcanismo-lava': {
     ricas: 'lava rica em sílica: é o dado que decide (ácida, viscosa)', pobre: 'lava pobre em sílica: é o dado que decide (básica, fluida)',
@@ -689,6 +718,9 @@ const DEFINICAO = {
   'estrutura-interna-descontinuidade': {
     deixa: 'Gutenberg: as S deixam de se propagar (definição)', propa: 'idem', acele: 'Lehmann e Moho: as ondas aceleram (definição)',
     solid: 'Lehmann: passa a meio sólido (definição)', liqui: 'Gutenberg: entra num meio líquido (definição)', centr: 'distância ao centro = a profundidade dada',
+    2900: 'Gutenberg a ≈ 2900 km de profundidade (a profundidade é o dado que define a descontinuidade)',
+    13: '≈ 13,7 km/s, as P na base do manto: o salto de 13,7 para 8,1 km/s define Gutenberg (dado)', 7: 'idem, o «7» de 13,7',
+    6: '≈ 6 km/s, as P na crosta: o salto de 6 para 8,1 km/s define a Moho (dado)',
   },
   'estrutura-interna-camada': {
     rigid: 'litosfera e mesosfera rígidas (definição do modelo físico)', plast: 'astenosfera plástica (definição)', liqui: 'núcleo externo líquido (definição)',
@@ -709,7 +741,7 @@ test('nenhuma palavra do enunciado, sozinha, deixa adivinhar a resposta (escolha
     for (const ctx of G.contextosDe(d)) {
       const corpus = corpusDe(id, ctx);
       const por = Object.fromEntries(corpus.map((e) => [e.id, e]));
-      const W = Object.fromEntries(corpus.map((e) => [e.id, conteudo(e.texto)]));
+      const W = Object.fromEntries(corpus.map((e) => [e.id, tokens(e.texto)]));
       const valores = [...new Set(corpus.map((e) => e.certo))];
       const f = id !== 'sismologia-ondas' && (DUPLAS[id][ctx] || DUPLAS[id].default);
       // texto da opção → [valor da 1.ª situação, valor da 2.ª]
@@ -720,7 +752,7 @@ test('nenhuma palavra do enunciado, sozinha, deixa adivinhar a resposta (escolha
       const possivel = (x, v) => id === 'sismologia-ondas' || v === por[x].certo || v === por[x].errado;
       const regras = [];
       for (const w of new Set(corpus.flatMap((e) => [...W[e.id]]))) {
-        if (DEFINICAO[id] && w in DEFINICAO[id]) continue;
+        if (DEFINICAO[id] && w.split(' ').some((x) => x in DEFINICAO[id])) continue;
         for (const v of valores) regras.push([w, v, (x) => W[x].has(w) && possivel(x, v)]);
       }
       // a regra pedida pela revisão: «ilha(s) ⇒ subducção»

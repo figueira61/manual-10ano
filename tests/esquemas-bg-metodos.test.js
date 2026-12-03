@@ -395,6 +395,26 @@ test('bg-estratos a ordenar: antes de «Verificar» a nota da erosão é neutra;
   assert.ok(vistos > 10);
 });
 
+// Revisão final: «fica truncada» com um só elemento sob a superfície; «ficam truncadas» com a falha e a intrusão juntas.
+test('bg-estratos: a interpretação concorda em número com os elementos truncados', () => {
+  let um = 0, dois = 0;
+  for (let semente = 1; semente <= 400; semente++) {
+    const { el, M } = montar('bg-estratos', { semente });
+    const corte = M.geologia.gerarCorte(M.aleatorio.criar(semente));
+    const sob = {};
+    for (const e of corte.elementos) if ((e.tipo === 'falha' || e.tipo === 'intrusao') && e.coberta && e.coberta !== 'discordancia') sob[e.coberta] = (sob[e.coberta] || 0) + 1;
+    if (!Object.keys(sob).length) continue;
+    verificar(el);
+    const frases = Array.from(el.querySelectorAll('p')).filter((p) => p.classes.has('estratos-interpretacao')).map((p) => p.textContent).join(' ');
+    for (const n of Object.values(sob)) {
+      if (n > 1) { dois++; assert.match(frases, /, que ficam truncadas por ela/, 'semente ' + semente + ': ' + frases); }
+      else { um++; assert.match(frases, /, que fica truncada por ela/, 'semente ' + semente + ': ' + frases); }
+    }
+    assert.doesNotMatch(frases, / e [A-G] \([^)]*\), que fica truncada/, 'semente ' + semente + ': ' + frases);
+  }
+  assert.ok(um > 5 && dois >= 1, um + ' ' + dois);
+});
+
 // ---------------------------------------------------------------- bg-decaimento
 
 test('bg-decaimento: n = 2 mostra a fração 0,25, a razão 3 e a idade 2 × meia-vida, também em texto', () => {

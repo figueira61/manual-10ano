@@ -963,7 +963,7 @@ globalThis.Manual = globalThis.Manual || {};
     quartzito_como_marmore: 'Tomou um quartzito por mármore',
     quartzito_como_arenito: 'Tomou um quartzito por arenito',
     calcario_metamorfizado_como_quartzito: 'Julgou que o calcário metamorfizado dá quartzito',
-    calcario_metamorfizado_como_xisto: 'Julgou que o calcário metamorfizado dá xisto',
+    calcario_metamorfizado_como_ardosia: 'Julgou que o calcário metamorfizado dá ardósia',
     usou_o_denominador_como_numero_de_meias_vidas: 'Tomou o denominador da fração pelo número de meias-vidas',
     dividiu_a_meia_vida_pelo_numero_de_meias_vidas: 'Dividiu a meia-vida pelo número de meias-vidas em vez de multiplicar',
     inverteu_o_principio_da_intersecao: 'Inverteu o princípio da interseção',
