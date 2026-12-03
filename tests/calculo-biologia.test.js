@@ -77,7 +77,7 @@ test('fontes: cada bloco de dadosBiologia tem entrada em fontes, com a data de c
     assert.doesNotMatch(D.fontes[bloco], /consultad[ao]s?/i, bloco);
   }
   for (const b of ['dimensoes', 'dimensoesNm', 'microscopio', 'enzimas', 'espetros', 'osmose', 'eficienciaTrofica', 'teia']) assert.match(D.fontes[b], /^modelo baseado em /i, b);
-  assert.match(D.fontes.listaVermelha, /verificados em 2026-12-03/);
+  assert.match(D.fontes.listaVermelha, /Verificado em 2026-12-03/);
 });
 
 test('espetros: bandas largas, violeta alto e piso verde na ação', () => {
@@ -86,6 +86,11 @@ test('espetros: bandas largas, violeta alto e piso verde na ação', () => {
   assert.ok(B.absorcao('acao', 550) > 0.15);
   assert.ok(B.absorcao('acao', 400) > B.absorcao('acao', 550));
   assert.equal(D.espetros.carotenoides[D.espetros.nm.indexOf(700)], 0);
+  const e = D.espetros;
+  let m = -1, nmMax = 0;
+  e.nm.forEach((x, i) => { if (x >= 400 && x <= 500 && e.clorofilaA[i] > m) { m = e.clorofilaA[i]; nmMax = x; } });
+  assert.equal(nmMax, 430);
+  assert.ok(B.absorcao('acao', 700) < B.absorcao('acao', 680));
 });
 
 // ---------- microscópio ----------
