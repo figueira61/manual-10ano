@@ -1,0 +1,217 @@
+const { test, beforeEach } = require('node:test');
+const assert = require('node:assert/strict');
+const { carregar } = require('./ajuda.js');
+
+let B, D, M;
+const perto = (a, b, tol = 1e-9) => assert.ok(Math.abs(a - b) <= tol, `${a} !~ ${b} (±${tol})`);
+
+beforeEach(() => {
+  M = carregar('js/aleatorio.js', 'esquemas/bg/calculo-dados-biologia.js', 'esquemas/bg/calculo-biologia.js');
+  B = M.biologia;
+  D = M.dadosBiologia;
+});
+
+// ---------- dados ----------
+
+test('dados: dimensões, microscópio, enzimas, balanço e eficiência trófica', () => {
+  assert.deepEqual(D.dimensoes.bacteria, [1, 10]);
+  assert.deepEqual(D.dimensoes.celulaVegetal, [10, 100]);
+  assert.equal(D.dimensoes.ribossoma, 25);
+  assert.deepEqual(D.dimensoes.membrana, [7, 10]);
+  assert.equal(D.microscopio.ocular, 10);
+  assert.deepEqual(D.microscopio.objetivas, [4, 10, 40, 100]);
+  for (const o of D.microscopio.objetivas) assert.ok(D.microscopio.campoMm[o] > 0, 'campo ' + o);
+  assert.equal(D.enzimas.pepsina.pHOtimo, 2);
+  assert.equal(D.enzimas.amilase.pHOtimo, 6.8);
+  assert.equal(D.enzimas.tripsina.pHOtimo, 8);
+  assert.deepEqual(D.fotossintese.porGlicose, { co2: 6, h2o: 12, o2: 6, h2oProduzida: 6, atp: 18, nadph: 12 });
+  assert.deepEqual(D.osmose.isotonica, [0.2, 0.35]);
+  assert.equal(D.eficienciaTrofica, 0.1);
+});
+
+test('dados: espetros alinhados de 400 a 700 nm, valores entre 0 e 1, com os picos da spec', () => {
+  const e = D.espetros;
+  assert.equal(e.nm[0], 400);
+  assert.equal(e.nm[e.nm.length - 1], 700);
+  for (const k of ['clorofilaA', 'clorofilaB', 'carotenoides', 'acao']) {
+    assert.equal(e[k].length, e.nm.length, k);
+    for (const v of e[k]) assert.ok(v >= 0 && v <= 1, k);
+  }
+  const pico = (k, de, ate) => {
+    let m = -1, nm = 0;
+    e.nm.forEach((x, i) => { if (x >= de && x <= ate && e[k][i] > m) { m = e[k][i]; nm = x; } });
+    return nm;
+  };
+  assert.ok(Math.abs(pico('clorofilaA', 600, 700) - 662) <= 10);
+  assert.ok(Math.abs(pico('clorofilaA', 400, 500) - 430) <= 10);
+  assert.ok(Math.abs(pico('clorofilaB', 600, 700) - 642) <= 10);
+  assert.ok(Math.abs(pico('clorofilaB', 400, 500) - 453) <= 10);
+  assert.ok(pico('carotenoides', 400, 700) <= 500);
+});
+
+test('listaVermelha: sete categorias por descrição e espécies com escala e fonte', () => {
+  const L = D.listaVermelha;
+  assert.deepEqual(L.categorias.map((c) => c.sigla), ['EX', 'EW', 'CR', 'EN', 'VU', 'NT', 'LC']);
+  for (const c of L.categorias) assert.ok(c.nome && c.descricao, c.sigla);
+  assert.ok(L.especies.length >= 8);
+  const siglas = L.categorias.map((c) => c.sigla);
+  for (const s of L.especies) {
+    assert.ok(['portugal', 'global'].includes(s.escala), s.nome);
+    assert.ok(typeof s.fonte === 'string' && s.fonte.length > 10, s.nome);
+    assert.ok(siglas.includes(s.categoria), s.nome);
+  }
+  assert.ok(L.especies.some((s) => s.escala === 'portugal'));
+  assert.ok(L.especies.some((s) => s.escala === 'global'));
+});
+
+test('fontes: cada bloco de dadosBiologia tem entrada em fontes, com a data de consulta', () => {
+  for (const bloco of Object.keys(D)) {
+    if (bloco === 'fontes') continue;
+    assert.equal(typeof D.fontes[bloco], 'string', bloco);
+    assert.ok(D.fontes[bloco].trim().length > 20, bloco);
+    assert.match(D.fontes[bloco], /consultad[ao]s? em 2026-12-03/i, bloco);
+  }
+  for (const b of ['microscopio', 'enzimas', 'espetros', 'osmose']) assert.match(D.fontes[b], /modelo/i, b);
+});
+
+// ---------- microscópio ----------
+
+test('microscópio: ampliação total e dimensão real', () => {
+  assert.equal(B.ampliacaoTotal(10, 40), 400);
+  assert.equal(B.dimensaoRealUm(4, 400), 10);
+  assert.throws(() => B.dimensaoRealUm(4, 0));
+});
+
+// ---------- enzimas ----------
+
+test('enzimas: estado e atividade', () => {
+  assert.equal(B.estadoEnzima('pepsina', { t: 37, pH: 2 }), 'ativa');
+  assert.equal(B.estadoEnzima('amilase', { t: 70, pH: 6.8 }), 'desnaturada');
+  assert.equal(B.estadoEnzima('amilase', { t: 4, pH: 6.8 }), 'inativa');
+  assert.equal(B.estadoEnzima('tripsina', { t: 37, pH: 2 }), 'desnaturada');
+  assert.equal(B.atividadeEnzima('pepsina', { t: 37, pH: 2 }), 1);
+  assert.equal(B.atividadeEnzima('amilase', { t: 70, pH: 6.8 }), 0);
+  assert.equal(B.atividadeEnzima('amilase', { t: 4, pH: 6.8 }), 0);
+  const maxima = B.atividadeEnzima('amilase', { t: 37, pH: 6.8 });
+  for (const t of [15, 25, 30, 45]) for (const pH of [5, 6, 7.5]) {
+    const a = B.atividadeEnzima('amilase', { t, pH });
+    assert.ok(a >= 0 && a < maxima, `${t} ${pH}`);
+  }
+  assert.throws(() => B.estadoEnzima('xpto', { t: 37, pH: 7 }));
+});
+
+// ---------- osmose ----------
+
+test('osmose: meio, estado da célula e sentido da água', () => {
+  assert.equal(B.meioRelativo(0.3, 0.5), 'hipertonico');
+  assert.equal(B.meioRelativo(0.5, 0.3), 'hipotonico');
+  assert.equal(B.meioRelativo(0.3, 0.3), 'isotonico');
+  assert.equal(B.estadoCelula('vegetal', 'hipertonico'), 'plasmolisada');
+  assert.equal(B.estadoCelula('vegetal', 'hipotonico'), 'túrgida');
+  assert.equal(B.estadoCelula('vegetal', 'isotonico'), 'flácida');
+  assert.equal(B.estadoCelula('animal', 'hipotonico'), 'lise');
+  assert.equal(B.estadoCelula('animal', 'isotonico'), 'normal');
+  assert.equal(B.estadoCelula('animal', 'hipertonico'), 'enrugada (crenada)');
+  assert.equal(B.sentidoAgua('hipotonico'), 'entra');
+  assert.equal(B.sentidoAgua('hipertonico'), 'sai');
+  assert.equal(B.sentidoAgua('isotonico'), 'equilibrio');
+  assert.throws(() => B.estadoCelula('animal', 'xpto'));
+});
+
+test('osmose: variação de massa e ponto isotónico', () => {
+  perto(B.variacaoMassa(0.1, 0.3, 20), 4);
+  perto(B.variacaoMassa(0.5, 0.3, 20), -4);
+  perto(B.pontoIsotonico([{ c: 0.1, dm: 4 }, { c: 0.3, dm: -2 }]), 0.2333333333, 1e-6);
+  assert.equal(B.pontoIsotonico([{ c: 0.1, dm: 4 }, { c: 0.3, dm: 1 }]), null);
+  perto(B.pontoIsotonico([{ c: 0.3, dm: -2 }, { c: 0.1, dm: 4 }, { c: 0.2, dm: 1 }]), 0.2333333333, 1e-6);
+});
+
+// ---------- fotossíntese ----------
+
+test('fotossíntese: balanço e absorção', () => {
+  assert.deepEqual(B.balancoFotossintese(2), { co2: 12, h2o: 24, o2: 12, atp: 36, nadph: 24 });
+  assert.deepEqual(B.balancoFotossintese(1), { co2: 6, h2o: 12, o2: 6, atp: 18, nadph: 12 });
+  assert.ok(B.absorcao('clorofilaA', 662) > B.absorcao('clorofilaA', 550));
+  assert.ok(B.absorcao('clorofilaB', 453) > B.absorcao('clorofilaB', 550));
+  perto(B.absorcao('clorofilaA', 400), D.espetros.clorofilaA[0]);
+  assert.equal(B.absorcao('clorofilaA', 900), null);
+  assert.throws(() => B.absorcao('xpto', 500));
+});
+
+// ---------- cadeias e teias ----------
+
+test('energia: regra dos 10 %', () => {
+  assert.equal(B.energiaNivel(10000, 3), 100);
+  assert.equal(B.energiaNivel(10000, 1), 10000);
+  assert.equal(B.energiaNivel(10000, 2), 1000);
+});
+
+const ordensDe = (t) => Object.fromEntries(t.seres.map((s) => [s.id, B.papelNaTeia(t, s.id)]));
+
+test('gerarTeia: 2000 sementes, sem ciclos, com produtor e consumidor de ordem ≥ 2, cada consumidor com presa', () => {
+  for (let s = 1; s <= 2000; s++) {
+    const t = B.gerarTeia(M.aleatorio.criar(s));
+    assert.ok(t.seres.length >= 6 && t.seres.length <= 9, 'n ' + s);
+    const ids = new Set(t.seres.map((x) => x.id));
+    assert.equal(ids.size, t.seres.length);
+    for (const x of t.seres) assert.ok(['produtor', 'consumidor', 'decompositor'].includes(x.tipo));
+    for (const [p, q] of t.ligacoes) { assert.ok(ids.has(p) && ids.has(q)); assert.notEqual(p, q); }
+    // ciclos: remoção sucessiva de nós sem presas
+    const pres = new Map(t.seres.map((x) => [x.id, t.ligacoes.filter((l) => l[1] === x.id).map((l) => l[0])]));
+    const resto = new Set(ids);
+    let mudou = true;
+    while (mudou) {
+      mudou = false;
+      for (const id of [...resto]) if (pres.get(id).every((p) => !resto.has(p))) { resto.delete(id); mudou = true; }
+    }
+    assert.equal(resto.size, 0, 'ciclo ' + s);
+    assert.ok(t.seres.some((x) => x.tipo === 'produtor'), 'produtor ' + s);
+    for (const x of t.seres) {
+      if (x.tipo === 'consumidor') assert.ok(pres.get(x.id).length >= 1, 'presa ' + s);
+      if (x.tipo !== 'consumidor') assert.equal(pres.get(x.id).length, 0, 'só consumidores comem ' + s);
+    }
+    const o = ordensDe(t);
+    assert.ok(t.seres.some((x) => x.tipo === 'consumidor' && Math.max(...o[x.id].ordens) >= 2), 'ordem2 ' + s);
+  }
+});
+
+test('gerarTeia: determinística por semente e com variedade (terrestre e aquática)', () => {
+  const a = B.gerarTeia(M.aleatorio.criar(7));
+  const b = B.gerarTeia(M.aleatorio.criar(7));
+  assert.deepEqual(a, b);
+  const nomes = new Set();
+  for (let s = 1; s <= 200; s++) B.gerarTeia(M.aleatorio.criar(s)).seres.forEach((x) => nomes.add(x.nome));
+  assert.ok(nomes.size >= 16);
+  assert.throws(() => B.gerarTeia());
+});
+
+const fixa = {
+  seres: [
+    { id: 'a', nome: 'A', tipo: 'produtor' },
+    { id: 'f', nome: 'F', tipo: 'produtor' },
+    { id: 'b', nome: 'B', tipo: 'consumidor' },
+    { id: 'c', nome: 'C', tipo: 'consumidor' },
+    { id: 'd', nome: 'D', tipo: 'consumidor' },
+    { id: 'x', nome: 'X', tipo: 'decompositor' },
+  ],
+  ligacoes: [['a', 'b'], ['a', 'c'], ['b', 'c'], ['c', 'd']],
+};
+
+test('papelNaTeia: ordens de consumo (um ser pode ter várias)', () => {
+  assert.deepEqual(B.papelNaTeia(fixa, 'a'), { papel: 'produtor', ordens: [] });
+  assert.deepEqual(B.papelNaTeia(fixa, 'b'), { papel: 'consumidor', ordens: [1] });
+  assert.deepEqual(B.papelNaTeia(fixa, 'c'), { papel: 'consumidor', ordens: [1, 2] });
+  assert.deepEqual(B.papelNaTeia(fixa, 'd'), { papel: 'consumidor', ordens: [2, 3] });
+  assert.deepEqual(B.papelNaTeia(fixa, 'x'), { papel: 'decompositor', ordens: [] });
+  assert.throws(() => B.papelNaTeia(fixa, 'zz'));
+});
+
+test('efeitoRemocao: os quatro resultados, incluindo incerto', () => {
+  const r = B.efeitoRemocao(fixa, 'c');
+  assert.deepEqual(r, { a: 'incerto', f: 'igual', b: 'aumenta', d: 'diminui', x: 'igual' });
+  assert.equal(r.c, undefined);
+  const r2 = B.efeitoRemocao(fixa, 'd');
+  assert.deepEqual(r2, { a: 'diminui', f: 'igual', b: 'diminui', c: 'aumenta', x: 'igual' });
+  const r3 = B.efeitoRemocao(fixa, 'b');
+  assert.deepEqual(r3, { a: 'aumenta', f: 'igual', c: 'diminui', d: 'igual', x: 'igual' });
+});
