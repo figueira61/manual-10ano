@@ -91,6 +91,10 @@ test('espetros: bandas largas, violeta alto e piso verde na ação', () => {
   e.nm.forEach((x, i) => { if (x >= 400 && x <= 500 && e.clorofilaA[i] > m) { m = e.clorofilaA[i]; nmMax = x; } });
   assert.equal(nmMax, 430);
   assert.ok(B.absorcao('acao', 700) < B.absorcao('acao', 680));
+  let mn = 9, nmMin = 0;
+  e.nm.forEach((x, i) => { if (x >= 480 && x <= 680 && e.acao[i] < mn) { mn = e.acao[i]; nmMin = x; } });
+  assert.ok(nmMin >= 520 && nmMin <= 580, 'mínimo da ação em ' + nmMin);
+  for (const x of [620, 650, 670]) assert.ok(B.absorcao('acao', x) > B.absorcao('acao', 550), 'acao ' + x);
 });
 
 // ---------- microscópio ----------

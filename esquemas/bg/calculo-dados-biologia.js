@@ -32,7 +32,7 @@ Manual.dadosBiologia = (function () {
 
   // Espetros de absorção (valores relativos de 0 a 1), tabelados de 10 em 10 nm entre 400 e 700 nm. MODELO: soma de
   // curvas de Gauss centradas nos picos conhecidos (clorofila a 430 e 662 nm; clorofila b 453 e 642 nm; carotenoides
-  // 400–500 nm), arredondada a 2 casas e normalizada ao máximo. O espetro de ação é a soma ponderada dos três pigmentos com um piso na zona verde.
+  // 400–500 nm), arredondada a 2 casas e normalizada ao máximo. O espetro de ação é a soma ponderada dos três pigmentos com um piso uniforme e uma banda laranja-vermelha.
   const espetros = (function () {
     const nm = [];
     for (let x = 400; x <= 700; x += 10) nm.push(x);
@@ -42,12 +42,12 @@ Manual.dadosBiologia = (function () {
       return v.map((y) => Math.round((y / m) * 100) / 100);
     };
     const bruto = {
-      clorofilaA: nm.map((x) => 0.8 * g(x, 432, 32) + 0.1 * g(x, 415, 16) + 0.8 * g(x, 662, 18) + 0.04),
+      clorofilaA: nm.map((x) => 0.8 * g(x, 432, 32) + 0.15 * g(x, 410, 14) + 0.8 * g(x, 662, 18) + 0.04),
       clorofilaB: nm.map((x) => 1.0 * g(x, 453, 26) + 0.2 * g(x, 410, 18) + 0.5 * g(x, 642, 16) + 0.04),
       carotenoides: nm.map((x) => 0.5 * g(x, 415, 30) + 0.8 * g(x, 450, 34) + 0.6 * g(x, 480, 24)),
     };
-    // piso na zona verde (≈ 500–620 nm, sem subir no vermelho): a ação fotossintética não é nula onde a absorção dos pigmentos é baixa (modelo)
-    const acaoBruta = nm.map((_, i) => 0.45 * bruto.clorofilaA[i] + 0.25 * bruto.clorofilaB[i] + 0.15 * bruto.carotenoides[i] + 0.2 * g(nm[i], 560, 60));
+    // piso uniforme (a ação não é nula onde a absorção dos pigmentos é baixa) e banda laranja-vermelha (≈ 600–680 nm) que cai depois de ≈ 685 nm (modelo); o mínimo fica no verde
+    const acaoBruta = nm.map((_, i) => 0.45 * bruto.clorofilaA[i] + 0.25 * bruto.clorofilaB[i] + 0.15 * bruto.carotenoides[i] + 0.12 + 0.3 * g(nm[i], 645, 40));
     return {
       nm,
       clorofilaA: norm(bruto.clorofilaA),
@@ -138,7 +138,7 @@ Manual.dadosBiologia = (function () {
     fotossintese: 'Campbell Biology, cap. 10: 6 CO₂ + 12 H₂O → C₆H₁₂O₆ + 6 O₂ + 6 H₂O; ciclo de Calvin com 18 ATP e 12 NADPH por glicose.',
     osmose: 'Modelo baseado em atividade laboratorial corrente (batata ou cenoura em soluções de sacarose): variação linear da massa, ponto isotónico típico de 0,2 a 0,35 mol/dm³.',
     eficienciaTrofica: 'Modelo baseado em Campbell Biology, cap. 55: regra dos 10 % (aproximação).',
-    listaVermelha: 'Categorias descritas qualitativamente segundo a UICN (iucnredlist.org). Verificado em 2026-12-03 (fontes secundárias): lobo-ibérico EN (Livro Vermelho dos Mamíferos de Portugal Continental, 2023, só território continental); foca-monge CR (só a população da Madeira, Livro Vermelho dos Vertebrados de Portugal, 2005); jaguar NT (2017); condor-da-Califórnia CR (2020); panda-gigante VU (2016); dodó EX (2024); categorias EX, EW e EN do tilacino, do martim-pescador-de-Guam e da baleia-azul. Por conhecimento, a confirmar: raposa LC; anos da baleia-azul (2018), do martim-pescador-de-Guam (2016), do tilacino (2016), do rinoceronte-negro (2020), do tigre (2022) e do lobo-cinzento (2018).',
+    listaVermelha: 'Categorias descritas qualitativamente segundo a UICN (iucnredlist.org). Verificado em 2026-12-03 (fontes secundárias): lobo-ibérico EN (Livro Vermelho dos Mamíferos de Portugal Continental, 2023, só território continental); foca-monge CR (só a população da Madeira, Livro Vermelho dos Vertebrados de Portugal, 2005); jaguar NT (2017); condor-da-Califórnia CR (2020); panda-gigante VU (2016); dodó EX (2024); categoria EW do martim-pescador-de-Guam e EN da baleia-azul. Por conhecimento, a confirmar: raposa LC; categorias e anos do tilacino (EX, 2016), do rinoceronte-negro (CR, 2020), do tigre (EN, 2022) e do lobo-cinzento (LC, 2018); anos da baleia-azul (2018) e do martim-pescador-de-Guam (2016).',
     teia: 'Modelo baseado em Campbell Biology, cap. 55 (teias alimentares): regimes simplificados de seres reais; peixes segundo as fichas de espécie da FishBase, mamíferos segundo o Livro Vermelho dos Mamíferos de Portugal Continental (2023), aves segundo o Atlas das Aves Nidificantes em Portugal; as dietas de invertebrados e plantas seguem a descrição geral de Campbell Biology.',
   };
 
