@@ -3,7 +3,7 @@ globalThis.Manual = globalThis.Manual || {};
 // Dados de Biologia de referência (domínios 3 e 4 do 10.º ano). Fonte de cada bloco em `fontes`.
 // Nenhum outro ficheiro escreve valores de Biologia à mão: usam sempre Manual.dadosBiologia.
 Manual.dadosBiologia = (function () {
-  // µm, exceto onde indicado (ribossoma e membrana em nm).
+  // Em µm.
   const dimensoes = {
     bacteria: [1, 10],
     celulaAnimal: [10, 30],
@@ -11,9 +11,9 @@ Manual.dadosBiologia = (function () {
     nucleo: [5, 10],
     mitocondria: [0.5, 1], // largura
     cloroplasto: [2, 10],
-    ribossoma: 25, // nm
-    membrana: [7, 10], // nm (espessura)
   };
+  // Em nm.
+  const dimensoesNm = { ribossoma: 25, membrana: [7, 10] /* espessura */ };
 
   // Campo de visão (diâmetro, mm) = número de campo da ocular ÷ ampliação da objetiva. Modelo: ocular 10× com número de
   // campo 18 (valor corrente em microscópios de ensino), ampliação total = ocular × objetiva.
@@ -32,7 +32,7 @@ Manual.dadosBiologia = (function () {
 
   // Espetros de absorção (valores relativos de 0 a 1), tabelados de 10 em 10 nm entre 400 e 700 nm. MODELO: soma de
   // curvas de Gauss centradas nos picos conhecidos (clorofila a 430 e 662 nm; clorofila b 453 e 642 nm; carotenoides
-  // 400–500 nm), arredondada a 2 casas e normalizada ao máximo. O espetro de ação é a soma ponderada dos três pigmentos.
+  // 400–500 nm), arredondada a 2 casas e normalizada ao máximo. O espetro de ação é a soma ponderada dos três pigmentos com um piso na zona verde.
   const espetros = (function () {
     const nm = [];
     for (let x = 400; x <= 700; x += 10) nm.push(x);
@@ -42,11 +42,12 @@ Manual.dadosBiologia = (function () {
       return v.map((y) => Math.round((y / m) * 100) / 100);
     };
     const bruto = {
-      clorofilaA: nm.map((x) => 1.0 * g(x, 430, 16) + 0.9 * g(x, 662, 14) + 0.04),
-      clorofilaB: nm.map((x) => 1.0 * g(x, 453, 15) + 0.55 * g(x, 642, 13) + 0.04),
-      carotenoides: nm.map((x) => 0.8 * g(x, 450, 24) + 0.6 * g(x, 480, 18) + 0.02 * g(x, 700, 1)),
+      clorofilaA: nm.map((x) => 0.8 * g(x, 430, 28) + 0.35 * g(x, 410, 20) + 0.8 * g(x, 662, 18) + 0.04),
+      clorofilaB: nm.map((x) => 1.0 * g(x, 453, 26) + 0.2 * g(x, 410, 18) + 0.5 * g(x, 642, 16) + 0.04),
+      carotenoides: nm.map((x) => 0.5 * g(x, 415, 30) + 0.8 * g(x, 450, 34) + 0.6 * g(x, 480, 24)),
     };
-    const acaoBruta = nm.map((_, i) => 0.55 * bruto.clorofilaA[i] + 0.3 * bruto.clorofilaB[i] + 0.15 * bruto.carotenoides[i]);
+    // piso na zona verde: a ação fotossintética não é nula onde a absorção dos pigmentos é baixa (modelo)
+    const acaoBruta = nm.map((_, i) => 0.45 * bruto.clorofilaA[i] + 0.25 * bruto.clorofilaB[i] + 0.15 * bruto.carotenoides[i] + 0.2);
     return {
       nm,
       clorofilaA: norm(bruto.clorofilaA),
@@ -79,22 +80,23 @@ Manual.dadosBiologia = (function () {
   ];
   const UICN = 'UICN, Lista Vermelha de Espécies Ameaçadas (iucnredlist.org)';
   const LVM = 'Livro Vermelho dos Mamíferos de Portugal Continental (ICNF/FCUL, 2023)';
+  const PT = 'em Portugal continental';
   const especies = [
-    // escala 'portugal': estatuto em Portugal (Livro Vermelho)
-    { nome: 'lobo-ibérico', escala: 'portugal', categoria: 'EN', fonte: LVM },
-    { nome: 'raposa', escala: 'portugal', categoria: 'LC', fonte: LVM },
-    { nome: 'foca-monge-do-mediterrâneo', escala: 'portugal', categoria: 'CR', fonte: 'Livro Vermelho dos Vertebrados de Portugal (ICN, 2005)' },
-    // escala 'global': estatuto mundial (UICN)
-    { nome: 'dodó', escala: 'global', categoria: 'EX', fonte: UICN },
-    { nome: 'tilacino (tigre-da-tasmânia)', escala: 'global', categoria: 'EX', fonte: UICN },
-    { nome: 'martim-pescador-de-Guam', escala: 'global', categoria: 'EW', fonte: UICN },
-    { nome: 'rinoceronte-negro', escala: 'global', categoria: 'CR', fonte: UICN },
-    { nome: 'condor-da-Califórnia', escala: 'global', categoria: 'CR', fonte: UICN },
-    { nome: 'tigre', escala: 'global', categoria: 'EN', fonte: UICN },
-    { nome: 'baleia-azul', escala: 'global', categoria: 'EN', fonte: UICN },
-    { nome: 'panda-gigante', escala: 'global', categoria: 'VU', fonte: UICN },
-    { nome: 'jaguar', escala: 'global', categoria: 'NT', fonte: UICN },
-    { nome: 'lobo-cinzento', escala: 'global', categoria: 'LC', fonte: UICN },
+    // escala 'portugal': estatuto em Portugal (Livro Vermelho); `ambito` diz a que território se aplica
+    { nome: 'lobo-ibérico', escala: 'portugal', ambito: PT, categoria: 'EN', fonte: LVM },
+    { nome: 'raposa', escala: 'portugal', ambito: PT, categoria: 'LC', fonte: LVM },
+    { nome: 'foca-monge-do-mediterrâneo (Madeira)', escala: 'portugal', ambito: 'em Portugal (só a população da Madeira)', categoria: 'CR', fonte: 'Livro Vermelho dos Vertebrados de Portugal (ICN, 2005)' },
+    // escala 'global': estatuto mundial (UICN); `ano` é o ano da avaliação
+    { nome: 'dodó', escala: 'global', ambito: 'globalmente', categoria: 'EX', ano: 2018, fonte: UICN },
+    { nome: 'tilacino (tigre-da-tasmânia)', escala: 'global', ambito: 'globalmente', categoria: 'EX', ano: 2016, fonte: UICN },
+    { nome: 'martim-pescador-de-Guam', escala: 'global', ambito: 'globalmente', categoria: 'EW', ano: 2016, fonte: UICN },
+    { nome: 'rinoceronte-negro', escala: 'global', ambito: 'globalmente', categoria: 'CR', ano: 2020, fonte: UICN },
+    { nome: 'condor-da-Califórnia', escala: 'global', ambito: 'globalmente', categoria: 'CR', ano: 2020, fonte: UICN },
+    { nome: 'tigre', escala: 'global', ambito: 'globalmente', categoria: 'EN', ano: 2022, fonte: UICN },
+    { nome: 'baleia-azul', escala: 'global', ambito: 'globalmente', categoria: 'EN', ano: 2018, fonte: UICN },
+    { nome: 'panda-gigante', escala: 'global', ambito: 'globalmente', categoria: 'VU', ano: 2016, fonte: UICN },
+    { nome: 'jaguar', escala: 'global', ambito: 'globalmente', categoria: 'NT', ano: 2018, fonte: UICN },
+    { nome: 'lobo-cinzento', escala: 'global', ambito: 'globalmente', categoria: 'LC', ano: 2018, fonte: UICN },
   ];
   const listaVermelha = { categorias, especies };
 
@@ -127,18 +129,18 @@ Manual.dadosBiologia = (function () {
     ],
   };
 
-  const consulta = 'consultado em 2026-12-03';
   const fontes = {
-    dimensoes: `Campbell Biology (Urry et al.), cap. 6, e Alberts, Molecular Biology of the Cell, cap. 1: dimensões típicas de células e organelos; ${consulta}.`,
-    microscopio: `Modelo: diâmetro do campo = número de campo (18 mm, ocular 10× típica) ÷ ampliação da objetiva, segundo Molecular Expressions / Nikon MicroscopyU, «Microscope field of view»; ${consulta}.`,
-    enzimas: `Modelo: ótimos aproximados de pH e de temperatura segundo Campbell Biology, cap. 8 (amilase salivar ≈ 6,8; pepsina ≈ 2; tripsina ≈ 8; enzimas humanas ≈ 37 °C); as curvas de atividade são um modelo; ${consulta}.`,
-    espetros: `Modelo: picos de absorção da clorofila a (≈ 430 e 662 nm), da clorofila b (≈ 453 e 642 nm) e dos carotenoides (400–500 nm) segundo Campbell Biology, cap. 10; curvas tabeladas construídas como modelo; ${consulta}.`,
-    fotossintese: `Campbell Biology, cap. 10: 6 CO₂ + 12 H₂O → C₆H₁₂O₆ + 6 O₂ + 6 H₂O; ciclo de Calvin com 18 ATP e 12 NADPH por glicose; ${consulta}.`,
-    osmose: `Modelo: variação linear da massa de batata ou cenoura com a concentração de sacarose, ponto isotónico típico de 0,2 a 0,35 mol/dm³ (atividade laboratorial corrente); ${consulta}.`,
-    eficienciaTrofica: `Regra dos 10 % (aproximação), Campbell Biology, cap. 55; ${consulta}.`,
-    listaVermelha: `Categorias descritas qualitativamente segundo a UICN (iucnredlist.org); estatutos globais pela UICN e estatutos em Portugal pelo Livro Vermelho dos Vertebrados de Portugal (ICN, 2005) e pelo Livro Vermelho dos Mamíferos de Portugal Continental (2023); ${consulta}.`,
-    teia: `Catálogo de seres reais com regimes alimentares simplificados (modelo), segundo guias de fauna e flora de Portugal e Campbell Biology, cap. 55; ${consulta}.`,
+    dimensoes: 'Modelo baseado em Campbell Biology (Urry et al.), cap. 6, e Alberts, Molecular Biology of the Cell, cap. 1: dimensões típicas de células e organelos em µm.',
+    dimensoesNm: 'Modelo baseado em Alberts, Molecular Biology of the Cell, cap. 1 e 11 (ribossoma ≈ 25 nm; espessura da membrana 7–10 nm).',
+    microscopio: 'Modelo baseado em Molecular Expressions / Nikon MicroscopyU, «Microscope field of view»: diâmetro do campo = número de campo (18 mm, ocular 10× típica) ÷ ampliação da objetiva.',
+    enzimas: 'Modelo baseado em Campbell Biology, cap. 8: ótimos aproximados (amilase salivar pH ≈ 6,8; pepsina ≈ 2; tripsina ≈ 8; enzimas humanas ≈ 37 °C); as curvas de atividade são um modelo.',
+    espetros: 'Modelo baseado em Campbell Biology, cap. 10: picos de absorção da clorofila a (≈ 430 e 662 nm), da clorofila b (≈ 453 e 642 nm) e dos carotenoides (400–500 nm); curvas tabeladas construídas como modelo (in vivo, bandas largas).',
+    fotossintese: 'Campbell Biology, cap. 10: 6 CO₂ + 12 H₂O → C₆H₁₂O₆ + 6 O₂ + 6 H₂O; ciclo de Calvin com 18 ATP e 12 NADPH por glicose.',
+    osmose: 'Modelo baseado em atividade laboratorial corrente (batata ou cenoura em soluções de sacarose): variação linear da massa, ponto isotónico típico de 0,2 a 0,35 mol/dm³.',
+    eficienciaTrofica: 'Modelo baseado em Campbell Biology, cap. 55: regra dos 10 % (aproximação).',
+    listaVermelha: 'Estatutos verificados em 2026-12-03 na revisão (fontes secundárias): categorias descritas qualitativamente segundo a UICN (iucnredlist.org); estatutos globais pela UICN, com o ano da avaliação; estatutos em Portugal pelo Livro Vermelho dos Mamíferos de Portugal Continental (2023, só o território continental) e pelo Livro Vermelho dos Vertebrados de Portugal (ICN, 2005).',
+    teia: 'Modelo baseado em Campbell Biology, cap. 55 (teias alimentares), com regimes alimentares simplificados de seres reais segundo as fichas de espécie da FishBase (peixes) e do Livro Vermelho dos Mamíferos de Portugal Continental (2023).',
   };
 
-  return { dimensoes, microscopio, enzimas, espetros, fotossintese, osmose, eficienciaTrofica, listaVermelha, teia, fontes };
+  return { dimensoes, dimensoesNm, microscopio, enzimas, espetros, fotossintese, osmose, eficienciaTrofica, listaVermelha, teia, fontes };
 })();

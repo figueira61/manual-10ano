@@ -16,8 +16,9 @@ beforeEach(() => {
 test('dados: dimensões, microscópio, enzimas, balanço e eficiência trófica', () => {
   assert.deepEqual(D.dimensoes.bacteria, [1, 10]);
   assert.deepEqual(D.dimensoes.celulaVegetal, [10, 100]);
-  assert.equal(D.dimensoes.ribossoma, 25);
-  assert.deepEqual(D.dimensoes.membrana, [7, 10]);
+  assert.equal(D.dimensoesNm.ribossoma, 25);
+  assert.deepEqual(D.dimensoesNm.membrana, [7, 10]);
+  assert.equal(D.dimensoes.ribossoma, undefined);
   assert.equal(D.microscopio.ocular, 10);
   assert.deepEqual(D.microscopio.objetivas, [4, 10, 40, 100]);
   for (const o of D.microscopio.objetivas) assert.ok(D.microscopio.campoMm[o] > 0, 'campo ' + o);
@@ -60,6 +61,10 @@ test('listaVermelha: sete categorias por descrição e espécies com escala e fo
     assert.ok(typeof s.fonte === 'string' && s.fonte.length > 10, s.nome);
     assert.ok(siglas.includes(s.categoria), s.nome);
   }
+  for (const s of L.especies) {
+    assert.ok(s.ambito, s.nome);
+    if (s.escala === 'global') assert.ok(Number.isInteger(s.ano) && s.ano >= 2000, 'ano ' + s.nome);
+  }
   assert.ok(L.especies.some((s) => s.escala === 'portugal'));
   assert.ok(L.especies.some((s) => s.escala === 'global'));
 });
@@ -69,9 +74,18 @@ test('fontes: cada bloco de dadosBiologia tem entrada em fontes, com a data de c
     if (bloco === 'fontes') continue;
     assert.equal(typeof D.fontes[bloco], 'string', bloco);
     assert.ok(D.fontes[bloco].trim().length > 20, bloco);
-    assert.match(D.fontes[bloco], /consultad[ao]s? em 2026-12-03/i, bloco);
+    assert.doesNotMatch(D.fontes[bloco], /consultad[ao]s?/i, bloco);
   }
-  for (const b of ['microscopio', 'enzimas', 'espetros', 'osmose']) assert.match(D.fontes[b], /modelo/i, b);
+  for (const b of ['dimensoes', 'dimensoesNm', 'microscopio', 'enzimas', 'espetros', 'osmose', 'eficienciaTrofica', 'teia']) assert.match(D.fontes[b], /^modelo baseado em /i, b);
+  assert.match(D.fontes.listaVermelha, /verificados em 2026-12-03/);
+});
+
+test('espetros: bandas largas, violeta alto e piso verde na ação', () => {
+  assert.ok(B.absorcao('clorofilaA', 400) > 0.4);
+  assert.ok(B.absorcao('carotenoides', 400) > 0.25);
+  assert.ok(B.absorcao('acao', 550) > 0.15);
+  assert.ok(B.absorcao('acao', 400) > B.absorcao('acao', 550));
+  assert.equal(D.espetros.carotenoides[D.espetros.nm.indexOf(700)], 0);
 });
 
 // ---------- microscópio ----------
@@ -80,6 +94,8 @@ test('microscópio: ampliação total e dimensão real', () => {
   assert.equal(B.ampliacaoTotal(10, 40), 400);
   assert.equal(B.dimensaoRealUm(4, 400), 10);
   assert.throws(() => B.dimensaoRealUm(4, 0));
+  assert.throws(() => B.dimensaoRealUm(0, 400));
+  assert.throws(() => B.dimensaoRealUm(-1, 400));
 });
 
 // ---------- enzimas ----------
@@ -100,6 +116,21 @@ test('enzimas: estado e atividade', () => {
   assert.throws(() => B.estadoEnzima('xpto', { t: 37, pH: 7 }));
 });
 
+test('enzimas: atividade > 0 se e só se o estado é «ativa» (fronteiras incluídas)', () => {
+  for (const chave of ['amilase', 'pepsina', 'tripsina']) {
+    const o = D.enzimas[chave].pHOtimo;
+    for (const t of [0, 5, 9.99, 10, 10.01, 20, 37, 49.99, 50, 50.01, 70]) {
+      for (const d of [-4, -3.01, -3, -2.99, -1, 0, 1, 2.99, 3, 3.01, 4]) {
+        const a = B.atividadeEnzima(chave, { t, pH: o + d });
+        const e = B.estadoEnzima(chave, { t, pH: o + d });
+        assert.equal(a > 0, e === 'ativa', `${chave} t=${t} dpH=${d}: ${e} ${a}`);
+      }
+    }
+  }
+  assert.equal(B.estadoEnzima('amilase', { t: 10, pH: 6.8 }), 'inativa');
+  assert.equal(B.estadoEnzima('amilase', { t: 50, pH: 6.8 }), 'desnaturada');
+});
+
 // ---------- osmose ----------
 
 test('osmose: meio, estado da célula e sentido da água', () => {
@@ -116,6 +147,12 @@ test('osmose: meio, estado da célula e sentido da água', () => {
   assert.equal(B.sentidoAgua('hipertonico'), 'sai');
   assert.equal(B.sentidoAgua('isotonico'), 'equilibrio');
   assert.throws(() => B.estadoCelula('animal', 'xpto'));
+});
+
+test('osmose: pontoIsotonico valida a entrada', () => {
+  assert.throws(() => B.pontoIsotonico(null));
+  assert.throws(() => B.pontoIsotonico([{ c: 0.1, dm: 4 }]));
+  assert.throws(() => B.pontoIsotonico([{ c: 0.1, dm: 4 }, { c: 'x', dm: 1 }]));
 });
 
 test('osmose: variação de massa e ponto isotónico', () => {

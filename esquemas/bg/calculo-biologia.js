@@ -22,7 +22,7 @@ Manual.biologia = (function () {
   // ---------- microscópio (imagem em mm, dimensão real em µm) ----------
 
   const ampliacaoTotal = (ocular, objetiva) => positivo(ocular, 'a ocular') * positivo(objetiva, 'a objetiva');
-  const dimensaoRealUm = (imagemMm, ampliacao) => limpa((numero(imagemMm, 'a imagem') * 1000) / positivo(ampliacao, 'a ampliação'));
+  const dimensaoRealUm = (imagemMm, ampliacao) => limpa((positivo(imagemMm, 'a imagem') * 1000) / positivo(ampliacao, 'a ampliação'));
 
   // ---------- enzimas (modelo) ----------
 
@@ -31,13 +31,14 @@ Manual.biologia = (function () {
     if (!e) throw new Error(`biologia: enzima desconhecida: ${chave}`);
     return e;
   };
-  // Inativa abaixo de 10 °C (reversível); desnaturada acima de 50 °C ou a mais de 3 unidades de pH do ótimo.
+  // Inativa até 10 °C (reversível); desnaturada a partir de 50 °C ou a 3 ou mais unidades de pH do ótimo.
+  // Só é «ativa» (e só então a atividade é > 0) entre 10 °C e 50 °C, exclusive, e a menos de 3 unidades de pH.
   function estadoEnzima(chave, { t, pH }) {
     const e = enzima(chave);
     numero(t, 't');
     numero(pH, 'pH');
-    if (t > 50 || Math.abs(pH - e.pHOtimo) > 3) return 'desnaturada';
-    if (t < 10) return 'inativa';
+    if (t >= 50 || Math.abs(pH - e.pHOtimo) >= 3) return 'desnaturada';
+    if (t <= 10) return 'inativa';
     return 'ativa';
   }
   // Atividade relativa (0 a 1): o produto de um fator de temperatura (sobe linearmente de 10 °C ao ótimo e desce até 50 °C)
@@ -77,6 +78,9 @@ Manual.biologia = (function () {
   const variacaoMassa = (c, cIso, k) => limpa(numero(k, 'k') * (numero(cIso, 'cIso') - numero(c, 'c')));
   // Interpolação linear onde dm passa por 0; null se os dados não mudam de sinal.
   function pontoIsotonico(pares) {
+    if (!Array.isArray(pares) || pares.length < 2 || pares.some((q) => !q || !Number.isFinite(q.c) || !Number.isFinite(q.dm))) {
+      throw new Error('biologia: pontoIsotonico precisa de uma lista de pelo menos dois pares { c, dm } numéricos');
+    }
     const p = pares.slice().sort((a, b) => a.c - b.c);
     for (let i = 0; i < p.length; i++) if (p[i].dm === 0) return p[i].c;
     for (let i = 1; i < p.length; i++) {
