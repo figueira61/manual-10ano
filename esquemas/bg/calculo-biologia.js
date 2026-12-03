@@ -33,12 +33,13 @@ Manual.biologia = (function () {
   };
   // Inativa até 10 °C (reversível); desnaturada a partir de 50 °C ou a 3 ou mais unidades de pH do ótimo.
   // Só é «ativa» (e só então a atividade é > 0) entre 10 °C e 50 °C, exclusive, e a menos de 3 unidades de pH.
+  const LIMITES_ENZIMA = { tInativa: 10, tDesnatura: 50, dpHDesnatura: 3 };
   function estadoEnzima(chave, { t, pH }) {
     const e = enzima(chave);
     numero(t, 't');
     numero(pH, 'pH');
-    if (t >= 50 || Math.abs(pH - e.pHOtimo) >= 3) return 'desnaturada';
-    if (t <= 10) return 'inativa';
+    if (t >= LIMITES_ENZIMA.tDesnatura || Math.abs(pH - e.pHOtimo) >= LIMITES_ENZIMA.dpHDesnatura) return 'desnaturada';
+    if (t <= LIMITES_ENZIMA.tInativa) return 'inativa';
     return 'ativa';
   }
   // Atividade relativa (0 a 1): o produto de um fator de temperatura (sobe linearmente de 10 °C ao ótimo e desce até 50 °C)
@@ -46,8 +47,9 @@ Manual.biologia = (function () {
   function atividadeEnzima(chave, { t, pH }) {
     const e = enzima(chave);
     if (estadoEnzima(chave, { t, pH }) !== 'ativa') return 0;
-    const ft = t <= e.tOtima ? (t - 10) / (e.tOtima - 10) : (50 - t) / (50 - e.tOtima);
-    const fp = 1 - ((pH - e.pHOtimo) / 3) ** 2;
+    const { tInativa, tDesnatura, dpHDesnatura } = LIMITES_ENZIMA;
+    const ft = t <= e.tOtima ? (t - tInativa) / (e.tOtima - tInativa) : (tDesnatura - t) / (tDesnatura - e.tOtima);
+    const fp = 1 - ((pH - e.pHOtimo) / dpHDesnatura) ** 2;
     return limpa(Math.max(0, ft) * Math.max(0, fp));
   }
 
@@ -196,7 +198,7 @@ Manual.biologia = (function () {
 
   return {
     ampliacaoTotal, dimensaoRealUm,
-    estadoEnzima, atividadeEnzima,
+    LIMITES_ENZIMA, estadoEnzima, atividadeEnzima,
     meioRelativo, estadoCelula, sentidoAgua, variacaoMassa, pontoIsotonico,
     balancoFotossintese, absorcao,
     energiaNivel, gerarTeia, papelNaTeia, efeitoRemocao,

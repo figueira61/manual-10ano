@@ -22,10 +22,11 @@ Manual.esquemas.registar('bg-enzima', {
     const lim = (v, a, b) => Math.min(b, Math.max(a, v));
     const est = {
       enzima: D.enzimas[opcoes.enzima] ? opcoes.enzima : 'amilase',
-      t: Number.isFinite(opcoes.t) ? lim(Math.round(opcoes.t), TMIN, TMAX) : 37,
+      t: Number.isFinite(opcoes.t) ? lim(Math.round(opcoes.t), TMIN, TMAX) : D.enzimas[opcoes.enzima] ? D.enzimas[opcoes.enzima].tOtima : D.enzimas.amilase.tOtima,
       pH: Number.isFinite(opcoes.pH) ? lim(Math.round(opcoes.pH * 10) / 10, PMIN, PMAX) : null,
     };
     if (est.pH === null) est.pH = D.enzimas[est.enzima].pHOtimo;
+    const LIM = B.LIMITES_ENZIMA;
     const ESTADO = { ativa: 'ativa', inativa: 'inativa (reversível)', desnaturada: 'desnaturada (irreversível)' };
 
     function criar(tag, classe, texto) {
@@ -58,7 +59,7 @@ Manual.esquemas.registar('bg-enzima', {
       const z0 = criar('div', 'esq-controlos');
       z0.appendChild(criar('span', '', 'Enzima: '));
       Object.keys(D.enzimas).forEach((k) => {
-        const b = criar('button', 'enzima-escolha', D.enzimas[k].nome);
+        const b = criar('button', 'botao enzima-escolha', D.enzimas[k].nome);
         b.type = 'button';
         ouvir(b, 'click', () => { est.enzima = k; atualizar(); });
         botoes.set(k, b);
@@ -85,7 +86,7 @@ Manual.esquemas.registar('bg-enzima', {
       raiz.appendChild(zS);
     }
 
-    const W = 320, H = 172, X0 = 34, X1 = 308;
+    const W = 320, H = 178, X0 = 34, X1 = 308;
     const svg = svgEl('svg', Object.assign({ viewBox: '0 0 ' + W + ' ' + H, width: '100%', class: 'enzima-svg' },
       soVer ? { role: 'img' } : { role: 'group', tabindex: '0' }), raiz);
     svg.style.maxWidth = '520px';
@@ -110,12 +111,12 @@ Manual.esquemas.registar('bg-enzima', {
       svgEl('path', { class: 'eixo', d: 'M' + X0 + ' ' + yTopo + ' L' + X0 + ' ' + yBase + ' L' + X1 + ' ' + yBase, fill: 'none', stroke: 'var(--cor-eixos)', 'stroke-width': 0.9 }, svg);
       for (let x = xmin; x <= xmax; x += passoMarca) {
         svgEl('path', { d: 'M' + px(x) + ' ' + yBase + ' L' + px(x) + ' ' + (yBase + 2.5), fill: 'none', stroke: 'var(--cor-eixos)', 'stroke-width': 0.8 }, svg);
-        texto(px(x), yBase + 10, String(x), 'middle', 7, { fill: 'var(--texto-suave)' });
+        texto(px(x), yBase + 11, String(x), 'middle', 9, { fill: 'var(--texto-suave)' });
       }
-      texto(X0, yBase + 20, titulo, 'start', 7.5);
+      texto(X0, yBase + 23, titulo, 'start', 9);
       if (!soVer) {
-        texto(X0 - 4, yTopo + 3, '1', 'end', 7, { fill: 'var(--texto-suave)' });
-        texto(X0 - 4, yBase, '0', 'end', 7, { fill: 'var(--texto-suave)' });
+        texto(X0 - 4, yTopo + 3, '1', 'end', 9, { fill: 'var(--texto-suave)' });
+        texto(X0 - 4, yBase, '0', 'end', 9, { fill: 'var(--texto-suave)' });
         const pts = [];
         for (let x = xmin; x <= xmax + 1e-9; x += (xmax - xmin) / 120) pts.push('L' + px(x) + ' ' + py(f(x)));
         svgEl('path', { class: classe, d: 'M' + pts.join(' ').slice(1), fill: 'none', stroke: 'var(--cor-2)', 'stroke-width': 1.6 }, svg);
@@ -140,7 +141,8 @@ Manual.esquemas.registar('bg-enzima', {
       svg.setAttribute('aria-label', 'Escalas de temperatura (0 a 80 °C) e de pH (0 a 14) para ' + E.nome + ', com as condições marcadas: '
         + est.t + ' °C e pH ' + num(est.pH) + '.' + rotuloGraf);
 
-      const atividadeTexto = ativ >= 0.995 ? '1 (atividade máxima)' : ativ === 0 ? '0 (sem atividade)' : num(ativ) + ' (' + Math.round(ativ * 100) + ' % do máximo)';
+      const atividadeTexto = ativ === 1 ? '1 (atividade máxima)' : ativ === 0 ? '0 (sem atividade)'
+        : (Math.abs(num(ativ).replace(',', '.') - ativ) < 1e-9 ? '' : '≈ ') + num(ativ) + ' (' + Math.round(ativ * 100) + ' % do máximo)';
       resumo.textContent = soVer ? E.nome + ' a ' + est.t + ' °C e pH ' + num(est.pH) + '.'
         : E.nome + ' a ' + est.t + ' °C e pH ' + num(est.pH) + ': ' + ESTADO[estado] + ', atividade ' + atividadeTexto + '.';
 
@@ -157,8 +159,8 @@ Manual.esquemas.registar('bg-enzima', {
       }
       zonaTexto.appendChild(dl);
       if (soVer) return;
-      zonaTexto.appendChild(criar('p', 'esq-legenda', 'Com frio (até 10 °C) a enzima fica inativa, mas não se estraga: a atividade volta ao aquecer (reversível). '
-        + 'Com calor (a partir de 50 °C) ou com um pH muito afastado do ótimo (3 ou mais unidades), a enzima desnatura: perde a forma do centro ativo e '
+      zonaTexto.appendChild(criar('p', 'esq-legenda', 'Com frio (até ' + LIM.tInativa + ' °C) a enzima fica inativa, mas não se estraga: a atividade volta ao aquecer (reversível). '
+        + 'Com calor (a partir de ' + LIM.tDesnatura + ' °C) ou com um pH muito afastado do ótimo (' + LIM.dpHDesnatura + ' ou mais unidades), a enzima desnatura: perde a forma do centro ativo e '
         + 'não recupera (irreversível). Entre os dois, a atividade é máxima nas condições ótimas e diminui à medida que se afasta delas.'));
       zonaTexto.appendChild(criar('p', 'esq-legenda', 'As curvas são um modelo, não medições.'));
       zonaTexto.appendChild(fonte('enzima-fonte', D.fontes.enzimas));

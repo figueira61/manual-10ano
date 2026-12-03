@@ -59,7 +59,7 @@ Manual.esquemas.registar('bg-microscopio', {
       const z1 = criar('div', 'esq-controlos');
       z1.appendChild(criar('span', '', 'Objetiva: '));
       M.objetivas.forEach((o) => {
-        const b = criar('button', 'micro-objetiva', o + '×');
+        const b = criar('button', 'botao micro-objetiva', o + '×');
         b.type = 'button';
         ouvir(b, 'click', () => { est.objetiva = o; atualizar(); });
         botoesObj.set(o, b);
@@ -69,7 +69,7 @@ Manual.esquemas.registar('bg-microscopio', {
       const z2 = criar('div', 'esq-controlos');
       z2.appendChild(criar('span', '', 'Célula: '));
       CELULAS.forEach((c) => {
-        const b = criar('button', 'micro-celula', c.nome);
+        const b = criar('button', 'botao micro-celula', c.nome);
         b.type = 'button';
         ouvir(b, 'click', () => { est.celula = c.id; atualizar(); });
         botoesCel.set(c.id, b);
@@ -124,7 +124,7 @@ Manual.esquemas.registar('bg-microscopio', {
       svgEl('rect', { x: 0, y: 0, width: W, height: H, fill: 'none' }, svg);
       svgEl('circle', { class: 'micro-campo', cx: CX, cy: CY, r: RC, fill: 'var(--cor-1)', 'fill-opacity': 0.08, stroke: 'var(--texto)', 'stroke-width': 1.5 }, svg);
       if (visivel) desenharCelula(raio);
-      const t = svgEl('text', { x: CX, y: CY + RC - 6, 'text-anchor': 'middle', 'font-size': 8, fill: 'var(--texto-suave)' }, svg);
+      const t = svgEl('text', { x: CX, y: CY + RC - 6, 'text-anchor': 'middle', 'font-size': 9, fill: 'var(--texto-suave)' }, svg);
       t.textContent = 'campo de visão do microscópio';
       svg.setAttribute('aria-label', 'Campo de visão circular do microscópio com ' + (visivel ? 'uma ' + nomeCel : 'uma ' + nomeCel + ' (demasiado pequena para se ver)') + '.');
 
@@ -144,7 +144,8 @@ Manual.esquemas.registar('bg-microscopio', {
       linha('Dimensão real', fmt(dimReal) + ' µm (' + fmt(imagem) + ' mm ÷ ' + fmt(ampl) + ' = ' + fmt(imagem / ampl) + ' mm = ' + fmt(dimReal) + ' µm)');
       zonaTexto.appendChild(dl);
       zonaTexto.appendChild(criar('p', 'esq-legenda', 'Dimensão real = dimensão da imagem ÷ ampliação total. A imagem mede-se em mm e a dimensão real dá-se em µm: 1 mm = 1000 µm. '
-        + 'Usa o tamanho médio da gama de cada célula: ' + CELULAS.map((c) => c.nome + ' ' + D.dimensoes[c.id][0] + '–' + D.dimensoes[c.id][1] + ' µm').join('; ') + '. '
+        + 'O esquema usa o tamanho médio da gama de cada célula: ' + CELULAS.map((c) => c.nome + ' ' + D.dimensoes[c.id][0] + '–' + D.dimensoes[c.id][1] + ' µm').join('; ') + '. '
+        + 'A ' + fmt(ampl) + '× a ' + nomeCel + ' ocupa ≈ ' + fmt(Math.round((real / (campo * 1000)) * 1000) / 10) + ' % do diâmetro do campo. '
         + 'Com uma objetiva maior, a ampliação cresce e o campo de visão diminui.'));
       zonaTexto.appendChild(fonte('microscopio-fonte', D.fontes.microscopio));
     }

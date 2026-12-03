@@ -137,7 +137,7 @@ test('bg-teia: «retirar» mostra os efeitos de efeitoRemocao e a regra escrita'
     assert.ok(linhas[0].textContent.includes(PALAVRA[ef[s.id]]), s.nome + ': ' + linhas[0].textContent + ' devia ' + ef[s.id]);
   }
   assert.ok(ver(el).includes('Ao retirar um ser: as suas presas aumentam; os seus predadores diminuem; as presas das suas presas diminuem; '
-    + 'um ser com efeitos opostos fica incerto; os decompositores não mudam.'));
+    + 'um ser com efeitos opostos fica incerto; os decompositores não mudam; os restantes não mudam (neste modelo).'));
   botao(el, 'Repor');
   assert.ok(!/aumenta/.test(Array.from(el.querySelectorAll('li')).map((l) => l.textContent).join(' ')));
 });
@@ -273,9 +273,66 @@ test('Biodiversidade: tudo dentro da viewBox em todos os estados', () => {
   for (const [id, op] of estados()) dentroDoViewBox(montar(id, op).el, id + ' ' + JSON.stringify(op));
 });
 
-test('Biodiversidade: sem animação nem valores à mão (dados de Manual.dadosBiologia)', () => {
+test('Biodiversidade: sem animação e sem valores de Manual.dadosBiologia escritos à mão nos esquemas', () => {
   for (const id of IDS) {
     const f = fonte(id);
     assert.ok(!/requestAnimationFrame|setInterval|setTimeout/.test(f), id + ': sem animação');
+    const semComentarios = f.replace(new RegExp('//.*$', 'gm'), '');
+    assert.ok(!new RegExp('(?<![\d.,])(0[.,]45|1[.,]8|6[.,]8|37)(?![\d])').test(semComentarios), id + ': valor literal de dadosBiologia');
   }
+});
+
+test('bg-teia: nenhuma seta passa a menos de R de outro ser (sementes 1 a 12, nos dois modos)', () => {
+  const R = 7;
+  const dist = (p, a, b) => {
+    const dx = b[0] - a[0], dy = b[1] - a[1];
+    const t = Math.max(0, Math.min(1, ((p[0] - a[0]) * dx + (p[1] - a[1]) * dy) / (dx * dx + dy * dy || 1)));
+    return Math.hypot(p[0] - (a[0] + t * dx), p[1] - (a[1] + t * dy));
+  };
+  for (let semente = 1; semente <= 12; semente++) for (const modo of [undefined, 'so-ver']) {
+    const { el } = montar('bg-teia', { semente, modo });
+    const nos = todos(el).filter((n) => n.classes && n.classes.has('teia-circulo')).map((c) => [Number(c.getAttribute('cx')), Number(c.getAttribute('cy'))]);
+    for (const l of todos(el).filter((n) => n.classes && n.classes.has('teia-ligacao'))) {
+      const pts = pontos(l.getAttribute('d'));
+      for (let k = 1; k < pts.length; k++) {
+        const extremos = [pts[k - 1], pts[k]];
+        for (const o of nos) {
+          if (extremos.some((e) => Math.hypot(e[0] - o[0], e[1] - o[1]) <= R + 2)) continue; // os extremos tocam nos seus seres
+          assert.ok(dist(o, pts[k - 1], pts[k]) >= R, 'semente ' + semente + ' ' + (modo || '') + ': seta perto de um ser em ' + o);
+        }
+      }
+    }
+  }
+});
+
+test('Biodiversidade: todos os botões de opção têm a classe botao', () => {
+  for (const [id, op] of [['bg-teia', { semente: 7 }], ['bg-microscopio', {}], ['bg-enzima', {}]]) {
+    const { el } = montar(id, op);
+    if (id === 'bg-teia') botao(el, el.querySelector('button').textContent);
+    const bs = el.querySelectorAll('button');
+    assert.ok(bs.length > 0, id);
+    bs.forEach((b) => assert.ok(b.classes.has('botao'), id + ': ' + b.textContent));
+  }
+});
+
+test('bg-enzima: a legenda usa os limites de Manual.biologia.LIMITES_ENZIMA', () => {
+  const { M, el } = montar('bg-enzima', {});
+  const L = M.biologia.LIMITES_ENZIMA;
+  assert.deepEqual(Object.keys(L).sort(), ['dpHDesnatura', 'tDesnatura', 'tInativa']);
+  assert.ok(ver(el).includes('até ' + L.tInativa + ' °C'));
+  assert.ok(ver(el).includes('a partir de ' + L.tDesnatura + ' °C'));
+  assert.ok(ver(el).includes(L.dpHDesnatura + ' ou mais unidades'));
+});
+
+test('bg-enzima: «atividade máxima» só quando a atividade é exatamente 1; senão valor arredondado com ≈', () => {
+  const { M, el } = montar('bg-enzima', { enzima: 'pepsina', t: 30, pH: 2 });
+  const a = M.biologia.atividadeEnzima('pepsina', { t: 30, pH: 2 });
+  assert.ok(a < 1);
+  assert.ok(!valor(el, 'Atividade relativa').includes('máxima'));
+  assert.ok(valor(el, 'Atividade relativa').startsWith('≈'), valor(el, 'Atividade relativa'));
+});
+
+test('bg-microscopio: a legenda dá a fração do campo ocupada pela célula', () => {
+  const { el } = montar('bg-microscopio', { objetiva: 40, celula: 'celulaAnimal' });
+  assert.ok(ver(el).includes('a célula animal ocupa ≈ 4,4 % do diâmetro do campo'), ver(el));
 });
