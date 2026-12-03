@@ -104,7 +104,7 @@ Manual.esquemas.registar('bg-teia', {
       linhas.forEach((lin, n) => {
         const y = 18 + (maxN - n) * passo;
         const slot = W / lin.length;
-        // ligações dentro de um nível (consumidor que come consumidor do mesmo nível não ocorre), mas os seres alternam em altura se forem muitos
+        // os seres de um nível com mais de 3 alternam em altura
         lin.forEach((s, i) => { pos.set(s.id, [slot * (i + 0.5), y + (lin.length > 3 && i % 2 ? 14 : 0)]); largura.set(s.id, slot); });
       });
       let yFim = 18 + maxN * passo + ALTO(3) + 18;
@@ -116,6 +116,16 @@ Manual.esquemas.registar('bg-teia', {
       }
       H = yFim;
     }
+
+    // Caixa do nome de cada ser (por baixo do círculo): [x0, y0, x1, y1].
+    const linhasSer = new Map(), caixas = new Map();
+    seres.forEach((s) => {
+      const [x, y] = pos.get(s.id);
+      const ls = linhasDe(s.nome, largura.get(s.id));
+      const w = Math.max(...ls.map((l) => l.length)) * CAR;
+      linhasSer.set(s.id, ls);
+      caixas.set(s.id, [x - w / 2, y + R + 9 - TAM * 0.9, x + w / 2, y + R + 9 + (ls.length - 1) * LH + 2]);
+    });
 
     // ---------------------------------------------------------------- estrutura
     el.textContent = '';
@@ -156,38 +166,75 @@ Manual.esquemas.registar('bg-teia', {
       atualizar();
     }
 
-    const distSeg = (p, a, b) => {
-      const dx = b[0] - a[0], dy = b[1] - a[1];
-      const t = Math.max(0, Math.min(1, ((p[0] - a[0]) * dx + (p[1] - a[1]) * dy) / (dx * dx + dy * dy || 1)));
-      return Math.hypot(p[0] - (a[0] + t * dx), p[1] - (a[1] + t * dy));
+    // Obstáculos das setas: o círculo de cada ser (menos os dois extremos) e a caixa do nome de todos (também dos extremos),
+    // para a seta não atravessar texto nem ficar com a ponta dentro de um nome. O percurso é o caminho mais curto no grafo de
+    // visibilidade (cantos dos obstáculos); se não houver caminho livre, desenha-se a reta e marca-se data-forcado="1".
+    const FOLGA = 3;
+    const cortaRetangulo = (P, Q, r) => { // o segmento P-Q atravessa o interior do retângulo r (encolhido 0,3)?
+      const x0 = r[0] + 0.3, y0 = r[1] + 0.3, x1 = r[2] - 0.3, y1 = r[3] - 0.3;
+      let t0 = 0, t1 = 1;
+      const dx = Q[0] - P[0], dy = Q[1] - P[1];
+      for (const [pp, qq] of [[-dx, P[0] - x0], [dx, x1 - P[0]], [-dy, P[1] - y0], [dy, y1 - P[1]]]) {
+        if (Math.abs(pp) < 1e-12) { if (qq <= 0) return false; continue; }
+        const t = qq / pp;
+        if (pp < 0) { if (t > t1) return false; if (t > t0) t0 = t; } else { if (t < t0) return false; if (t < t1) t1 = t; }
+      }
+      return t1 - t0 > 1e-9;
     };
-    // Percurso de uma seta da presa à ponta (A → B): direto, ou com um desvio se passasse perto de outro ser.
+    const rotas = new Map();
     function percurso(ida, fim) {
+      const chave = ida + '>' + fim;
+      if (rotas.has(chave)) return rotas.get(chave);
       const A = pos.get(ida), Bp = pos.get(fim);
-      const outros = seres.filter((x) => x.id !== ida && x.id !== fim).map((x) => pos.get(x.id));
-      const livre = (pts) => pts.slice(1).every((q, k) => outros.every((o) => distSeg(o, pts[k], q) >= R + 3));
-      if (livre([A, Bp])) return [A, Bp];
-      const dx = Bp[0] - A[0], dy = Bp[1] - A[1], d = Math.hypot(dx, dy) || 1;
-      const nx = -dy / d, ny = dx / d;
-      for (let off = 14; off <= 70; off += 6) {
-        for (const sg of [1, -1]) {
-          const m = [(A[0] + Bp[0]) / 2 + sg * nx * off, (A[1] + Bp[1]) / 2 + sg * ny * off];
-          if (m[0] < 6 || m[0] > W - 6 || m[1] < 6 || m[1] > H - 6) continue;
-          if (livre([A, m, Bp])) return [A, m, Bp];
+      const obst = [];
+      for (const x of seres) {
+        const c = caixas.get(x.id);
+        obst.push([c[0] - FOLGA, c[1] - FOLGA, c[2] + FOLGA, c[3] + FOLGA]);
+        if (x.id !== ida && x.id !== fim) { const q = pos.get(x.id); obst.push([q[0] - R - FOLGA, q[1] - R - FOLGA, q[0] + R + FOLGA, q[1] + R + FOLGA]); }
+      }
+      const livre = (P, Q) => !obst.some((o) => cortaRetangulo(P, Q, o));
+      let res = null;
+      if (livre(A, Bp)) res = [A, Bp];
+      else {
+        const nos = [A, Bp];
+        for (const o of obst) for (const q of [[o[0], o[1]], [o[2], o[1]], [o[0], o[3]], [o[2], o[3]]]) {
+          if (q[0] < 3 || q[0] > W - 3 || q[1] < 3 || q[1] > H - 3) continue;
+          if (obst.some((r) => q[0] > r[0] + 0.5 && q[0] < r[2] - 0.5 && q[1] > r[1] + 0.5 && q[1] < r[3] - 0.5)) continue;
+          nos.push(q);
+        }
+        const dist = nos.map(() => Infinity), ant = nos.map(() => -1), feito = nos.map(() => false);
+        dist[0] = 0;
+        for (;;) {
+          let u = -1;
+          for (let i = 0; i < nos.length; i++) if (!feito[i] && dist[i] < Infinity && (u < 0 || dist[i] < dist[u])) u = i;
+          if (u < 0 || u === 1) break;
+          feito[u] = true;
+          for (let v = 1; v < nos.length; v++) {
+            if (feito[v] || v === u) continue;
+            const c = dist[u] + Math.hypot(nos[v][0] - nos[u][0], nos[v][1] - nos[u][1]) + 6;
+            if (c < dist[v] && livre(nos[u], nos[v])) { dist[v] = c; ant[v] = u; }
+          }
+        }
+        if (dist[1] < Infinity) {
+          res = [];
+          for (let i = 1; i >= 0; i = ant[i]) { res.unshift(nos[i]); if (i === 0) break; }
         }
       }
-      return [A, Bp];
+      const r = res ? { pts: res, forcado: false } : { pts: [A, Bp], forcado: true };
+      rotas.set(chave, r);
+      return r;
     }
     function seta(ida, fim) {
-      const pts = percurso(ida, fim);
+      const { pts, forcado } = percurso(ida, fim);
       const u = (P, Q) => { const d = Math.hypot(Q[0] - P[0], Q[1] - P[1]) || 1; return [(Q[0] - P[0]) / d, (Q[1] - P[1]) / d]; };
       const u0 = u(pts[0], pts[1]), u1 = u(pts[pts.length - 2], pts[pts.length - 1]);
       const p0 = [pts[0][0] + u0[0] * (R + 1), pts[0][1] + u0[1] * (R + 1)];
       const p1 = [pts[pts.length - 1][0] - u1[0] * (R + 1), pts[pts.length - 1][1] - u1[1] * (R + 1)];
       const meio = pts.slice(1, -1);
       const d = [p0].concat(meio, [p1]).map((q, k) => (k ? 'L' : 'M') + f1(q[0]) + ' ' + f1(q[1])).join(' ');
-      svgEl('path', { class: 'teia-ligacao', d, fill: 'none', stroke: 'var(--texto-suave)', 'stroke-width': 0.9 }, svg);
-      const L = 5, Aw = 2.4;
+      const lig = svgEl('path', { class: 'teia-ligacao', d, fill: 'none', stroke: 'var(--texto-suave)', 'stroke-width': 1.1 }, svg);
+      if (forcado) lig.setAttribute('data-forcado', '1');
+      const L = 7, Aw = 3.5;
       const bx = p1[0] - u1[0] * L, by = p1[1] - u1[1] * L;
       svgEl('path', { class: 'teia-ponta', d: 'M' + f1(p1[0]) + ' ' + f1(p1[1]) + ' L' + f1(bx - u1[1] * Aw) + ' ' + f1(by + u1[0] * Aw) + ' L' + f1(bx + u1[1] * Aw) + ' ' + f1(by - u1[0] * Aw) + ' Z', fill: 'var(--texto-suave)', stroke: 'none' }, svg);
     }
@@ -213,8 +260,8 @@ Manual.esquemas.registar('bg-teia', {
         }, g);
         if (retirado) c.setAttribute('stroke-dasharray', '2 2');
         if (!soVer) ouvirD(c, 'click', () => escolher(s.id));
-        linhasDe(s.nome, largura.get(s.id)).forEach((l, i) => {
-          const t = svgEl('text', { x: f1(x), y: f1(y + R + 9 + i * LH), 'text-anchor': 'middle', 'font-size': TAM, fill: 'var(--texto)' }, g);
+        linhasSer.get(s.id).forEach((l, i) => {
+          const t = svgEl('text', { class: 'teia-nome', x: f1(x), y: f1(y + R + 9 + i * LH), 'text-anchor': 'middle', 'font-size': TAM, fill: 'var(--texto)', stroke: 'var(--fundo)', 'stroke-width': 3, 'stroke-linejoin': 'round', 'paint-order': 'stroke' }, g);
           t.textContent = l;
         });
         if (retirado) {

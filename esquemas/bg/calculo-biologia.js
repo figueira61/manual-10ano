@@ -33,7 +33,7 @@ Manual.biologia = (function () {
   };
   // Inativa até 10 °C (reversível); desnaturada a partir de 50 °C ou a 3 ou mais unidades de pH do ótimo.
   // Só é «ativa» (e só então a atividade é > 0) entre 10 °C e 50 °C, exclusive, e a menos de 3 unidades de pH.
-  const LIMITES_ENZIMA = { tInativa: 10, tDesnatura: 50, dpHDesnatura: 3 };
+  const LIMITES_ENZIMA = Object.freeze({ tInativa: 10, tDesnatura: 50, dpHDesnatura: 3 });
   function estadoEnzima(chave, { t, pH }) {
     const e = enzima(chave);
     numero(t, 't');

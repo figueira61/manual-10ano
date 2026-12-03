@@ -278,29 +278,51 @@ test('Biodiversidade: sem animação e sem valores de Manual.dadosBiologia escri
     const f = fonte(id);
     assert.ok(!/requestAnimationFrame|setInterval|setTimeout/.test(f), id + ': sem animação');
     const semComentarios = f.replace(new RegExp('//.*$', 'gm'), '');
-    assert.ok(!new RegExp('(?<![\d.,])(0[.,]45|1[.,]8|6[.,]8|37)(?![\d])').test(semComentarios), id + ': valor literal de dadosBiologia');
+    assert.ok(!/(?<![d.,])(0[.,]45|1[.,]8|6[.,]8|37)(?!d)/.test(semComentarios), id + ': valor literal de dadosBiologia');
   }
 });
 
-test('bg-teia: nenhuma seta passa a menos de R de outro ser (sementes 1 a 12, nos dois modos)', () => {
+test('bg-teia: nenhuma seta atravessa um círculo ou um nome, e a ponta fica fora de todos os nomes (sementes 1 a 300, nos dois modos)', () => {
   const R = 7;
   const dist = (p, a, b) => {
     const dx = b[0] - a[0], dy = b[1] - a[1];
     const t = Math.max(0, Math.min(1, ((p[0] - a[0]) * dx + (p[1] - a[1]) * dy) / (dx * dx + dy * dy || 1)));
     return Math.hypot(p[0] - (a[0] + t * dx), p[1] - (a[1] + t * dy));
   };
-  for (let semente = 1; semente <= 12; semente++) for (const modo of [undefined, 'so-ver']) {
+  const dentroDe = (P, c) => P[0] > c[0] && P[0] < c[2] && P[1] > c[1] && P[1] < c[3];
+  const corta = (P, Q, c) => { // o segmento P-Q passa pelo interior da caixa c
+    let t0 = 0, t1 = 1;
+    const dx = Q[0] - P[0], dy = Q[1] - P[1];
+    for (const [pp, qq] of [[-dx, P[0] - c[0]], [dx, c[2] - P[0]], [-dy, P[1] - c[1]], [dy, c[3] - P[1]]]) {
+      if (Math.abs(pp) < 1e-12) { if (qq <= 0) return false; continue; }
+      const t = qq / pp;
+      if (pp < 0) { if (t > t1) return false; if (t > t0) t0 = t; } else { if (t < t0) return false; if (t < t1) t1 = t; }
+    }
+    return t1 - t0 > 1e-6;
+  };
+  for (let semente = 1; semente <= 300; semente++) for (const modo of [undefined, 'so-ver']) {
+    const ctx = 'semente ' + semente + ' ' + (modo || 'normal');
     const { el } = montar('bg-teia', { semente, modo });
     const nos = todos(el).filter((n) => n.classes && n.classes.has('teia-circulo')).map((c) => [Number(c.getAttribute('cx')), Number(c.getAttribute('cy'))]);
-    for (const l of todos(el).filter((n) => n.classes && n.classes.has('teia-ligacao'))) {
+    const caixas = todos(el).filter((n) => n.classes && n.classes.has('teia-nome')).map((t) => {
+      const x = Number(t.getAttribute('x')), y = Number(t.getAttribute('y')), tam = Number(t.getAttribute('font-size'));
+      const w = t.textContent.length * tam * 0.6;
+      return [x - w / 2, y - tam * 0.9, x + w / 2, y + 2];
+    });
+    const ligs = todos(el).filter((n) => n.classes && n.classes.has('teia-ligacao'));
+    assert.ok(ligs.length > 0, ctx);
+    for (const l of ligs) {
+      assert.equal(l.getAttribute('data-forcado'), null, ctx + ': seta sem percurso livre (reta forçada)');
       const pts = pontos(l.getAttribute('d'));
       for (let k = 1; k < pts.length; k++) {
-        const extremos = [pts[k - 1], pts[k]];
         for (const o of nos) {
-          if (extremos.some((e) => Math.hypot(e[0] - o[0], e[1] - o[1]) <= R + 2)) continue; // os extremos tocam nos seus seres
-          assert.ok(dist(o, pts[k - 1], pts[k]) >= R, 'semente ' + semente + ' ' + (modo || '') + ': seta perto de um ser em ' + o);
+          if ([pts[k - 1], pts[k]].some((e) => Math.hypot(e[0] - o[0], e[1] - o[1]) <= R + 2)) continue; // os extremos tocam nos seus seres
+          assert.ok(dist(o, pts[k - 1], pts[k]) >= R, ctx + ': seta perto do ser em ' + o);
         }
+        for (const c of caixas) assert.ok(!corta(pts[k - 1], pts[k], c), ctx + ': seta atravessa um nome ' + c);
       }
+      const ponta = pts[pts.length - 1];
+      for (const c of caixas) assert.ok(!dentroDe(ponta, c), ctx + ': ponta dentro de um nome ' + c);
     }
   }
 });
