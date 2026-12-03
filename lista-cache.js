@@ -30,10 +30,18 @@ self.LISTA_CACHE = [
   "esquemas/bg/calculo-dados-biologia.js",
   "esquemas/bg/calculo-dados-geologia.js",
   "esquemas/bg/calculo-geologia.js",
+  "esquemas/bg/fig-celula-animal.js",
+  "esquemas/bg/fig-celula-procariotica.js",
+  "esquemas/bg/fig-celula-vegetal.js",
+  "esquemas/bg/fig-cloroplasto.js",
   "esquemas/bg/fig-dorsal-subduccao.js",
   "esquemas/bg/fig-interior-terra-fisico.js",
   "esquemas/bg/fig-interior-terra.js",
+  "esquemas/bg/fig-mosaico-fluido.js",
   "esquemas/bg/fig-subsistemas.js",
+  "esquemas/bg/fig-tubo-hidra.js",
+  "esquemas/bg/fig-tubo-humano.js",
+  "esquemas/bg/fig-tubo-minhoca.js",
   "esquemas/bg/fig-vulcao.js",
   "esquemas/fqa/calculo-dados-fisica.js",
   "esquemas/fqa/calculo-dados.js",
@@ -163,4 +171,4 @@ self.LISTA_CACHE = [
   "vendor/supabase/LICENSE.txt",
   "vendor/supabase/supabase.js"
 ];
-self.VERSAO_CACHE = '09c04f2b77';
+self.VERSAO_CACHE = '2c44fb7dfa';
