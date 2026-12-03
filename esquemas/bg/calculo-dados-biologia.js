@@ -63,7 +63,27 @@ Manual.dadosBiologia = (function () {
   };
 
   // Concentração de sacarose (mol/dm³) isotónica em batata ou cenoura: intervalo típico. Modelo linear (ver variacaoMassa).
-  const osmose = { isotonica: [0.2, 0.35] };
+  // `k` (% por mol/dm³), `cMax` (mol/dm³) e `exemplos` (concentrações de sacarose usadas como meio hipotónico e hipertónico) são do modelo
+  // usado pelo esquema bg-osmose; a concentração interior da célula é o ponto médio do intervalo isotónico (Manual.biologia.modeloOsmose).
+  const osmose = { isotonica: [0.2, 0.35], k: 60, cMax: 0.6, exemplos: { hipotonico: 0.05, hipertonico: 0.5 } };
+
+  // Modelo qualitativo de Blackman para o esquema bg-taxa-fotossintese: taxa = mínimo de três limites (luz, CO₂, temperatura).
+  // luz em unidades arbitrárias (0 a luzMax); taxa em unidades arbitrárias; teor de CO₂ em %; temperatura em °C.
+  // limite da luz = alfa × luz; limite do CO₂ = kCo2 × teor; limite da temperatura = kTemp × (1 − ((T − tOtima) / larguraT)²), não negativo.
+  // `co2` (baixo, alto, saturante) e `temperaturas` (baixa, otima) são os valores comparados nas curvas.
+  const fatoresFotossintese = {
+    luzMax: 100, alfa: 1.2, kCo2: 1000, kTemp: 100, tOtima: 30, larguraT: 25,
+    co2: { baixo: 0.04, alto: 0.08, saturante: 0.15 },
+    temperaturas: { baixa: 15, otima: 30 },
+  };
+
+  // Bandas de cor do espetro visível (limites aproximados, em nm), agrupadas como no 10.º ano.
+  const bandasCor = [
+    { nome: 'azul-violeta', de: 400, ate: 495 },
+    { nome: 'verde', de: 495, ate: 570 },
+    { nome: 'amarelo-laranja', de: 570, ate: 620 },
+    { nome: 'vermelho', de: 620, ate: 700 },
+  ];
 
   // Regra dos 10 %: aproximação.
   const eficienciaTrofica = 0.1;
@@ -137,10 +157,12 @@ Manual.dadosBiologia = (function () {
     espetros: 'Modelo baseado em Campbell Biology, cap. 10: picos de absorção da clorofila a (≈ 430 e 662 nm), da clorofila b (≈ 453 e 642 nm) e dos carotenoides (400–500 nm); curvas tabeladas construídas como modelo (in vivo, bandas largas).',
     fotossintese: 'Campbell Biology, cap. 10: 6 CO₂ + 12 H₂O → C₆H₁₂O₆ + 6 O₂ + 6 H₂O; ciclo de Calvin com 18 ATP e 12 NADPH por glicose.',
     osmose: 'Modelo baseado em atividade laboratorial corrente (batata ou cenoura em soluções de sacarose): variação linear da massa, ponto isotónico típico de 0,2 a 0,35 mol/dm³.',
+    fatoresFotossintese: 'Modelo baseado em Campbell Biology, cap. 10 (fatores limitantes da fotossíntese: luz, CO₂ e temperatura): curvas qualitativas de patamar (princípio dos fatores limitantes), em unidades arbitrárias; não são medições.',
+    bandasCor: 'Modelo baseado em convenções correntes de cor do espetro visível (limites aproximados, em nm), agrupadas em quatro bandas como no 10.º ano.',
     eficienciaTrofica: 'Modelo baseado em Campbell Biology, cap. 55: regra dos 10 % (aproximação).',
     listaVermelha: 'Categorias descritas qualitativamente segundo a UICN (iucnredlist.org). Verificado em 2026-12-03 (fontes secundárias): lobo-ibérico EN (Livro Vermelho dos Mamíferos de Portugal Continental, 2023, só território continental); foca-monge CR (só a população da Madeira, Livro Vermelho dos Vertebrados de Portugal, 2005); jaguar NT (2017); condor-da-Califórnia CR (2020); panda-gigante VU (2016); dodó EX (2024); categoria EW do martim-pescador-de-Guam e EN da baleia-azul. Por conhecimento, a confirmar: raposa LC; categorias e anos do tilacino (EX, 2016), do rinoceronte-negro (CR, 2020), do tigre (EN, 2022) e do lobo-cinzento (LC, 2018); anos da baleia-azul (2018) e do martim-pescador-de-Guam (2016).',
     teia: 'Modelo baseado em Campbell Biology, cap. 55 (teias alimentares): regimes simplificados de seres reais; peixes segundo as fichas de espécie da FishBase, mamíferos segundo o Livro Vermelho dos Mamíferos de Portugal Continental (2023), aves segundo o Atlas das Aves Nidificantes em Portugal; as dietas de invertebrados e plantas seguem a descrição geral de Campbell Biology.',
   };
 
-  return { dimensoes, dimensoesNm, microscopio, enzimas, espetros, fotossintese, osmose, eficienciaTrofica, listaVermelha, teia, fontes };
+  return { dimensoes, dimensoesNm, microscopio, enzimas, espetros, fotossintese, osmose, fatoresFotossintese, bandasCor, eficienciaTrofica, listaVermelha, teia, fontes };
 })();

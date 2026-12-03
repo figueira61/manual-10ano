@@ -278,7 +278,7 @@ test('Biodiversidade: sem animação e sem valores de Manual.dadosBiologia escri
     const f = fonte(id);
     assert.ok(!/requestAnimationFrame|setInterval|setTimeout/.test(f), id + ': sem animação');
     const semComentarios = f.replace(new RegExp('//.*$', 'gm'), '');
-    assert.ok(!/(?<![d.,])(0[.,]45|1[.,]8|6[.,]8|37)(?!d)/.test(semComentarios), id + ': valor literal de dadosBiologia');
+    assert.ok(!/(?<![\d.,])(0[.,]45|1[.,]8|6[.,]8|37)(?!\d)/.test(semComentarios), id + ': valor literal de dadosBiologia');
   }
 });
 

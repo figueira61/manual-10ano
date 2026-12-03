@@ -92,7 +92,34 @@ Manual.biologia = (function () {
     return null;
   }
 
+  // Modelo do esquema bg-osmose: concentração interior = ponto médio do intervalo isotónico de dadosBiologia.
+  function modeloOsmose() {
+    const o = D().osmose;
+    return { cIso: limpa((o.isotonica[0] + o.isotonica[1]) / 2), k: o.k, cMax: o.cMax, exemplos: o.exemplos };
+  }
+
   // ---------- fotossíntese ----------
+
+  // Modelo de Blackman (qualitativo): taxa = mínimo dos limites de luz, CO₂ e temperatura (ver dadosBiologia.fatoresFotossintese).
+  function limitesFotossintese({ luz, co2, temperatura }) {
+    const f = D().fatoresFotossintese;
+    numero(luz, 'a luz'); numero(co2, 'o CO₂'); numero(temperatura, 'a temperatura');
+    return {
+      luz: f.alfa * Math.max(0, luz),
+      co2: f.kCo2 * Math.max(0, co2),
+      temperatura: f.kTemp * Math.max(0, 1 - ((temperatura - f.tOtima) / f.larguraT) ** 2),
+    };
+  }
+  function taxaFotossintese(c) {
+    const l = limitesFotossintese(c);
+    return limpa(Math.min(l.luz, l.co2, l.temperatura));
+  }
+  // Fator que fixa a taxa (o de menor limite; em empate, a luz, depois o CO₂).
+  function fatorLimitante(c) {
+    const l = limitesFotossintese(c);
+    const m = Math.min(l.luz, l.co2, l.temperatura);
+    return ['luz', 'co2', 'temperatura'].find((k) => Math.abs(l[k] - m) < 1e-9);
+  }
 
   function balancoFotossintese(nGlicose) {
     if (!Number.isInteger(nGlicose) || nGlicose < 1) throw new Error('biologia: nGlicose tem de ser um inteiro positivo');
@@ -109,6 +136,16 @@ Manual.biologia = (function () {
       if (nm <= e.nm[i]) return ys[i - 1] + ((ys[i] - ys[i - 1]) * (nm - e.nm[i - 1])) / (e.nm[i] - e.nm[i - 1]);
     }
     return null;
+  }
+
+  // Absorção média de um pigmento em cada banda de cor, da mais para a menos absorvida (amostras de 5 em 5 nm).
+  function absorcaoPorBanda(pigmento) {
+    const r = D().bandasCor.map((b) => {
+      let soma = 0, n = 0;
+      for (let nm = b.de; nm <= b.ate; nm += 5) { soma += absorcao(pigmento, nm); n++; }
+      return { nome: b.nome, de: b.de, ate: b.ate, media: limpa(soma / n) };
+    });
+    return r.sort((a, b) => b.media - a.media);
   }
 
   // ---------- cadeias e teias alimentares ----------
@@ -199,8 +236,8 @@ Manual.biologia = (function () {
   return {
     ampliacaoTotal, dimensaoRealUm,
     LIMITES_ENZIMA, estadoEnzima, atividadeEnzima,
-    meioRelativo, estadoCelula, sentidoAgua, variacaoMassa, pontoIsotonico,
-    balancoFotossintese, absorcao,
+    meioRelativo, estadoCelula, sentidoAgua, variacaoMassa, pontoIsotonico, modeloOsmose,
+    balancoFotossintese, taxaFotossintese, fatorLimitante, absorcao, absorcaoPorBanda,
     energiaNivel, gerarTeia, papelNaTeia, efeitoRemocao,
   };
 })();

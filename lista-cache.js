@@ -22,11 +22,14 @@ self.LISTA_CACHE = [
   "esquemas/bg/bg-enzima.js",
   "esquemas/bg/bg-epicentro.js",
   "esquemas/bg/bg-estratos.js",
+  "esquemas/bg/bg-fotossintese-fases.js",
   "esquemas/bg/bg-limites.js",
   "esquemas/bg/bg-microscopio.js",
   "esquemas/bg/bg-nomograma.js",
   "esquemas/bg/bg-ondas.js",
+  "esquemas/bg/bg-osmose.js",
   "esquemas/bg/bg-sombra.js",
+  "esquemas/bg/bg-taxa-fotossintese.js",
   "esquemas/bg/bg-teia.js",
   "esquemas/bg/bg-vulcao-lava.js",
   "esquemas/bg/calculo-biologia.js",
@@ -174,4 +177,4 @@ self.LISTA_CACHE = [
   "vendor/supabase/LICENSE.txt",
   "vendor/supabase/supabase.js"
 ];
-self.VERSAO_CACHE = '3b6e8314ec';
+self.VERSAO_CACHE = '2804195854';

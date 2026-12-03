@@ -261,3 +261,37 @@ test('efeitoRemocao: os quatro resultados, incluindo incerto', () => {
   const r3 = B.efeitoRemocao(fixa, 'b');
   assert.deepEqual(r3, { a: 'aumenta', f: 'igual', c: 'diminui', d: 'igual', x: 'igual' });
 });
+
+// ---------- modelo de osmose e de fatores limitantes ----------
+
+test('modeloOsmose: a concentração interior é o ponto médio do intervalo isotónico e o ponto isotónico recupera-a', () => {
+  const m = B.modeloOsmose();
+  perto(m.cIso, (D.osmose.isotonica[0] + D.osmose.isotonica[1]) / 2);
+  assert.ok(m.cIso >= D.osmose.isotonica[0] && m.cIso <= D.osmose.isotonica[1]);
+  assert.equal(B.meioRelativo(m.cIso, m.exemplos.hipotonico), 'hipotonico');
+  assert.equal(B.meioRelativo(m.cIso, m.exemplos.hipertonico), 'hipertonico');
+  const pares = [0, m.cMax / 2, m.cMax].map((c) => ({ c, dm: B.variacaoMassa(c, m.cIso, m.k) }));
+  perto(B.pontoIsotonico(pares), m.cIso, 1e-9);
+});
+
+test('taxaFotossintese: modelo de Blackman (mínimo dos limites) e fator limitante', () => {
+  const F = D.fatoresFotossintese;
+  const base = { co2: F.co2.baixo, temperatura: F.tOtima };
+  assert.equal(B.fatorLimitante({ luz: 5, ...base }), 'luz');
+  assert.equal(B.fatorLimitante({ luz: F.luzMax, ...base }), 'co2');
+  assert.equal(B.fatorLimitante({ luz: F.luzMax, co2: F.co2.saturante, temperatura: F.temperaturas.baixa }), 'temperatura');
+  perto(B.taxaFotossintese({ luz: 10, ...base }), F.alfa * 10);
+  perto(B.taxaFotossintese({ luz: F.luzMax, ...base }), F.kCo2 * F.co2.baixo);
+  // mais luz nunca baixa a taxa; mais CO₂ nunca a baixa
+  for (let l = 0; l < F.luzMax; l += 5) assert.ok(B.taxaFotossintese({ luz: l + 5, ...base }) >= B.taxaFotossintese({ luz: l, ...base }));
+  assert.ok(B.taxaFotossintese({ luz: F.luzMax, co2: F.co2.alto, temperatura: F.tOtima }) > B.taxaFotossintese({ luz: F.luzMax, ...base }));
+  assert.equal(B.taxaFotossintese({ luz: 0, ...base }), 0);
+  assert.throws(() => B.taxaFotossintese({ luz: 'x', ...base }));
+});
+
+test('absorcaoPorBanda: o espetro de ação absorve mais no azul-violeta e no vermelho e menos no verde', () => {
+  const r = B.absorcaoPorBanda('acao');
+  assert.deepEqual(r.slice(0, 2).map((b) => b.nome).sort(), ['azul-violeta', 'vermelho']);
+  assert.equal(r[r.length - 1].nome, 'verde');
+  assert.deepEqual(r.map((b) => b.nome).sort(), D.bandasCor.map((b) => b.nome).sort());
+});
