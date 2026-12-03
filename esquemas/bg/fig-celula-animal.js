@@ -78,7 +78,7 @@ Manual.esquemas = Manual.esquemas || {};
           { id: 'involucro', rotulo: 'Invólucro nuclear', descricao: 'Dupla membrana com poros que separa o material genético do citoplasma e regula as substâncias que entram e saem do núcleo.',
             explodir: { dx: -22, dy: -6 }, ancora: { x: 80, y: 90 }, desenhar: involucro },
           { id: 'nucleolo', rotulo: 'Nucléolo', descricao: 'Zona densa no interior do núcleo, sem membrana, onde se produzem as subunidades dos ribossomas.',
-            explodir: { dx: -16, dy: 22 }, ancora: { x: 120, y: 114 }, desenhar: nucleolo },
+            explodir: { dx: -16, dy: 6 }, ancora: { x: 120, y: 114 }, desenhar: nucleolo },
           { id: 're-rugoso', rotulo: 'RE rugoso', descricao: 'Rede de sacos achatados cobertos de ribossomas, onde se sintetizam e se transportam proteínas.',
             explodir: { dx: 26, dy: -22 }, ancora: { x: 198, y: 70 }, desenhar: reRugoso },
           { id: 're-liso', rotulo: 'RE liso', descricao: 'Rede de tubos sem ribossomas, onde se sintetizam lípidos e se desintoxica a célula.',

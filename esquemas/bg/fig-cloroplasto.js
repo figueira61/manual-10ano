@@ -34,7 +34,7 @@ Manual.esquemas = Manual.esquemas || {};
   };
   const lamela = (g, cs) => {
     // ligações entre os grana (de borda a borda, sem atravessar as pilhas)
-    for (const seg of [[[100, 95], [130, 70]], [[170, 70], [195, 105]], [[100, 95], [100, 145]], [[140, 145], [170, 150]], [[195, 105], [210, 150]], [[122, 127], [146, 92]]]) {
+    for (const seg of [[[100, 95], [130, 70]], [[170, 70], [195, 105]], [[100, 95], [100, 145]], [[140, 145], [170, 150]], [[195, 105], [210, 150]], [[124, 130], [146, 85]]]) {
       g.appendChild(cs('path', Object.assign({}, TRACO, { d: caminho(seg), stroke: 'var(--cor-3)', 'stroke-width': 2.5 })));
     }
   };

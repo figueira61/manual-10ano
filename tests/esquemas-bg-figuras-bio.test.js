@@ -241,3 +241,22 @@ test('fig-celula-animal e fig-celula-vegetal: o texto do citoplasma é o pedido'
 test('fig-tubo-hidra: a boca é a única abertura da cavidade gastrovascular', () => {
   assert.match(descricao('fig-tubo-hidra', 0), /^Única abertura da cavidade gastrovascular/);
 });
+
+test('células animal e vegetal: o nucléolo fica todo dentro do núcleo, juntas e separadas', () => {
+  for (const id of ['fig-celula-animal', 'fig-celula-vegetal']) {
+    const { el } = montar(id);
+    const circulo = (g, k) => {
+      const cs = Array.from(g.querySelectorAll('circle')).filter((c) => !c.classes.has('figura-num-fundo'));
+      const c = cs[k];
+      const d = /translate\((-?[\d.]+)px, (-?[\d.]+)px\)/.exec(g.style.transform || 'translate(0px, 0px)');
+      return { x: Number(c.getAttribute('cx')) + Number(d[1]), y: Number(c.getAttribute('cy')) + Number(d[2]), r: Number(c.getAttribute('r')) };
+    };
+    for (const estado of ['montada', 'explodida']) {
+      if (estado === 'explodida') botao(el, 'Separar as partes');
+      const [inv, nuc] = [partesDe(el)[2], partesDe(el)[3]];
+      const N = circulo(inv, 0); const n = circulo(nuc, 0);
+      // o invólucro desloca-se com a sua parte; o nucléolo com a dele: a posição relativa é o que conta
+      assert.ok(Math.hypot(n.x - N.x, n.y - N.y) + n.r <= N.r - 4, id + ' ' + estado + ': nucléolo dentro do núcleo');
+    }
+  }
+});
