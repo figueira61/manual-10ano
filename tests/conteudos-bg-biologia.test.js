@@ -231,6 +231,22 @@ test('biologia: as perguntas de escolha não se adivinham pelo eco do enunciado 
   assert.ok(taxaQ <= 0.35, 'qualificadores de um só lado: ' + taxaQ.toFixed(3));
 });
 
+test('biologia: por pergunta, a opção certa nunca é a única a partilhar um radical de 5 letras com o enunciado', () => {
+  const palavras = (t) => new Set(t.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').match(/[a-z0-9]{3,}/g) || []);
+  const VAZIAS = new Set(('que com dos das por para uma uns umas num numa nos nas aos sem mais muito pouco cada este esta esse essa isto '
+    + 'qual quais como onde quando seu sua seus suas ele ela eles elas ser sao foi era ter tem tinha sobre entre ate desde pela pelo pelas '
+    + 'pelos ainda tambem nao sim').split(' '));
+  const radicais = (t) => new Set([...palavras(t)].filter((w) => !VAZIAS.has(w)).map((w) => w.slice(0, 5)));
+  // exceções escritas (pergunta → razão); por agora nenhuma
+  const EXCECOES_ECO = {};
+  for (const p of escolhas()) {
+    if (p.id in EXCECOES_ECO) continue;
+    const E = radicais(p.enunciado);
+    const com = p.opcoes.map((o, i) => i).filter((i) => [...radicais(p.opcoes[i])].some((k) => E.has(k)));
+    assert.ok(!(com.length === 1 && com[0] === p.correta), p.id + ': só a opção certa repete o enunciado');
+  }
+});
+
 test('biologia: em cada pergunta de escolha, nenhuma opção se destaca pelo comprimento (0,8 a 1,25 da média das outras)', () => {
   for (const p of escolhas()) {
     const L = p.opcoes.map((o) => o.length);

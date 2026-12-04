@@ -162,9 +162,9 @@ globalThis.Manual = globalThis.Manual || {};
             'A erva, que faz a fotossíntese.',
           ];
           const o3 = [
-            'A energia passa da raposa, o predador, para o coelho, a sua presa.',
-            'A energia passa do coelho, a presa, para a raposa, o predador.',
-            'A energia passa entre o coelho e a raposa, que disputam o alimento.',
+            'A seta indica que a raposa, o predador, passa energia ao coelho, a sua presa.',
+            'A seta indica a passagem de energia do coelho, a presa, para o predador.',
+            'A seta indica que o coelho e a raposa disputam o mesmo alimento.',
           ];
           const o6 = [
             'Porque cerca de ' + (100 - PCT) + ' % da energia se perde em cada passagem.',
@@ -371,7 +371,7 @@ globalThis.Manual = globalThis.Manual || {};
         quiz: (() => {
           const o1 = [
             'De ecossistemas, porque compara florestas, rios e pradarias.',
-            'Genética, porque compara indivíduos da mesma espécie.',
+            'Genética, porque varia entre membros da mesma espécie.',
             'Específica, porque conta quantas espécies há numa área.',
           ];
           const o2 = [
@@ -383,12 +383,12 @@ globalThis.Manual = globalThis.Manual || {};
           const o3 = [
             'Poluição, que contamina a água e o solo do local.',
             'Espécies invasoras, que competem com as nativas.',
-            'Fragmentação do habitat, que corta a floresta em manchas.',
+            'Fragmentação do habitat, em manchas separadas.',
             'Sobre-exploração, que retira demasiados indivíduos.',
           ];
           const o5 = [
-            'Criar uma reserva natural para proteger o habitat do lobo.',
-            'Guardar sementes de plantas raras num banco de germoplasma.',
+            'Criar uma reserva natural para proteger o habitat dos lobos.',
+            'Armazenar sementes de plantas raras num banco de sementes.',
             'Integrar uma floresta de habitats raros na Rede Natura 2000.',
           ];
           return [
@@ -626,7 +626,7 @@ globalThis.Manual = globalThis.Manual || {};
           ];
           const o4 = [
             'Os lisossomas, que fazem a digestão intracelular.',
-            'As mitocôndrias, onde ocorre a respiração aeróbia.',
+            'As mitocôndrias, onde decorre a respiração aeróbia.',
             'O complexo de Golgi, que empacota proteínas.',
             'Os ribossomas, onde se faz a síntese de proteínas.',
           ];
@@ -637,9 +637,9 @@ globalThis.Manual = globalThis.Manual || {};
             'Tem uma membrana plasmática que controla as trocas de substâncias.',
           ];
           const o6 = [
-            'Membrana e núcleo, com cloroplastos verdes e sem parede celulósica.',
+            'Membrana e núcleo, sem parede celulósica nem cloroplastos.',
             'Parede celulósica e núcleo, com muitos cloroplastos verdes.',
-            'Parede celulósica e núcleo, sem cloroplastos verdes.',
+            'Parede celulósica, núcleo e citoplasma, sem cloroplastos.',
           ];
           return [
             {
@@ -699,7 +699,7 @@ globalThis.Manual = globalThis.Manual || {};
             {
               id: 'celulas-q05',
               tipo: 'escolha',
-              enunciado: 'Ao observares uma célula ao MOC, o que indica que é vegetal e não animal?',
+              enunciado: 'Ao observares um tecido ao MOC, o que indica que é vegetal e não animal?',
               opcoes: o5,
               correta: 1,
               explicacao: 'A parede celulósica, por fora da membrana, é própria das células vegetais. O núcleo, as mitocôndrias, os ribossomas e a membrana plasmática existem também nas células animais.',
@@ -747,7 +747,7 @@ globalThis.Manual = globalThis.Manual || {};
           },
           {
             tipo: 'texto',
-            texto: '**Biomoléculas orgânicas.** São moléculas de carbono formadas pela união de moléculas pequenas, os **monómeros**, em cadeias maiores, os **polímeros**. Muitas biomoléculas (glícidos complexos, prótidos e ácidos nucleicos) são polímeros; os lípidos não são polímeros, porque são formados por poucas moléculas diferentes. A união faz-se por **condensação**, que **liberta uma molécula de água**; a separação faz-se por **hidrólise**, que **consome uma molécula de água**. Há quatro grandes grupos: os **glícidos**, os **lípidos**, os **prótidos** e os **ácidos nucleicos**. O que une os monómeros depende do grupo funcional de cada um.',
+            texto: '**Biomoléculas orgânicas.** São moléculas de carbono. Muitas (polissacarídeos, prótidos e ácidos nucleicos) são **polímeros**: cadeias de muitas moléculas pequenas, os **monómeros**. Os lípidos não são polímeros: não formam cadeias de muitas unidades repetidas. A união faz-se por **condensação**, que **liberta uma molécula de água**; a separação faz-se por **hidrólise**, que **consome uma molécula de água**. Há quatro grandes grupos: os **glícidos**, os **lípidos**, os **prótidos** e os **ácidos nucleicos**. O que une os monómeros depende do grupo funcional de cada um.',
           },
           {
             tipo: 'quadro',
@@ -816,7 +816,7 @@ globalThis.Manual = globalThis.Manual || {};
           ];
           const o2 = [
             'O amido, armazenado nos tubérculos e nas sementes.',
-            'O glicogénio, armazenado no fígado e no músculo.',
+            'O glicogénio, guardado no fígado e no tecido muscular.',
             'A celulose, que forma a parede das células vegetais.',
           ];
           const o3 = [
@@ -825,9 +825,9 @@ globalThis.Manual = globalThis.Manual || {};
             'Os polissacarídeos, formados por muitos monossacarídeos ligados em cadeia.',
           ];
           const o5 = [
-            'Já não funciona, porque se gastou durante a reação.',
+            'Já não funciona, porque se gastou com a reação.',
             'Fica desnaturada, porque o frio destruiu a sua estrutura.',
-            'Volta a funcionar, pois o frio deixara-a inativada.',
+            'Volta a funcionar, pois o frio tinha-a inativado.',
           ];
           return [
             {
