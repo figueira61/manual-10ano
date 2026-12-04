@@ -163,7 +163,7 @@ globalThis.Manual = globalThis.Manual || {};
           ];
           const o3 = [
             'A seta indica que a raposa, o predador, passa energia ao coelho, a sua presa.',
-            'A seta indica a passagem de energia do coelho, a presa, para o predador.',
+            'A seta indica que o coelho, a presa, passa energia à raposa, o predador.',
             'A seta indica que o coelho e a raposa disputam o mesmo alimento.',
           ];
           const o6 = [
@@ -631,10 +631,10 @@ globalThis.Manual = globalThis.Manual || {};
             'Os ribossomas, onde se faz a síntese de proteínas.',
           ];
           const o5 = [
-            'Tem um núcleo com invólucro nuclear e nucléolo visível.',
-            'Tem uma parede celulósica, por fora da membrana plasmática.',
-            'Tem mitocôndrias e ribossomas dispersos no citoplasma.',
-            'Tem uma membrana plasmática que controla as trocas de substâncias.',
+            'Têm um núcleo com invólucro nuclear e nucléolo visível.',
+            'Têm uma parede celulósica, por fora da membrana plasmática.',
+            'Têm mitocôndrias e ribossomas dispersos no citoplasma das células.',
+            'Têm uma membrana plasmática que controla as trocas de substâncias.',
           ];
           const o6 = [
             'Membrana e núcleo, sem parede celulósica nem cloroplastos.',
@@ -699,7 +699,7 @@ globalThis.Manual = globalThis.Manual || {};
             {
               id: 'celulas-q05',
               tipo: 'escolha',
-              enunciado: 'Ao observares um tecido ao MOC, o que indica que é vegetal e não animal?',
+              enunciado: 'Ao observares as células de um tecido ao MOC, o que indica que são vegetais e não animais?',
               opcoes: o5,
               correta: 1,
               explicacao: 'A parede celulósica, por fora da membrana, é própria das células vegetais. O núcleo, as mitocôndrias, os ribossomas e a membrana plasmática existem também nas células animais.',

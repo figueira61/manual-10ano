@@ -7,7 +7,13 @@ const { carregar } = require('./ajuda.js');
 const RAIZ = path.join(__dirname, '..');
 const existeFicheiro = (c) => fs.existsSync(path.join(RAIZ, c));
 
-// Tema «Biodiversidade» (Domínio 3). Ainda não está no índice publicado (Task 9): o teste junta-o a uma cópia da entrada `bg`.
+// Temas «Biodiversidade» (Domínio 3) e «Obtenção de matéria» (Domínio 4). Ainda não estão no índice publicado (Task 9): o teste
+// junta-os a uma cópia da entrada `bg`.
+const SUBTEMAS_OBT = [
+  { id: 'heterotrofia', titulo: 'Ingestão, digestão e absorção' },
+  { id: 'membrana-transportes', titulo: 'Membrana e transportes' },
+  { id: 'fotossintese', titulo: 'Fotossíntese e quimiossíntese' },
+];
 const SUBTEMAS = [
   { id: 'ecossistemas', titulo: 'Hierarquia biológica e ecossistemas' },
   { id: 'conservacao', titulo: 'Biodiversidade, extinção e conservação' },
@@ -17,12 +23,15 @@ const SUBTEMAS = [
 
 function carregarBio() {
   const Manual = carregar('js/nucleo.js', 'conteudos/indice.js', 'esquemas/bg/calculo-dados-biologia.js', 'esquemas/bg/calculo-biologia.js',
-    'conteudos/bg/biodiversidade.js', 'conteudos/bg/ae.js', 'js/painel.js');
+    'conteudos/bg/biodiversidade.js', 'conteudos/bg/obtencao-materia.js', 'conteudos/bg/ae.js', 'js/painel.js');
   const disc = Manual.indice.find((d) => d.id === 'bg');
   const tema = Manual.obterTema('bg', 'biodiversidade');
-  return { Manual, disc, tema };
+  const temaObt = Manual.obterTema('bg', 'obtencao-materia');
+  return { Manual, disc, tema, temaObt };
 }
-const subtemas = () => carregarBio().tema.subtemas;
+const subtemasBio = () => carregarBio().tema.subtemas;
+// os 7 subtemas dos 2 temas
+const subtemas = () => { const { tema, temaObt } = carregarBio(); return [...tema.subtemas, ...(temaObt ? temaObt.subtemas : [])]; };
 const porId = () => Object.fromEntries(subtemas().map((s) => [s.id, s]));
 
 // As 16 frases de Biologia das AE: as 5 de «Biodiversidade» e as 11 de «Obtenção de matéria», pela ordem do texto oficial.
@@ -85,9 +94,10 @@ test('biologia: cada frase AE aparece, sem os índices, no texto oficial (coluna
   assert.ok(Manual.aeBgBiologia.some((x) => /CO₂ e H₂O/.test(x)));
 });
 
-test('biologia: o validador não dá erros com o tema biodiversidade junto a uma cópia do índice bg', () => {
-  const { Manual, disc, tema } = carregarBio();
+test('biologia: o validador não dá erros com os temas biodiversidade e obtencao-materia juntos a uma cópia do índice bg', () => {
+  const { Manual, disc, tema, temaObt } = carregarBio();
   assert.ok(tema, 'falta o ficheiro de tema');
+  assert.ok(temaObt, 'falta o ficheiro do tema obtencao-materia');
   delete require.cache[require.resolve('../tools/validar-conteudos.js')];
   const { validar } = require('../tools/validar-conteudos.js');
   const entrada = {
@@ -95,8 +105,13 @@ test('biologia: o validador não dá erros com o tema biodiversidade junto a uma
     titulo: 'Biodiversidade',
     subtemas: SUBTEMAS.map((s) => Object.assign({ palavras: ['palavra'] }, s)),
   };
-  const indice = [Object.assign({}, disc, { disponivel: true, temas: [entrada] })];
-  const erros = validar({ indice, temas: { bg: [tema] }, ae: { bg: Manual.aeBgBiologia.slice(0, 5) }, existeFicheiro });
+  const entradaObt = {
+    id: 'obtencao-materia',
+    titulo: 'Obtenção de matéria',
+    subtemas: SUBTEMAS_OBT.map((s) => Object.assign({ palavras: ['palavra'] }, s)),
+  };
+  const indice = [Object.assign({}, disc, { disponivel: true, temas: [entrada, entradaObt] })];
+  const erros = validar({ indice, temas: { bg: [tema, temaObt] }, ae: { bg: Manual.aeBgBiologia }, existeFicheiro });
   assert.deepEqual(erros, []);
 });
 
@@ -108,8 +123,24 @@ test('biologia: cada frase AE de Biodiversidade está no subtema certo da spec �
   assert.deepEqual(s.ecossistemas.ae, [f[1]]);
   assert.deepEqual(s.celulas.ae, [f[2], f[4]]);
   assert.deepEqual(s.biomoleculas.ae, [f[3]]);
-  assert.deepEqual(subtemas().map((x) => x.id), SUBTEMAS.map((x) => x.id));
+  assert.deepEqual(subtemasBio().map((x) => x.id), SUBTEMAS.map((x) => x.id));
   assert.equal(carregarBio().tema.titulo, 'Biodiversidade');
+});
+
+test('biologia: cada frase AE de Obtenção de matéria está no subtema certo da spec §4 e os 7 subtemas têm os títulos da spec', () => {
+  const { Manual, temaObt } = carregarBio();
+  const s = porId();
+  const f = Manual.aeBgBiologia;
+  assert.deepEqual(s.heterotrofia.ae, [f[10]]);
+  assert.deepEqual(s['membrana-transportes'].ae, [f[5], f[6], f[7], f[8], f[9]]);
+  assert.deepEqual(s.fotossintese.ae, [f[11], f[12], f[13], f[14], f[15]]);
+  assert.deepEqual(temaObt.subtemas.map((x) => x.id), SUBTEMAS_OBT.map((x) => x.id));
+  assert.deepEqual(temaObt.subtemas.map((x) => x.titulo), SUBTEMAS_OBT.map((x) => x.titulo));
+  assert.equal(temaObt.titulo, 'Obtenção de matéria');
+  // as 16 frases estão todas num subtema, cada uma uma só vez
+  const todas = subtemas().flatMap((x) => x.ae);
+  assert.equal(todas.length, 16);
+  assert.deepEqual([...todas].sort(), [...f].sort());
 });
 
 test('biologia: cada subtema tem ≥ 1 esquema ou figura que existe e 4–6 perguntas', () => {
@@ -136,6 +167,17 @@ test('biologia: cada subtema tem os seus esquemas e figuras (conservação reuti
   assert.match(teia.legenda, /extin/);
 });
 
+test('biologia: cada subtema de Obtenção de matéria tem os seus esquemas e figuras (spec §5)', () => {
+  const s = porId();
+  const ids = (id) => s[id].essencial.filter((b) => b.tipo === 'esquema').map((b) => b.id);
+  for (const id of ['fig-tubo-hidra', 'fig-tubo-minhoca', 'fig-tubo-humano']) assert.ok(ids('heterotrofia').includes(id), 'heterotrofia sem ' + id);
+  for (const id of ['fig-mosaico-fluido', 'bg-osmose']) assert.ok(ids('membrana-transportes').includes(id), 'membrana-transportes sem ' + id);
+  for (const id of ['fig-cloroplasto', 'bg-fotossintese-fases', 'bg-taxa-fotossintese']) assert.ok(ids('fotossintese').includes(id), 'fotossintese sem ' + id);
+  // a taxa aparece nos dois separadores (fatores e espetro)
+  const taxa = s.fotossintese.essencial.filter((b) => b.id === 'bg-taxa-fotossintese').map((b) => (b.opcoes || {}).separador || 'fatores');
+  assert.ok(taxa.includes('fatores') && taxa.includes('espetro'), 'bg-taxa-fotossintese: ' + taxa.join(','));
+});
+
 test('biologia: cada opção errada e cada V/F tem o seu erro típico, com texto em EXCECOES, e cada explicação repete a opção escolhida', () => {
   const { Manual } = carregarBio();
   for (const s of subtemas()) {
@@ -157,6 +199,8 @@ test('biologia: cada opção errada e cada V/F tem o seu erro típico, com texto
 
 test('biologia: nenhum código de erro típico de Biodiversidade repete o de outro subtema ou de Geologia', () => {
   const todos = subtemas().flatMap((s) => s.quiz.flatMap((p) => (p.errosTipicos || []).map((e) => e.codigo)));
+  const bio = subtemasBio().flatMap((s) => s.quiz.flatMap((p) => (p.errosTipicos || []).map((e) => e.codigo)));
+  for (const c of todos.filter((x) => !bio.includes(x))) assert.equal(todos.filter((x) => x === c).length, 1, 'código repetido em Obtenção de matéria: ' + c);
   const geo = ['conteudos/bg/geologia-metodos.js', 'conteudos/bg/geosfera.js']
     .map((f) => fs.readFileSync(path.join(RAIZ, f), 'utf8')).join('\n');
   for (const c of todos) assert.ok(!geo.includes("codigo: '" + c + "'"), 'código já usado em Geologia: ' + c);
@@ -389,9 +433,112 @@ test('biologia: atividades práticas e curiosidades — MOC em celulas, Bioblitz
 
 test('biologia: terminologia das AE e sem logaritmos nem DNA-replicação (11.º ano)', () => {
   const todo = JSON.stringify(subtemas());
+  const todoBio = JSON.stringify(subtemasBio());
   for (const t of ['produtores', 'consumidores', 'decompositores', 'procariótica', 'eucariótica', 'organelos', 'prótidos', 'glícidos', 'lípidos', 'ácidos nucleicos']) {
     assert.ok(todo.includes(t), 'falta o termo ' + t);
   }
   assert.ok(!/replicação|tradução|transcrição/i.test(todo), 'síntese de proteínas e replicação são do 11.º ano');
-  assert.ok(!/«hipertónico|«hipotónico/.test(todo));
+  assert.ok(!/«hipertónico|«hipotónico/.test(todoBio));
+});
+
+// ---------- Obtenção de matéria: definições, valores e atividades ----------
+test('obtenção de matéria: os valores batem com Manual.biologia (osmose só em tecido vegetal, balanço, cores)', () => {
+  const { Manual } = carregarBio();
+  const B = Manual.biologia;
+  const s = porId();
+  // balanço da fotossíntese por glicose: 6 CO₂, 18 ATP, 12 NADPH
+  assert.deepEqual([B.balancoFotossintese(1).co2, B.balancoFotossintese(1).atp, B.balancoFotossintese(1).nadph], [6, 18, 12]);
+  const fot = JSON.stringify(s.fotossintese);
+  assert.match(fot, /6 CO₂/);
+  assert.match(fot, /18 ATP/);
+  assert.match(fot, /12 NADPH/);
+  // exemplos resolvidos de Obtenção de matéria: pelo menos um de osmose (interpolação) e um de balanço
+  const ex = (id) => s[id].essencial.filter((b) => b.tipo === 'exemplo');
+  assert.ok(ex('membrana-transportes').length >= 1 && ex('fotossintese').length >= 1, 'faltam exemplos resolvidos');
+  assert.ok(Math.abs(ex('membrana-transportes')[0].verificar() - B.pontoIsotonico([{ c: 0.2, dm: 4.5 }, { c: 0.3, dm: -1.5 }])) < 1e-9);
+  // o modelo de massa e os números de osmose aplicam-se só a tecido vegetal (batata ou cenoura), modelo; a animal é qualitativa
+  const mem = s['membrana-transportes'];
+  assert.match(JSON.stringify(mem.essencial), /tecido vegetal \(batata ou cenoura\), modelo/);
+  for (const p of mem.quiz.filter((q) => /mol\/dm³/.test(q.enunciado))) {
+    assert.match(p.enunciado, /batata|cenoura/, p.id);
+    assert.match(p.enunciado, /modelo/, p.id);
+  }
+  const bandas = B.absorcaoPorBanda('pigmentos').map((b) => b.nome);
+  assert.deepEqual(bandas, ['azul-violeta', 'vermelho', 'verde']);
+});
+
+test('obtenção de matéria: o estado da célula em cada meio vem de Manual.biologia (um termo, uma definição)', () => {
+  const { Manual } = carregarBio();
+  const B = Manual.biologia;
+  const t = JSON.stringify(porId()['membrana-transportes']).replace(/"codigo":"[^"]*",?/g, '');
+  for (const meio of ['hipotonico', 'isotonico', 'hipertonico']) {
+    for (const tipo of ['animal', 'vegetal']) assert.ok(t.includes(B.estadoCelula(tipo, meio)), tipo + ' em ' + meio + ': ' + B.estadoCelula(tipo, meio));
+  }
+  assert.equal(B.estadoCelula('animal', 'hipotonico'), 'lise');
+  assert.equal(B.estadoCelula('animal', 'hipertonico'), 'enrugada (crenada)');
+  assert.equal(B.estadoCelula('vegetal', 'hipotonico'), 'túrgida');
+  assert.equal(B.estadoCelula('vegetal', 'hipertonico'), 'plasmolisada');
+  assert.equal(B.estadoCelula('vegetal', 'isotonico'), 'flácida');
+  // o meio é sempre o exterior em relação ao interior da célula
+  assert.match(t, /meio exterior em relação ao interior da célula/);
+  // a água segue o sentido de sentidoAgua: entra em hipotónico, sai em hipertónico
+  assert.equal(B.sentidoAgua('hipotonico'), 'entra');
+  assert.equal(B.sentidoAgua('hipertonico'), 'sai');
+  assert.ok(!/animal[^"]{0,40}plasmolis/i.test(t.replace(/não plasmolisa|nunca plasmolisa|plasmólise é só/gi, '')), 'a célula animal não plasmolisa');
+});
+
+test('obtenção de matéria: heterotrofia — hidra com cavidade gastrovascular, minhoca e humano com tubo completo', () => {
+  const t = JSON.stringify(porId().heterotrofia);
+  assert.match(t, /cavidade gastrovascular/);
+  assert.match(t, /hidra[^"]{0,120}(uma só abertura|uma única abertura)/i);
+  assert.match(t, /tubo digestivo completo/);
+  assert.match(t, /extracorporal/);
+  assert.match(t, /vacúolo digestivo/);
+  for (const w of ['pregas', 'vilosidades', 'microvilosidades', 'herbívoros', 'carnívoros', 'ruminantes', 'bactéria', 'fungo', 'planária', 'minhoca']) assert.ok(t.includes(w), 'falta ' + w);
+  // a hidra não tem tubo digestivo
+  assert.ok(!/hidra[^."]{0,60}tem (um )?tubo digestivo/i.test(t));
+});
+
+test('obtenção de matéria: membrana e transportes — transporte passivo, ativo, via de secreção, impulso nervoso e cotransporte', () => {
+  const t = JSON.stringify(porId()['membrana-transportes']);
+  assert.match(t, /difusão facilitada[^"]{0,200}sem gasto de energia/);
+  assert.match(t, /bomba de Na⁺\/K⁺/);
+  assert.match(t, /transporte ativo/);
+  assert.match(t, /retículo endoplasmático[^"]{0,120}complexo de Golgi[^"]{0,120}vesícula[^"]{0,120}exocitose/i);
+  assert.match(t, /impulso nervoso/i);
+  assert.match(t, /sacarose\/H⁺/);
+  for (const w of ['fosfolípidos', 'anfipáticos', 'proteínas integrais', 'periféricas', 'colesterol', 'glicocálix', 'fagocitose', 'pinocitose', 'lisossoma', 'absorção intestinal']) assert.ok(t.includes(w), 'falta ' + w);
+  // atividade de osmose: planificar (hipótese, variáveis, controlo)
+  for (const w of ['hipótese', 'variável independente', 'variável dependente', 'variáveis controladas', 'controlo']) assert.match(t, new RegExp(w, 'i'), 'atividade de osmose sem ' + w);
+});
+
+test('obtenção de matéria: fotossíntese — o O₂ vem da água, a fase química depende de ATP e NADPH, cores e espetros, experiências', () => {
+  const t = JSON.stringify(porId().fotossintese);
+  assert.match(t, /O₂[^"]{0,40}vem da água/);
+  assert.match(t, /fotólise/);
+  assert.match(t, /a fase química não precisa de luz diretamente, mas depende dos produtos da fase fotoquímica/);
+  // «só no escuro» só aparece negado (a fase química não é «só no escuro»)
+  for (const m of t.matchAll(/só no escuro|fase escura/g)) assert.match(t.slice(Math.max(0, m.index - 60), m.index), /não/, 'afirma «' + m[0] + '»');
+  assert.match(t, /tilacoides?[^"]{0,160}fase fotoquímica/);
+  assert.match(t, /estroma[^"]{0,160}fase química/);
+  // cores: as bandas de dadosBiologia dizem onde está o amarelo e o laranja; o espetro de ação mede a eficácia, não a absorção
+  assert.match(t, /500–600 nm[^"]{0,40}amarelo/);
+  assert.match(t, /600–700 nm[^"]{0,40}laranja/);
+  assert.match(t, /espetro de ação[^"]{0,200}(eficácia|eficiência)/);
+  assert.match(t, /Engelmann/);
+  // experiências
+  for (const w of ['Hill', '¹⁸O', 'Calvin', '¹⁴C']) assert.ok(t.includes(w), 'falta ' + w);
+  // fatores limitantes: à temperatura ótima o patamar é limitado pelo CO₂
+  assert.match(t, /temperatura ótima[^"]{0,200}CO₂/);
+  // quimiossíntese
+  assert.match(t, /quimiossíntese/);
+  assert.match(t, /oxidação de substâncias inorgânicas/);
+});
+
+test('obtenção de matéria: terminologia das AE e sem o 11.º ano', () => {
+  const todo = JSON.stringify(subtemas().filter((s) => SUBTEMAS_OBT.some((o) => o.id === s.id)));
+  for (const t of ['mosaico fluido', 'transporte passivo', 'transporte ativo', 'difusão', 'osmose', 'endocitose', 'exocitose', 'digestão intracelular', 'digestão extracelular',
+    'fase fotoquímica', 'fase química', 'quimiossíntese', 'hipotónico', 'isotónico', 'hipertónico']) assert.ok(todo.includes(t), 'falta o termo ' + t);
+  assert.ok(!/replicação|tradução|transcrição/i.test(todo));
+  assert.ok(!/respiração celular|ciclo de Krebs|fermentação/i.test(todo), 'a respiração é da Fase 4C');
 });
