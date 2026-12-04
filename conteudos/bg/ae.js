@@ -36,7 +36,7 @@ Manual.ae.bg = [
   'Interpretar modelos da estrutura interna da Terra com base em critérios composicionais (crosta continental e oceânica, manto e núcleo) e critérios físicos (litosfera, astenosfera, mesosfera, núcleo interno e externo).',
 ];
 
-// Objetivos de Biologia das AE (pp. 15–17 do texto oficial): 5 de «Biodiversidade» e 11 de «Obtenção de matéria», literais e
+// Objetivos de Biologia das AE (pp. 14–17 do texto oficial): 5 de «Biodiversidade» e 11 de «Obtenção de matéria», literais e
 // pela ordem do texto oficial. No texto extraído do PDF falta o índice de «CO₂» e de «H₂O» («utilização de CO e HO»), que aqui
 // se escrevem com índices. Cada frase fica no subtema da spec §4.
 Manual.aeBgBiologia = [

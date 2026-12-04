@@ -223,7 +223,7 @@ test('biologia: as perguntas de escolha não se adivinham pelo eco do enunciado 
     const taxa = ps.reduce((n, p) => { const E = w(p.enunciado); return n + acerto(p.opcoes.map((o) => f(w(o), E)), p.correta); }, 0) / ps.length;
     assert.ok(taxa <= 0.35, 'eco do enunciado (' + nome + '): ' + taxa.toFixed(3));
   }
-  const QUAL = /\b(só|também|todos|todas|mas|nenhum|nenhuma|apenas|sempre|nunca)\b/i;
+  const QUAL = /(?<!\p{L})(só|também|todos|todas|mas|nenhum|nenhuma|apenas|sempre|nunca)(?!\p{L})/iu;
   const taxaQ = ps.reduce((n, p) => {
     const com = p.opcoes.map((o, i) => i).filter((i) => QUAL.test(p.opcoes[i]));
     return n + (com.length && com.length < p.opcoes.length && com.includes(p.correta) ? 1 / com.length : 0);
@@ -304,34 +304,51 @@ test('biologia: um termo, uma definição (citoplasma, ribossomas, parede, enzim
   assert.ok(todo.includes('Bioblitz'));
 });
 
-test('biologia: Lista Vermelha — só espécies e estatutos de Manual.dadosBiologia, sempre com a escala', () => {
+test('biologia: Lista Vermelha — só espécies verificadas de Manual.dadosBiologia, cada uma com a sua escala e sem anos por confirmar', () => {
   const { Manual } = carregarBio();
   const L = Manual.dadosBiologia.listaVermelha;
   const s = porId().conservacao;
-  const todas = L.especies.map((e) => e.nome);
-  // cada bloco ou pergunta que nomeia uma espécie diz a escala
+  const verificadas = L.especies.filter((e) => e.verificado === true);
+  const porVerificar = L.especies.filter((e) => e.verificado !== true);
+  assert.ok(verificadas.length >= 5 && porVerificar.length >= 1);
+  const pagina = JSON.stringify([s.essencial, s.quiz, s.resumo]);
+  // a página nunca nomeia uma espécie por verificar
+  for (const e of porVerificar) assert.ok(!pagina.toLowerCase().includes(e.nome.toLowerCase().split(' (')[0]), 'espécie por verificar na página: ' + e.nome);
+  // cada bloco ou pergunta que nomeia uma espécie verificada diz a sua escala
   const unidades = [...s.essencial.map((b) => JSON.stringify(b)), ...s.quiz.map((p) => JSON.stringify(p))];
   for (const u of unidades) {
-    for (const nome of todas) {
-      if (!u.includes(nome)) continue;
-      const e = L.especies.find((x) => x.nome === nome);
-      assert.ok(u.includes(e.escala === 'global' ? 'globalmente' : 'em Portugal'), nome + ' sem a escala (' + e.ambito + ')');
+    for (const e of verificadas) {
+      if (!u.includes(e.nome)) continue;
+      assert.ok(u.includes(e.escala === 'global' ? 'globalmente' : 'em Portugal'), e.nome + ' sem a escala (' + e.ambito + ')');
+      // nunca se misturam as duas escalas no mesmo item
+      assert.ok(e.escala === 'global' ? !/em Portugal/.test(u) : !/globalmente/.test(u), e.nome + ': mistura as duas escalas');
     }
   }
-  // o quadro dos exemplos tem todas as espécies e a categoria certa de cada uma
+  // o quadro lista exatamente as verificadas, cada uma com a categoria e a escala certas, e só mostra o ano verificado
   const quadro = s.essencial.find((b) => b.tipo === 'quadro' && b.linhas.some((l) => l.join(' ').toLowerCase().includes('dodó')));
   assert.ok(quadro, 'falta o quadro de exemplos da Lista Vermelha');
-  for (const e of L.especies) {
+  assert.equal(quadro.linhas.length, verificadas.length);
+  for (const e of verificadas) {
     const cat = L.categorias.find((c) => c.sigla === e.categoria).nome;
     const l = quadro.linhas.find((x) => x[0].replace(/\*/g, '').toLowerCase() === e.nome.toLowerCase());
     assert.ok(l, 'falta ' + e.nome);
-    assert.ok(l.join(' ').toLowerCase().includes(cat), e.nome + ': categoria ' + cat);
-    assert.ok(l.join(' ').includes(e.escala === 'global' ? 'globalmente' : 'em Portugal'), e.nome + ': escala');
-    if (e.escala === 'portugal') assert.ok(l.join(' ').includes(e.ambito), e.nome + ': âmbito ' + e.ambito);
+    assert.ok(l[2].toLowerCase().includes(cat), e.nome + ': categoria ' + cat);
+    if (e.escala === 'global') {
+      assert.ok(l[1].includes('globalmente') && !l[1].includes('em Portugal'), e.nome + ': escala');
+      assert.equal(l[1].includes(String(e.ano)), e.anoVerificado === true, e.nome + ': ano ' + e.ano + ' (verificado: ' + e.anoVerificado + ')');
+    } else {
+      assert.ok(l[1].includes(e.ambito) && !l[1].includes('globalmente'), e.nome + ': âmbito ' + e.ambito);
+    }
   }
-  // as perguntas só usam espécies da lista, com o seu estatuto verdadeiro
-  const q = s.quiz.map((p) => JSON.stringify(p)).join(' ');
-  assert.ok(!/UICN[^"]{0,60}foca-monge|foca-monge[^"]{0,60}globalmente/.test(q));
+  // a foca-monge só se diz «em Portugal», nunca «globalmente»
+  const foca = quadro.linhas.find((l) => /foca-monge/i.test(l[0]));
+  assert.ok(foca && /em Portugal \(só a população da Madeira\)/.test(foca[1]) && !/globalmente/.test(foca.join(' ')));
+  assert.ok(!/globalmente[^"]{0,80}foca-monge|foca-monge[^"]{0,80}globalmente/.test(pagina));
+  // as perguntas que falam de estatutos usam espécies verificadas
+  const q = s.quiz.find((p) => p.id === 'conservacao-q02');
+  assert.match(JSON.stringify(q), /condor-da-Califórnia/);
+  // a linha das fontes diz que são secundárias e a data
+  assert.match(pagina, /Estatutos verificados em 3 de dezembro de 2026 em fontes secundárias/);
 });
 
 test('biologia: atividades práticas e curiosidades — MOC em celulas, Bioblitz em conservacao, curiosidades de uma só frase', () => {

@@ -300,3 +300,15 @@ test('absorcaoPorBanda: os pigmentos absorvem mais no azul-violeta e no vermelho
   assert.equal(r[r.length - 1].nome, 'verde');
   assert.deepEqual(r.map((b) => b.nome).sort(), D.bandasCor.map((b) => b.nome).sort());
 });
+
+test('listaVermelha: cada espécie tem `verificado` booleano; só as confirmadas em fontes são true; o ano só se mostra se anoVerificado', () => {
+  const L = D.listaVermelha;
+  for (const s of L.especies) {
+    assert.equal(typeof s.verificado, 'boolean', 'verificado em ' + s.nome);
+    if (s.escala === 'global') assert.equal(typeof s.anoVerificado, 'boolean', 'anoVerificado em ' + s.nome);
+    if (s.verificado === false && s.anoVerificado !== undefined) assert.equal(s.anoVerificado, false, s.nome);
+  }
+  const verdadeiras = L.especies.filter((s) => s.verificado).map((s) => s.nome).sort();
+  assert.deepEqual(verdadeiras, ['baleia-azul', 'condor-da-Califórnia', 'dodó', 'foca-monge-do-mediterrâneo', 'jaguar', 'lobo-ibérico', 'martim-pescador-de-Guam', 'panda-gigante']);
+  for (const n of ['martim-pescador-de-Guam', 'baleia-azul']) assert.equal(L.especies.find((s) => s.nome === n).anoVerificado, false, n);
+});

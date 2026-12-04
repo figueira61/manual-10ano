@@ -101,22 +101,24 @@ Manual.dadosBiologia = (function () {
   const UICN = 'UICN, Lista Vermelha de Espécies Ameaçadas (iucnredlist.org)';
   const LVM = 'Livro Vermelho dos Mamíferos de Portugal Continental (ICNF/FCUL, 2023)';
   const PT = 'em Portugal continental';
+  // `verificado`: estatuto confirmado em fontes secundárias em 2026-12-03 (ver fontes.listaVermelha); só estes entram nas páginas e nos exercícios.
+  // `anoVerificado`: o ano da avaliação também foi confirmado (se false, não se mostra o ano).
   const especies = [
     // escala 'portugal': estatuto em Portugal (Livro Vermelho); `ambito` diz a que território se aplica
-    { nome: 'lobo-ibérico', escala: 'portugal', ambito: PT, categoria: 'EN', fonte: LVM },
-    { nome: 'raposa', escala: 'portugal', ambito: PT, categoria: 'LC', fonte: LVM },
-    { nome: 'foca-monge-do-mediterrâneo', escala: 'portugal', ambito: 'em Portugal (só a população da Madeira)', categoria: 'CR', fonte: 'Livro Vermelho dos Vertebrados de Portugal (ICN, 2005)' },
+    { nome: 'lobo-ibérico', escala: 'portugal', ambito: PT, categoria: 'EN', fonte: LVM, verificado: true },
+    { nome: 'raposa', escala: 'portugal', ambito: PT, categoria: 'LC', fonte: LVM, verificado: false },
+    { nome: 'foca-monge-do-mediterrâneo', escala: 'portugal', ambito: 'em Portugal (só a população da Madeira)', categoria: 'CR', fonte: 'Livro Vermelho dos Vertebrados de Portugal (ICN, 2005)', verificado: true },
     // escala 'global': estatuto mundial (UICN); `ano` é o ano da avaliação
-    { nome: 'dodó', escala: 'global', ambito: 'globalmente', categoria: 'EX', ano: 2024, fonte: UICN },
-    { nome: 'tilacino (tigre-da-tasmânia)', escala: 'global', ambito: 'globalmente', categoria: 'EX', ano: 2016, fonte: UICN },
-    { nome: 'martim-pescador-de-Guam', escala: 'global', ambito: 'globalmente', categoria: 'EW', ano: 2016, fonte: UICN },
-    { nome: 'rinoceronte-negro', escala: 'global', ambito: 'globalmente', categoria: 'CR', ano: 2020, fonte: UICN },
-    { nome: 'condor-da-Califórnia', escala: 'global', ambito: 'globalmente', categoria: 'CR', ano: 2020, fonte: UICN },
-    { nome: 'tigre', escala: 'global', ambito: 'globalmente', categoria: 'EN', ano: 2022, fonte: UICN },
-    { nome: 'baleia-azul', escala: 'global', ambito: 'globalmente', categoria: 'EN', ano: 2018, fonte: UICN },
-    { nome: 'panda-gigante', escala: 'global', ambito: 'globalmente', categoria: 'VU', ano: 2016, fonte: UICN },
-    { nome: 'jaguar', escala: 'global', ambito: 'globalmente', categoria: 'NT', ano: 2017, fonte: UICN },
-    { nome: 'lobo-cinzento', escala: 'global', ambito: 'globalmente', categoria: 'LC', ano: 2018, fonte: UICN },
+    { nome: 'dodó', escala: 'global', ambito: 'globalmente', categoria: 'EX', ano: 2024, fonte: UICN, verificado: true, anoVerificado: true },
+    { nome: 'tilacino (tigre-da-tasmânia)', escala: 'global', ambito: 'globalmente', categoria: 'EX', ano: 2016, fonte: UICN, verificado: false, anoVerificado: false },
+    { nome: 'martim-pescador-de-Guam', escala: 'global', ambito: 'globalmente', categoria: 'EW', ano: 2016, fonte: UICN, verificado: true, anoVerificado: false },
+    { nome: 'rinoceronte-negro', escala: 'global', ambito: 'globalmente', categoria: 'CR', ano: 2020, fonte: UICN, verificado: false, anoVerificado: false },
+    { nome: 'condor-da-Califórnia', escala: 'global', ambito: 'globalmente', categoria: 'CR', ano: 2020, fonte: UICN, verificado: true, anoVerificado: true },
+    { nome: 'tigre', escala: 'global', ambito: 'globalmente', categoria: 'EN', ano: 2022, fonte: UICN, verificado: false, anoVerificado: false },
+    { nome: 'baleia-azul', escala: 'global', ambito: 'globalmente', categoria: 'EN', ano: 2018, fonte: UICN, verificado: true, anoVerificado: false },
+    { nome: 'panda-gigante', escala: 'global', ambito: 'globalmente', categoria: 'VU', ano: 2016, fonte: UICN, verificado: true, anoVerificado: true },
+    { nome: 'jaguar', escala: 'global', ambito: 'globalmente', categoria: 'NT', ano: 2017, fonte: UICN, verificado: true, anoVerificado: true },
+    { nome: 'lobo-cinzento', escala: 'global', ambito: 'globalmente', categoria: 'LC', ano: 2018, fonte: UICN, verificado: false, anoVerificado: false },
   ];
   const listaVermelha = { categorias, especies };
 

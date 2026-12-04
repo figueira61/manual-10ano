@@ -35,13 +35,15 @@ globalThis.Manual = globalThis.Manual || {};
   const categoria = (sigla) => LV.categorias.find((c) => c.sigla === sigla);
   const maiuscula = (s) => s.charAt(0).toUpperCase() + s.slice(1);
   const LINHAS_CATEGORIAS = LV.categorias.map((c) => ['**' + maiuscula(c.nome) + '** (' + c.sigla + ')', c.descricao.charAt(0).toUpperCase() + c.descricao.slice(1)]);
-  const LINHAS_ESPECIES = LV.especies.map((e) => [
+  // só as espécies com o estatuto verificado (Manual.dadosBiologia.listaVermelha[].verificado); o ano só se mostra se também estiver verificado
+  const VERIFICADAS = LV.especies.filter((e) => e.verificado === true);
+  const LINHAS_ESPECIES = VERIFICADAS.map((e) => [
     '**' + maiuscula(e.nome) + '**',
-    e.escala === 'global' ? 'globalmente (UICN, ' + e.ano + ')' : e.ambito + ' (' + (e.fonte.includes('Mamíferos') ? 'Livro Vermelho dos Mamíferos, 2023' : 'Livro Vermelho dos Vertebrados, 2005') + ')',
+    e.escala === 'global' ? 'globalmente (UICN' + (e.anoVerificado ? ', ' + e.ano : '') + ')' : e.ambito + ' (' + (e.fonte.includes('Mamíferos') ? 'Livro Vermelho dos Mamíferos, 2023' : 'Livro Vermelho dos Vertebrados, 2005') + ')',
     maiuscula(categoria(e.categoria).nome) + ' (' + e.categoria + ')',
   ]);
-  const rinoceronte = LV.especies.find((e) => e.nome === 'rinoceronte-negro');
-  const descCR = categoria(rinoceronte.categoria).descricao; // risco extremamente elevado de extinção na natureza
+  const condor = VERIFICADAS.find((e) => e.nome === 'condor-da-Califórnia');
+  const descCR = categoria(condor.categoria).descricao; // risco extremamente elevado de extinção na natureza
   const descEX = categoria('EX').descricao;
   const descEW = categoria('EW').descricao;
 
@@ -162,10 +164,10 @@ globalThis.Manual = globalThis.Manual || {};
           const o3 = [
             'A energia passa da raposa, o predador, para o coelho, a sua presa.',
             'A energia passa do coelho, a presa, para a raposa, o predador.',
-            'O coelho e a raposa disputam o mesmo alimento nessa teia.',
+            'A energia passa entre o coelho e a raposa, que disputam o alimento.',
           ];
           const o6 = [
-            'Porque só passa cerca de ' + PCT + ' % da energia ao nível seguinte.',
+            'Porque cerca de ' + (100 - PCT) + ' % da energia se perde em cada passagem.',
             'Porque os decompositores gastam a energia antes do topo.',
             'Porque a energia solar não chega aos níveis mais altos da cadeia.',
           ];
@@ -301,7 +303,7 @@ globalThis.Manual = globalThis.Manual || {};
             tipo: 'esquema',
             id: 'bg-teia',
             opcoes: { semente: 5 },
-            legenda: 'A mesma teia vista como ameaça: retirar um ser é o que acontece quando uma espécie se extingue. Toca num ser, usa «Retirar» e vê como as presas aumentam, os predadores diminuem e os efeitos se propagam na teia; um ser com efeitos opostos fica incerto.',
+            legenda: 'A mesma teia vista como ameaça: retirar um ser é o que acontece quando uma espécie se extingue. Toca num ser, usa «Retirar» e vê como as suas presas aumentam, os seus predadores diminuem e os efeitos se propagam na teia; um ser com efeitos opostos fica incerto.',
           },
           {
             tipo: 'texto',
@@ -323,7 +325,7 @@ globalThis.Manual = globalThis.Manual || {};
           },
           {
             tipo: 'texto',
-            texto: 'Fontes: Lista Vermelha da UICN (iucnredlist.org) e Livros Vermelhos de Portugal; consultadas em 3 de dezembro de 2026.',
+            texto: 'Estatutos verificados em 3 de dezembro de 2026 em fontes secundárias (Lista Vermelha da UICN, iucnredlist.org; Livro Vermelho dos Mamíferos de Portugal, 2023, para Portugal continental; Livro Vermelho dos Vertebrados de Portugal, 2005, para a foca-monge da Madeira).',
           },
           {
             tipo: 'texto',
@@ -334,7 +336,7 @@ globalThis.Manual = globalThis.Manual || {};
             cabecalho: ['Estratégia', 'O que é', 'Exemplos'],
             linhas: [
               ['**In situ** (no local)', 'protege as espécies no seu habitat natural, e com ele todo o ecossistema', 'áreas protegidas (parques e reservas naturais; o Parque Nacional da Peneda-Gerês) e a Rede Natura 2000, a rede europeia de áreas que protegem habitats e espécies; leis de proteção; controlo de espécies invasoras'],
-              ['**Ex situ** (fora do local)', 'protege as espécies fora do seu habitat, como apoio a quando o habitat está muito degradado', 'bancos de sementes, jardins botânicos, jardins zoológicos e centros de reprodução em cativeiro'],
+              ['**Ex situ** (fora do local)', 'protege as espécies fora do seu habitat, como apoio, sobretudo quando o habitat está muito degradado', 'bancos de sementes, jardins botânicos, jardins zoológicos e centros de reprodução em cativeiro'],
             ],
           },
           {
@@ -363,13 +365,13 @@ globalThis.Manual = globalThis.Manual || {};
           'Ameaças antrópicas: destruição e fragmentação de habitats, espécies invasoras, sobre-exploração, poluição e alterações climáticas.',
           'A Lista Vermelha da UICN descreve o risco de extinção por categorias, de extinta a pouco preocupante; diz-se sempre a escala (globalmente ou em Portugal).',
           'Conservação in situ (no habitat natural: áreas protegidas, Rede Natura 2000) e ex situ (fora dele: bancos de sementes, reprodução em cativeiro).',
-          'Retirar uma espécie altera a teia: as presas aumentam, os predadores diminuem e os efeitos propagam-se.',
+          'Retirar uma espécie altera a teia: as suas presas aumentam e os seus predadores diminuem, e os efeitos propagam-se.',
           'Bioblitz: registo rápido das espécies de uma área, com grupos, identificação e conclusões.',
         ],
         quiz: (() => {
           const o1 = [
             'De ecossistemas, porque compara florestas, rios e pradarias.',
-            'Genética, porque mede a variedade de genes dentro da espécie.',
+            'Genética, porque compara indivíduos da mesma espécie.',
             'Específica, porque conta quantas espécies há numa área.',
           ];
           const o2 = [
@@ -379,14 +381,14 @@ globalThis.Manual = globalThis.Manual || {};
             'Só sobrevive em cativeiro ou fora da sua área natural.',
           ];
           const o3 = [
-            'Poluição, que contamina a água e o solo.',
+            'Poluição, que contamina a água e o solo do local.',
             'Espécies invasoras, que competem com as nativas.',
-            'Fragmentação do habitat, que isola as populações.',
+            'Fragmentação do habitat, que corta a floresta em manchas.',
             'Sobre-exploração, que retira demasiados indivíduos.',
           ];
           const o5 = [
             'Criar uma reserva natural para proteger o habitat do lobo.',
-            'Guardar sementes de plantas raras num banco de sementes.',
+            'Guardar sementes de plantas raras num banco de germoplasma.',
             'Integrar uma floresta de habitats raros na Rede Natura 2000.',
           ];
           return [
@@ -405,14 +407,14 @@ globalThis.Manual = globalThis.Manual || {};
             {
               id: 'conservacao-q02',
               tipo: 'escolha',
-              enunciado: 'Segundo a UICN, o rinoceronte-negro está criticamente em perigo globalmente. O que quer dizer essa categoria?',
+              enunciado: 'Segundo a UICN, o condor-da-Califórnia está criticamente em perigo globalmente. O que quer dizer essa categoria?',
               opcoes: o2,
               correta: 1,
-              explicacao: 'Criticamente em perigo é a categoria de ameaça mais grave antes da extinção: a espécie corre um risco ' + descCR.replace(/^risco /, '') + '. Ainda há indivíduos na natureza.',
+              explicacao: 'Criticamente em perigo é a categoria de ameaça mais grave antes da extinção na natureza: a espécie corre um risco ' + descCR.replace(/^risco /, '') + '. Ainda há indivíduos na natureza.',
               errosTipicos: [
                 erroOpcao({ codigo: 'criticamente_em_perigo_como_vulneravel' }, o2, 0, 'Essa é a ideia de uma categoria menos grave: criticamente em perigo é um risco extremamente elevado, e não apenas elevado.'),
-                erroOpcao({ codigo: 'criticamente_em_perigo_como_extinta' }, o2, 2, 'Essa descrição é a de uma espécie extinta (' + descEX + '); o rinoceronte-negro ainda existe na natureza.'),
-                erroOpcao({ codigo: 'criticamente_em_perigo_como_extinta_na_natureza' }, o2, 3, 'Essa descrição é a de uma espécie extinta na natureza (' + descEW + '); o rinoceronte-negro ainda vive na natureza.'),
+                erroOpcao({ codigo: 'criticamente_em_perigo_como_extinta' }, o2, 2, 'Essa descrição é a de uma espécie extinta (' + descEX + '); o condor-da-Califórnia ainda existe na natureza.'),
+                erroOpcao({ codigo: 'criticamente_em_perigo_como_extinta_na_natureza' }, o2, 3, 'Essa descrição é a de uma espécie extinta na natureza (' + descEW + '); o condor-da-Califórnia ainda vive na natureza.'),
               ],
             },
             {
@@ -635,9 +637,9 @@ globalThis.Manual = globalThis.Manual || {};
             'Tem uma membrana plasmática que controla as trocas de substâncias.',
           ];
           const o6 = [
-            'Membrana e núcleo corado, sem parede celulósica nem cloroplastos.',
-            'Parede celulósica, núcleo corado e muitos cloroplastos verdes.',
-            'Células com parede de celulose e núcleo, sem cloroplastos.',
+            'Membrana e núcleo, com cloroplastos verdes e sem parede celulósica.',
+            'Parede celulósica e núcleo, com muitos cloroplastos verdes.',
+            'Parede celulósica e núcleo, sem cloroplastos verdes.',
           ];
           return [
             {
@@ -677,6 +679,7 @@ globalThis.Manual = globalThis.Manual || {};
               verificar: () => B.dimensaoRealUm(8, B.ampliacaoTotal(MIC.ocular, 40)),
               errosTipicos: [
                 { codigo: 'usou_so_a_objetiva_na_ampliacao', valor: 200, explicacao: 'Respondeste 200 µm: usaste só a objetiva (40×) como ampliação. A ampliação total é ocular × objetiva = ' + MIC.ocular + ' × 40 = 400, e 8 mm ÷ 400 = 0,02 mm = 20 µm.' },
+                { codigo: 'unidades_mm_um', valor: 0.02, explicacao: 'Respondeste 0,02: deixaste a dimensão em mm (8 ÷ 400 = 0,02 mm). Para dar em µm multiplicas por 1000: 0,02 mm = 20 µm.' },
                 { codigo: 'somou_ocular_e_objetiva', valor: 160, explicacao: 'Respondeste 160 µm: somaste a ocular e a objetiva (' + MIC.ocular + ' + 40 = 50). A ampliação total é o produto: ' + MIC.ocular + ' × 40 = 400, e 8 mm ÷ 400 = 0,02 mm = 20 µm.' },
               ],
             },
@@ -738,13 +741,13 @@ globalThis.Manual = globalThis.Manual || {};
             tipo: 'quadro',
             cabecalho: ['Substância', 'Características', 'Funções'],
             linhas: [
-              ['**Água**', 'molécula polar; é o solvente da maior parte das substâncias da célula; tem calor específico elevado', 'meio das reações químicas; transporta substâncias; regula a temperatura; participa nas reações (hidrólise)'],
+              ['**Água**', 'molécula polar; é o solvente da maior parte das substâncias da célula; tem capacidade térmica mássica elevada', 'meio das reações químicas; transporta substâncias; regula a temperatura; participa nas reações (hidrólise)'],
               ['**Sais minerais**', 'iões dissolvidos na água (como Na⁺, K⁺, Ca²⁺ e Fe²⁺) ou sais sólidos (como o fosfato de cálcio dos ossos)', 'impulso nervoso, contração muscular, ossos e dentes, hemoglobina, equilíbrio da água na célula'],
             ],
           },
           {
             tipo: 'texto',
-            texto: '**Biomoléculas orgânicas.** São moléculas de carbono formadas pela união de moléculas pequenas, os **monómeros**, em cadeias maiores, os **polímeros**. A união faz-se por **condensação**, que **liberta uma molécula de água**; a separação faz-se por **hidrólise**, que **consome uma molécula de água**. Há quatro grandes grupos: os **glícidos**, os **lípidos**, os **prótidos** e os **ácidos nucleicos**. O que une os monómeros depende do grupo funcional de cada um.',
+            texto: '**Biomoléculas orgânicas.** São moléculas de carbono formadas pela união de moléculas pequenas, os **monómeros**, em cadeias maiores, os **polímeros**. Muitas biomoléculas (glícidos complexos, prótidos e ácidos nucleicos) são polímeros; os lípidos não são polímeros, porque são formados por poucas moléculas diferentes. A união faz-se por **condensação**, que **liberta uma molécula de água**; a separação faz-se por **hidrólise**, que **consome uma molécula de água**. Há quatro grandes grupos: os **glícidos**, os **lípidos**, os **prótidos** e os **ácidos nucleicos**. O que une os monómeros depende do grupo funcional de cada um.',
           },
           {
             tipo: 'quadro',
@@ -758,10 +761,10 @@ globalThis.Manual = globalThis.Manual || {};
           },
           {
             tipo: 'quadro',
-            cabecalho: ['Biomolécula', 'Monómero e ligação', 'Exemplos', 'Funções'],
+            cabecalho: ['Biomolécula', 'Unidades e ligação', 'Exemplos', 'Funções'],
             linhas: [
               ['**Glícidos**', 'monossacarídeos (glicose, frutose, galactose); ligação **glicosídica** entre dois grupos hidroxilo: dissacarídeos (sacarose, lactose, maltose) e polissacarídeos', 'amido (reserva das plantas); glicogénio (reserva dos animais); celulose (parede das células vegetais)', 'energética, de reserva e estrutural'],
-              ['**Lípidos**', 'glicerol e ácidos gordos; ligação **éster**, entre um hidroxilo do glicerol e o carboxilo do ácido gordo; **triglicerídeos** (glicerol e três ácidos gordos) e **fosfolípidos** (glicerol, dois ácidos gordos e um grupo fosfato)', 'gorduras e óleos (triglicerídeos); membranas (fosfolípidos); colesterol', 'reserva de energia, isolamento térmico e estrutural (membranas)'],
+              ['**Lípidos**', 'glicerol e ácidos gordos; ligação **éster**, entre um hidroxilo do glicerol e o carboxilo do ácido gordo; **triglicerídeos** (glicerol e três ácidos gordos) e **fosfolípidos** (glicerol, dois ácidos gordos e um grupo fosfato)', 'gorduras e óleos (triglicerídeos); membranas (fosfolípidos); o colesterol é um lípido de outro tipo (esteroide), sem ácidos gordos', 'reserva de energia, isolamento térmico e estrutural (membranas)'],
               ['**Prótidos** (proteínas)', 'aminoácidos, com um grupo amina, um grupo carboxilo e um radical R; ligação **peptídica**, entre o carboxilo de um e a amina do seguinte', 'enzimas, hemoglobina, anticorpos, queratina', 'enzimática, de transporte, de defesa, estrutural'],
               ['**Ácidos nucleicos**', 'nucleótidos, formados por uma pentose, um grupo fosfato e uma base azotada; **DNA** (desoxirribose, duas cadeias) e **RNA** (ribose, uma cadeia)', 'DNA e RNA', 'guardar e usar a informação genética'],
             ],
@@ -818,13 +821,13 @@ globalThis.Manual = globalThis.Manual || {};
           ];
           const o3 = [
             'Os triglicerídeos, formados por glicerol e três ácidos gordos.',
-            'Os fosfolípidos, com glicerol, dois ácidos gordos e fosfato.',
+            'Os fosfolípidos, com glicerol, dois ácidos gordos e um fosfato.',
             'Os polissacarídeos, formados por muitos monossacarídeos ligados em cadeia.',
           ];
           const o5 = [
             'Já não funciona, porque se gastou durante a reação.',
             'Fica desnaturada, porque o frio destruiu a sua estrutura.',
-            'Volta a funcionar, pois o frio só a tinha inativado.',
+            'Volta a funcionar, pois o frio deixara-a inativada.',
           ];
           return [
             {
@@ -870,7 +873,7 @@ globalThis.Manual = globalThis.Manual || {};
               correta: true,
               explicacao: 'O frio faz descer a atividade e a enzima fica inativa, mas a estrutura mantém-se: é reversível. É o calor ou um pH extremo que a desnaturam, e isso é irreversível.',
               errosTipicos: [
-                { codigo: 'frio_como_desnaturacao', explicacao: 'O frio não destrói a estrutura da enzima: inativa-a, de forma reversível. A desnaturação, irreversível, é causada pelo calor ou por um pH extremo.' },
+                { codigo: 'frio_desnatura_a_enzima', explicacao: 'O frio não destrói a estrutura da enzima: inativa-a, de forma reversível. A desnaturação, irreversível, é causada pelo calor ou por um pH extremo.' },
               ],
             },
             {

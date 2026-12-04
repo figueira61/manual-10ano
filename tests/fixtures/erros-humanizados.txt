@@ -499,8 +499,7 @@ fragmentacao_como_especies_invasoras → Tomou a fragmentação do habitat por e
 fragmentacao_como_poluicao → Tomou a fragmentação do habitat por poluição
 fragmentacao_como_sobre_exploracao → Tomou a fragmentação do habitat por sobre-exploração
 frequencia_absoluta → Deu a frequência absoluta em vez da relativa
-frio_como_desnaturacao → Julgou que o frio desnatura a enzima
-frio_desnatura_a_enzima → Julgou que o frio destrói a estrutura da enzima
+frio_desnatura_a_enzima → Julgou que o frio desnatura a enzima
 frio_transferido → Achou que é o frio que se transfere
 fronteira_estrita → Errou se a fronteira pertence à região
 fronteira_na_classe_anterior → Pôs na classe anterior um valor igual ao limite da seguinte
@@ -1088,6 +1087,7 @@ um_sexto → Deu um sexto da mediana em vez de um terço
 um_terco → Deu um terço da mediana em vez de dois terços
 um_terco_do_vertice → Andou só um terço da mediana a partir do vértice
 uma_ligacao_oh_por_molecula → Contou só uma ligação O–H por molécula de água
+unidades_mm_um → Não converteu os mm em µm: errou 1000 vezes na dimensão real
 usou_10_elevado_a_3_no_ppm → Usou o fator 10³ em vez de 10⁶ nas partes por milhão
 usou_a_abertura_total_como_velocidade_de_um_lado → Usou a abertura total como velocidade de um só lado da dorsal
 usou_a_agua_do_picnometro_cheio → Usou a água do picnómetro cheio em vez da água deslocada
