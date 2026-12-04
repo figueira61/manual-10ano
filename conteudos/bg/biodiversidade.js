@@ -633,7 +633,7 @@ globalThis.Manual = globalThis.Manual || {};
           const o5 = [
             'Têm um núcleo com invólucro nuclear e nucléolo visível.',
             'Têm uma parede celulósica, por fora da membrana plasmática.',
-            'Têm mitocôndrias e ribossomas dispersos no citoplasma das células.',
+            'Têm mitocôndrias e ribossomas dispersos no citoplasma de cada célula.',
             'Têm uma membrana plasmática que controla as trocas de substâncias.',
           ];
           const o6 = [

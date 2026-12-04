@@ -95,8 +95,8 @@ globalThis.Manual = globalThis.Manual || {};
             linhas: [
               ['**Bactéria** e **fungo**', 'não ingerem o alimento', '**extracorporal**: libertam enzimas para o meio, que degradam o alimento fora do corpo', 'absorvem os nutrientes pela membrana e pela parede; não têm sistema digestivo'],
               ['**Amiba** e **paramécia** (protozoários)', 'a amiba por fagocitose; a paramécia pelo citóstoma, uma «boca» da célula', '**intracelular**, num vacúolo digestivo', 'os nutrientes passam do vacúolo ao citoplasma; o que sobra sai por exocitose'],
-              ['**Hidra**', 'pela boca, a única abertura', 'começa na cavidade (**extracelular**) e acaba dentro das células (**intracelular**)', '**cavidade gastrovascular**, sem ânus: não é um tubo digestivo'],
-              ['**Planária**', 'pela faringe, a única abertura', 'extracelular e intracelular', 'cavidade gastrovascular ramificada, sem ânus'],
+              ['**Hidra**', 'pela boca, a única abertura', 'começa na cavidade (**extracelular**) e acaba dentro das células (**intracelular**)', '**cavidade gastrovascular** (por vezes chamada tubo digestivo incompleto), com uma só abertura e sem ânus'],
+              ['**Planária**', 'pela boca (a única abertura), com a faringe que se projeta para fora', 'extracelular e intracelular', 'cavidade gastrovascular ramificada, sem ânus'],
               ['**Minhoca**', 'pela boca', '**extracelular**', '**tubo digestivo completo**, com boca e ânus e regiões especializadas (faringe, papo, moela e intestino)'],
               ['**Humano**', 'pela boca', '**extracelular**, com a ajuda de glândulas (salivares, fígado e pâncreas)', '**tubo digestivo completo**; a absorção faz-se sobretudo no intestino delgado'],
             ],
@@ -104,7 +104,7 @@ globalThis.Manual = globalThis.Manual || {};
           {
             tipo: 'esquema',
             id: 'fig-tubo-hidra',
-            legenda: 'O sistema digestivo da hidra: toca na figura para separar as peças (boca, tentáculos e cavidade gastrovascular) e ler o papel de cada uma. Tem uma só abertura, por isso não é um tubo digestivo.',
+            legenda: 'O sistema digestivo da hidra: toca na figura para separar as peças (boca, tentáculos e cavidade gastrovascular) e ler o papel de cada uma. Por vezes chama-se-lhe tubo digestivo incompleto: tem uma só abertura e não tem ânus.',
           },
           {
             tipo: 'esquema',
@@ -143,7 +143,7 @@ globalThis.Manual = globalThis.Manual || {};
           },
           {
             tipo: 'erro-frequente',
-            texto: 'A **digestão** (degradar o alimento) não é a **absorção** (passar os nutrientes para o interior das células). A **hidra** tem **cavidade gastrovascular** (uma só abertura), não um tubo digestivo; só a minhoca e o humano têm **tubo digestivo completo**. A digestão intracelular não é só dos unicelulares: a hidra também a faz, no fim. E as bactérias e os fungos **não ingerem** o alimento: digerem-no fora do corpo e só depois absorvem os nutrientes.',
+            texto: 'A **digestão** (degradar o alimento) não é a **absorção** (passar os nutrientes para o interior das células). A **hidra** tem **cavidade gastrovascular** (por vezes chamada tubo digestivo incompleto), com uma só abertura; dos seres do quadro, só a minhoca e o humano têm **tubo digestivo completo**. A digestão intracelular não é só dos unicelulares: a hidra também a faz, no fim. E as bactérias e os fungos **não ingerem** o alimento: digerem-no fora do corpo e só depois absorvem os nutrientes.',
           },
         ],
         resumo: [
@@ -192,9 +192,9 @@ globalThis.Manual = globalThis.Manual || {};
               tipo: 'vf',
               enunciado: 'O sistema digestivo da hidra é um tubo completo, com boca e ânus.',
               correta: false,
-              explicacao: 'A hidra tem uma cavidade gastrovascular com uma só abertura, a boca: o alimento entra e os resíduos saem pelo mesmo orifício. Só a minhoca e o humano têm tubo digestivo completo.',
+              explicacao: 'A hidra tem uma cavidade gastrovascular com uma só abertura, a boca: o alimento entra e os resíduos saem pelo mesmo orifício. Dos seres do quadro, só a minhoca e o humano têm tubo digestivo completo.',
               errosTipicos: [
-                { codigo: 'cavidade_gastrovascular_como_tubo_completo', explicacao: 'A hidra tem uma cavidade gastrovascular com uma só abertura e não tem ânus; por isso o seu sistema digestivo não é um tubo completo.' },
+                { codigo: 'cavidade_gastrovascular_como_tubo_completo', explicacao: 'A hidra tem uma cavidade gastrovascular com uma só abertura e não tem ânus; por isso o seu sistema digestivo é uma cavidade (por vezes chamada tubo incompleto) e não um tubo completo.' },
               ],
             },
             {
@@ -360,7 +360,7 @@ globalThis.Manual = globalThis.Manual || {};
           },
           {
             tipo: 'erro-frequente',
-            texto: 'O **meio** é que é hipotónico, isotónico ou hipertónico, em relação ao interior da célula, e a água vai para o lado com **mais solutos**. A célula **animal** não plasmolisa (não tem parede): fica enrugada em meio hipertónico e sofre lise em meio hipotónico. Na **difusão facilitada** a substância usa uma proteína da membrana, mas o transporte continua **passivo**, sem gasto de energia; só a **bomba de Na⁺/K⁺** é transporte **ativo**. A secreção é por **exocitose**, não por endocitose.',
+            texto: 'O **meio** é que é hipotónico, isotónico ou hipertónico, em relação ao interior da célula, e a água vai para o lado com **mais solutos**. A célula **animal** não plasmolisa (não tem parede): fica enrugada em meio hipertónico e sofre lise em meio hipotónico. Na **difusão facilitada** a substância usa uma proteína da membrana, mas o transporte continua **passivo**, sem gasto de energia; a **bomba de Na⁺/K⁺**, por exemplo, é transporte **ativo**. A secreção é por **exocitose**, não por endocitose.',
           },
         ],
         resumo: [
@@ -553,12 +553,12 @@ globalThis.Manual = globalThis.Manual || {};
             linhas: [
               ['**Reação de Hill** (1937)', 'cloroplastos isolados, com luz e um aceitador de eletrões (em vez do NADP⁺), sem CO₂', 'liberta-se O₂ sem CO₂: o O₂ não vem do CO₂, e a luz e a água bastam para a fase fotoquímica'],
               ['**¹⁸O** (Ruben e Kamen, 1941)', 'algas com água marcada (H₂¹⁸O) ou com CO₂ marcado (C¹⁸O₂)', 'só com a água marcada o O₂ libertado tem ¹⁸O: o O₂ vem da água'],
-              ['**Calvin** (década de 1950)', 'algas com ¹⁴CO₂, paradas ao fim de pouco tempo, para ver que compostos ficavam com ¹⁴C', 'seguiu-se o carbono do CO₂ até à glicose e identificou-se o ciclo de Calvin'],
+              ['**Calvin** (décadas de 1940 e 1950)', 'algas com ¹⁴CO₂, paradas ao fim de pouco tempo, para ver que compostos ficavam com ¹⁴C', 'seguiu-se o carbono do CO₂ até à glicose e identificou-se o ciclo de Calvin'],
             ],
           },
           {
             tipo: 'texto',
-            texto: '**Fatores limitantes.** A taxa de fotossíntese depende da **luz**, do **CO₂** e da **temperatura**. O fator limitante é o que está mais longe do ótimo e fixa a taxa: se o aumentarmos, a taxa sobe. No modelo do esquema, a taxa sobe com a luz (que limita no troço inicial) e depois fica num **patamar**, onde a luz já não limita. À **temperatura ótima** do modelo (' + FAT.tOtima + ' °C) o patamar é limitado pelo **CO₂**, e não pela temperatura: com ' + dec(FAT.co2.baixo) + ' % de CO₂ é mais baixo do que com ' + dec(FAT.co2.alto) + ' %. A ' + FAT.temperaturas.baixa + ' °C, com ' + dec(FAT.co2.alto) + ' % de CO₂, é a **temperatura** que limita o patamar.',
+            texto: '**Fatores limitantes.** A taxa de fotossíntese depende da **luz**, do **CO₂** e da **temperatura**. O fator limitante é o que está em menor quantidade em relação ao necessário: aumentá-lo faz subir a taxa. No modelo do esquema, a taxa sobe com a luz (que limita no troço inicial) e depois fica num **patamar**, onde a luz já não limita. À **temperatura ótima** do modelo (' + FAT.tOtima + ' °C) o patamar é limitado pelo **CO₂**, e não pela temperatura: com ' + dec(FAT.co2.baixo) + ' % de CO₂ é mais baixo do que com ' + dec(FAT.co2.alto) + ' %. A ' + FAT.temperaturas.baixa + ' °C, com ' + dec(FAT.co2.alto) + ' % de CO₂, é a **temperatura** que limita o patamar.',
           },
           {
             tipo: 'esquema',
@@ -667,10 +667,10 @@ globalThis.Manual = globalThis.Manual || {};
               enunciado: 'Num modelo, a taxa de fotossíntese a ' + FAT.tOtima + ' °C (a temperatura ótima) e com ' + dec(FAT.co2.alto) + ' % de CO₂ sobe com a luz e depois fica constante. Qual é o fator limitante no patamar?',
               opcoes: o4,
               correta: 1,
-              explicacao: 'No patamar a luz já não limita. A ' + FAT.tOtima + ' °C a temperatura é a ótima do modelo, por isso não limita: o fator limitante é o CO₂.',
+              explicacao: 'No patamar a luz já não limita. No modelo, com mais CO₂ (' + dec(FAT.co2.saturante) + ' %) a taxa sobe, e subir a temperatura a partir dos ' + FAT.tOtima + ' °C não a faz subir: quem limita é o CO₂.',
               errosTipicos: [
                 erroOpcao({ codigo: 'luz_como_limitante_no_patamar' }, o4, 0, 'No patamar, mais luz já não faz subir a taxa: a luz deixou de limitar. É o CO₂ que limita.'),
-                erroOpcao({ codigo: 'temperatura_otima_como_limitante' }, o4, 2, 'A ' + FAT.tOtima + ' °C, a temperatura ótima do modelo, a temperatura não limita; é o CO₂ que fixa o patamar.'),
+                erroOpcao({ codigo: 'temperatura_otima_como_limitante' }, o4, 2, 'Subir a temperatura a partir dos ' + FAT.tOtima + ' °C não faz subir a taxa no modelo, mas aumentar o CO₂ faz: é o CO₂ que fixa o patamar.'),
               ],
             },
             {

@@ -105,7 +105,7 @@ capitalizacao_anual → Usou capitalização anual quando os juros se juntam vá
 carne_mais_dificil_de_digerir_que_a_celulose → Julgou que a carne é mais difícil de digerir do que a celulose
 catorze_meses → Contou os 14 pagamentos como meses de trabalho
 causalidade → Concluiu que x causa y
-cavidade_gastrovascular_como_tubo_completo → Tomou a cavidade gastrovascular da hidra por um tubo digestivo completo
+cavidade_gastrovascular_como_tubo_completo → Tomou a cavidade gastrovascular da hidra por um tubo digestivo completo, com ânus
 cebola_com_cloroplastos → Julgou que a epiderme de cebola tem cloroplastos
 cebola_sem_parede_celular → Julgou que a epiderme de cebola não tem parede celular
 celulose_como_reserva_animal → Tomou a celulose por reserva de energia dos animais
@@ -1011,7 +1011,7 @@ taxa_da_entidade → Usou a taxa paga pela entidade patronal
 taxa_mal_convertida → Não converteu a taxa de percentagem para decimal
 taxa_unica_ultimo_escalao → Aplicou a taxa do último escalão a todo o rendimento
 temperatura_contrai_o_gas → Disse que aquecer um gás o faz contrair
-temperatura_otima_como_limitante → Julgou que a temperatura ótima limita a taxa
+temperatura_otima_como_limitante → Julgou que a temperatura limita o patamar quando é o CO₂ que o fixa
 tempo_em_minutos → Usou o tempo em minutos em vez de segundos
 tempo_em_minutos_em_vez_de_horas → Usou o tempo em minutos em vez de horas no cálculo em kWh
 terminacao_eno_num_alcano → Usou a terminação -eno num alcano

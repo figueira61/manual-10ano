@@ -1202,7 +1202,7 @@ globalThis.Manual = globalThis.Manual || {};
     // Biologia — Obtenção de matéria: códigos do banco de perguntas do mini-quiz (conteudos/bg/obtencao-materia.js).
     digestao_intracelular_como_extracelular: 'Tomou a digestão intracelular por extracelular',
     digestao_intracelular_como_extracorporal: 'Tomou a digestão intracelular por extracorporal',
-    cavidade_gastrovascular_como_tubo_completo: 'Tomou a cavidade gastrovascular da hidra por um tubo digestivo completo',
+    cavidade_gastrovascular_como_tubo_completo: 'Tomou a cavidade gastrovascular da hidra por um tubo digestivo completo, com ânus',
     extracelular_como_exclusiva_da_minhoca: 'Julgou que só a minhoca faz digestão extracelular',
     intracelular_como_exclusiva_da_minhoca: 'Julgou que só a minhoca faz digestão intracelular',
     carne_mais_dificil_de_digerir_que_a_celulose: 'Julgou que a carne é mais difícil de digerir do que a celulose',
@@ -1231,7 +1231,7 @@ globalThis.Manual = globalThis.Manual || {};
     usou_o_nadph_em_vez_do_atp: 'Usou os NADPH por glicose em vez dos ATP',
     contou_so_uma_glicose: 'Contou só uma glicose no balanço',
     luz_como_limitante_no_patamar: 'Julgou que a luz limita a taxa no patamar',
-    temperatura_otima_como_limitante: 'Julgou que a temperatura ótima limita a taxa',
+    temperatura_otima_como_limitante: 'Julgou que a temperatura limita o patamar quando é o CO₂ que o fixa',
     fase_quimica_so_no_escuro: 'Julgou que a fase química só se faz no escuro',
     azul_violeta_como_menos_absorvida: 'Tomou o azul-violeta pela banda menos absorvida',
     vermelho_como_menos_absorvida: 'Tomou o vermelho pela banda menos absorvida',
