@@ -1,6 +1,7 @@
 // Ficheiro gerado por tools/gerar-lista-cache.js (npm run cache). Não editar.
 self.LISTA_CACHE = [
   "conteudos/bg/ae.js",
+  "conteudos/bg/biodiversidade.js",
   "conteudos/bg/geologia-metodos.js",
   "conteudos/bg/geosfera.js",
   "conteudos/fqa/ae.js",
@@ -177,4 +178,4 @@ self.LISTA_CACHE = [
   "vendor/supabase/LICENSE.txt",
   "vendor/supabase/supabase.js"
 ];
-self.VERSAO_CACHE = '666fe1da40';
+self.VERSAO_CACHE = 'e30e545fbd';
