@@ -289,8 +289,13 @@ test('taxaFotossintese: modelo de Blackman (mínimo dos limites) e fator limitan
   assert.throws(() => B.taxaFotossintese({ luz: 'x', ...base }));
 });
 
-test('absorcaoPorBanda: o espetro de ação absorve mais no azul-violeta e no vermelho e menos no verde', () => {
-  const r = B.absorcaoPorBanda('acao');
+test('absorcaoPorBanda: os pigmentos absorvem mais no azul-violeta e no vermelho e menos no verde', () => {
+  for (const p of ['pigmentos', 'clorofilaA']) {
+    const q = B.absorcaoPorBanda(p);
+    assert.equal(q[0].nome, 'azul-violeta', p);
+    assert.equal(q[q.length - 1].nome, 'verde', p);
+  }
+  const r = B.absorcaoPorBanda('pigmentos');
   assert.deepEqual(r.slice(0, 2).map((b) => b.nome).sort(), ['azul-violeta', 'vermelho']);
   assert.equal(r[r.length - 1].nome, 'verde');
   assert.deepEqual(r.map((b) => b.nome).sort(), D.bandasCor.map((b) => b.nome).sort());

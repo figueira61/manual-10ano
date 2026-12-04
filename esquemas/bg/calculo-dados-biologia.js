@@ -77,12 +77,12 @@ Manual.dadosBiologia = (function () {
     temperaturas: { baixa: 15, otima: 30 },
   };
 
-  // Bandas de cor do espetro visível (limites aproximados, em nm), agrupadas como no 10.º ano.
+  // Bandas de cor do espetro visível (limites aproximados, em nm), em três grupos como no 10.º ano: a banda «verde» inclui o
+  // amarelo (500–600 nm) e a «vermelho» inclui o laranja (600–700 nm).
   const bandasCor = [
-    { nome: 'azul-violeta', de: 400, ate: 495 },
-    { nome: 'verde', de: 495, ate: 570 },
-    { nome: 'amarelo-laranja', de: 570, ate: 620 },
-    { nome: 'vermelho', de: 620, ate: 700 },
+    { nome: 'azul-violeta', de: 400, ate: 500 },
+    { nome: 'verde', de: 500, ate: 600 },
+    { nome: 'vermelho', de: 600, ate: 700 },
   ];
 
   // Regra dos 10 %: aproximação.
@@ -158,7 +158,7 @@ Manual.dadosBiologia = (function () {
     fotossintese: 'Campbell Biology, cap. 10: 6 CO₂ + 12 H₂O → C₆H₁₂O₆ + 6 O₂ + 6 H₂O; ciclo de Calvin com 18 ATP e 12 NADPH por glicose.',
     osmose: 'Modelo baseado em atividade laboratorial corrente (batata ou cenoura em soluções de sacarose): variação linear da massa, ponto isotónico típico de 0,2 a 0,35 mol/dm³.',
     fatoresFotossintese: 'Modelo baseado em Campbell Biology, cap. 10 (fatores limitantes da fotossíntese: luz, CO₂ e temperatura): curvas qualitativas de patamar (princípio dos fatores limitantes), em unidades arbitrárias; não são medições.',
-    bandasCor: 'Modelo baseado em convenções correntes de cor do espetro visível (limites aproximados, em nm), agrupadas em quatro bandas como no 10.º ano.',
+    bandasCor: 'Modelo baseado em convenções correntes de cor do espetro visível (limites aproximados, em nm), agrupadas em três bandas (azul-violeta, verde, vermelho) como no 10.º ano.',
     eficienciaTrofica: 'Modelo baseado em Campbell Biology, cap. 55: regra dos 10 % (aproximação).',
     listaVermelha: 'Categorias descritas qualitativamente segundo a UICN (iucnredlist.org). Verificado em 2026-12-03 (fontes secundárias): lobo-ibérico EN (Livro Vermelho dos Mamíferos de Portugal Continental, 2023, só território continental); foca-monge CR (só a população da Madeira, Livro Vermelho dos Vertebrados de Portugal, 2005); jaguar NT (2017); condor-da-Califórnia CR (2020); panda-gigante VU (2016); dodó EX (2024); categoria EW do martim-pescador-de-Guam e EN da baleia-azul. Por conhecimento, a confirmar: raposa LC; categorias e anos do tilacino (EX, 2016), do rinoceronte-negro (CR, 2020), do tigre (EN, 2022) e do lobo-cinzento (LC, 2018); anos da baleia-azul (2018) e do martim-pescador-de-Guam (2016).',
     teia: 'Modelo baseado em Campbell Biology, cap. 55 (teias alimentares): regimes simplificados de seres reais; peixes segundo as fichas de espécie da FishBase, mamíferos segundo o Livro Vermelho dos Mamíferos de Portugal Continental (2023), aves segundo o Atlas das Aves Nidificantes em Portugal; as dietas de invertebrados e plantas seguem a descrição geral de Campbell Biology.',

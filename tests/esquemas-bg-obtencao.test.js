@@ -14,6 +14,9 @@ const fonte = (id) => fs.readFileSync(path.join(__dirname, '..', ficheiro(id)), 
 
 function montar(id, opcoes) {
   globalThis.document = criarDocumento();
+  // tema escuro ativo (como em css/base.css :root[data-theme="dark"])
+  document.documentElement = document.createElement('html');
+  document.documentElement.setAttribute('data-theme', 'dark');
   const criados = [];
   const cria = document.createElement;
   const criaNS = document.createElementNS;
@@ -172,8 +175,9 @@ test('bg-osmose: os valores iniciais vêm das opções e os textos dos estados s
   assert.equal(M.biologia.estadoCelula('vegetal', 'hipotonico'), 'túrgida');
 });
 
-test('bg-osmose: o gráfico marca o ponto isotónico de pontoIsotonico e a variação de massa de variacaoMassa', () => {
-  const { M, el } = montar('bg-osmose', { tipo: 'animal', meio: 'hipertonico' });
+test('bg-osmose: o gráfico (só na célula vegetal) marca o ponto isotónico de pontoIsotonico e a variação de massa de variacaoMassa', () => {
+  const { M, el } = montar('bg-osmose', { tipo: 'vegetal', meio: 'hipertonico' });
+  assert.ok(el.querySelector('svg').textContent.includes('tecido vegetal (batata ou cenoura), modelo'));
   const m = M.biologia.modeloOsmose();
   const pares = [];
   for (let c = 0; c <= m.cMax + 1e-9; c += m.cMax / 12) pares.push({ c, dm: M.biologia.variacaoMassa(c, m.cIso, m.k) });
@@ -195,6 +199,26 @@ test('bg-osmose: o gráfico marca o ponto isotónico de pontoIsotonico e a varia
   assert.ok(Math.abs(Number(atual[0].getAttribute('data-dm')) - dm) < 1e-6);
   assert.ok(ver(el).includes(M.dadosBiologia.fontes.osmose));
   assert.ok(/modelo/i.test(ver(el)));
+});
+
+test('bg-osmose: a célula animal mostra só a água e o estado: sem gráfico, sem números e sem variação de massa', () => {
+  for (const meio of MEIOS) {
+    const { el } = montar('bg-osmose', { tipo: 'animal', meio });
+    const rotulos = todos(el).map((e) => (e.getAttribute ? (e.getAttribute('aria-label') || '') : '')).join(' ');
+    const tudo = ver(el) + ' ' + rotulos;
+    assert.ok(!/mol\/dm³|\d/.test(tudo), meio + ': ' + tudo);
+    assert.ok(!/Variação|Ponto isotónico|Concentração|batata|gráfico/.test(tudo), meio);
+    assert.equal(comClasse(el, 'osmose-iso').length, 0);
+    assert.equal(comClasse(el, 'osmose-curva').length, 0);
+    assert.equal(el.querySelector('svg').getAttribute('viewBox'), '0 0 320 152');
+  }
+  const v = montar('bg-osmose', { tipo: 'vegetal', meio: 'hipotonico' });
+  assert.equal(comClasse(v.el, 'osmose-iso').length, 1);
+  assert.ok(valor(v.el, 'Concentração interior').includes('mol/dm³'));
+  // trocar de célula muda o desenho e o painel
+  botao(v.el, 'animal');
+  assert.equal(comClasse(v.el, 'osmose-iso').length, 0);
+  assert.ok(!/mol\/dm³/.test(ver(v.el)));
 });
 
 test('bg-osmose: funciona pelo teclado (esquerda e direita mudam o meio; cima e baixo mudam o tipo) e os botões têm a classe botao', () => {
@@ -373,14 +397,18 @@ test('bg-taxa-fotossintese: as curvas vêm de taxaFotossintese e comparando temp
   assert.equal(achar(el, 'duas temperaturas').getAttribute('aria-pressed'), 'true');
   assert.equal(achar(el, 'dois teores de CO₂').getAttribute('aria-pressed'), 'false');
   assert.equal(valor(el, 'Troço inicial'), 'fator limitante: luz');
+  // à temperatura baixa o patamar é limitado pela temperatura; à temperatura ótima já não (o CO₂ não é saturante)
   assert.equal(valor(el, 'Patamar (' + F.temperaturas.baixa + ' °C)'), 'fator limitante: temperatura');
-  assert.equal(valor(el, 'Patamar (' + F.temperaturas.otima + ' °C)'), 'fator limitante: temperatura');
+  assert.equal(valor(el, 'Patamar (' + F.temperaturas.otima + ' °C)'), 'fator limitante: CO₂');
   assert.ok(el.querySelector('svg').textContent.includes('fator limitante: temperatura'));
   for (const c of comClasse(el, 'taxa-curva')) {
-    const luzMax = F.luzMax;
-    const lim = M.biologia.fatorLimitante({ luz: luzMax, co2: Number(c.getAttribute('data-co2')), temperatura: Number(c.getAttribute('data-temperatura')) });
-    assert.equal(lim, 'temperatura');
+    const t = Number(c.getAttribute('data-temperatura'));
+    const lim = M.biologia.fatorLimitante({ luz: F.luzMax, co2: Number(c.getAttribute('data-co2')), temperatura: t });
+    assert.equal(lim, t === F.temperaturas.otima ? 'co2' : 'temperatura');
+    assert.ok(F.kCo2 * Number(c.getAttribute('data-co2')) < F.kCo2 * F.co2.saturante, 'o CO₂ não é saturante');
   }
+  assert.equal(el.querySelector('svg').getAttribute('viewBox'), '0 0 320 240');
+  assert.ok(/curvas reais .*gradual/.test(ver(el)), 'nota sobre o cotovelo do modelo');
   assert.ok(ver(el).includes(M.dadosBiologia.fontes.fatoresFotossintese));
   assert.ok(/modelo/i.test(ver(el)));
 });
@@ -391,6 +419,9 @@ test('bg-taxa-fotossintese: «Espetro» desenha as curvas de absorcao (clorofila
   botao(el, 'Espetro');
   assert.equal(achar(el, 'Espetro').getAttribute('aria-pressed'), 'true');
   assert.equal(achar(el, 'Fatores').getAttribute('aria-pressed'), 'false');
+  assert.equal(el.querySelector('svg').getAttribute('viewBox'), '0 0 320 240');
+  assert.ok(el.querySelector('svg').textContent.includes('absorção e eficácia'));
+  assert.ok(/não a absorção/.test(ver(el)), 'o espetro de ação mede a eficácia');
   const curvas = comClasse(el, 'taxa-espetro');
   assert.deepEqual(curvas.map((c) => c.getAttribute('data-pigmento')), ['clorofilaA', 'clorofilaB', 'carotenoides', 'acao']);
   for (const c of curvas) {
@@ -398,7 +429,8 @@ test('bg-taxa-fotossintese: «Espetro» desenha as curvas de absorcao (clorofila
     assert.equal(v.length, 61);
     v.forEach((y, i) => assert.ok(Math.abs(y - M.biologia.absorcao(c.getAttribute('data-pigmento'), 400 + 5 * i)) < 1e-3, c.getAttribute('data-pigmento') + ' ' + i));
   }
-  const r = M.biologia.absorcaoPorBanda('acao');
+  // as cores absorvidas vêm da absorção dos pigmentos, não do espetro de ação
+  const r = M.biologia.absorcaoPorBanda('pigmentos');
   const mais = r.slice(0, 2).map((b) => b.nome), menos = r[r.length - 1].nome;
   assert.deepEqual(mais.slice().sort(), ['azul-violeta', 'vermelho']);
   assert.equal(menos, 'verde');
@@ -418,6 +450,14 @@ test('bg-taxa-fotossintese: os dois separadores funcionam pelo teclado', () => {
   assert.equal(bs.length, 2);
   bs.forEach((b) => assert.ok(b.classes.has('botao')));
   const barra = bs[0].parentNode;
+  assert.equal(barra.getAttribute('role'), 'tablist');
+  bs.forEach((b) => assert.equal(b.getAttribute('role'), 'tab'));
+  assert.equal(bs[0].getAttribute('aria-selected'), 'true');
+  assert.equal(bs[1].getAttribute('aria-selected'), 'false');
+  tecla(barra, 'ArrowRight');
+  assert.equal(bs[1].getAttribute('aria-selected'), 'true');
+  assert.equal(bs[0].getAttribute('aria-selected'), 'false');
+  tecla(barra, 'ArrowLeft');
   tecla(barra, 'ArrowRight');
   assert.equal(achar(el, 'Espetro').getAttribute('aria-pressed'), 'true');
   assert.ok(comClasse(el, 'taxa-espetro').length === 4);
@@ -454,7 +494,25 @@ test('bg-taxa-fotossintese: so-ver mostra as curvas mas não o fator limitante n
 
 // ---------------------------------------------------------------- comuns
 
-test('Obtenção de matéria: tema escuro sem cores fixas (ficheiros e desenho em todos os estados)', () => {
+test('Obtenção de matéria: tema escuro ativo ao montar, sem cores fixas e só com variáveis definidas no tema escuro', () => {
+  const css = fs.readFileSync(path.join(__dirname, '..', 'css', 'base.css'), 'utf8').replace(/\r\n/g, '\n');
+  const escuro = css.slice(css.indexOf(':root[data-theme="dark"] {'));
+  const definidas = new Set((escuro.slice(0, escuro.indexOf('}')).match(/--[a-z0-9-]+(?=\s*:)/g) || []).concat((css.slice(0, css.indexOf('\n}')).match(/--[a-z0-9-]+(?=\s*:)/g) || [])));
+  for (const [id, op] of estados()) {
+    const m = montar(id, op);
+    assert.equal(document.documentElement.getAttribute('data-theme'), 'dark');
+    for (const e of todos(m.el)) {
+      if (typeof e.getAttribute !== 'function') continue;
+      for (const k of ['fill', 'stroke']) {
+        const v = e.getAttribute(k);
+        const mm = v && /^var\((--[a-z0-9-]+)\)$/.exec(v);
+        if (mm) assert.ok(definidas.has(mm[1]), id + ': ' + mm[1] + ' sem definição para o tema escuro');
+      }
+    }
+  }
+});
+
+test('Obtenção de matéria: sem cores fixas (ficheiros e desenho em todos os estados)', () => {
   for (const id of IDS) {
     const f = fonte(id);
     assert.ok(!/#[0-9a-fA-F]{3,6}\b/.test(f), id + ': cor hexadecimal');

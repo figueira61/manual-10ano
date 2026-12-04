@@ -4,8 +4,9 @@ Manual.esquemas = Manual.esquemas || {};
 // Esquema bg-osmose: célula animal ou vegetal num meio hipotónico, isotónico ou hipertónico (o meio é sempre o exterior em
 // relação ao interior da célula). A aluna escolhe o tipo de célula e o meio (botões ou setas) e vê o movimento da água, o
 // estado da célula (texto de Manual.biologia.estadoCelula, a única fonte) e o gráfico da variação de massa contra a
-// concentração exterior, com o ponto isotónico (Manual.biologia.pontoIsotonico). O gráfico é um modelo linear
-// (Manual.biologia.variacaoMassa; valores em Manual.dadosBiologia.osmose), não medições.
+// concentração exterior, com o ponto isotónico (Manual.biologia.pontoIsotonico). O gráfico e as concentrações em mol/dm³ só
+// aparecem para a célula vegetal (modelo de tecido de batata ou cenoura em soluções de sacarose; Manual.biologia.variacaoMassa e
+// Manual.dadosBiologia.osmose), não medições. A célula animal mostra só o sentido da água e o estado (qualitativo, sem números).
 // Teclado: esquerda e direita mudam o meio; cima e baixo mudam o tipo de célula. Sem animação (prefers-reduced-motion).
 // Opções: { tipo: 'animal' | 'vegetal', meio: 'hipotonico' | 'isotonico' | 'hipertonico', modo: 'so-ver', cInterior, cExterior }.
 // No modo 'so-ver' (figura de enunciado) só se desenha a célula no recipiente: sem meio, sem estado, sem sentido da água,
@@ -77,7 +78,7 @@ Manual.esquemas.registar('bg-osmose', {
       raiz.appendChild(z1);
     }
 
-    const W = 320, H = soVer ? 152 : 284;
+    const W = 320, H = 152, H_VEG = 290;
     const svg = svgEl('svg', Object.assign({ viewBox: '0 0 ' + W + ' ' + H, width: '100%', class: 'osmose-svg' },
       soVer ? { role: 'img' } : { role: 'group', tabindex: '0' }), raiz);
     svg.style.maxWidth = '520px';
@@ -164,7 +165,7 @@ Manual.esquemas.registar('bg-osmose', {
 
     // Gráfico da variação de massa (%) contra a concentração exterior (mol/dm³): modelo linear de variacaoMassa.
     function grafico(cAtual, dmAtual) {
-      const X0 = 40, X1 = 308, YT = 172, YB = 252, YZ = (YT + YB) / 2;
+      const X0 = 40, X1 = 308, YT = 184, YB = 256, YZ = (YT + YB) / 2;
       const N = 24;
       const pares = [];
       for (let i = 0; i <= N; i++) { const c = (M.cMax * i) / N; pares.push({ c, dm: B.variacaoMassa(c, M.cIso, M.k) }); }
@@ -172,7 +173,8 @@ Manual.esquemas.registar('bg-osmose', {
       const ymax = Math.ceil(Math.max(...pares.map((q) => Math.abs(q.dm))) / 5) * 5;
       const px = (c) => f1(X0 + (c / M.cMax) * (X1 - X0));
       const py = (dm) => f1(YZ - (dm / ymax) * (YZ - YT));
-      texto(4, 160, 'variação de massa (%)', 'start', 9);
+      texto(4, 162, 'tecido vegetal (batata ou cenoura), modelo', 'start', 9);
+      texto(4, 174, 'variação de massa (%)', 'start', 9);
       svgEl('path', { class: 'eixo', d: 'M' + X0 + ' ' + YT + ' L' + X0 + ' ' + YB, fill: 'none', stroke: 'var(--cor-eixos)', 'stroke-width': 0.9 }, svg);
       svgEl('path', { class: 'eixo', d: 'M' + X0 + ' ' + YZ + ' L' + X1 + ' ' + YZ, fill: 'none', stroke: 'var(--cor-eixos)', 'stroke-width': 0.9 }, svg);
       [[ymax, '+' + ymax, YT + 3], [0, '0', YZ + 3], [-ymax, '−' + ymax, YB]].forEach(([, t, y]) => texto(X0 - 4, y, t, 'end', 9, { fill: 'var(--texto-suave)' }));
@@ -195,6 +197,7 @@ Manual.esquemas.registar('bg-osmose', {
       botoesMeio.forEach((b, k) => b.setAttribute('aria-pressed', k === est.meio ? 'true' : 'false'));
       svg.textContent = '';
       zonaTexto.textContent = '';
+      svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
       const dl = criar('dl', 'painel-valores');
       const linha = (r, v) => { dl.appendChild(criar('dt', '', r)); dl.appendChild(criar('dd', '', v)); };
       linha('Célula', tipo);
@@ -217,28 +220,33 @@ Manual.esquemas.registar('bg-osmose', {
       const estado = B.estadoCelula(tipo, meio);
       const sentido = B.sentidoAgua(meio);
       const dm = B.variacaoMassa(cExt, M.cIso, M.k);
+      const veg = tipo === 'vegetal';
+      svg.setAttribute('viewBox', '0 0 ' + W + ' ' + (veg ? H_VEG : H));
 
-      recipiente(M.cIso, cExt);
+      recipiente(veg ? M.cIso : null, veg ? cExt : null);
       const [L, R] = desenharCelula(tipo, estado);
       desenharAgua(sentido, L, R);
       texto(160, 142, tipoNome(tipo) + ' em meio ' + NOME_MEIO[meio], 'middle', 10);
-      const iso = grafico(cExt, dm);
+      const iso = veg ? grafico(cExt, dm) : null;
 
       svg.setAttribute('aria-label', 'Esquema de uma ' + tipoNome(tipo) + ' em meio ' + NOME_MEIO[meio] + ': ' + AGUA[sentido] + '; estado da célula: ' + estado
-        + '. O gráfico mostra a variação de massa contra a concentração do meio exterior, com o ponto isotónico em ' + num(iso, 3) + ' mol/dm³. '
+        + '.' + (veg ? ' O gráfico (modelo de tecido vegetal) mostra a variação de massa contra a concentração do meio exterior, com o ponto isotónico em ' + num(iso, 3) + ' mol/dm³.' : '') + ' '
         + 'Setas esquerda e direita: meio; cima e baixo: tipo de célula.');
       resumo.textContent = (tipo === 'animal' ? 'Célula animal' : 'Célula vegetal') + ' em meio ' + NOME_MEIO[meio] + ': ' + AGUA[sentido] + '; estado da célula: ' + estado + '.';
 
       linha('Meio exterior', NOME_MEIO[meio]);
       linha('Água', AGUA[sentido]);
       linha('Estado da célula', estado);
-      linha('Concentração exterior', num(cExt, 3) + ' mol/dm³');
-      linha('Concentração interior', num(M.cIso, 3) + ' mol/dm³');
-      linha('Variação de massa', (dm > 0 ? '+' : '') + num(dm, 1) + ' %');
-      linha('Ponto isotónico', num(iso, 3) + ' mol/dm³');
+      if (veg) {
+        linha('Concentração exterior', num(cExt, 3) + ' mol/dm³');
+        linha('Concentração interior', num(M.cIso, 3) + ' mol/dm³');
+        linha('Variação de massa', (dm > 0 ? '+' : '') + num(dm, 1) + ' %');
+        linha('Ponto isotónico', num(iso, 3) + ' mol/dm³');
+      }
       zonaTexto.appendChild(dl);
       zonaTexto.appendChild(criar('p', 'esq-legenda', '«Hipotónico», «isotónico» e «hipertónico» dizem sempre o meio exterior em relação ao interior da célula.'));
-      zonaTexto.appendChild(criar('p', 'esq-legenda', 'O gráfico é um modelo linear (variação de massa = ' + num(M.k, 0) + ' × (concentração isotónica − concentração exterior), em % e mol/dm³), não medições. '
+      if (!veg) return;
+      zonaTexto.appendChild(criar('p', 'esq-legenda', 'O gráfico é um modelo linear para tecido vegetal (batata ou cenoura em soluções de sacarose): variação de massa = ' + num(M.k, 0) + ' × (concentração isotónica − concentração exterior), em % e mol/dm³; não são medições. '
         + 'No ponto isotónico a variação de massa é nula.'));
       zonaTexto.appendChild(fonte('osmose-fonte', D.fontes.osmose));
     }

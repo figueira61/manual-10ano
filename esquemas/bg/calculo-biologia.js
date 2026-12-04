@@ -139,10 +139,13 @@ Manual.biologia = (function () {
   }
 
   // Absorção média de um pigmento em cada banda de cor, da mais para a menos absorvida (amostras de 5 em 5 nm).
+  // O «pigmento» 'pigmentos' é a média da clorofila a, da clorofila b e dos carotenoides. (O espetro de ação mede a eficácia
+  // da luz na fotossíntese, não a absorção: não serve para dizer que cores são absorvidas.)
   function absorcaoPorBanda(pigmento) {
+    const valor = (nm) => (pigmento === 'pigmentos' ? (absorcao('clorofilaA', nm) + absorcao('clorofilaB', nm) + absorcao('carotenoides', nm)) / 3 : absorcao(pigmento, nm));
     const r = D().bandasCor.map((b) => {
       let soma = 0, n = 0;
-      for (let nm = b.de; nm <= b.ate; nm += 5) { soma += absorcao(pigmento, nm); n++; }
+      for (let nm = b.de; nm <= b.ate; nm += 5) { soma += valor(nm); n++; }
       return { nome: b.nome, de: b.de, ate: b.ate, media: limpa(soma / n) };
     });
     return r.sort((a, b) => b.media - a.media);
