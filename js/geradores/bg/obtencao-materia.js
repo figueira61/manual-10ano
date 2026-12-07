@@ -862,37 +862,31 @@ globalThis.Manual = globalThis.Manual || {};
     if (cacheLimitante) return cacheLimitante;
     const F = DB().fatoresFotossintese;
     const f = sit(FONTE_FOT);
-    const porFator = { luz: [], co2: [], temperatura: [] };
-    for (const T of [15, 20, 25, F.tOtima, 35, 40]) for (const co2 of [0.04, 0.06, 0.08, 0.1, 0.15]) for (const luz of [20, 30, 40, 50, 60, 70, 80, 90]) {
-      const base = { luz, co2, temperatura: T };
+    // 36 cenários (12 para cada fator limitante) escolhidos para que nenhum nível isolado de luz, de CO₂ ou de temperatura denuncie o
+    // limitante: em cada nível, os três fatores aparecem quase em partes iguais (o adivinho por um só atributo fica abaixo dos limites).
+    // [luz, CO₂, temperatura, fator errado da opção falsa]: cada par (certo, errado) tem 6 cenários, para que a amostragem seja uniforme e o errado também se reparta por igual em cada nível.
+    const GRELHA = [
+      [60, 0.08, 25, 'c'], [60, 0.1, 40, 'c'], [60, 0.08, 35, 'c'], [40, 0.1, 45, 'c'], [40, 0.06, 30, 'c'], [40, 0.06, 40, 'c'],
+      [50, 0.08, 45, 't'], [80, 0.1, 30, 't'], [40, 0.06, 20, 't'], [70, 0.1, 35, 't'], [40, 0.06, 15, 't'], [50, 0.08, 15, 't'],
+      [40, 0.04, 40, 'l'], [70, 0.08, 35, 'l'], [80, 0.06, 45, 'l'], [60, 0.06, 45, 'l'], [50, 0.04, 25, 'l'], [60, 0.06, 15, 'l'],
+      [90, 0.08, 40, 't'], [60, 0.04, 15, 't'], [80, 0.08, 20, 't'], [90, 0.08, 30, 't'], [40, 0.04, 30, 't'], [90, 0.06, 35, 't'],
+      [60, 0.08, 45, 'l'], [60, 0.06, 10, 'l'], [70, 0.08, 15, 'l'], [90, 0.1, 35, 'l'], [80, 0.1, 40, 'l'], [50, 0.06, 10, 'l'],
+      [80, 0.08, 45, 'c'], [40, 0.04, 10, 'c'], [90, 0.1, 20, 'c'], [90, 0.1, 40, 'c'], [50, 0.04, 10, 'c'], [60, 0.08, 15, 'c'],
+    ];
+    const ABR = { l: 'luz', c: 'co2', t: 'temperatura' };
+    const escolhidos = GRELHA.map(([luz, co2, temperatura, e]) => {
+      const base = { luz, co2, temperatura };
       const l = limitesDe(base);
       const v = Object.values(l).sort((x, y) => x - y);
       const certo = Bio().fatorLimitante(base);
-      if (v[1] - v[0] < 4 || l[certo] !== v[0]) continue;
-      if (T === F.tOtima && certo === 'temperatura') continue;
-      porFator[certo].push({ base, l, certo });
-    }
-    // 10 cenários de cada fator, espalhados pela grelha (round-robin pelas temperaturas)
-    const escolhidos = [];
-    for (const k of Object.keys(porFator)) {
-      const porT = {};
-      for (const c of porFator[k]) (porT[c.base.temperatura] = porT[c.base.temperatura] || []).push(c);
-      const Ts = Object.keys(porT).sort((x, y) => x - y);
-      const sel = [];
-      for (let ronda = 0; sel.length < 10 && ronda < 8; ronda++) for (const T of Ts) {
-        const g = porT[T];
-        if (sel.length < 10 && ronda < g.length) sel.push(g[(ronda * 5 + Ts.indexOf(T) * 3) % g.length]);
-      }
-      escolhidos.push(...sel.filter((c, i) => sel.indexOf(c) === i));
-    }
+      if (v[1] - v[0] < 4 || l[certo] !== v[0] || (temperatura === F.tOtima && certo === 'temperatura') || ABR[e] === certo) throw new Error('cenário do fator limitante inválido: ' + JSON.stringify(base));
+      return { base, l, certo, errado: ABR[e] };
+    });
     const r = escolhidos.map((c, i) => {
-      const { base, l, certo } = c;
+      const { base, l, certo, errado } = c;
       const texto = 'uma folha com luz ' + base.luz + ', CO₂ a ' + dec(base.co2) + ' % e ' + base.temperatura + ' °C. Nestas condições, a luz permitiria, sozinha, uma taxa de '
         + dec(l.luz) + '; o CO₂, de ' + dec(l.co2) + '; e a temperatura, de ' + dec(l.temperatura);
-      const errado = certo === 'luz' ? (i % 2 ? 'co2' : 'temperatura')
-        : certo === 'co2' ? (base.temperatura === F.tOtima ? 'temperatura' : 'luz')
-          : (i % 2 ? 'co2' : 'luz');
-      return f('luz' + base.luz + '-co2' + String(base.co2).replace('.', '') + '-t' + base.temperatura, texto, certo, errado, { base, l });
+      return f('luz' + base.luz + '-co2' + String(base.co2).replace('.', '') + '-t' + base.temperatura, texto, certo, errado, Object.assign({ base, l }, certo === 'co2' && errado === 'temperatura' && base.temperatura !== F.tOtima ? { codigo: 'temperatura_como_limitante_com_pouco_co2' } : {}));
     });
     return (cacheLimitante = r);
   }
@@ -1006,7 +1000,7 @@ globalThis.Manual = globalThis.Manual || {};
   registarGrelha({
     subtema: 'fotossintese', tipo: 'cor', nome: 'Cor mais ou menos absorvida pelos pigmentos (modelo)',
     situacoes: () => situacoesCor(),
-    criterio: () => ({ passo: 'Ler as curvas do modelo', porque: 'As clorofilas absorvem sobretudo o azul-violeta e o vermelho, e os carotenoides sobretudo o azul-violeta; em média, a banda verde (que inclui o amarelo) é a menos absorvida: a folha reflete o verde, por isso parece-nos verde. O espetro de ação mostra a eficácia de cada cor na fotossíntese, e não a absorção. As curvas são um modelo, não medições.' }),
+    criterio: () => ({ passo: 'Ler as curvas do modelo', porque: 'As clorofilas absorvem sobretudo o azul-violeta e o vermelho, e os carotenoides sobretudo o azul-violeta; em média, no conjunto dos pigmentos, o verde é a banda menos absorvida; o espetro de ação mede a eficácia de cada cor. A folha reflete o verde, por isso parece-nos verde; o espetro de ação mostra a eficácia na fotossíntese, e não a absorção. As curvas são um modelo, não medições.' }),
     explica: (ctx, s) => explicaCor(s),
     enunciado2: (ctx, s1, s2) => cabecalhoCor() + 'No primeiro caso, considera ' + s1.texto + '. No segundo, considera ' + s2.texto + '. Em cada caso, a luz pedida é a de menor ou a de maior comprimento de onda?',
     enunciado1: (ctx, s) => cabecalhoCor() + 'Considera ' + s.texto + '. ',
@@ -1025,17 +1019,17 @@ globalThis.Manual = globalThis.Manual || {};
   // energia: 'luz' | 'oxidacao' (seres); em afirmacoes, propria: 'foto' | 'quimio' | 'ambas'.
   const qm = sit(FONTE_FOT);
   const SERES = [
-    qm('cianobacteria', 'uma cianobactéria que vive à superfície da água, onde recebe a luz do sol', 'foto', 'quimio', { energia: 'luz' }),
-    qm('alga-poca', 'uma alga verde numa poça de maré exposta ao sol durante o dia', 'foto', 'quimio', { energia: 'luz' }),
+    qm('cianobacteria', 'uma cianobactéria que vive à superfície da água e recebe a luz do sol', 'foto', 'quimio', { energia: 'luz' }),
+    qm('alga-poca', 'uma alga verde numa poça de maré, exposta ao sol durante o dia', 'foto', 'quimio', { energia: 'luz' }),
     qm('sobreiro', 'o sobreiro (Quercus suber) de uma encosta exposto à luz direta durante o dia', 'foto', 'quimio', { energia: 'luz' }),
-    qm('fitoplancton', 'algas unicelulares do fitoplâncton dos oceanos, na camada iluminada da água', 'foto', 'quimio', { energia: 'luz' }),
-    qm('alga-vermelha', 'uma alga vermelha (Rhodophyta) numa rocha do litoral, coberta pela água na maré cheia', 'foto', 'quimio', { energia: 'luz' }),
-    qm('erva-prado', 'uma erva do prado, que cresce em dias soalheiros de primavera', 'foto', 'quimio', { energia: 'luz' }),
-    qm('bacterias-fonte', 'bactérias de uma fonte hidrotermal, que oxidam o H₂S', 'quimio', 'foto', { energia: 'oxidacao' }),
+    qm('fitoplancton', 'algas unicelulares do fitoplâncton dos oceanos na camada iluminada da água', 'foto', 'quimio', { energia: 'luz' }),
+    qm('alga-vermelha', 'uma alga vermelha (Rhodophyta) numa rocha do litoral coberta pela água na maré cheia', 'foto', 'quimio', { energia: 'luz' }),
+    qm('erva-prado', 'uma erva do prado que cresce em dias soalheiros de primavera', 'foto', 'quimio', { energia: 'luz' }),
+    qm('bacterias-fonte', 'bactérias que oxidam o H₂S numa fonte hidrotermal', 'quimio', 'foto', { energia: 'oxidacao' }),
     qm('bacterias-nitrificantes', 'microrganismos do solo que oxidam o amoníaco (NH₃) a nitrito', 'quimio', 'foto', { energia: 'oxidacao' }),
-    qm('bacterias-ferro', 'microrganismos de uma mina escura, que oxidam o ferro (Fe²⁺) da água', 'quimio', 'foto', { energia: 'oxidacao' }),
-    qm('arqueias-h2', 'arqueias de águas profundas, que oxidam o hidrogénio (H₂) para fixar o CO₂', 'quimio', 'foto', { energia: 'oxidacao' }),
-    qm('bacterias-gruta', 'seres unicelulares de uma gruta que oxidam compostos de enxofre das rochas', 'quimio', 'foto', { energia: 'oxidacao' }),
+    qm('bacterias-ferro', 'microrganismos que oxidam o ferro (Fe²⁺) da água de uma mina escura', 'quimio', 'foto', { energia: 'oxidacao' }),
+    qm('arqueias-h2', 'arqueias que oxidam o hidrogénio (H₂) para fixar o CO₂ em águas profundas', 'quimio', 'foto', { energia: 'oxidacao' }),
+    qm('bacterias-gruta', 'seres unicelulares de uma gruta, sem luz, que oxidam compostos de enxofre das rochas', 'quimio', 'foto', { energia: 'oxidacao' }),
     qm('simbiontes-verme', 'bactérias que vivem em vermes do fundo do mar e oxidam o H₂S', 'quimio', 'foto', { energia: 'oxidacao' }),
   ];
   const AFIRMACOES = [

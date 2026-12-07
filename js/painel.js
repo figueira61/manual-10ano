@@ -1391,6 +1391,7 @@ globalThis.Manual = globalThis.Manual || {};
     sem_sistema_como_tubo_completo: 'Tomou a ausência de sistema digestivo por um tubo digestivo completo',
     somou_o_n_em_vez_de_multiplicar: 'Somou o número de glicoses ao valor por glicose, em vez de multiplicar',
     temperatura_como_limitante_com_pouca_luz: 'Tomou a temperatura pelo fator limitante, quando a luz ainda é insuficiente',
+    temperatura_como_limitante_com_pouco_co2: 'Tomou a temperatura pelo fator limitante, quando o CO₂ tem o menor limite',
     tilacoides_como_estroma: 'Tomou os tilacoides pelo estroma',
     transporte_ativo_como_difusao_facilitada: 'Tomou o transporte ativo pela difusão facilitada',
     trocou_os_comprimentos_de_onda_da_mesma_banda: 'Trocou os dois comprimentos de onda da mesma banda, sem ler o pico da curva',

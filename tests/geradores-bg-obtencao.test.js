@@ -176,7 +176,7 @@ test('fator limitante: cada situação declara os três limites; o certo é o me
 test('fator limitante: quando o fator certo é a temperatura, nunca está nos 30 °C; «temperatura ótima como limitante» só com os 30 °C', () => {
   for (const e of corpusDe('fotossintese-limitante')) {
     if (e.certo === 'temperatura') assert.notEqual(e.base.temperatura, DB.fatoresFotossintese.tOtima, e.id);
-    if (e.errado === 'temperatura' && e.certo === 'co2') assert.equal(e.base.temperatura, DB.fatoresFotossintese.tOtima, e.id);
+    if (e.errado === 'temperatura' && e.certo === 'co2') assert.equal(e.base.temperatura === DB.fatoresFotossintese.tOtima, !e.codigo, e.id + ': «ótima como limitante» só com 30 °C; fora dela, outro código');
   }
 });
 
@@ -374,8 +374,6 @@ test('cor: cada item diz a gama das três bandas (azul-violeta 400–500, verde 
     const maior = v(n1) > v(n2) ? Math.min(n1, n2) === n1 ? 'curto' : 'longo' : Math.min(n1, n2) === n1 ? 'longo' : 'curto';
     assert.equal(e.certo, e.sentido === 'mais' ? maior : maior === 'curto' ? 'longo' : 'curto', e.id);
     assert.equal(e.certoNm, e.certo === 'curto' ? Math.min(n1, n2) : Math.max(n1, n2), e.id);
-    // verificação independente da tabela: se as bandas são diferentes, o resultado concorda com a ordem das bandas do modelo (absorcaoPorBanda);
-    // só vale nos pares entre bandas diferentes cuja ordem média não é contrariada pelos picos (aqui é só consistência, não prova)
   }
   // balanceamento: em cada pigmento e sentido, o tipo de bandas e o sentido do comprimento de onda não decidem a resposta (≈ metade cada)
   const grupos = {};
@@ -841,6 +839,63 @@ test('um adivinho aprendido pela forma da situação (treino em metade das situa
   assert.deepEqual(falhas, []);
 });
 
+// I4 (método da Task 7): um adivinho aprendido por cada atributo não definidor da situação. Treina-se num lote de sementes (1..1500) o valor mais
+// frequente da resposta para cada valor do atributo e aplica-se noutro lote (5001..), sobre as mesmas situações. ≤ 0,35 (escolha), ≤ 0,6 (V/F).
+// Os atributos que SÃO a definição (conhecimento da página) ficam em DEFATR, cada um com a razão escrita; os outros não podem passar dos limites.
+const DEFATR = {
+  'heterotrofia-digestao': { onde: 'o local da digestão é a definição de digestão intra/extracelular da página' },
+  'heterotrofia-tubo': { aberturas: 'o número de aberturas é a definição de tubo completo/incompleto da página', ser: 'cada ser vivo tem o seu tipo de tubo digestivo na página (conhecimento)' },
+  'heterotrofia-adaptacao': { regime: 'o regime alimentar decide o comprimento do tubo (página)', funcao: 'a função de cada estrutura do tubo é a definição (página)' },
+  'membrana-transportes-transporte': { via: 'a via (difusão, bomba…) é a definição do tipo de transporte', energia: 'o gasto de energia é a definição de transporte ativo/passivo' },
+  'membrana-transportes-meio': { tipo: 'sem parede celular não há turgescência: o tipo de célula decide o estado (célula animal lisa, vegetal turgida/plasmolisada)', solutos: 'o meio relativo é a definição de hiper/hipo/isotónico', meioEscrito: 'o mesmo: o meio escrito é a definição', cInt: 'valor do modelo de tecido vegetal', cExt: 'valor do modelo de tecido vegetal' },
+  'membrana-transportes-experiencia': { papel: 'o papel da variável é a definição' },
+  'membrana-transportes-secrecao': { passo: 'o passo é a definição do organelo e do processo da página' },
+  'fotossintese-fase': { processo: 'cada processo pertence a uma fase (página)' },
+  'fotossintese-origem': { marcado: 'o átomo marcado e a sua origem é a definição (O₂ vem da água)', luz: 'a luz é condição da reação de Hill (página)', aceitador: 'o aceitador é condição da reação de Hill (página)' },
+  'fotossintese-quimiossintese': { energia: 'a fonte de energia é a definição de foto/quimiossíntese', propria: 'a característica própria de cada processo é a definição (página)' },
+};
+const atributosDe = (e) => {
+  const o = {};
+  for (const [k, v] of Object.entries(e)) {
+    if (['id', 'texto', 'certo', 'errado', 'fonte', 'codigo', 'certoNm', 'l'].includes(k)) continue;
+    if (k === 'base') for (const [q, x] of Object.entries(v)) o['base.' + q] = x;
+    else if (k === 'nm') { o.nm0 = v[0]; o.nm1 = v[1]; }
+    else o[k] = v;
+  }
+  return o;
+};
+test('um adivinho aprendido por cada atributo da situação (treino num lote de sementes, teste noutro) acerta ≤ 0,35 (escolha) e ≤ 0,6 (V/F), fora os atributos definidores', () => {
+  const falhas = [], tab = {};
+  for (const id of GRELHAS) for (const ctx of G.contextosDe(G.obter(id))) {
+    const corpus = corpusDe(id, ctx);
+    const por = Object.fromEntries(corpus.map((e) => [e.id, e]));
+    const attrs = Object.keys(atributosDe(corpus[0]));
+    const treino = lista(id, 1500, ['vf']).filter((p) => p.contexto === ctx);
+    const vf = lista(id, 1500, ['vf'], 5001).filter((p) => p.contexto === ctx);
+    const esc = lista(id, 1500, ['escolha'], 5001).filter((p) => p.contexto === ctx);
+    for (const a of attrs) {
+      const cont = {}, glob = {};
+      for (const p of treino) {
+        const e = por[p.dados.id];
+        const k = JSON.stringify(atributosDe(e)[a]);
+        (cont[k] = cont[k] || {})[e.certo] = ((cont[k] || {})[e.certo] || 0) + 1;
+        glob[e.certo] = (glob[e.certo] || 0) + 1;
+      }
+      const melhor = (t) => Object.keys(t).sort((x, y) => t[y] - t[x] || (x < y ? -1 : 1))[0];
+      const prediz = (e) => melhor(cont[JSON.stringify(atributosDe(e)[a])] || glob);
+      const tv = vf.reduce((q, p) => q + ((prediz(por[p.dados.id]) === p.dados.afirma) === p.correta ? 1 : 0), 0) / vf.length;
+      const te = esc.reduce((q, p) => q + regraDupla(id, prediz)(p), 0) / esc.length;
+      tab[id + ' [' + ctx + '] ' + a] = te.toFixed(3) + ' / ' + tv.toFixed(3);
+      const def = DEFATR[id] && DEFATR[id][a];
+      if (!def && te > 0.35) falhas.push(id + ' [' + ctx + '] ' + a + ' escolha ' + te.toFixed(3));
+      if (!def && tv > 0.6) falhas.push(id + ' [' + ctx + '] ' + a + ' V/F ' + tv.toFixed(3));
+    }
+  }
+  if (process.env.MOSTRAR_ADIVINHOS) console.log('por atributo: ' + JSON.stringify(tab, null, 1));
+  assert.deepEqual(falhas, []);
+  for (const [id, m] of Object.entries(DEFATR)) for (const [a, r] of Object.entries(m)) assert.ok(r.length > 20, id + ' ' + a + ': razão em falta');
+});
+
 // I2: nas cores, um adivinho aprendido pelo tipo de situação (pigmento + sentido + tipo de bandas) não passa dos limites reais.
 test('cor: um adivinho aprendido por (pigmento, sentido, bandas) acerta ≤ 0,35 (escolha) e ≤ 0,6 (V/F)', () => {
   const id = 'fotossintese-cor';
@@ -860,3 +915,10 @@ test('cor: um adivinho aprendido por (pigmento, sentido, bandas) acerta ≤ 0,35
   assert.ok(tv <= 0.6, 'V/F ' + tv.toFixed(3));
 });
 
+
+test('a frase dos pigmentos do critério da cor é, palavra por palavra, a do resumo da página', () => {
+  const pag = fs.readFileSync(path.join(__dirname, '..', 'conteudos', 'bg', 'obtencao-materia.js'), 'utf8');
+  const frase = 'As clorofilas absorvem sobretudo o azul-violeta e o vermelho, e os carotenoides sobretudo o azul-violeta; em média, no conjunto dos pigmentos, o verde é a banda menos absorvida; o espetro de ação mede a eficácia de cada cor.';
+  assert.ok(pag.includes(frase));
+  assert.ok(G.gerar('fotossintese-cor', 3, { formato: 'vf' }).resolucao.join(' ').includes(frase));
+});

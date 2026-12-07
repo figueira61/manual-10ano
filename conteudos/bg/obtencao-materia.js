@@ -503,7 +503,7 @@ globalThis.Manual = globalThis.Manual || {};
           },
           {
             tipo: 'texto',
-            texto: '**Pigmentos e espetros.** Os pigmentos são as **clorofilas** (a e b) e os **carotenoides**. O **espetro de absorção** de um pigmento mostra quanta luz absorve a cada comprimento de onda. O **espetro de ação** mostra a **eficácia** de cada comprimento de onda na fotossíntese (a taxa de fotossíntese que produz), e não a absorção. Nas curvas do esquema (um modelo), as clorofilas absorvem sobretudo as bandas **' + MAIS + '** (' + nm(MAIS) + ') e **' + SEGUNDA + '** (' + nm(SEGUNDA) + ', que inclui o laranja), os carotenoides absorvem sobretudo a banda **' + MAIS + '**, e, em média, a banda **' + MENOS + '** (' + nm(MENOS) + ', que inclui o amarelo) é a menos absorvida. Como a luz verde é a menos absorvida em média, a folha reflete-a e parece-nos verde.',
+            texto: '**Pigmentos e espetros.** Os pigmentos são as **clorofilas** (a e b) e os **carotenoides**. O **espetro de absorção** de um pigmento mostra quanta luz absorve a cada comprimento de onda. O **espetro de ação** mostra a **eficácia** de cada comprimento de onda na fotossíntese (a taxa de fotossíntese que produz), e não a absorção. Nas curvas do esquema (um modelo), as clorofilas absorvem sobretudo as bandas **' + MAIS + '** (' + nm(MAIS) + ') e **' + SEGUNDA + '** (' + nm(SEGUNDA) + ', que inclui o laranja), os carotenoides absorvem sobretudo a banda **' + MAIS + '**, e, em média, no conjunto dos pigmentos, a banda **' + MENOS + '** (' + nm(MENOS) + ', que inclui o amarelo) é a menos absorvida. Como a luz verde é a menos absorvida em média, no conjunto dos pigmentos, a folha reflete-a e parece-nos verde.',
           },
           {
             tipo: 'esquema',
@@ -551,7 +551,7 @@ globalThis.Manual = globalThis.Manual || {};
             tipo: 'quadro',
             cabecalho: ['Experiência', 'O que se fez', 'O que mostrou'],
             linhas: [
-              ['**Reação de Hill** (1937)', 'cloroplastos isolados, com luz e um aceitador de eletrões (em vez do NADP⁺), sem CO₂', 'liberta-se O₂ sem CO₂: o O₂ não vem do CO₂, e a luz e a água bastam para a fase fotoquímica'],
+              ['**Reação de Hill** (1937)', 'cloroplastos isolados, com luz e um aceitador de eletrões (que faz o papel do NADP⁺), sem CO₂', 'liberta-se O₂ sem CO₂: o O₂ não vem do CO₂, e a luz, a água e um aceitador de eletrões (o NADP⁺ ou um aceitador artificial) bastam para a fase fotoquímica'],
               ['**¹⁸O** (Ruben e Kamen, 1941)', 'algas com água marcada (H₂¹⁸O) ou com CO₂ marcado (C¹⁸O₂)', 'só com a água marcada o O₂ libertado tem ¹⁸O: o O₂ vem da água'],
               ['**Calvin** (décadas de 1940 e 1950)', 'algas com ¹⁴CO₂, paradas ao fim de pouco tempo, para ver que compostos ficavam com ¹⁴C', 'seguiu-se o carbono do CO₂ até à glicose e identificou-se o ciclo de Calvin'],
             ],
@@ -594,7 +594,7 @@ globalThis.Manual = globalThis.Manual || {};
           'Fase fotoquímica (tilacoides, precisa de luz): fotólise da água (o O₂ vem da água), redução do NADP⁺ a NADPH e formação de ATP (fosforilação).',
           'Fase química (estroma, ciclo de Calvin): não precisa de luz diretamente, mas depende do ATP e do NADPH; fixa CO₂ e forma glicose.',
           'Balanço por glicose: ' + POR.co2 + ' CO₂, ' + POR.atp + ' ATP e ' + POR.nadph + ' NADPH.',
-          'As clorofilas absorvem sobretudo o azul-violeta e o vermelho, e os carotenoides sobretudo o azul-violeta; em média, o verde é a banda menos absorvida; o espetro de ação mede a eficácia de cada cor.',
+          'As clorofilas absorvem sobretudo o azul-violeta e o vermelho, e os carotenoides sobretudo o azul-violeta; em média, no conjunto dos pigmentos, o verde é a banda menos absorvida; o espetro de ação mede a eficácia de cada cor.',
           'Os fatores limitantes são a luz, o CO₂ e a temperatura; a quimiossíntese usa a energia de reações com substâncias inorgânicas, em vez da luz.',
         ],
         quiz: (() => {

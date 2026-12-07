@@ -1154,6 +1154,7 @@ taxa_da_entidade → Usou a taxa paga pela entidade patronal
 taxa_mal_convertida → Não converteu a taxa de percentagem para decimal
 taxa_unica_ultimo_escalao → Aplicou a taxa do último escalão a todo o rendimento
 temperatura_como_limitante_com_pouca_luz → Tomou a temperatura pelo fator limitante, quando a luz ainda é insuficiente
+temperatura_como_limitante_com_pouco_co2 → Tomou a temperatura pelo fator limitante, quando o CO₂ tem o menor limite
 temperatura_contrai_o_gas → Disse que aquecer um gás o faz contrair
 temperatura_otima_como_limitante → Julgou que a temperatura limita o patamar quando é o CO₂ que o fixa
 temperatura_otima_das_enzimas_errada → Errou a temperatura ótima das enzimas
