@@ -22,7 +22,7 @@ Manual.esquemas.registar('bg-osmose', {
     const num = (v, d) => String(Math.round(v * 10 ** d) / 10 ** d).replace('.', ',').replace('-', '−');
     const MEIOS = ['hipotonico', 'isotonico', 'hipertonico'];
     const NOME_MEIO = { hipotonico: 'hipotónico', isotonico: 'isotónico', hipertonico: 'hipertónico' };
-    const AGUA = { entra: 'a água entra na célula', sai: 'a água sai da célula', equilibrio: 'a água entra e sai em igual quantidade (em equilíbrio)' };
+    const AGUA = { entra: 'a água entra na célula', sai: 'a água sai da célula', equilibrio: 'a água entra e sai ao mesmo ritmo (em equilíbrio)' };
     const M = B.modeloOsmose();
     const est = {
       tipo: opcoes.tipo === 'vegetal' ? 'vegetal' : 'animal',

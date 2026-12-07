@@ -151,7 +151,7 @@ const DERIVA = {
   'conservacao-estrategia': (e) => (e.onde === 'no-habitat' ? 'in situ' : 'ex situ'),
   'conservacao-nivel': (e) => ({ genes: 'genética', especies: 'específica', ecossistemas: 'de ecossistemas' })[e.mede],
   'conservacao-categoria': (e) => DB.listaVermelha.categorias.find((c) => e.texto.includes(c.descricao)).nome,
-  'celulas-tipo': (e) => (!e.nucleo ? 'procariótica' : e.parede === 'celulose' ? 'vegetal' : e.parede === 'quitina' ? 'de fungo' : 'animal'),
+  'celulas-tipo': (e) => (!e.nucleo ? 'procariótica' : e.parede === 'celulose' ? 'vegetal' : /quitina/.test(e.parede || '') ? 'de fungo' : 'animal'),
   'celulas-organelo': (e) => ({ respiracao: 'mitocôndria', fotossintese: 'cloroplasto', empacota: 'complexo de Golgi', 'proteinas-rugoso': 'RE rugoso', 'sintese-proteinas': 'ribossomas', digestao: 'lisossoma', 'agua-turgescencia': 'vacúolo hídrico' })[e.funcao],
   'biomoleculas-molecula': (e) => ({
     monomero: { monossacarídeo: 'glícidos', 'glicerol e ácido gordo': 'lípidos', aminoácido: 'prótidos', nucleótido: 'ácidos nucleicos' },
@@ -197,7 +197,7 @@ const ROTULO_EFEITO = { aumenta: 'aumenta', diminui: 'diminui', igual: 'não mud
 
 test('teia: o enunciado traz a teia gerada em modo «so-ver», o papel e o efeito são os de Manual.biologia, e nunca se pede um ser «incerto»', () => {
   const vistos = { papel: new Set(), efeito: new Set() };
-  for (const p of itens('ecossistemas-teia', 400)) {
+  for (const p of itens('ecossistemas-teia', 3000)) {
     assert.equal(p.figuraEnunciado.id, 'bg-teia');
     assert.equal(p.figuraEnunciado.opcoes.modo, 'so-ver');
     assert.ok(Number.isInteger(p.figuraEnunciado.opcoes.semente));
@@ -224,6 +224,14 @@ test('teia: o enunciado traz a teia gerada em modo «so-ver», o papel e o efeit
         assert.notEqual(teia.seres.find((s) => s.id === c.alvo).tipo, 'decompositor');
         assert.notEqual(teia.seres.find((s) => s.id === c.remove).tipo, 'decompositor');
         vistos.efeito.add(ef);
+        if (ef === 'igual') {
+          // «não muda» só sem nenhum caminho (em qualquer sentido) entre o ser retirado e o ser pedido
+          const viz = (x) => teia.ligacoes.flatMap((l) => (l[0] === x ? [l[1]] : l[1] === x ? [l[0]] : []));
+          const alc = new Set([c.remove]);
+          const fila = [c.remove];
+          while (fila.length) for (const y of viz(fila.pop())) if (!alc.has(y)) { alc.add(y); fila.push(y); }
+          assert.ok(!alc.has(c.alvo), p.semente + ': «igual» para um ser ligado: ' + JSON.stringify(c));
+        }
         return ef;
       });
       if (p.formato === 'escolha') assert.equal(p.opcoes[p.correta], molde('ecossistemas-teia', 'remocao')(efs[0], efs[1]), String(p.semente));
@@ -257,7 +265,8 @@ test('energia: a resposta é a de Manual.biologia.energiaNivel (regra dos 10 %),
     for (const e of p.errosTipicos) { codigos.add(e.codigo); assert.ok(Math.abs(e.valor - p.resposta) > 1e-9); }
   }
   for (const c of ['tirou_10_por_cento_em_vez_de_passar_10_por_cento']) assert.ok(codigos.has(c), c);
-  assert.ok(codigos.has('contou_uma_passagem_a_menos') || codigos.has('contou_uma_passagem_a_mais'));
+  assert.ok(codigos.has('contou_uma_passagem_so') || codigos.has('contou_uma_passagem_a_mais'));
+  assert.ok(!codigos.has('contou_uma_passagem_a_menos'), 'um erro, um código');
 });
 
 test('ampliação: ocular × objetiva, imagem em mm, dimensão real em µm; o erro de 1000× é só um erro típico (unidades_mm_um)', () => {
@@ -283,13 +292,14 @@ test('ampliação: ocular × objetiva, imagem em mm, dimensão real em µm; o er
     } else {
       assert.equal(p.resposta, objetiva);
       assert.equal(p.unidade, '×');
-      const mm = p.errosTipicos.find((e) => e.codigo === 'unidades_mm_um');
-      assert.ok(mm && mm.valor < p.resposta / 100, 'unidades_mm_um (1000× menor)');
+      const mm = p.errosTipicos.find((e) => e.codigo === 'unidades_mm_um_na_objetiva');
+      assert.ok(mm && mm.valor < p.resposta / 100, 'unidades_mm_um_na_objetiva (1000× menor)');
+      assert.ok(!p.errosTipicos.some((e) => e.codigo === 'unidades_mm_um'), 'na objetiva usa-se o código próprio');
     }
     for (const e of p.errosTipicos) codigos.add(e.codigo);
     assert.ok(p.toleranciaRelativa > 0 || p.tolerancia > 0 || p.tolerancia === 0);
   }
-  for (const c of ['somou_ocular_e_objetiva', 'usou_so_a_objetiva_na_ampliacao', 'unidades_mm_um']) assert.ok(codigos.has(c), c);
+  for (const c of ['somou_ocular_e_objetiva', 'usou_so_a_objetiva_na_ampliacao', 'unidades_mm_um', 'unidades_mm_um_na_objetiva']) assert.ok(codigos.has(c), c);
   assert.ok(codigos.has('multiplicou_a_imagem_pela_ampliacao'));
 });
 
@@ -303,7 +313,7 @@ test('numéricos: cada explicação de erro diz o valor desse erro; uma resposta
     for (const e of p.errosTipicos) assert.ok(textos(e.valor).some((t) => e.explicacao.includes(t)), id + ' ' + e.codigo + ' ' + e.valor + ': ' + e.explicacao);
     assert.equal(M.aprendizagem.detetarErro(p, '0'), null);
     // o erro de 1000× (unidades_mm_um) fica perto de 0 de propósito (plano, foco da revisão 3); os outros não
-    for (const e of p.errosTipicos) if (e.codigo !== 'unidades_mm_um') assert.ok(Math.abs(e.valor) >= 0.02 * Math.abs(p.resposta), 'erro perto de 0: ' + e.codigo);
+    for (const e of p.errosTipicos) if (!/^unidades_mm_um/.test(e.codigo)) assert.ok(Math.abs(e.valor) >= 0.02 * Math.abs(p.resposta), 'erro perto de 0: ' + e.codigo);
   }
 });
 
@@ -395,7 +405,7 @@ test('os erros típicos da spec §7 aparecem quando os dados os produzem', () =>
   for (const c of ['frio_desnatura_a_enzima', 'enzima_gasta_na_reacao', 'trocou_condensacao_com_hidrolise', 'lipidos_como_polimeros']) assert.ok(afs.has(c), c);
   // produtores não são só as plantas; parede celular não é só das plantas; os fungos têm parede
   const tipo = corpusDe('celulas-tipo');
-  assert.ok(tipo.some((e) => e.certo === 'de fungo' && e.parede === 'quitina'));
+  assert.ok(tipo.some((e) => e.certo === 'de fungo' && /quitina/.test(e.parede)));
   assert.ok(tipo.some((e) => e.certo === 'procariótica' && e.parede === 'peptidoglicano'));
   assert.ok(tipo.some((e) => e.certo === 'animal' && e.parede === null));
 });

@@ -4,7 +4,7 @@ Manual.esquemas = Manual.esquemas || {};
 // Esquema bg-teia: teia alimentar gerada (Manual.biologia.gerarTeia, de seres reais de Manual.dadosBiologia.teia). As setas
 // vão da presa para o predador (sentido da energia). A aluna escolhe um ser (botões, clique no desenho ou setas) e vê o seu
 // papel e as ordens de consumo (Manual.biologia.papelNaTeia); «Retirar» mostra o efeito de o tirar da teia nos outros
-// seres (Manual.biologia.efeitoRemocao), com a regra escrita. Um ser com efeitos opostos fica «incerto».
+// seres (Manual.biologia.efeitoRemocao), com a regra escrita. Os seres sem nenhuma ligação ao retirado não mudam; os outros efeitos indiretos são «incerto».
 // Teclado: Tab para o desenho; setas escolhem o ser; Enter ou espaço retira e repõe; Esc repõe.
 // Sem animação: respeita prefers-reduced-motion.
 // Opções: { semente: inteiro (a teia é gerarTeia(Manual.aleatorio.criar(semente))), modo: 'so-ver' }. No modo 'so-ver'
@@ -18,8 +18,8 @@ Manual.esquemas.registar('bg-teia', {
     const soVer = opcoes.modo === 'so-ver';
     const f1 = (v) => Math.round(v * 10) / 10;
     const REGRA = 'Ao retirar um ser: as suas presas aumentam; os seus predadores diminuem; as presas das suas presas diminuem; '
-      + 'um ser com efeitos opostos fica incerto; os decompositores não mudam; os restantes não mudam (neste modelo).';
-    const EFEITO = { aumenta: 'aumenta ↑', diminui: 'diminui ↓', igual: 'igual (não muda)', incerto: 'incerto (efeitos opostos)' };
+      + 'os seres sem nenhuma ligação a ele não mudam; os outros efeitos indiretos (concorrentes, cadeias mais longas, efeitos opostos, decompositores) são difíceis de prever neste modelo e ficam incertos.';
+    const EFEITO = { aumenta: 'aumenta ↑', diminui: 'diminui ↓', igual: 'igual (sem ligação, não muda)', incerto: 'incerto (difícil de prever)' };
     const SIMBOLO = { aumenta: '↑', diminui: '↓', igual: '=', incerto: '?' };
     const COR_EFEITO = { aumenta: 'var(--cor-3)', diminui: 'var(--cor-2)', igual: 'var(--cor-5)', incerto: 'var(--cor-4)' };
     const COR_TIPO = { produtor: 'var(--cor-3)', consumidor: 'var(--cor-5)', decompositor: 'var(--cor-6)' };

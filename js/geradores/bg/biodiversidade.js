@@ -18,7 +18,7 @@ globalThis.Manual = globalThis.Manual || {};
 // comum, para que os comprimentos fiquem na banda 0,8–1,25.
 //
 // Microscópio (spec, Foco da revisão 3): a imagem mede-se em mm e a dimensão real dá-se em µm; uma resposta 1000 vezes maior
-// ou menor só aparece como erro típico (unidades_mm_um), nunca como resposta.
+// ou menor só aparece como erro típico (unidades_mm_um, unidades_mm_um_na_objetiva), nunca como resposta.
 // Teias (Foco da revisão 2): nunca se pede um ser cujo efeito seja «incerto»; a figura é a teia em modo «so-ver».
 // Lista Vermelha (spec §9): só espécies com verificado: true; cada item diz a escala (campo ambito); sem anos e sem os
 // critérios numéricos da UICN.
@@ -193,7 +193,7 @@ globalThis.Manual = globalThis.Manual || {};
     { codigo: 'errou_as_duas_interacoes' }, { codigo: 'errou_os_dois_efeitos' }, { codigo: 'errou_os_dois_estados_da_enzima' },
     { codigo: 'errou_os_dois_niveis' }, { codigo: 'errou_os_dois_niveis_de_biodiversidade' }, { codigo: 'errou_os_dois_organelos' },
     { codigo: 'errou_os_dois_papeis' }, { codigo: 'errou_os_dois_tipos_de_celula' }, { codigo: 'especies_invasoras_como_sobre_exploracao' },
-    { codigo: 'especifica_como_de_ecossistemas' }, { codigo: 'especifica_como_genetica' }, { codigo: 'ex_situ_como_in_situ' },
+    { codigo: 'especifica_como_de_ecossistemas' }, { codigo: 'especifica_como_genetica' },
     { codigo: 'extinta_como_extinta_na_natureza' }, { codigo: 'extinta_na_natureza_como_extinta' }, { codigo: 'fungo_como_celula_animal' },
     { codigo: 'fungo_como_celula_vegetal' }, { codigo: 'glicidos_como_lipidos' }, { codigo: 'ligacao_glicosidica_como_ester' },
     { codigo: 'lipidos_como_glicidos' }, { codigo: 'lipidos_como_polimeros' }, { codigo: 'lipidos_como_protidos' },
@@ -348,8 +348,21 @@ globalThis.Manual = globalThis.Manual || {};
     const o = ordensPelasSetas(teia, id);
     return o.length === 1 && (o[0] === 1 || o[0] === 2) ? PAPEIS[o[0]] : null;
   }
+  // Há uma cadeia alimentar (setas lidas em qualquer sentido, sem passar por decompositores) entre os seres `r` e `a`?
+  function ligadosPelasSetas(teia, r, a) {
+    const vistos = new Set([r]);
+    const fila = [r];
+    while (fila.length) {
+      const x = fila.pop();
+      for (const y of [...presasDe(teia, x), ...predadoresDe(teia, x)]) {
+        if (!vistos.has(y) && serDe(teia, y).tipo !== 'decompositor') { vistos.add(y); fila.push(y); }
+      }
+    }
+    return vistos.has(a);
+  }
   // Efeito (lido nas setas) de retirar `r` sobre `a`: presa direta aumenta, predador direto diminui, presa de uma presa
-  // diminui (efeito indireto), sem ligação não muda; `tipo` diz o caso (presa, predador, indireto, sem-ligacao).
+  // diminui (efeito indireto), um ser sem nenhuma cadeia alimentar até `r` não muda; `tipo` diz o caso (presa, predador,
+  // indireto, sem-ligacao). Os outros seres ligados (concorrentes, cadeias mais longas) ficam «incerto» e não se pedem.
   function efeitoPelasSetas(teia, r, a) {
     const diretaPresa = presasDe(teia, r).includes(a);
     const diretaPred = predadoresDe(teia, r).includes(a);
@@ -357,7 +370,7 @@ globalThis.Manual = globalThis.Manual || {};
     if (diretaPresa && !diretaPred && !indireto) return { efeito: 'aumenta', tipo: 'presa' };
     if (diretaPred && !diretaPresa && !indireto) return { efeito: 'diminui', tipo: 'predador' };
     if (indireto && !diretaPresa && !diretaPred) return { efeito: 'diminui', tipo: 'indireto' };
-    if (!diretaPresa && !diretaPred && !indireto) return { efeito: 'igual', tipo: 'sem-ligacao' };
+    if (!ligadosPelasSetas(teia, r, a)) return { efeito: 'igual', tipo: 'sem-ligacao' };
     return null;
   }
   // Ordens dos consumidores no catálogo: quantas vezes cada ser aparece, em teias de 6000 sementes, com cada ordem inequívoca (1.ª ou
@@ -425,9 +438,9 @@ globalThis.Manual = globalThis.Manual || {};
     presa: (t, c) => 'O ser ' + nomeSer(t, c.alvo) + ' é presa direta do ser ' + nomeSer(t, c.remove) + ': sem o seu predador, a sua população aumenta.',
     predador: (t, c) => 'O ser ' + nomeSer(t, c.alvo) + ' come o ser ' + nomeSer(t, c.remove) + ': sem esse alimento, a sua população diminui.',
     indireto: (t, c) => 'O ser ' + nomeSer(t, c.alvo) + ' é comido por uma presa do ser ' + nomeSer(t, c.remove) + ': essa presa aumenta (já não é comida por ele) e come mais, por isso a população do ser ' + nomeSer(t, c.alvo) + ' diminui.',
-    'sem-ligacao': (t, c) => 'O ser ' + nomeSer(t, c.alvo) + ' não é presa nem predador do ser ' + nomeSer(t, c.remove) + ', nem presa de uma presa dele: neste modelo, a sua população não muda.',
+    'sem-ligacao': (t, c) => 'Nenhuma cadeia de setas liga o ser ' + nomeSer(t, c.alvo) + ' ao ser ' + nomeSer(t, c.remove) + ' (nem como presa, nem como predador, nem por seres intermédios): neste modelo, a sua população não muda.',
   };
-  const REGRA_REMOCAO = 'Neste modelo simplificado, ao retirar um ser: as suas presas diretas aumentam (já não são comidas por ele); os seus predadores diretos diminuem (perdem alimento); as presas das suas presas diminuem (as presas, mais numerosas, comem mais); os restantes não mudam. A seta vai sempre da presa para o predador.';
+  const REGRA_REMOCAO = 'Neste modelo simplificado, ao retirar um ser: as suas presas diretas aumentam (já não são comidas por ele); os seus predadores diretos diminuem (perdem alimento); as presas das suas presas diminuem (as presas, mais numerosas, comem mais); os seres sem nenhuma ligação a ele (por cadeias de setas) não mudam; os outros efeitos indiretos (por exemplo, concorrentes) são difíceis de prever neste modelo. A seta vai sempre da presa para o predador.';
   const CRITERIO_PAPEL = 'Lê as setas, que vão da presa para o predador. Os **produtores** não têm setas a entrar (não comem seres vivos). Um **consumidor de 1.ª ordem** come produtores; um **de 2.ª ordem** come consumidores de 1.ª ordem. Os **decompositores** atuam sobre os restos de todos os seres e não ocupam um nível da cadeia.';
   const EXPLICA_PAPEL = (t, id, certo) => {
     const s = serDe(t, id);
@@ -578,7 +591,7 @@ globalThis.Manual = globalThis.Manual || {};
     const passoInv = (Ek, k) => { let x = Ek; for (let i = 0; i < k; i++) x = Math.round((x / DB().eficienciaTrofica) * 1e9) / 1e9; return x; };
     registar({
       subtema: 'ecossistemas', tipo: 'energia', nome: 'Energia que chega a um nível trófico (regra dos 10 %)', formatos: ['numerica'], contextos: ['direta', 'inversa'],
-      codigos: ['tirou_10_por_cento_em_vez_de_passar_10_por_cento', 'contou_uma_passagem_a_menos', 'contou_uma_passagem_so', 'contou_uma_passagem_a_mais'],
+      codigos: ['tirou_10_por_cento_em_vez_de_passar_10_por_cento', 'contou_uma_passagem_so', 'contou_uma_passagem_a_mais'],
       gerar(semente, { formato, contexto, rng }) {
         return tentar(() => {
           const E = escolher(rng, ENERGIAS);
@@ -603,7 +616,7 @@ globalThis.Manual = globalThis.Manual || {};
             const aMais = Bio().energiaNivel(E, k + 2);
             const tirou = Math.round(E * Math.pow(1 - DB().eficienciaTrofica, k) * 1e9) / 1e9;
             erros.push({ codigo: 'tirou_10_por_cento_em_vez_de_passar_10_por_cento', valor: tirou, explicacao: 'Respondeste ' + numTxt(tirou) + ' kJ: tiraste ' + P + ' % em cada passagem, em vez de passares só ' + P + ' %. Em cada nível passam ' + P + ' % da energia: ' + milhares(E) + ' kJ → ' + milhares(Ek) + ' kJ.' });
-            erros.push({ codigo: k === 2 ? 'contou_uma_passagem_so' : 'contou_uma_passagem_a_menos', valor: aMenos, explicacao: 'Respondeste ' + numTxt(aMenos) + ' kJ: ' + (k === 1 ? 'não contaste nenhuma passagem' : 'contaste só ' + (k - 1) + (k === 2 ? ' passagem' : ' passagens')) + '. Os consumidores de ' + ordem + ' estão ' + passagens + ' acima dos produtores: ' + milhares(Ek) + ' kJ.' });
+            erros.push({ codigo: 'contou_uma_passagem_so', valor: aMenos, explicacao: 'Respondeste ' + numTxt(aMenos) + ' kJ: ' + (k === 1 ? 'não contaste nenhuma passagem' : 'contaste só ' + (k - 1) + (k === 2 ? ' passagem' : ' passagens')) + '. Os consumidores de ' + ordem + ' estão ' + passagens + ' acima dos produtores: ' + milhares(Ek) + ' kJ.' });
             erros.push({ codigo: 'contou_uma_passagem_a_mais', valor: aMais, explicacao: 'Respondeste ' + numTxt(aMais) + ' kJ: contaste ' + (k + 1) + (k === 0 ? ' passagem' : ' passagens') + ', uma a mais. Os consumidores de ' + ordem + ' estão só ' + passagens + ' acima dos produtores: ' + milhares(Ek) + ' kJ.' });
             verificacao = { passo: 'Multiplicar por 0,1, uma passagem de cada vez', calculo: A.tex(E) + '\\ ' + txt('kJ') + (k >= 1 ? ' \\to ' + A.tex(passo(E, 1)) : '') + (k >= 2 ? ' \\to ' + A.tex(passo(E, 2)) : '') + (k >= 3 ? ' \\to ' + A.tex(passo(E, 3)) : ''), valor: passo(E, k) };
             dados = { contexto, E, k, Ek };
@@ -616,7 +629,7 @@ globalThis.Manual = globalThis.Manual || {};
             ];
             const aMenos = Math.round(Ek * Math.pow(10, k - 1) * 1e9) / 1e9;
             const aMais = Math.round(Ek * Math.pow(10, k + 1) * 1e9) / 1e9;
-            erros.push({ codigo: k === 2 ? 'contou_uma_passagem_so' : 'contou_uma_passagem_a_menos', valor: aMenos, explicacao: 'Respondeste ' + numTxt(aMenos) + ' kJ: ' + (k === 1 ? 'não contaste nenhuma passagem' : 'contaste só ' + (k - 1) + (k === 2 ? ' passagem' : ' passagens')) + '. Os consumidores de ' + ordem + ' estão ' + passagens + ' acima dos produtores: ' + milhares(E) + ' kJ.' });
+            erros.push({ codigo: 'contou_uma_passagem_so', valor: aMenos, explicacao: 'Respondeste ' + numTxt(aMenos) + ' kJ: ' + (k === 1 ? 'não contaste nenhuma passagem' : 'contaste só ' + (k - 1) + (k === 2 ? ' passagem' : ' passagens')) + '. Os consumidores de ' + ordem + ' estão ' + passagens + ' acima dos produtores: ' + milhares(E) + ' kJ.' });
             erros.push({ codigo: 'contou_uma_passagem_a_mais', valor: aMais, explicacao: 'Respondeste ' + numTxt(aMais) + ' kJ: contaste ' + (k + 1) + ' passagens, uma a mais. Os consumidores de ' + ordem + ' estão só ' + passagens + ' acima dos produtores: ' + milhares(E) + ' kJ.' });
             verificacao = { passo: 'Dividir por 0,1, uma passagem de cada vez', calculo: A.tex(Ek) + '\\ ' + txt('kJ') + (k >= 1 ? ' \\to ' + A.tex(passoInv(Ek, 1)) : '') + (k >= 2 ? ' \\to ' + A.tex(passoInv(Ek, 2)) : '') + (k >= 3 ? ' \\to ' + A.tex(passoInv(Ek, 3)) : ''), valor: passoInv(Ek, k) };
             dados = { contexto, E, k, Ek };
@@ -702,7 +715,7 @@ globalThis.Manual = globalThis.Manual || {};
     estrat('condor-zoo', 'América', 'a criação de condores-da-Califórnia em centros de reprodução, que os protegem, a partir dos últimos indivíduos recolhidos', 'fora-do-habitat', 'cativeiro', 'San Diego Zoo Wildlife Alliance (sandiegozoo.org)'),
   ];
   const estrategiaDe = (s) => (s.onde === 'no-habitat' ? 'in situ' : 'ex situ');
-  const CODIGO_ESTRATEGIA = (s) => (s.certo === 'ex situ' ? 'ex_situ_como_in_situ' : s.tipo === 'rede' ? 'rede_natura_como_ex_situ' : 'reserva_natural_como_ex_situ');
+  const CODIGO_ESTRATEGIA = (s) => (s.certo === 'ex situ' ? 'trocou_in_situ_com_ex_situ' : s.tipo === 'rede' ? 'rede_natura_como_ex_situ' : 'reserva_natural_como_ex_situ');
   const EXPLICA_ESTRATEGIA = (s) => (s.certo === 'in situ'
     ? 'Protege as espécies no seu habitat natural, e com ele todo o ecossistema: é conservação in situ.'
     : 'Guarda ou cria as espécies fora do seu habitat natural: é conservação ex situ.');
@@ -835,17 +848,17 @@ globalThis.Manual = globalThis.Manual || {};
     cel('bacteria-flagelo', 'uma célula de 1 µm, alongada e com um flagelo, com parede de peptidoglicano e o DNA circular numa região sem invólucro', 'procariótica', 'vegetal', false, 'peptidoglicano'),
     cel('folha-elodea', 'uma célula de uma folha de elódea, com parede de celulose, núcleo e muitos cloroplastos', 'vegetal', 'procariótica', true, 'celulose'),
     cel('epiderme-cebola', 'uma célula da epiderme de cebola, com parede de celulose, núcleo e um vacúolo grande, sem cloroplastos', 'vegetal', 'procariótica', true, 'celulose'),
-    cel('levedura-quitina', 'uma célula de levedura, com 5 µm, com núcleo e parede de quitina, sem cloroplastos', 'de fungo', 'vegetal', true, 'quitina'),
+    cel('levedura-quitina', 'uma célula de levedura, com 5 µm, com núcleo e parede de glícidos (glucanos e quitina), sem cloroplastos', 'de fungo', 'vegetal', true, 'glícidos (glucanos e quitina)'),
     cel('hifa-cogumelo', 'uma célula da hifa de um cogumelo, sem cloroplastos, com núcleo e parede de quitina', 'de fungo', 'vegetal', true, 'quitina'),
     cel('raiz-cenoura', 'uma célula de uma raiz de cenoura, com parede de celulose, núcleo e um vacúolo grande, sem cloroplastos', 'vegetal', 'de fungo', true, 'celulose'),
     cel('folha-cana', 'uma célula do parênquima de uma folha de cana-de-açúcar, com parede de celulose, núcleo e cloroplastos', 'vegetal', 'de fungo', true, 'celulose'),
     cel('mucosa-bucal', 'uma célula da mucosa da bochecha, achatada, com núcleo, sem parede e sem cloroplastos', 'animal', 'de fungo', true, null),
     cel('glóbulo-branco', 'um glóbulo branco, com 12 µm, com núcleo, sem parede e sem cloroplastos', 'animal', 'de fungo', true, null),
     cel('bolor-pao', 'uma célula de um bolor do pão, com núcleo e parede de quitina, sem cloroplastos', 'de fungo', 'animal', true, 'quitina'),
-    cel('levedura-pao', 'uma célula de levedura do pão, que se alimenta de açúcares, com núcleo e parede de quitina, sem cloroplastos', 'de fungo', 'animal', true, 'quitina'),
+    cel('levedura-pao', 'uma célula de levedura do pão, que se alimenta de açúcares, com núcleo e parede de glícidos (glucanos e quitina), sem cloroplastos', 'de fungo', 'animal', true, 'glícidos (glucanos e quitina)'),
   ];
   const ART_TIPO = { 'procariótica': 'uma célula procariótica', animal: 'uma célula animal', vegetal: 'uma célula vegetal', 'de fungo': 'uma célula de fungo' };
-  const tipoCelulaDe = (s) => (!s.nucleo ? 'procariótica' : s.parede === 'celulose' ? 'vegetal' : s.parede === 'quitina' ? 'de fungo' : 'animal');
+  const tipoCelulaDe = (s) => (!s.nucleo ? 'procariótica' : s.parede === 'celulose' ? 'vegetal' : /quitina/.test(s.parede || '') ? 'de fungo' : 'animal');
   const CODIGOS_TIPO = {
     'procariótica>vegetal': 'procariotica_como_vegetal', 'vegetal>procariótica': 'vegetal_como_procariotica',
     'de fungo>vegetal': 'fungo_como_celula_vegetal', 'vegetal>de fungo': 'vegetal_como_celula_de_fungo',
@@ -854,7 +867,8 @@ globalThis.Manual = globalThis.Manual || {};
   const EXPLICA_TIPO = (s) => ({
     'procariótica': 'Não tem núcleo (o DNA está solto no citoplasma, num nucleoide sem invólucro) nem organelos membranares: é uma célula procariótica. A parede celular não é só das plantas: as bactérias também a têm, de peptidoglicano.',
     vegetal: 'Tem núcleo e parede de celulose: é uma célula vegetal. Não é preciso ver cloroplastos, que só as células verdes têm.',
-    'de fungo': 'Tem núcleo e parede de quitina, sem cloroplastos: é uma célula de fungo. A parede celular não é só das plantas: os fungos também a têm, de quitina.',
+    'de fungo': s.parede === 'quitina' ? 'Tem núcleo e parede de quitina, sem cloroplastos: é uma célula de fungo. A parede celular não é só das plantas: os fungos também a têm, de quitina.'
+      : 'Tem núcleo e parede de glícidos (glucanos e quitina), sem cloroplastos: é uma célula de fungo, porque a quitina é a parede dos fungos. A parede celular não é só das plantas: os fungos também a têm.',
     animal: 'Tem núcleo e não tem parede nem cloroplastos: é uma célula animal.',
   })[s.certo];
 
@@ -962,7 +976,7 @@ globalThis.Manual = globalThis.Manual || {};
   }
   registar({
     subtema: 'celulas', tipo: 'ampliacao', nome: 'Ampliação total e dimensão real ao microscópio ótico composto', formatos: ['numerica'], contextos: ['dimensao', 'objetiva'],
-    codigos: ['somou_ocular_e_objetiva', 'usou_so_a_objetiva_na_ampliacao', 'unidades_mm_um', 'multiplicou_a_imagem_pela_ampliacao', 'confundiu_ampliacao_total_com_objetiva'],
+    codigos: ['somou_ocular_e_objetiva', 'usou_so_a_objetiva_na_ampliacao', 'unidades_mm_um', 'unidades_mm_um_na_objetiva', 'multiplicou_a_imagem_pela_ampliacao', 'confundiu_ampliacao_total_com_objetiva'],
     gerar(semente, { formato, contexto, rng }) {
       return tentar(() => {
         const s = sortearMOC(rng);
@@ -1001,7 +1015,7 @@ globalThis.Manual = globalThis.Manual || {};
         const vMm = Math.round((imagemMm / (realUm * ocular)) * 1e9) / 1e9;
         erros.push({ codigo: 'confundiu_ampliacao_total_com_objetiva', valor: vAmp, explicacao: 'Respondeste ' + numTxt(vAmp) + '×: é a ampliação total (' + im + ' mm × 1000 ÷ ' + numTxt(realUm) + ' µm = ' + amp + '). A objetiva é a ampliação total a dividir pela ocular: ' + amp + ' ÷ ' + ocular + ' = ' + objetiva + '×.' });
         erros.push({ codigo: 'somou_ocular_e_objetiva', valor: vSomaObj, explicacao: 'Respondeste ' + numTxt(vSomaObj) + '×: tiraste a ocular (' + ocular + '×) à ampliação total (' + amp + '), como se as ampliações se somassem. A ampliação total é o produto: ' + amp + ' ÷ ' + ocular + ' = ' + objetiva + '×.' });
-        erros.push({ codigo: 'unidades_mm_um', valor: vMm, explicacao: 'Respondeste ' + dec(vMm) + '×: não converteste os mm em µm (' + im + ' mm ÷ ' + numTxt(realUm) + ' µm ÷ ' + ocular + '). Com 1 mm = 1000 µm: ' + im + ' × 1000 ÷ ' + numTxt(realUm) + ' = ' + amp + ' e ' + amp + ' ÷ ' + ocular + ' = ' + objetiva + '×.' });
+        erros.push({ codigo: 'unidades_mm_um_na_objetiva', valor: vMm, explicacao: 'Respondeste ' + dec(vMm) + '×: não converteste os mm em µm (' + im + ' mm ÷ ' + numTxt(realUm) + ' µm ÷ ' + ocular + '). Com 1 mm = 1000 µm: ' + im + ' × 1000 ÷ ' + numTxt(realUm) + ' = ' + amp + ' e ' + amp + ' ÷ ' + ocular + ' = ' + objetiva + '×.' });
         const ex = Object.assign({
           enunciado: 'Uma célula com ' + numTxt(realUm) + ' µm aparece, numa fotografia tirada ao microscópio ótico composto (MOC) com a ocular de ' + ocular + '×, com ' + im + ' mm de comprimento. Que objetiva foi usada (' + DB().microscopio.objetivas.map((o) => o + '×').join(', ') + ')? Dá a resposta em × (só o valor da objetiva).',
           resolucao: [

@@ -137,7 +137,7 @@ test('bg-teia: «retirar» mostra os efeitos de efeitoRemocao e a regra escrita'
     assert.ok(linhas[0].textContent.includes(PALAVRA[ef[s.id]]), s.nome + ': ' + linhas[0].textContent + ' devia ' + ef[s.id]);
   }
   assert.ok(ver(el).includes('Ao retirar um ser: as suas presas aumentam; os seus predadores diminuem; as presas das suas presas diminuem; '
-    + 'um ser com efeitos opostos fica incerto; os decompositores não mudam; os restantes não mudam (neste modelo).'));
+    + 'os seres sem nenhuma ligação a ele não mudam; os outros efeitos indiretos (concorrentes, cadeias mais longas, efeitos opostos, decompositores) são difíceis de prever neste modelo e ficam incertos.'));
   botao(el, 'Repor');
   assert.ok(!/aumenta/.test(Array.from(el.querySelectorAll('li')).map((l) => l.textContent).join(' ')));
 });

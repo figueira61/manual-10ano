@@ -173,6 +173,25 @@ test('fator limitante: cada situação declara os três limites; o certo é o me
   for (const k of ['luz_como_limitante_no_patamar', 'temperatura_otima_como_limitante']) assert.ok(errosT.has(k), k);
 });
 
+test('fator limitante: a explicação do CO₂ depende da temperatura (só nos 30 °C se diz que a temperatura ótima não limita)', () => {
+  const dec = (x) => String(x).replace('.', ',');
+  const F = DB.fatoresFotossintese;
+  const co2 = corpusDe('fotossintese-limitante').filter((e) => e.certo === 'co2');
+  assert.ok(co2.some((e) => e.base.temperatura === F.tOtima) && co2.some((e) => e.base.temperatura !== F.tOtima));
+  const textos = new Set();
+  for (const p of itens('fotossintese-limitante', 300)) for (const m of JSON.stringify(p).matchAll(/O menor dos limites é o do CO₂[^"]*/g)) textos.add(m[0]);
+  const todos = [...textos].join(' | ');
+  for (const e of co2) {
+    if (e.base.temperatura === F.tOtima) assert.ok(todos.includes('A temperatura ótima do modelo não é o fator limitante'), e.id);
+    else assert.ok(todos.includes('A ' + e.base.temperatura + ' °C a temperatura está longe da ótima, mas o seu limite (' + dec(e.l.temperatura) + ' u.a.) é maior do que o do CO₂ (' + dec(e.l.co2) + ' u.a.)'), e.id + ': ' + e.base.temperatura);
+  }
+  // a regra geral (página e critério) é a mesma e não promete que aumentar a temperatura faz sempre subir a taxa
+  const REGRA = 'O fator limitante é o que está mais longe do valor necessário: aproximá-lo desse valor (mais luz ou CO₂; temperatura mais perto da ótima) faz subir a taxa.';
+  const p0 = G.gerar('fotossintese-limitante', 1, { formato: 'escolha' });
+  assert.ok(JSON.stringify(p0).includes(REGRA));
+  assert.ok(!/aumentá-lo faz subir/.test(JSON.stringify(p0)));
+});
+
 test('fator limitante: quando o fator certo é a temperatura, nunca está nos 30 °C; «temperatura ótima como limitante» só com os 30 °C', () => {
   for (const e of corpusDe('fotossintese-limitante')) {
     if (e.certo === 'temperatura') assert.notEqual(e.base.temperatura, DB.fatoresFotossintese.tOtima, e.id);
@@ -285,7 +304,7 @@ test('transporte: a bomba de Na⁺/K⁺ é transporte ativo; nenhuma resolução
   const cs = new Set();
   for (const p of itens('membrana-transportes-transporte', 600)) p.errosTipicos.forEach((e) => cs.add(e.codigo));
   assert.ok(cs.has('bomba_de_na_k_como_transporte_passivo'));
-  assert.ok(cs.has('difusao_facilitada_como_transporte_ativo') && cs.has('secrecao_por_endocitose'));
+  assert.ok(cs.has('difusao_facilitada_como_transporte_ativo') && cs.has('saida_por_endocitose'));
   for (const p of itens('membrana-transportes-transporte', 300)) for (const r of p.resolucao) assert.ok(!/(^|[^a-zà-ú])só\b/i.test(r.replace(/^\*\*[^*]*\*\*/, '')), p.semente + ': «só» numa resolução: ' + r);
 });
 
@@ -300,7 +319,7 @@ test('secreção: a ordem é RE → complexo de Golgi → vesícula → exocitos
   for (const o of ordem) assert.ok(ps.has(o), o);
   const cs = new Set();
   for (const p of itens('membrana-transportes-secrecao', 600)) p.errosTipicos.forEach((e) => cs.add(e.codigo));
-  for (const k of ['re_rugoso_como_complexo_de_golgi', 'complexo_de_golgi_como_re_rugoso', 'lisossoma_na_via_de_secrecao', 'secrecao_por_endocitose']) assert.ok(cs.has(k), k);
+  for (const k of ['re_rugoso_como_complexo_de_golgi', 'complexo_de_golgi_como_re_rugoso', 'lisossoma_na_via_de_secrecao', 'saida_por_endocitose']) assert.ok(cs.has(k), k);
 });
 
 test('experiência: as variáveis independente, dependente e controlada têm ≥ 3 situações cada, só com tecido vegetal', () => {
@@ -395,7 +414,7 @@ test('cor: cada item diz a gama das três bandas (azul-violeta 400–500, verde 
     cruz++;
     if (nmCerto === e.certoNm) ord++;
   }
-  assert.ok(cruz >= 20 && ord / cruz >= 0.3 && ord / cruz <= 0.9, 'banda média vs resposta: ' + ord + '/' + cruz);
+  assert.ok(cruz >= 20 && ord / cruz >= 0.4 && ord / cruz <= 0.7, 'banda média vs resposta: ' + ord + '/' + cruz);
 });
 
 test('quimiossíntese: seres e afirmações; fotossíntese, quimiossíntese e características comuns', () => {
@@ -847,7 +866,7 @@ const DEFATR = {
   'heterotrofia-tubo': { aberturas: 'o número de aberturas é a definição de tubo completo/incompleto da página', ser: 'cada ser vivo tem o seu tipo de tubo digestivo na página (conhecimento)' },
   'heterotrofia-adaptacao': { regime: 'o regime alimentar decide o comprimento do tubo (página)', funcao: 'a função de cada estrutura do tubo é a definição (página)' },
   'membrana-transportes-transporte': { via: 'a via (difusão, bomba…) é a definição do tipo de transporte', energia: 'o gasto de energia é a definição de transporte ativo/passivo' },
-  'membrana-transportes-meio': { tipo: 'sem parede celular não há turgescência: o tipo de célula decide o estado (célula animal lisa, vegetal turgida/plasmolisada)', solutos: 'o meio relativo é a definição de hiper/hipo/isotónico', meioEscrito: 'o mesmo: o meio escrito é a definição', cInt: 'valor do modelo de tecido vegetal', cExt: 'valor do modelo de tecido vegetal' },
+  'membrana-transportes-meio': { tipo: 'sem parede celular não há turgescência: o tipo de célula decide o estado (célula animal lisa, vegetal turgida/plasmolisada)', solutos: 'o meio relativo é a definição de hiper/hipo/isotónico', meioEscrito: 'o mesmo: o meio escrito é a definição' },
   'membrana-transportes-experiencia': { papel: 'o papel da variável é a definição' },
   'membrana-transportes-secrecao': { passo: 'o passo é a definição do organelo e do processo da página' },
   'fotossintese-fase': { processo: 'cada processo pertence a uma fase (página)' },
@@ -869,7 +888,8 @@ test('um adivinho aprendido por cada atributo da situação (treino num lote de 
   for (const id of GRELHAS) for (const ctx of G.contextosDe(G.obter(id))) {
     const corpus = corpusDe(id, ctx);
     const por = Object.fromEntries(corpus.map((e) => [e.id, e]));
-    const attrs = Object.keys(atributosDe(corpus[0]));
+    // união das chaves de todo o corpus (as entradas não têm todas os mesmos atributos: p. ex. só o tecido vegetal tem cInt e cExt)
+    const attrs = [...new Set(corpus.flatMap((e) => Object.keys(atributosDe(e))))];
     const treino = lista(id, 1500, ['vf']).filter((p) => p.contexto === ctx);
     const vf = lista(id, 1500, ['vf'], 5001).filter((p) => p.contexto === ctx);
     const esc = lista(id, 1500, ['escolha'], 5001).filter((p) => p.contexto === ctx);

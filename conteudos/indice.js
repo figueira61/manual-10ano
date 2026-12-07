@@ -365,12 +365,12 @@ Manual.registarIndice([
           {
             id: 'conservacao',
             titulo: 'Biodiversidade, extinção e conservação',
-            palavras: ['biodiversidade', 'biodiversidade genética', 'biodiversidade específica', 'biodiversidade de ecossistemas', 'extinção', 'destruição de habitats', 'espécies invasoras', 'sobre-exploração', 'poluição', 'alterações climáticas', 'Lista Vermelha', 'UICN', 'conservação in situ', 'conservação ex situ', 'áreas protegidas', 'Rede Natura 2000', 'banco de sementes', 'lince-ibérico', 'Bioblitz'],
+            palavras: ['biodiversidade', 'biodiversidade genética', 'biodiversidade específica', 'biodiversidade de ecossistemas', 'extinção', 'destruição de habitats', 'espécies invasoras', 'sobre-exploração', 'poluição', 'alterações climáticas', 'Lista Vermelha', 'UICN', 'conservação in situ', 'conservação ex situ', 'reprodução em cativeiro', 'fragmentação de habitats', 'áreas protegidas', 'Rede Natura 2000', 'banco de sementes', 'lince-ibérico', 'Bioblitz'],
           },
           {
             id: 'celulas',
             titulo: 'Células e organelos',
-            palavras: ['teoria celular', 'célula procariótica', 'célula eucariótica', 'célula animal', 'célula vegetal', 'organelos', 'núcleo', 'mitocôndria', 'cloroplasto', 'parede celulósica', 'vacúolo hídrico', 'ribossomas', 'dimensões das células', 'microscópio ótico composto', 'ampliação total', 'dimensão real', 'tecidos', 'seres unicelulares'],
+            palavras: ['teoria celular', 'célula procariótica', 'célula eucariótica', 'célula animal', 'célula vegetal', 'organelos', 'núcleo', 'mitocôndria', 'cloroplasto', 'parede celulósica', 'vacúolo hídrico', 'ribossomas', 'dimensões', 'micrómetros', 'microscópio ótico composto', 'ampliação total', 'dimensão real', 'tecidos', 'seres unicelulares'],
           },
           {
             id: 'biomoleculas',
@@ -391,12 +391,12 @@ Manual.registarIndice([
           {
             id: 'membrana-transportes',
             titulo: 'Membrana e transportes',
-            palavras: ['modelo do mosaico fluido', 'membrana plasmática', 'fosfolípidos anfipáticos', 'proteínas integrais', 'proteínas periféricas', 'colesterol', 'glicocálix', 'transporte passivo', 'difusão simples', 'difusão facilitada', 'osmose', 'meio hipotónico', 'meio isotónico', 'meio hipertónico', 'turgescência', 'plasmólise', 'lise', 'transporte ativo', 'bomba de sódio e potássio', 'endocitose', 'fagocitose', 'pinocitose', 'exocitose', 'sistema endomembranar', 'complexo de Golgi', 'lisossomas', 'impulso nervoso', 'cotransporte'],
+            palavras: ['modelo do mosaico fluido', 'membrana plasmática', 'fosfolípidos anfipáticos', 'proteínas integrais', 'proteínas periféricas', 'colesterol', 'glicocálix', 'transporte passivo', 'difusão simples', 'difusão facilitada', 'osmose', 'meio hipotónico', 'meio isotónico', 'meio hipertónico', 'turgescência', 'plasmólise', 'lise', 'transporte ativo', 'bomba de sódio e potássio', 'bomba de Na⁺/K⁺', 'endocitose', 'fagocitose', 'pinocitose', 'exocitose', 'sistema endomembranar', 'complexo de Golgi', 'lisossomas', 'impulso nervoso', 'cotransporte'],
           },
           {
             id: 'fotossintese',
             titulo: 'Fotossíntese e quimiossíntese',
-            palavras: ['fotossíntese', 'biomassa', 'ciclo do carbono', 'cloroplasto', 'tilacoides', 'estroma', 'pigmentos fotossintéticos', 'espetro de absorção', 'espetro de ação', 'Engelmann', 'fase fotoquímica', 'fotólise da água', 'ATP', 'NADPH', 'fosforilação', 'fase química', 'ciclo de Calvin', 'fixação de CO₂', 'glicose', 'reação de Hill', 'fatores limitantes', 'quimiossíntese'],
+            palavras: ['fotossíntese', 'biomassa', 'ciclo do carbono', 'cloroplasto', 'tilacoides', 'estroma', 'pigmentos fotossintéticos', 'espetro de absorção', 'espetro de ação', 'Engelmann', 'fase fotoquímica', 'fotólise da água', 'ATP', 'NADPH', 'fosforilação', 'fase química', 'ciclo de Calvin', 'fixação de CO₂', 'glicose', 'reação de Hill', 'O₂', 'fatores limitantes', 'quimiossíntese'],
           },
         ],
       },

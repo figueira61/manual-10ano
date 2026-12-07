@@ -214,7 +214,9 @@ Manual.biologia = (function () {
   }
 
   // Retirar um ser: as presas diretas aumentam; os predadores diretos diminuem; as presas das presas diretas diminuem
-  // (passo indireto); os restantes ficam iguais; efeitos opostos dão «incerto»; os decompositores ficam iguais.
+  // (passo indireto); efeitos opostos dão «incerto». «Igual» só para os seres sem nenhuma ligação alimentar ao retirado
+  // (em qualquer sentido, por cadeias de setas, sem contar decompositores); os outros seres ligados, mas só indiretamente
+  // (por exemplo, concorrentes), e os decompositores ficam «incerto» (difícil de prever neste modelo).
   function efeitoRemocao(teia, id) {
     ser(teia, id);
     const efeitos = new Map();
@@ -225,12 +227,23 @@ Manual.biologia = (function () {
       for (const pp of presasDe(teia, p)) marca(pp, 'diminui');
     }
     for (const q of predadoresDe(teia, id)) marca(q, 'diminui');
+    // seres ligados ao retirado por uma cadeia alimentar (em qualquer sentido das setas)
+    const ligados = new Set([id]);
+    const fila = [id];
+    while (fila.length) {
+      const x = fila.pop();
+      for (const l of teia.ligacoes) {
+        const y = l[0] === x ? l[1] : l[1] === x ? l[0] : null;
+        if (y !== null && !ligados.has(y) && ser(teia, y).tipo !== 'decompositor') { ligados.add(y); fila.push(y); }
+      }
+    }
     const r = {};
     for (const s of teia.seres) {
       if (s.id === id) continue;
       const e = efeitos.get(s.id);
-      if (s.tipo === 'decompositor' || !e) r[s.id] = 'igual';
-      else if (e.size > 1) r[s.id] = 'incerto';
+      if (s.tipo === 'decompositor') r[s.id] = 'incerto';
+      else if (!ligados.has(s.id)) r[s.id] = 'igual';
+      else if (!e || e.size > 1) r[s.id] = 'incerto';
       else r[s.id] = [...e][0];
     }
     return r;

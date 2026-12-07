@@ -184,7 +184,7 @@ globalThis.Manual = globalThis.Manual || {};
   // Códigos de erro emitidos por este ficheiro e que saem de tabelas, escritos por extenso (o painel e os testes leem-nos de
   // forma estática, porque os códigos acima saem de tabelas): ver o texto de cada um em EXCECOES (js/painel.js).
   const CODIGOS_ESCRITOS = [
-    { codigo: 'absorcao_como_digestao_mecanica' }, { codigo: 'absorcao_como_digestao_quimica' }, { codigo: 'animal_em_meio_hipotonico_enrugada' },
+    { codigo: 'absorcao_como_digestao_mecanica' }, { codigo: 'absorcao_como_digestao_quimica' }, { codigo: 'animal_em_meio_hipotonico_enrugada' }, { codigo: 'hipotonico_como_hipertonico_na_celula_vegetal' },
     { codigo: 'animal_em_meio_hipotonico_turgida' }, { codigo: 'animal_em_meio_isotonico_flacida' }, { codigo: 'azul_violeta_como_banda_mais_absorvida' },
     { codigo: 'azul_violeta_como_banda_mais_eficaz' }, { codigo: 'azul_violeta_como_banda_menos_eficaz' }, { codigo: 'carnivoro_com_tubo_longo' },
     { codigo: 'cavidade_gastrovascular_como_sem_sistema' }, { codigo: 'co2_como_limitante_com_pouca_luz' }, { codigo: 'co2_como_limitante_com_temperatura_longe_da_otima' },
@@ -204,7 +204,7 @@ globalThis.Manual = globalThis.Manual || {};
     { codigo: 'independente_como_dependente' }, { codigo: 'lisossoma_como_vesicula_de_secrecao' }, { codigo: 'marcador_da_agua_na_glicose' },
     { codigo: 'osmose_como_difusao_simples' }, { codigo: 'propria_da_fotossintese_como_comum' }, { codigo: 'propria_da_quimiossintese_como_comum' },
     { codigo: 'quimiossintese_como_fotossintese' }, { codigo: 'sem_sistema_como_cavidade_gastrovascular' }, { codigo: 'sem_sistema_como_tubo_completo' },
-    { codigo: 'temperatura_como_limitante_com_pouca_luz' }, { codigo: 'tilacoides_como_estroma' }, { codigo: 'transporte_ativo_como_difusao_facilitada' },
+    { codigo: 'temperatura_como_limitante_com_pouca_luz' }, { codigo: 'tilacoides_como_estroma' },
     { codigo: 'trocou_os_comprimentos_de_onda_da_mesma_banda' }, { codigo: 'tubo_completo_como_cavidade_gastrovascular' }, { codigo: 'tubo_completo_como_sem_sistema' },
     { codigo: 'vegetal_em_meio_hipertonico_enrugada' }, { codigo: 'vegetal_em_meio_hipotonico_com_lise' }, { codigo: 'vegetal_em_meio_isotonico_normal' },
     { codigo: 'vermelho_como_banda_mais_absorvida' }, { codigo: 'vermelho_como_banda_mais_eficaz' }, { codigo: 'vermelho_como_banda_menos_eficaz' },
@@ -386,7 +386,7 @@ globalThis.Manual = globalThis.Manual || {};
     tp('glicose-intestino', 'a absorção de glicose por uma célula do intestino delgado, contra o gradiente de concentração, gastando energia (indiretamente, ATP)', 'ativo', 'facilitada', { via: 'proteina', energia: true }),
     tp('fagocitose-amiba', 'a ingestão de uma bactéria por uma amiba, em que a membrana envolve a bactéria e forma uma vesícula', 'endocitose', 'exocitose', { via: 'vesicula-entra', energia: true }),
     tp('pinocitose', 'a entrada de gotas de líquido numa célula, em vesículas formadas pela membrana (pinocitose)', 'endocitose', 'exocitose', { via: 'vesicula-entra', energia: true }),
-    tp('secrecao-enzimas', 'a libertação de enzimas digestivas por uma célula do pâncreas, em que a vesícula de secreção se funde com a membrana', 'exocitose', 'endocitose', { via: 'vesicula-sai', energia: true, codigo: 'secrecao_por_endocitose' }),
+    tp('secrecao-enzimas', 'a libertação de enzimas digestivas por uma célula do pâncreas, em que a vesícula de secreção se funde com a membrana', 'exocitose', 'endocitose', { via: 'vesicula-sai', energia: true, codigo: 'saida_por_endocitose' }),
     tp('vacuolo-residuos', 'a saída de resíduos de um vacúolo digestivo, que se funde com a membrana e liberta o conteúdo para fora', 'exocitose', 'endocitose', { via: 'vesicula-sai', energia: true }),
     tp('agua-entra', 'a entrada de água numa célula, do meio com menos solutos para o meio com mais solutos, através da membrana', 'osmose', 'simples', { via: 'agua', energia: false }),
     tp('agua-sai', 'a saída de água de uma célula colocada num meio com mais solutos do que o seu interior', 'osmose', 'simples', { via: 'agua', energia: false }),
@@ -414,8 +414,8 @@ globalThis.Manual = globalThis.Manual || {};
     clausula: (ctx, v) => 'o processo é ' + NOME_TRANSPORTE[v],
     codigos: {
       'simples>facilitada': 'difusao_simples_como_difusao_facilitada', 'facilitada>simples': 'difusao_facilitada_como_difusao_simples',
-      'facilitada>ativo': 'difusao_facilitada_como_transporte_ativo', 'ativo>facilitada': 'transporte_ativo_como_difusao_facilitada',
-      'endocitose>exocitose': 'endocitose_como_exocitose', 'exocitose>endocitose': 'secrecao_por_endocitose',
+      'facilitada>ativo': 'difusao_facilitada_como_transporte_ativo', 'ativo>facilitada': 'bomba_de_na_k_como_transporte_passivo',
+      'endocitose>exocitose': 'endocitose_como_exocitose', 'exocitose>endocitose': 'saida_por_endocitose',
       'osmose>simples': 'osmose_como_difusao_simples', 'simples>osmose': 'difusao_simples_como_osmose',
     },
     duplo: 'errou_os_dois_transportes',
@@ -516,7 +516,7 @@ globalThis.Manual = globalThis.Manual || {};
     clausula: (ctx, v) => CLAUSULA_ESTADO[v],
     codigos: {
       'lise>enrugada (crenada)': 'animal_em_meio_hipotonico_enrugada', 'enrugada (crenada)>lise': 'animal_em_meio_hipertonico_com_lise',
-      'túrgida>plasmolisada': 'hipertonico_como_hipotonico_na_celula_vegetal', 'plasmolisada>túrgida': 'hipertonico_como_hipotonico_na_celula_vegetal',
+      'túrgida>plasmolisada': 'hipotonico_como_hipertonico_na_celula_vegetal', 'plasmolisada>túrgida': 'hipertonico_como_hipotonico_na_celula_vegetal',
       'enrugada (crenada)>plasmolisada': 'animal_em_meio_hipertonico_plasmolisada', 'plasmolisada>enrugada (crenada)': 'vegetal_em_meio_hipertonico_enrugada',
       'lise>túrgida': 'animal_em_meio_hipotonico_turgida', 'túrgida>lise': 'vegetal_em_meio_hipotonico_com_lise',
       'normal>flácida': 'animal_em_meio_isotonico_flacida', 'flácida>normal': 'vegetal_em_meio_isotonico_normal',
@@ -682,7 +682,7 @@ globalThis.Manual = globalThis.Manual || {};
     codigos: {
       're>golgi': 're_rugoso_como_complexo_de_golgi', 'golgi>re': 'complexo_de_golgi_como_re_rugoso',
       'vesicula>lisossoma': 'lisossoma_na_via_de_secrecao', 'lisossoma>vesicula': 'lisossoma_como_vesicula_de_secrecao',
-      'exocitose>endocitose': 'secrecao_por_endocitose', 'endocitose>exocitose': 'endocitose_como_exocitose',
+      'exocitose>endocitose': 'saida_por_endocitose', 'endocitose>exocitose': 'endocitose_como_exocitose',
     },
     duplo: 'errou_os_dois_passos_da_secrecao',
     verificar: (ctx, s) => PASSOS[s.passo],
@@ -892,14 +892,16 @@ globalThis.Manual = globalThis.Manual || {};
   }
   const EXPLICA_LIMITANTE = {
     luz: () => 'O menor dos limites é o da luz: é a luz que limita (o troço inicial da curva, a subir).',
-    co2: () => 'O menor dos limites é o do CO₂: é o CO₂ que limita, e a luz já não limita (patamar). A temperatura ótima do modelo não é o fator limitante.',
+    co2: (s) => 'O menor dos limites é o do CO₂: é o CO₂ que limita, e a luz já não limita (patamar). ' + (s.base.temperatura === DB().fatoresFotossintese.tOtima
+      ? 'A temperatura ótima do modelo não é o fator limitante.'
+      : 'A ' + s.base.temperatura + ' °C a temperatura está longe da ótima, mas o seu limite (' + dec(s.l.temperatura) + ' u.a.) é maior do que o do CO₂ (' + dec(s.l.co2) + ' u.a.).'),
     temperatura: () => 'O menor dos limites é o da temperatura: é a temperatura que limita, por estar longe da ótima (' + DB().fatoresFotossintese.tOtima + ' °C).',
   };
   registarGrelha({
     subtema: 'fotossintese', tipo: 'limitante', nome: 'Fator limitante da fotossíntese (modelo)',
     situacoes: () => situacoesLimitante(),
-    criterio: () => ({ passo: 'Lembrar o fator limitante', porque: 'A taxa de fotossíntese depende da **luz**, do **CO₂** e da **temperatura**. O fator limitante é o que está em menor quantidade em relação ao necessário: aumentá-lo faz subir a taxa. No modelo (unidades arbitrárias, não são medições), a taxa é o menor dos limites de cada fator, e o fator limitante é o que dá esse menor limite. À temperatura ótima de ' + DB().fatoresFotossintese.tOtima + ' °C, a temperatura não limita.' }),
-    explica: (ctx, s) => EXPLICA_LIMITANTE[s.certo](),
+    criterio: () => ({ passo: 'Lembrar o fator limitante', porque: 'A taxa de fotossíntese depende da **luz**, do **CO₂** e da **temperatura**. O fator limitante é o que está mais longe do valor necessário: aproximá-lo desse valor (mais luz ou CO₂; temperatura mais perto da ótima) faz subir a taxa. No modelo (unidades arbitrárias, não são medições), a taxa é o menor dos limites de cada fator, e o fator limitante é o que dá esse menor limite. À temperatura ótima de ' + DB().fatoresFotossintese.tOtima + ' °C, a temperatura não limita.' }),
+    explica: (ctx, s) => EXPLICA_LIMITANTE[s.certo](s),
     enunciado2: (ctx, s1, s2) => 'Num modelo da fotossíntese (unidades arbitrárias), considera duas folhas. A primeira é ' + s1.texto + '. A segunda é ' + s2.texto + '. Que fator limita a taxa em cada folha?',
     enunciado1: (ctx, s) => 'Num modelo da fotossíntese (unidades arbitrárias), considera ' + s.texto + '. ',
     clausula: (ctx, v) => 'o fator limitante é ' + NOME_FATOR[v],
@@ -1000,7 +1002,7 @@ globalThis.Manual = globalThis.Manual || {};
   registarGrelha({
     subtema: 'fotossintese', tipo: 'cor', nome: 'Cor mais ou menos absorvida pelos pigmentos (modelo)',
     situacoes: () => situacoesCor(),
-    criterio: () => ({ passo: 'Ler as curvas do modelo', porque: 'As clorofilas absorvem sobretudo o azul-violeta e o vermelho, e os carotenoides sobretudo o azul-violeta; em média, no conjunto dos pigmentos, o verde é a banda menos absorvida; o espetro de ação mede a eficácia de cada cor. A folha reflete o verde, por isso parece-nos verde; o espetro de ação mostra a eficácia na fotossíntese, e não a absorção. As curvas são um modelo, não medições.' }),
+    criterio: () => ({ passo: 'Ler as curvas do modelo', porque: 'As clorofilas absorvem sobretudo o azul-violeta e o vermelho, e os carotenoides sobretudo o azul-violeta; em média, no conjunto dos pigmentos, o verde é a banda menos absorvida; o espetro de ação mede a eficácia de cada cor. A folha reflete o verde, por isso parece-nos verde; a eficácia na fotossíntese não é a absorção. As curvas são um modelo, não medições.' }),
     explica: (ctx, s) => explicaCor(s),
     enunciado2: (ctx, s1, s2) => cabecalhoCor() + 'No primeiro caso, considera ' + s1.texto + '. No segundo, considera ' + s2.texto + '. Em cada caso, a luz pedida é a de menor ou a de maior comprimento de onda?',
     enunciado1: (ctx, s) => cabecalhoCor() + 'Considera ' + s.texto + '. ',
@@ -1029,7 +1031,7 @@ globalThis.Manual = globalThis.Manual || {};
     qm('bacterias-nitrificantes', 'microrganismos do solo que oxidam o amoníaco (NH₃) a nitrito', 'quimio', 'foto', { energia: 'oxidacao' }),
     qm('bacterias-ferro', 'microrganismos que oxidam o ferro (Fe²⁺) da água de uma mina escura', 'quimio', 'foto', { energia: 'oxidacao' }),
     qm('arqueias-h2', 'arqueias que oxidam o hidrogénio (H₂) para fixar o CO₂ em águas profundas', 'quimio', 'foto', { energia: 'oxidacao' }),
-    qm('bacterias-gruta', 'seres unicelulares de uma gruta, sem luz, que oxidam compostos de enxofre das rochas', 'quimio', 'foto', { energia: 'oxidacao' }),
+    qm('bacterias-gruta', 'seres unicelulares que oxidam compostos de enxofre das rochas de uma gruta sem luz', 'quimio', 'foto', { energia: 'oxidacao' }),
     qm('simbiontes-verme', 'bactérias que vivem em vermes do fundo do mar e oxidam o H₂S', 'quimio', 'foto', { energia: 'oxidacao' }),
   ];
   const AFIRMACOES = [

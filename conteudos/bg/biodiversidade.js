@@ -76,7 +76,7 @@ globalThis.Manual = globalThis.Manual || {};
               ['**População**', 'organismos da mesma espécie que vivem na mesma área, no mesmo tempo', 'todos os coelhos de um prado'],
               ['**Comunidade**', 'todas as populações de espécies diferentes que vivem na mesma área e interagem', 'os coelhos, as raposas, as ervas, os fungos… do prado'],
               ['**Ecossistema**', 'a comunidade e o meio físico (solo, água, luz, temperatura) com que ela interage', 'o prado, com os seus seres vivos e o seu meio físico'],
-              ['**Biosfera**', 'o conjunto de todos os seres vivos da Terra', 'todos os seres vivos da Terra, de todos os ecossistemas'],
+              ['**Biosfera**', 'o conjunto de todos os seres vivos da Terra (no nível acima do ecossistema, inclui também os meios onde esses seres vivem)', 'todos os seres vivos da Terra, de todos os ecossistemas'],
             ],
           },
           {
@@ -303,7 +303,7 @@ globalThis.Manual = globalThis.Manual || {};
             tipo: 'esquema',
             id: 'bg-teia',
             opcoes: { semente: 5 },
-            legenda: 'Uma teia alimentar vista como ameaça: retirar um ser é o que acontece quando uma espécie se extingue. Toca num ser, usa «Retirar» e vê como as suas presas aumentam, os seus predadores diminuem e os efeitos se propagam na teia; um ser com efeitos opostos fica incerto.',
+            legenda: 'Uma teia alimentar vista como ameaça: retirar um ser é o que acontece quando uma espécie se extingue. Toca num ser, usa «Retirar» e vê como as suas presas aumentam e os seus predadores diminuem; os seres sem nenhuma ligação ao retirado não mudam, e os outros efeitos indiretos são difíceis de prever neste modelo (ficam incertos).',
           },
           {
             tipo: 'texto',
@@ -365,7 +365,7 @@ globalThis.Manual = globalThis.Manual || {};
           'Ameaças antrópicas: destruição e fragmentação de habitats, espécies invasoras, sobre-exploração, poluição e alterações climáticas.',
           'A Lista Vermelha da UICN descreve o risco de extinção por categorias, de extinta a pouco preocupante; diz-se sempre a escala (globalmente ou em Portugal).',
           'Conservação in situ (no habitat natural: áreas protegidas, Rede Natura 2000) e ex situ (fora dele: bancos de sementes, reprodução em cativeiro).',
-          'Retirar uma espécie altera a teia: as suas presas aumentam e os seus predadores diminuem, e os efeitos propagam-se.',
+          'Retirar uma espécie altera a teia: as suas presas aumentam e os seus predadores diminuem; os seres sem ligação não mudam e os outros efeitos indiretos são difíceis de prever.',
           'Bioblitz: registo rápido das espécies de uma área, com grupos, identificação e conclusões.',
         ],
         quiz: (() => {

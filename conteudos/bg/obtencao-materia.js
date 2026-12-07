@@ -27,7 +27,7 @@ globalThis.Manual = globalThis.Manual || {};
   const POR = D.fotossintese.porGlicose;
   const FAT = D.fatoresFotossintese;
   const OSM = B.modeloOsmose();
-  const ISO = gama(D.osmose.isotonica);
+  const ISO = D.osmose.isotonica.map((x) => dec(x)).join(' e ');
 
   // erro típico de uma opção: a explicação repete sempre o texto exato da opção escolhida
   const erroOpcao = ({ codigo }, opcoes, i, resto) => ({ codigo, opcao: i, explicacao: 'Escolheste «' + opcoes[i] + '» ' + resto });
@@ -315,7 +315,7 @@ globalThis.Manual = globalThis.Manual || {};
           ].map((texto) => ({ tipo: 'texto', texto })),
           {
             tipo: 'texto',
-            texto: 'Resultados típicos (tecido vegetal (batata ou cenoura), modelo linear, não são medições; o ponto isotónico real fica entre ' + ISO + ' mol/dm³ conforme o tecido). Este gráfico e estes números são só para o tecido vegetal; nas células animais a osmose fica qualitativa (lise, normal ou enrugada).',
+            texto: 'Resultados típicos de tecido vegetal (batata ou cenoura), modelo linear, não são medições: o ponto isotónico real fica entre ' + ISO + ' mol/dm³, conforme o tecido. Este gráfico e estes números são só para o tecido vegetal; nas células animais a osmose fica qualitativa (lise, normal ou enrugada).',
           },
           {
             tipo: 'quadro',
@@ -445,7 +445,7 @@ globalThis.Manual = globalThis.Manual || {};
               errosTipicos: [
                 erroOpcao({ codigo: 'lisossoma_na_via_de_secrecao' }, o4, 0, 'Os lisossomas guardam enzimas para a digestão dentro da célula; a via de secreção passa do retículo endoplasmático para o complexo de Golgi e para uma vesícula.'),
                 erroOpcao({ codigo: 'trocou_re_com_golgi_na_secrecao' }, o4, 2, 'A ordem está trocada: a enzima é fabricada primeiro no retículo endoplasmático rugoso e só depois segue para o complexo de Golgi.'),
-                erroOpcao({ codigo: 'secrecao_por_endocitose' }, o4, 3, 'A endocitose traz substâncias para dentro da célula; a secreção para o exterior faz-se por exocitose.'),
+                erroOpcao({ codigo: 'saida_por_endocitose' }, o4, 3, 'A endocitose traz substâncias para dentro da célula; a secreção para o exterior faz-se por exocitose.'),
               ],
             },
             {
@@ -551,14 +551,14 @@ globalThis.Manual = globalThis.Manual || {};
             tipo: 'quadro',
             cabecalho: ['Experiência', 'O que se fez', 'O que mostrou'],
             linhas: [
-              ['**Reação de Hill** (1937)', 'cloroplastos isolados, com luz e um aceitador de eletrões (que faz o papel do NADP⁺), sem CO₂', 'liberta-se O₂ sem CO₂: o O₂ não vem do CO₂, e a luz, a água e um aceitador de eletrões (o NADP⁺ ou um aceitador artificial) bastam para a fase fotoquímica'],
+              ['**Reação de Hill** (1937)', 'cloroplastos isolados, com luz e um aceitador de eletrões (que faz o papel do NADP⁺), sem CO₂', 'liberta-se O₂ sem CO₂: o O₂ não vem do CO₂, e a luz, a água e um aceitador de eletrões (o NADP⁺ ou um aceitador artificial) bastam para libertar O₂'],
               ['**¹⁸O** (Ruben e Kamen, 1941)', 'algas com água marcada (H₂¹⁸O) ou com CO₂ marcado (C¹⁸O₂)', 'só com a água marcada o O₂ libertado tem ¹⁸O: o O₂ vem da água'],
               ['**Calvin** (décadas de 1940 e 1950)', 'algas com ¹⁴CO₂, paradas ao fim de pouco tempo, para ver que compostos ficavam com ¹⁴C', 'seguiu-se o carbono do CO₂ até à glicose e identificou-se o ciclo de Calvin'],
             ],
           },
           {
             tipo: 'texto',
-            texto: '**Fatores limitantes.** A taxa de fotossíntese depende da **luz**, do **CO₂** e da **temperatura**. O fator limitante é o que está em menor quantidade em relação ao necessário: aumentá-lo faz subir a taxa. No modelo do esquema, a taxa sobe com a luz (que limita no troço inicial) e depois fica num **patamar**, onde a luz já não limita. À **temperatura ótima** do modelo (' + FAT.tOtima + ' °C) o patamar é limitado pelo **CO₂**, e não pela temperatura: com ' + dec(FAT.co2.baixo) + ' % de CO₂ é mais baixo do que com ' + dec(FAT.co2.alto) + ' %. A ' + FAT.temperaturas.baixa + ' °C, com ' + dec(FAT.co2.alto) + ' % de CO₂, é a **temperatura** que limita o patamar.',
+            texto: '**Fatores limitantes.** A taxa de fotossíntese depende da **luz**, do **CO₂** e da **temperatura**. O fator limitante é o que está mais longe do valor necessário: aproximá-lo desse valor (mais luz ou CO₂; temperatura mais perto da ótima) faz subir a taxa. No modelo do esquema, a taxa sobe com a luz (que limita no troço inicial) e depois fica num **patamar**, onde a luz já não limita. À **temperatura ótima** do modelo (' + FAT.tOtima + ' °C) o patamar é limitado pelo **CO₂**, e não pela temperatura: com ' + dec(FAT.co2.baixo) + ' % de CO₂ é mais baixo do que com ' + dec(FAT.co2.alto) + ' %. A ' + FAT.temperaturas.baixa + ' °C, com ' + dec(FAT.co2.alto) + ' % de CO₂, é a **temperatura** que limita o patamar.',
           },
           {
             tipo: 'esquema',

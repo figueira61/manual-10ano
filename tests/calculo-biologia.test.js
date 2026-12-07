@@ -69,14 +69,15 @@ test('listaVermelha: sete categorias por descrição e espécies com escala e fo
   assert.ok(L.especies.some((s) => s.escala === 'global'));
 });
 
-test('fontes: cada bloco de dadosBiologia tem entrada em fontes, com a data de consulta', () => {
+test('fontes: cada bloco de dadosBiologia tem entrada em fontes (e nenhuma diz «consultado», porque a confirmação ainda não foi feita)', () => {
   for (const bloco of Object.keys(D)) {
     if (bloco === 'fontes') continue;
     assert.equal(typeof D.fontes[bloco], 'string', bloco);
     assert.ok(D.fontes[bloco].trim().length > 20, bloco);
     assert.doesNotMatch(D.fontes[bloco], /consultad[ao]s?/i, bloco);
   }
-  for (const b of ['dimensoes', 'dimensoesNm', 'microscopio', 'enzimas', 'espetros', 'osmose', 'eficienciaTrofica', 'teia']) assert.match(D.fontes[b], /^modelo baseado em /i, b);
+  for (const b of ['dimensoes', 'dimensoesNm', 'microscopio', 'enzimas', 'espetros', 'osmose', 'eficienciaTrofica']) assert.match(D.fontes[b], /^modelo baseado em /i, b);
+  assert.equal(D.fontes.teia, 'Regimes alimentares simplificados a partir de conhecimento geral; a confirmar em FishBase, no Livro Vermelho dos Mamíferos de Portugal e no Atlas das Aves Nidificantes.');
   assert.match(D.fontes.listaVermelha, /Verificado em 2026-12-03/);
 });
 
@@ -254,12 +255,39 @@ test('papelNaTeia: ordens de consumo (um ser pode ter várias)', () => {
 
 test('efeitoRemocao: os quatro resultados, incluindo incerto', () => {
   const r = B.efeitoRemocao(fixa, 'c');
-  assert.deepEqual(r, { a: 'incerto', f: 'igual', b: 'aumenta', d: 'diminui', x: 'igual' });
+  assert.deepEqual(r, { a: 'incerto', f: 'igual', b: 'aumenta', d: 'diminui', x: 'incerto' });
   assert.equal(r.c, undefined);
   const r2 = B.efeitoRemocao(fixa, 'd');
-  assert.deepEqual(r2, { a: 'diminui', f: 'igual', b: 'diminui', c: 'aumenta', x: 'igual' });
+  assert.deepEqual(r2, { a: 'diminui', f: 'igual', b: 'diminui', c: 'aumenta', x: 'incerto' });
   const r3 = B.efeitoRemocao(fixa, 'b');
-  assert.deepEqual(r3, { a: 'aumenta', f: 'igual', c: 'diminui', d: 'igual', x: 'igual' });
+  // d liga-se a b só indiretamente (b → c → d): efeito difícil de prever, logo «incerto», e os decompositores também
+  assert.deepEqual(r3, { a: 'aumenta', f: 'igual', c: 'diminui', d: 'incerto', x: 'incerto' });
+});
+
+test('efeitoRemocao: «igual» só sem nenhuma ligação alimentar ao ser retirado (concorrentes e cadeias longas são «incerto»)', () => {
+  // erva → gafanhoto → rato → águia; rato → raposa (raposa e águia são concorrentes); alga isolada
+  const t = {
+    seres: ['erva', 'gafanhoto', 'rato', 'aguia', 'raposa', 'alga'].map((id) => ({ id, nome: id, tipo: id === 'erva' || id === 'alga' ? 'produtor' : 'consumidor' })),
+    ligacoes: [['erva', 'gafanhoto'], ['gafanhoto', 'rato'], ['rato', 'aguia'], ['rato', 'raposa']],
+  };
+  assert.equal(B.efeitoRemocao(t, 'aguia').raposa, 'incerto');
+  assert.equal(B.efeitoRemocao(t, 'erva').rato, 'incerto');
+  assert.equal(B.efeitoRemocao(t, 'erva').alga, 'igual');
+  assert.equal(B.efeitoRemocao(t, 'aguia').alga, 'igual');
+});
+
+test('efeitoRemocao: nas teias geradas, «igual» nunca tem caminho (em nenhum sentido) até ao ser retirado', () => {
+  for (let sem = 1; sem <= 3000; sem++) {
+    const t = B.gerarTeia(M.aleatorio.criar(sem));
+    const vizinhos = (x) => t.ligacoes.flatMap((l) => (l[0] === x ? [l[1]] : l[1] === x ? [l[0]] : []));
+    for (const r of t.seres) {
+      const ef = B.efeitoRemocao(t, r.id);
+      const vistos = new Set([r.id]);
+      const fila = [r.id];
+      while (fila.length) for (const y of vizinhos(fila.pop())) if (!vistos.has(y)) { vistos.add(y); fila.push(y); }
+      for (const a of t.seres) if (a.id !== r.id && ef[a.id] === 'igual') assert.ok(!vistos.has(a.id), sem + ': ' + r.id + ' → ' + a.id);
+    }
+  }
 });
 
 // ---------- modelo de osmose e de fatores limitantes ----------
