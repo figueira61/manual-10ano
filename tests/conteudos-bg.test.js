@@ -35,17 +35,17 @@ test('bg: o validador não dá erros com a disciplina forçada a disponível (te
   delete require.cache[require.resolve('../tools/validar-conteudos.js')];
   const { validar } = require('../tools/validar-conteudos.js');
   const indice = [Object.assign({}, disc, { disponivel: true, temas: disc.temas.filter((t) => TEMAS[t.id]) })];
-  const erros = validar({ indice, temas: { bg: temas }, ae: { bg: Manual.ae.bg }, existeFicheiro });
+  const erros = validar({ indice, temas: { bg: temas }, ae: { bg: Manual.ae.bg.slice(0, 22) }, existeFicheiro });
   assert.deepEqual(erros, []);
 });
 
 test('bg: cada frase AE de Geologia está num subtema, e os subtemas seguem a ordem do índice', () => {
   const { Manual, disc, temas } = carregarBg();
   // todas as frases de Geologia das AE: 4 de «Geologia e métodos» e 18 de «Estrutura e dinâmica da geosfera»
-  assert.ok(Array.isArray(Manual.ae.bg) && Manual.ae.bg.length === 22, 'frases AE: ' + (Manual.ae.bg || []).length);
+  assert.ok(Array.isArray(Manual.ae.bg) && Manual.ae.bg.length === 22 + 16, 'frases AE: ' + (Manual.ae.bg || []).length);
   assert.equal(new Set(Manual.ae.bg).size, Manual.ae.bg.length, 'frases AE repetidas');
   const cobertas = new Set(temas.flatMap((t) => t.subtemas.flatMap((s) => s.ae)));
-  for (const f of Manual.ae.bg) assert.ok(cobertas.has(f), 'não coberta: ' + f);
+  for (const f of Manual.ae.bg.slice(0, 22)) assert.ok(cobertas.has(f), 'não coberta: ' + f);
   for (const f of cobertas) assert.ok(Manual.ae.bg.includes(f), 'frase de subtema fora de Manual.ae.bg: ' + f);
   for (const t of temas) {
     const doIndice = disc.temas.find((x) => x.id === t.id).subtemas.map((s) => s.id);
@@ -252,7 +252,7 @@ test('bg: as frases AE da geosfera tratadas no Domínio 2 estão todas, pela ord
     ['estrutura-interna', 'Distinguir métodos diretos e indiretos'],
     ['estrutura-interna', 'Interpretar modelos da estrutura interna da Terra'],
   ];
-  const dominio2 = Manual.ae.bg.slice(9);
+  const dominio2 = Manual.ae.bg.slice(9, 22);
   assert.equal(dominio2.length, esperado.length);
   esperado.forEach(([sub, inicio], i) => {
     assert.ok(dominio2[i].startsWith(inicio), 'frase ' + (i + 1) + ': ' + dominio2[i]);

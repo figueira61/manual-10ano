@@ -304,7 +304,7 @@ Manual.registarIndice([
     id: 'bg',
     nome: 'Biologia e Geologia',
     disponivel: true,
-    porFazer: ['Biologia'],
+    porFazer: ['Distribuição de matéria', 'Transformação e utilização de energia'],
     temas: [
       {
         id: 'geologia-metodos',
@@ -350,6 +350,53 @@ Manual.registarIndice([
             id: 'estrutura-interna',
             titulo: 'Estrutura interna da Terra',
             palavras: ['métodos diretos', 'métodos indiretos', 'geomagnetismo', 'geotermia', 'gravimetria', 'descontinuidade de Mohorovičić', 'descontinuidade de Gutenberg', 'descontinuidade de Lehmann', 'zonas de sombra', 'crosta', 'manto', 'núcleo', 'litosfera', 'astenosfera', 'mesosfera', 'isostasia'],
+          },
+        ],
+      },
+      {
+        id: 'biodiversidade',
+        titulo: 'Biodiversidade',
+        subtemas: [
+          {
+            id: 'ecossistemas',
+            titulo: 'Hierarquia biológica e ecossistemas',
+            palavras: ['hierarquia biológica', 'célula', 'tecido', 'órgão', 'sistema', 'organismo', 'população', 'comunidade', 'ecossistema', 'biosfera', 'produtores', 'consumidores', 'decompositores', 'cadeia alimentar', 'teia alimentar', 'fluxo de energia', 'regra dos 10 %', 'ciclo da matéria', 'fatores abióticos', 'predação', 'competição', 'mutualismo', 'comensalismo', 'parasitismo'],
+          },
+          {
+            id: 'conservacao',
+            titulo: 'Biodiversidade, extinção e conservação',
+            palavras: ['biodiversidade', 'biodiversidade genética', 'biodiversidade específica', 'biodiversidade de ecossistemas', 'extinção', 'destruição de habitats', 'espécies invasoras', 'sobre-exploração', 'poluição', 'alterações climáticas', 'Lista Vermelha', 'UICN', 'conservação in situ', 'conservação ex situ', 'áreas protegidas', 'Rede Natura 2000', 'banco de sementes', 'lince-ibérico', 'Bioblitz'],
+          },
+          {
+            id: 'celulas',
+            titulo: 'Células e organelos',
+            palavras: ['teoria celular', 'célula procariótica', 'célula eucariótica', 'célula animal', 'célula vegetal', 'organelos', 'núcleo', 'mitocôndria', 'cloroplasto', 'parede celulósica', 'vacúolo hídrico', 'ribossomas', 'dimensões das células', 'microscópio ótico composto', 'ampliação total', 'dimensão real', 'tecidos', 'seres unicelulares'],
+          },
+          {
+            id: 'biomoleculas',
+            titulo: 'Biomoléculas e enzimas',
+            palavras: ['água', 'sais minerais', 'glícidos', 'monossacarídeos', 'polissacarídeos', 'ligação glicosídica', 'lípidos', 'triglicerídeos', 'fosfolípidos', 'ligação éster', 'prótidos', 'aminoácidos', 'ligação peptídica', 'desnaturação', 'ácidos nucleicos', 'nucleótidos', 'DNA', 'RNA', 'grupos funcionais', 'enzimas', 'centro ativo', 'especificidade', 'temperatura', 'pH'],
+          },
+        ],
+      },
+      {
+        id: 'obtencao-materia',
+        titulo: 'Obtenção de matéria',
+        subtemas: [
+          {
+            id: 'heterotrofia',
+            titulo: 'Ingestão, digestão e absorção',
+            palavras: ['heterotrofia', 'autotrofia', 'ingestão', 'digestão', 'absorção', 'digestão intracelular', 'digestão extracelular', 'digestão extracorporal', 'vacúolo digestivo', 'hidra', 'cavidade gastrovascular', 'planária', 'minhoca', 'tubo digestivo completo', 'tubo digestivo incompleto', 'herbívoros', 'carnívoros', 'ruminantes', 'vilosidades', 'microvilosidades', 'superfície de absorção'],
+          },
+          {
+            id: 'membrana-transportes',
+            titulo: 'Membrana e transportes',
+            palavras: ['modelo do mosaico fluido', 'membrana plasmática', 'fosfolípidos anfipáticos', 'proteínas integrais', 'proteínas periféricas', 'colesterol', 'glicocálix', 'transporte passivo', 'difusão simples', 'difusão facilitada', 'osmose', 'meio hipotónico', 'meio isotónico', 'meio hipertónico', 'turgescência', 'plasmólise', 'lise', 'transporte ativo', 'bomba de sódio e potássio', 'endocitose', 'fagocitose', 'pinocitose', 'exocitose', 'sistema endomembranar', 'complexo de Golgi', 'lisossomas', 'impulso nervoso', 'cotransporte'],
+          },
+          {
+            id: 'fotossintese',
+            titulo: 'Fotossíntese e quimiossíntese',
+            palavras: ['fotossíntese', 'biomassa', 'ciclo do carbono', 'cloroplasto', 'tilacoides', 'estroma', 'pigmentos fotossintéticos', 'espetro de absorção', 'espetro de ação', 'Engelmann', 'fase fotoquímica', 'fotólise da água', 'ATP', 'NADPH', 'fosforilação', 'fase química', 'ciclo de Calvin', 'fixação de CO₂', 'glicose', 'reação de Hill', 'fatores limitantes', 'quimiossíntese'],
           },
         ],
       },

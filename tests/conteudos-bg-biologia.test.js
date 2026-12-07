@@ -7,8 +7,7 @@ const { carregar } = require('./ajuda.js');
 const RAIZ = path.join(__dirname, '..');
 const existeFicheiro = (c) => fs.existsSync(path.join(RAIZ, c));
 
-// Temas «Biodiversidade» (Domínio 3) e «Obtenção de matéria» (Domínio 4). Ainda não estão no índice publicado (Task 9): o teste
-// junta-os a uma cópia da entrada `bg`.
+// Temas «Biodiversidade» (Domínio 3) e «Obtenção de matéria» (Domínio 4), lidos do índice real.
 const SUBTEMAS_OBT = [
   { id: 'heterotrofia', titulo: 'Ingestão, digestão e absorção' },
   { id: 'membrana-transportes', titulo: 'Membrana e transportes' },
@@ -22,7 +21,8 @@ const SUBTEMAS = [
 ];
 
 function carregarBio() {
-  const Manual = carregar('js/nucleo.js', 'conteudos/indice.js', 'esquemas/bg/calculo-dados-biologia.js', 'esquemas/bg/calculo-biologia.js',
+  const Manual = carregar('js/nucleo.js', 'conteudos/indice.js', 'esquemas/bg/calculo-dados-geologia.js', 'esquemas/bg/calculo-geologia.js', 'conteudos/bg/geologia-metodos.js', 'conteudos/bg/geosfera.js',
+    'esquemas/bg/calculo-dados-biologia.js', 'esquemas/bg/calculo-biologia.js',
     'conteudos/bg/biodiversidade.js', 'conteudos/bg/obtencao-materia.js', 'conteudos/bg/ae.js', 'js/painel.js');
   const disc = Manual.indice.find((d) => d.id === 'bg');
   const tema = Manual.obterTema('bg', 'biodiversidade');
@@ -72,53 +72,46 @@ function oficialEsquerda() {
 }
 const semIndices = (s) => s.replace(/₂/g, '');
 
-test('biologia: Manual.aeBgBiologia tem as 16 frases das AE, pela ordem do texto oficial, e Manual.ae.bg não muda', () => {
+test('biologia: Manual.ae.bg.slice(22) tem as 16 frases de Biologia no fim de Manual.ae.bg, pela ordem do texto oficial', () => {
   const { Manual } = carregarBio();
-  const f = Manual.aeBgBiologia;
+  const f = Manual.ae.bg.slice(22);
   assert.ok(Array.isArray(f) && f.length === 16, 'frases: ' + (f || []).length);
   assert.equal(new Set(f).size, 16);
   INICIOS.forEach((ini, i) => assert.ok(f[i].startsWith(ini), 'frase ' + (i + 1) + ': ' + f[i]));
   for (const x of f) assert.match(x, /^[A-ZÁÉÍÓÚÂÊÔÃÕÇ].*\.$/, 'maiúscula e ponto final: ' + x);
-  assert.equal(Manual.ae.bg.length, 22, 'Manual.ae.bg não muda nesta tarefa');
-  assert.ok(f.every((x) => !Manual.ae.bg.includes(x)));
+  assert.equal(Manual.ae.bg.length, 38);
+  assert.equal(Manual.aeBgBiologia, undefined, 'o array à parte foi retirado');
 });
 
 test('biologia: cada frase AE aparece, sem os índices, no texto oficial (coluna da esquerda, linhas juntas)', () => {
   const { Manual } = carregarBio();
   const oficial = oficialEsquerda();
-  for (const f of Manual.aeBgBiologia) {
+  for (const f of Manual.ae.bg.slice(22)) {
     const procurada = semIndices(f).replace(/\.$/, '').replace(/^./, (c) => c.toLowerCase()).replace(/\s+/g, ' ');
     assert.ok(oficial.includes(procurada), 'não está no texto oficial: ' + f);
   }
   // «CO₂» e «H₂O» com índices
-  assert.ok(Manual.aeBgBiologia.some((x) => /CO₂ e H₂O/.test(x)));
+  assert.ok(Manual.ae.bg.slice(22).some((x) => /CO₂ e H₂O/.test(x)));
 });
 
-test('biologia: o validador não dá erros com os temas biodiversidade e obtencao-materia juntos a uma cópia do índice bg', () => {
+test('biologia: o validador não dá erros com o índice real (4 temas) e todas as frases de Manual.ae.bg', () => {
   const { Manual, disc, tema, temaObt } = carregarBio();
-  assert.ok(tema, 'falta o ficheiro de tema');
-  assert.ok(temaObt, 'falta o ficheiro do tema obtencao-materia');
+  assert.ok(tema && temaObt, 'faltam os ficheiros de tema');
   delete require.cache[require.resolve('../tools/validar-conteudos.js')];
   const { validar } = require('../tools/validar-conteudos.js');
-  const entrada = {
-    id: 'biodiversidade',
-    titulo: 'Biodiversidade',
-    subtemas: SUBTEMAS.map((s) => Object.assign({ palavras: ['palavra'] }, s)),
-  };
-  const entradaObt = {
-    id: 'obtencao-materia',
-    titulo: 'Obtenção de matéria',
-    subtemas: SUBTEMAS_OBT.map((s) => Object.assign({ palavras: ['palavra'] }, s)),
-  };
-  const indice = [Object.assign({}, disc, { disponivel: true, temas: [entrada, entradaObt] })];
-  const erros = validar({ indice, temas: { bg: [tema, temaObt] }, ae: { bg: Manual.aeBgBiologia }, existeFicheiro });
+  assert.deepEqual(disc.temas.slice(2).map((t) => t.id), ['biodiversidade', 'obtencao-materia']);
+  assert.deepEqual(disc.temas[2].subtemas.map((s) => [s.id, s.titulo]), SUBTEMAS.map((s) => [s.id, s.titulo]));
+  assert.deepEqual(disc.temas[3].subtemas.map((s) => [s.id, s.titulo]), SUBTEMAS_OBT.map((s) => [s.id, s.titulo]));
+  for (const t of disc.temas.slice(2)) for (const s of t.subtemas) assert.ok(s.palavras.length >= 5, s.id + ': palavras');
+  const geo = ['geologia-metodos', 'geosfera'].map((t) => Manual.obterTema('bg', t));
+  const erros = validar({ indice: [disc], temas: { bg: [...geo, tema, temaObt] }, ae: { bg: Manual.ae.bg }, existeFicheiro });
   assert.deepEqual(erros, []);
 });
 
 test('biologia: cada frase AE de Biodiversidade está no subtema certo da spec §4', () => {
   const { Manual } = carregarBio();
   const s = porId();
-  const f = Manual.aeBgBiologia;
+  const f = Manual.ae.bg.slice(22);
   assert.deepEqual(s.conservacao.ae, [f[0]]);
   assert.deepEqual(s.ecossistemas.ae, [f[1]]);
   assert.deepEqual(s.celulas.ae, [f[2], f[4]]);
@@ -130,7 +123,7 @@ test('biologia: cada frase AE de Biodiversidade está no subtema certo da spec �
 test('biologia: cada frase AE de Obtenção de matéria está no subtema certo da spec §4 e os 7 subtemas têm os títulos da spec', () => {
   const { Manual, temaObt } = carregarBio();
   const s = porId();
-  const f = Manual.aeBgBiologia;
+  const f = Manual.ae.bg.slice(22);
   assert.deepEqual(s.heterotrofia.ae, [f[10]]);
   assert.deepEqual(s['membrana-transportes'].ae, [f[5], f[6], f[7], f[8], f[9]]);
   assert.deepEqual(s.fotossintese.ae, [f[11], f[12], f[13], f[14], f[15]]);

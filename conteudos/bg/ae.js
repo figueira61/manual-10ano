@@ -4,7 +4,7 @@ Manual.ae = Manual.ae || {};
 // Objetivos de Geologia das Aprendizagens Essenciais de Biologia e Geologia, 10.º ano (março de 2026,
 // docs/referencias/ae-bg-10-2026.txt). Frases literais e por ordem, com as linhas partidas pela extração do PDF juntas de
 // novo; como nas outras disciplinas, cada frase começa com maiúscula e acaba em ponto final (no texto oficial começam com
-// minúscula e acabam em «;»). Só a Geologia: a Biologia entra na Fase 4B.
+// minúscula e acabam em «;»). Depois da Geologia vêm as 16 frases de Biologia (pp. 14–17 do texto oficial: 5 de «Biodiversidade» e 11 de «Obtenção de matéria»); no texto extraído do PDF falta o índice de «CO₂» e de «H₂O», que aqui se escrevem com índices. Cada frase fica no subtema da spec §4.
 // As AE põem a datação e a Tectónica de Placas no tema «Estrutura e dinâmica da geosfera»; o manual da aluna trata-as no
 // Domínio 1, por isso ficam nos subtemas de «Geologia e métodos» (spec §2). As frases do tema «Estrutura e dinâmica da
 // geosfera» tratadas no Domínio 2 (vulcanismo, sismologia e estrutura interna) vêm a seguir, também pela ordem do texto oficial.
@@ -34,12 +34,6 @@ Manual.ae.bg = [
   'Analisar dados de vulcanismo e sismicidade em Portugal e no planeta Terra, usando a teoria da Tectónica de Placas e relacionando-a com a prevenção de riscos geológicos.',
   'Distinguir métodos diretos e indiretos (geomagnetismo, geotermia, gravimetria, sismologia) utilizados para o estudo da estrutura interna da Terra.',
   'Interpretar modelos da estrutura interna da Terra com base em critérios composicionais (crosta continental e oceânica, manto e núcleo) e critérios físicos (litosfera, astenosfera, mesosfera, núcleo interno e externo).',
-];
-
-// Objetivos de Biologia das AE (pp. 14–17 do texto oficial): 5 de «Biodiversidade» e 11 de «Obtenção de matéria», literais e
-// pela ordem do texto oficial. No texto extraído do PDF falta o índice de «CO₂» e de «H₂O» («utilização de CO e HO»), que aqui
-// se escrevem com índices. Cada frase fica no subtema da spec §4.
-Manual.aeBgBiologia = [
   // ---------- Biodiversidade ----------
   'Analisar o impacte das intervenções antrópicas na biodiversidade e na dinâmica dos ecossistemas, considerando as interações bióticas e abióticas, os riscos de extinção e as estratégias de conservação de espécies.',
   'Sistematizar conhecimentos de hierarquia biológica (comunidade, população, organismo, sistemas e órgãos) e estrutura dos ecossistemas (produtores, consumidores, decompositores) com base em dados recolhidos em suportes/ambientes diversificados (por exemplo: literatura científica, recursos multimédia, saídas de campo, visitas de estudo e visitas a museus).',
