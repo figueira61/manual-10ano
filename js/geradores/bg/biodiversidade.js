@@ -35,6 +35,8 @@ globalThis.Manual = globalThis.Manual || {};
   // '%' e outros caracteres especiais de LaTeX não podem aparecer crus dentro de \text{…}
   const txt = (s) => '\\text{' + String(s).replace(/%/g, '\\%') + '}';
   const UMT = '\\mu' + txt('m');
+  // o «ª» não entra num \text{} do KaTeX: «consumidor de 2.ª ordem» escreve-se «consumidor de ordem 2» nas fórmulas
+  const papelTexto = (p) => String(p).replace('1.ª ordem', 'ordem 1').replace('2.ª ordem', 'ordem 2');
   const dec = (x) => String(x).replace('.', ',');
   const milhares = (v) => String(v).replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
   const numTxt = (v) => (Number.isInteger(v) ? milhares(v) : dec(v));
@@ -180,10 +182,10 @@ globalThis.Manual = globalThis.Manual || {};
     { codigo: 'acidos_nucleicos_como_protidos' }, { codigo: 'alteracoes_climaticas_como_destruicao_do_habitat' }, { codigo: 'animal_como_celula_de_fungo' },
     { codigo: 'calor_so_inativa_a_enzima' }, { codigo: 'cloroplasto_como_mitocondria' }, { codigo: 'comensalismo_como_mutualismo' },
     { codigo: 'competicao_como_predacao' }, { codigo: 'complexo_de_golgi_como_re_rugoso' }, { codigo: 'comunidade_como_ecossistema' },
-    { codigo: 'comunidade_como_populacao' }, { codigo: 'consumidor_como_decompositor' }, { codigo: 'consumidor_como_produtor' },
+    { codigo: 'comunidade_como_populacao' }, 
     { codigo: 'consumidor_de_1_ordem_como_de_2' }, { codigo: 'consumidor_de_2_ordem_como_de_1' }, { codigo: 'criticamente_em_perigo_como_em_perigo' },
-    { codigo: 'de_ecossistemas_como_especifica' }, { codigo: 'de_ecossistemas_como_genetica' }, { codigo: 'decompositor_como_consumidor' },
-    { codigo: 'destruicao_do_habitat_como_alteracoes_climaticas' }, { codigo: 'destruicao_do_habitat_como_poluicao' }, { codigo: 'ecossistema_como_comunidade' },
+    { codigo: 'de_ecossistemas_como_especifica' }, { codigo: 'de_ecossistemas_como_genetica' }, 
+    { codigo: 'destruicao_do_habitat_como_alteracoes_climaticas' }, { codigo: 'ecossistema_como_comunidade' },
     { codigo: 'efeito_indireto_como_igual' }, { codigo: 'em_perigo_como_criticamente_em_perigo' }, { codigo: 'enzima_ativa_como_desnaturada' },
     { codigo: 'enzima_ativa_como_inativa' }, { codigo: 'enzima_como_lipido' }, { codigo: 'enzima_desnaturada_como_ativa' },
     { codigo: 'enzima_inativa_como_ativa' }, { codigo: 'enzima_muda_os_produtos' }, { codigo: 'enzima_nao_especifica' },
@@ -224,9 +226,9 @@ globalThis.Manual = globalThis.Manual || {};
     nivel('cegonhas-tejo', 'cerca de 800 aves, todas cegonhas-brancas, que fazem ninho e se alimentam no estuário do Tejo', 'população', 'organismo', 'n', 1, false),
     nivel('sardinhas-baia', 'todas as sardinhas que vivem e se reproduzem na água de uma baía do litoral português', 'população', 'comunidade', 'n', 1, false),
     nivel('lobos-geres', 'cerca de 60 lobos-ibéricos que caçam e dormem hoje na serra da Peneda-Gerês', 'população', 'comunidade', 'n', 1, false),
-    nivel('prado-seres', 'as ervas, os coelhos, as raposas e os fungos de um prado, e deixando de fora o solo e a chuva', 'comunidade', 'população', 'n', 'n', false),
+    nivel('prado-seres', 'as ervas, os coelhos, as raposas e os fungos de um prado, deixando de fora o solo e a chuva', 'comunidade', 'população', 'n', 'n', false),
     nivel('charneca-seres', 'cerca de 40 espécies de plantas, insetos e aves de uma charneca, excluindo a luz e o solo', 'comunidade', 'população', 'n', 'n', false),
-    nivel('sapal-seres', 'todos os seres vivos de um sapal, das algas aos peixes, e deixando de fora a água e o solo', 'comunidade', 'ecossistema', 'n', 'n', false),
+    nivel('sapal-seres', 'todos os seres vivos de um sapal, das algas aos peixes, deixando de fora a água e o solo', 'comunidade', 'ecossistema', 'n', 'n', false),
     nivel('duna-especies', 'mais de 100 espécies de plantas, insetos e aves de uma duna', 'comunidade', 'ecossistema', 'n', 'n', false),
     nivel('lagoa-meio', 'uma lagoa de 2 hectares, com os seus peixes, aves e plantas, a água, a luz e o fundo de lama', 'ecossistema', 'comunidade', 'n', 'n', true),
     nivel('montado-meio', 'um montado de 50 hectares, com os seus seres vivos, o solo, a chuva e o sol', 'ecossistema', 'comunidade', 'n', 'n', true),
@@ -268,7 +270,7 @@ globalThis.Manual = globalThis.Manual || {};
     inter('pulga-coelho', 'uma pulga vive no pelo de um coelho-bravo e come o seu sangue às gotas, sem o matar', 'parasitismo', 'predação', ['+', '-'], false, 'a pulga ganha alimento e o coelho perde sangue, sem morrer logo'),
     inter('visco-macieira', 'o visco cresce num ramo de macieira e retira-lhe a seiva, enfraquecendo a árvore sem a matar de imediato', 'parasitismo', 'predação', ['+', '-'], false, 'o visco ganha seiva e a macieira perde-a, sem morrer logo'),
     inter('garcas-gado', 'as garças-boieiras seguem o gado e comem os insetos que as vacas levantam da erva; o gado não ganha nem perde nada', 'comensalismo', 'mutualismo', ['+', '0'], false, 'as garças ganham alimento e o gado fica igual'),
-    inter('orquidea-sobreiro', 'uma orquídea cresce presa a um ramo de sobreiro, onde apanha mais luz, sem lhe retirar nada', 'comensalismo', 'mutualismo', ['+', '0'], false, 'a orquídea ganha luz e o sobreiro fica igual'),
+    inter('orquidea-sobreiro', 'um polipódio, um feto, cresce sobre um ramo de sobreiro, onde apanha mais luz, sem lhe retirar nada', 'comensalismo', 'mutualismo', ['+', '0'], false, 'o polipódio ganha luz e o sobreiro fica igual'),
     inter('bacterias-trevo', 'as bactérias dos nódulos das raízes do trevo fixam azoto para a planta e recebem dela açúcares', 'mutualismo', 'comensalismo', ['+', '+'], false, 'a bactéria ganha açúcares e o trevo ganha azoto'),
     inter('palhaco-anemona', 'o peixe-palhaço abriga-se entre os tentáculos de uma anémona-do-mar e afasta o peixe-borboleta, que come anémonas', 'mutualismo', 'comensalismo', ['+', '+'], false, 'o peixe ganha abrigo e a anémona ganha proteção'),
     inter('gramineas-luz', 'duas gramíneas crescem lado a lado e disputam a luz e a água do solo', 'competição', 'predação', ['-', '-'], false, 'as duas perdem, porque disputam a luz e a água'),
@@ -312,13 +314,11 @@ globalThis.Manual = globalThis.Manual || {};
   // e efeitos que não sejam «incerto».
   const PAPEIS = ['produtor', 'consumidor de 1.ª ordem', 'consumidor de 2.ª ordem', 'decompositor'];
   const ART_PAPEL = { produtor: 'um produtor', 'consumidor de 1.ª ordem': 'um consumidor de 1.ª ordem', 'consumidor de 2.ª ordem': 'um consumidor de 2.ª ordem', decompositor: 'um decompositor' };
-  // famílias de confusões: produtor e consumidor de 1.ª ordem (algas e plantas), 1.ª e 2.ª ordem (contar as passagens),
-  // decompositor e consumidor de 2.ª ordem (os decompositores tomados por consumidores de topo)
-  const FAMILIAS_PAPEL = [['produtor', 'consumidor de 1.ª ordem'], ['consumidor de 1.ª ordem', 'consumidor de 2.ª ordem'], ['decompositor', 'consumidor de 2.ª ordem']];
+  // Só se pergunta o papel de consumidores cuja ordem muda de teia para teia (ver ordensDoCatalogo): o nome de um produtor, de um
+  // decompositor ou de um consumidor de ordem fixa diria a resposta sem ler as setas. A confusão é sempre 1.ª ordem ↔ 2.ª ordem.
+  const FAMILIA_PAPEL = ['consumidor de 1.ª ordem', 'consumidor de 2.ª ordem'];
   const CODIGOS_PAPEL = {
-    'produtor>consumidor de 1.ª ordem': 'produtor_como_consumidor', 'consumidor de 1.ª ordem>produtor': 'consumidor_como_produtor',
     'consumidor de 1.ª ordem>consumidor de 2.ª ordem': 'consumidor_de_1_ordem_como_de_2', 'consumidor de 2.ª ordem>consumidor de 1.ª ordem': 'consumidor_de_2_ordem_como_de_1',
-    'decompositor>consumidor de 2.ª ordem': 'decompositor_como_consumidor', 'consumidor de 2.ª ordem>decompositor': 'consumidor_como_decompositor',
   };
   const ROTULO_EFEITO = { aumenta: 'aumenta', diminui: 'diminui', igual: 'não muda' };
   const FAMILIAS_EFEITO = [['aumenta', 'diminui'], ['diminui', 'igual']];
@@ -360,17 +360,46 @@ globalThis.Manual = globalThis.Manual || {};
     if (!diretaPresa && !diretaPred && !indireto) return { efeito: 'igual', tipo: 'sem-ligacao' };
     return null;
   }
-  // (família, sentido) → situação de papel numa teia
-  function sortearPapel(rng, teia, excluir, anterior) {
-    // só há um decompositor por teia: duas perguntas com «decompositor» dariam uma opção «decompositor, decompositor» sempre errada
-    const fams = anterior && (anterior.certo === 'decompositor' || anterior.errado === 'decompositor') ? FAMILIAS_PAPEL.filter((f) => !f.includes('decompositor')) : FAMILIAS_PAPEL;
-    const fam = escolher(rng, fams);
-    const certo = escolher(rng, fam);
-    const errado = fam.find((x) => x !== certo);
-    const cands = teia.seres.filter((s) => s.id !== excluir && papelPelasSetas(teia, s.id) === certo);
-    if (!cands.length) return null;
-    const ser = escolher(rng, cands);
-    return { id: ser.id, certo, errado };
+  // Ordens dos consumidores no catálogo: quantas vezes cada ser aparece, em teias de 6000 sementes, com cada ordem inequívoca (1.ª ou
+  // 2.ª). São «variáveis» os seres que aparecem com as duas ordens, cada uma pelo menos 100 vezes.
+  let cacheOrdens = null;
+  function ordensDoCatalogo() {
+    if (cacheOrdens) return cacheOrdens;
+    const f = {};
+    const porSem = [];
+    for (let sem = 1; sem <= 6000; sem++) {
+      const t = teiaDeSemente(sem);
+      const vistos = [];
+      for (const x of t.seres) {
+        const o = papelPelasSetas(t, x.id);
+        if (FAMILIA_PAPEL.includes(o)) { f[x.nome] = f[x.nome] || {}; f[x.nome][o] = (f[x.nome][o] || 0) + 1; vistos.push({ id: x.id, nome: x.nome, ordem: o }); }
+      }
+      porSem.push(vistos);
+    }
+    const variavel = new Set(Object.keys(f).filter((n) => FAMILIA_PAPEL.every((o) => (f[n][o] || 0) >= 100)));
+    const sementes = new Map();
+    porSem.forEach((vistos, k) => vistos.filter((v) => variavel.has(v.nome)).forEach((v) => {
+      const c = v.nome + '|' + v.ordem;
+      if (!sementes.has(c)) sementes.set(c, []);
+      sementes.get(c).push(k + 1);
+    }));
+    return (cacheOrdens = { variavel, sementes, porSem });
+  }
+  // Sorteia n seres de nomes diferentes (1 ou 2) e a teia (semente) onde aparecem: primeiro o par (ser, ordem), entre os pares
+  // variáveis todos com a mesma probabilidade, e depois uma semente do catálogo onde esses seres têm essas ordens. Assim cada ser
+  // sai tantas vezes com uma ordem como com a outra, e o nome do ser não diz a ordem.
+  function sortearPapel(rng, n) {
+    const { variavel, sementes, porSem } = ordensDoCatalogo();
+    const pares = [];
+    for (const nome of [...variavel].sort()) for (const o of FAMILIA_PAPEL) pares.push([nome, o]);
+    const esc = [escolher(rng, pares)];
+    if (n === 2) esc.push(escolher(rng, pares.filter((x) => x[0] !== esc[0][0])));
+    let comuns = sementes.get(esc[0].join('|')) || [];
+    if (n === 2) { const b = new Set(sementes.get(esc[1].join('|')) || []); comuns = comuns.filter((x) => b.has(x)); }
+    if (!comuns.length) return null;
+    const sem = escolher(rng, comuns);
+    const itens = esc.map(([nome, certo]) => ({ id: porSem[sem - 1].find((v) => v.nome === nome).id, certo, errado: FAMILIA_PAPEL.find((o) => o !== certo) }));
+    return { sem, itens };
   }
   const TIPO_EFEITO = { 'aumenta>diminui': 'presa', 'diminui>aumenta': 'predador', 'diminui>igual': 'indireto', 'igual>diminui': 'sem-ligacao' };
   function sortearEfeito(rng, teia, usados) {
@@ -418,21 +447,26 @@ globalThis.Manual = globalThis.Manual || {};
     gerar(semente, { formato, contexto, rng }) {
       const ctx = contexto;
       return tentar(() => {
-        const sem = inteiro(rng, 1, 99999);
+        let sem = inteiro(rng, 1, 99999);
+        let sorteioPapel = null;
+        if (ctx === 'papel') {
+          sorteioPapel = sortearPapel(rng, formato === 'vf' ? 1 : 2);
+          if (!sorteioPapel) return null;
+          sem = sorteioPapel.sem;
+        }
         const teia = teiaDeSemente(sem);
         const figura = { id: 'bg-teia', opcoes: { semente: sem, modo: 'so-ver' } };
         const esquema = { id: 'bg-teia', opcoes: { semente: sem } };
         if (ctx === 'papel') {
           if (formato === 'vf') {
-            const s = sortearPapel(rng, teia);
-            if (!s) return null;
+            const s = sorteioPapel.itens[0];
             const ex = {
               enunciado: 'Observa a teia alimentar da figura. ',
               figuraEnunciado: figura,
               esquema,
               resolucao: [{ passo: 'Ler as setas', porque: CRITERIO_PAPEL }, { passo: 'Aplicar a este ser', porque: EXPLICA_PAPEL(teia, s.id, s.certo) }],
               dados: { contexto: ctx, semente: sem },
-              verificacao: { passo: 'Procurar o papel do ser no esquema da teia (papelNaTeia)', calculo: txt(serDe(teia, s.id).nome) + ' \\Rightarrow ' + txt(Bio().papelNaTeia(teia, s.id).papel) },
+              verificacao: { passo: 'Procurar o papel do ser no esquema da teia (papelNaTeia)', calculo: txt(serDe(teia, s.id).nome) + ' \\Rightarrow ' + txt(papelTexto(papelDe(teia, s.id))) },
             };
             return vfUma(rng, ex, Object.assign({}, s), {
               frase: (x, v) => 'O ser ' + nomeSer(teia, x.id) + ' é ' + ART_PAPEL[v] + '.',
@@ -441,17 +475,14 @@ globalThis.Manual = globalThis.Manual || {};
               verificar: (x) => papelDe(teia, x.id),
             });
           }
-          const s1 = sortearPapel(rng, teia);
-          if (!s1) return null;
-          const s2 = sortearPapel(rng, teia, s1.id, s1);
-          if (!s2) return null;
+          const [s1, s2] = sorteioPapel.itens;
           const ex = {
             enunciado: 'Na teia alimentar da figura, as setas vão da presa para o predador. Qual é o papel do primeiro ser, ' + nomeSer(teia, s1.id) + ', e o do segundo ser, ' + nomeSer(teia, s2.id) + '?',
             figuraEnunciado: figura,
             esquema,
             resolucao: [{ passo: 'Ler as setas', porque: CRITERIO_PAPEL }, { passo: 'O primeiro ser', porque: EXPLICA_PAPEL(teia, s1.id, s1.certo) }, { passo: 'O segundo ser', porque: EXPLICA_PAPEL(teia, s2.id, s2.certo) }],
             dados: { contexto: ctx, semente: sem, ids: [s1.id, s2.id] },
-            verificacao: { passo: 'Procurar o papel de cada ser no esquema da teia (papelNaTeia)', calculo: txt(serDe(teia, s1.id).nome) + ' \\Rightarrow ' + txt(Bio().papelNaTeia(teia, s1.id).papel) + ';\\ ' + txt(serDe(teia, s2.id).nome) + ' \\Rightarrow ' + txt(Bio().papelNaTeia(teia, s2.id).papel) },
+            verificacao: { passo: 'Procurar o papel de cada ser no esquema da teia (papelNaTeia)', calculo: txt(serDe(teia, s1.id).nome) + ' \\Rightarrow ' + txt(papelTexto(papelDe(teia, s1.id))) + ';\\ ' + txt(serDe(teia, s2.id).nome) + ' \\Rightarrow ' + txt(papelTexto(papelDe(teia, s2.id))) },
           };
           return grelha(rng, ex, s1, s2, {
             texto: moldePapel,
@@ -547,7 +578,7 @@ globalThis.Manual = globalThis.Manual || {};
     const passoInv = (Ek, k) => { let x = Ek; for (let i = 0; i < k; i++) x = Math.round((x / DB().eficienciaTrofica) * 1e9) / 1e9; return x; };
     registar({
       subtema: 'ecossistemas', tipo: 'energia', nome: 'Energia que chega a um nível trófico (regra dos 10 %)', formatos: ['numerica'], contextos: ['direta', 'inversa'],
-      codigos: ['tirou_10_por_cento_em_vez_de_passar_10_por_cento', 'contou_uma_passagem_a_menos', 'contou_uma_passagem_a_mais'],
+      codigos: ['tirou_10_por_cento_em_vez_de_passar_10_por_cento', 'contou_uma_passagem_a_menos', 'contou_uma_passagem_so', 'contou_uma_passagem_a_mais'],
       gerar(semente, { formato, contexto, rng }) {
         return tentar(() => {
           const E = escolher(rng, ENERGIAS);
@@ -571,8 +602,8 @@ globalThis.Manual = globalThis.Manual || {};
             const aMenos = Bio().energiaNivel(E, k);
             const aMais = Bio().energiaNivel(E, k + 2);
             const tirou = Math.round(E * Math.pow(1 - DB().eficienciaTrofica, k) * 1e9) / 1e9;
-            erros.push({ codigo: 'tirou_10_por_cento_em_vez_de_passar_10_por_cento', valor: tirou, explicacao: 'Respondeste ' + numTxt(tirou) + ' kJ: tiraste ' + P + ' % em cada passagem, em vez de passares só ' + P + '. Em cada nível passam ' + P + ' % da energia: ' + milhares(E) + ' kJ → ' + milhares(Ek) + ' kJ.' });
-            erros.push({ codigo: 'contou_uma_passagem_a_menos', valor: aMenos, explicacao: 'Respondeste ' + numTxt(aMenos) + ' kJ: contaste só ' + (k === 1 ? 'nenhuma passagem' : (k - 1) + (k === 2 ? ' passagem' : ' passagens')) + '. Os consumidores de ' + ordem + ' estão ' + passagens + ' acima dos produtores: ' + milhares(Ek) + ' kJ.' });
+            erros.push({ codigo: 'tirou_10_por_cento_em_vez_de_passar_10_por_cento', valor: tirou, explicacao: 'Respondeste ' + numTxt(tirou) + ' kJ: tiraste ' + P + ' % em cada passagem, em vez de passares só ' + P + ' %. Em cada nível passam ' + P + ' % da energia: ' + milhares(E) + ' kJ → ' + milhares(Ek) + ' kJ.' });
+            erros.push({ codigo: k === 2 ? 'contou_uma_passagem_so' : 'contou_uma_passagem_a_menos', valor: aMenos, explicacao: 'Respondeste ' + numTxt(aMenos) + ' kJ: ' + (k === 1 ? 'não contaste nenhuma passagem' : 'contaste só ' + (k - 1) + (k === 2 ? ' passagem' : ' passagens')) + '. Os consumidores de ' + ordem + ' estão ' + passagens + ' acima dos produtores: ' + milhares(Ek) + ' kJ.' });
             erros.push({ codigo: 'contou_uma_passagem_a_mais', valor: aMais, explicacao: 'Respondeste ' + numTxt(aMais) + ' kJ: contaste ' + (k + 1) + (k === 0 ? ' passagem' : ' passagens') + ', uma a mais. Os consumidores de ' + ordem + ' estão só ' + passagens + ' acima dos produtores: ' + milhares(Ek) + ' kJ.' });
             verificacao = { passo: 'Multiplicar por 0,1, uma passagem de cada vez', calculo: A.tex(E) + '\\ ' + txt('kJ') + (k >= 1 ? ' \\to ' + A.tex(passo(E, 1)) : '') + (k >= 2 ? ' \\to ' + A.tex(passo(E, 2)) : '') + (k >= 3 ? ' \\to ' + A.tex(passo(E, 3)) : ''), valor: passo(E, k) };
             dados = { contexto, E, k, Ek };
@@ -580,12 +611,12 @@ globalThis.Manual = globalThis.Manual || {};
             resposta = E;
             enunciado = 'Os consumidores de ' + ordem + ' de um ecossistema recebem ' + kj(Ek) + ' de energia. Se só passam cerca de ' + P + ' % de cada nível para o seguinte (a regra dos ' + P + ' %, uma aproximação), quanta energia fixaram os produtores? Dá a resposta em kJ.';
             resolucao = [
-              { passo: 'Contar as passagens', porque: 'Os produtores são o nível 1. Os consumidores de ' + ordem + ' ficam ' + passagens + ' acima deles, e em cada passagem passa só cerca de ' + P + ' % da energia: de baixo para cima multiplica-se por 10 em cada passagem.' },
+              { passo: 'Contar as passagens', porque: 'Os produtores são o nível 1. Os consumidores de ' + ordem + ' ficam ' + passagens + ' acima deles, e em cada passagem passa só cerca de ' + P + ' % da energia: dos consumidores para os produtores (de cima para baixo) multiplica-se por 10 em cada passagem.' },
               { passo: 'Calcular nível a nível', porque: 'Os produtores fixaram ' + milhares(E) + ' kJ, dos quais chegam ' + milhares(Ek) + ' kJ aos consumidores de ' + ordem + '. ' + linhas.join(' '), calculo: A.tex(Ek) + '\\ ' + txt('kJ') + ' \\times 10^{' + k + '} = ' + A.tex(E) + '\\ ' + txt('kJ') },
             ];
             const aMenos = Math.round(Ek * Math.pow(10, k - 1) * 1e9) / 1e9;
             const aMais = Math.round(Ek * Math.pow(10, k + 1) * 1e9) / 1e9;
-            erros.push({ codigo: 'contou_uma_passagem_a_menos', valor: aMenos, explicacao: 'Respondeste ' + numTxt(aMenos) + ' kJ: contaste só ' + (k === 1 ? 'nenhuma passagem' : (k - 1) + (k === 2 ? ' passagem' : ' passagens')) + '. Os consumidores de ' + ordem + ' estão ' + passagens + ' acima dos produtores: ' + milhares(E) + ' kJ.' });
+            erros.push({ codigo: k === 2 ? 'contou_uma_passagem_so' : 'contou_uma_passagem_a_menos', valor: aMenos, explicacao: 'Respondeste ' + numTxt(aMenos) + ' kJ: ' + (k === 1 ? 'não contaste nenhuma passagem' : 'contaste só ' + (k - 1) + (k === 2 ? ' passagem' : ' passagens')) + '. Os consumidores de ' + ordem + ' estão ' + passagens + ' acima dos produtores: ' + milhares(E) + ' kJ.' });
             erros.push({ codigo: 'contou_uma_passagem_a_mais', valor: aMais, explicacao: 'Respondeste ' + numTxt(aMais) + ' kJ: contaste ' + (k + 1) + ' passagens, uma a mais. Os consumidores de ' + ordem + ' estão só ' + passagens + ' acima dos produtores: ' + milhares(E) + ' kJ.' });
             verificacao = { passo: 'Dividir por 0,1, uma passagem de cada vez', calculo: A.tex(Ek) + '\\ ' + txt('kJ') + (k >= 1 ? ' \\to ' + A.tex(passoInv(Ek, 1)) : '') + (k >= 2 ? ' \\to ' + A.tex(passoInv(Ek, 2)) : '') + (k >= 3 ? ' \\to ' + A.tex(passoInv(Ek, 3)) : ''), valor: passoInv(Ek, k) };
             dados = { contexto, E, k, Ek };
@@ -608,22 +639,22 @@ globalThis.Manual = globalThis.Manual || {};
   // ---------------------------------------------------------------- ameaça principal num caso real
   // Cada caso real tem a ameaça principal dada pela fonte (mecanismo: o que acontece, de que se deduz a ameaça). A
   // classificação em cinco ameaças é a da página «Biodiversidade, extinção e conservação». As fontes são organizações que
-  // descrevem cada caso (consultadas em 2026-12-03); lugar: região (adivinho de lugar).
+  // descrevem cada caso (fontes escritas em cada caso; não foram reverificadas).
   const AMEACAS_ART = { retira: 'a sobre-exploração', introduzida: 'as espécies invasoras', habitat: 'a destruição do habitat', contaminante: 'a poluição', clima: 'as alterações climáticas' };
-  const caso = (id, regiao, texto, mecanismo, certo, errado, prova, fonte) => ({ id, regiao, texto, mecanismo, certo: AMEACAS_ART[certo], errado: AMEACAS_ART[errado], prova, fonte });
+  const caso = (id, texto, mecanismo, certo, errado, prova, fonte) => ({ id, texto, mecanismo, certo: AMEACAS_ART[certo], errado: AMEACAS_ART[errado], prova, fonte });
   const AMEACAS = [
-    caso('bacalhau-terra-nova', 'Atlântico Norte', 'o bacalhau-do-atlântico nos Grandes Bancos da Terra Nova, onde durante décadas se pescou muito mais bacalhau do que a população conseguia repor', 'retira', 'retira', 'introduzida', 'Pescou-se mais bacalhau do que a população repunha', 'NOAA Fisheries e Fisheries and Oceans Canada, colapso do bacalhau-do-atlântico no Norte (consultado em 2026-12-03)'),
-    caso('baleia-azul-caca', 'Antártida', 'a baleia-azul, caçada em grande número no século XX até restarem poucas', 'retira', 'retira', 'introduzida', 'Caçaram-se mais baleias do que as populações conseguiam repor', 'NOAA Fisheries, ficha da baleia-azul (fisheries.noaa.gov) (consultado em 2026-12-03)'),
-    caso('vespa-asiatica', 'Portugal', 'a vespa-asiática, levada por acidente da Ásia para a Europa, que hoje caça abelhas em colmeias portuguesas', 'introduzida', 'introduzida', 'retira', 'A vespa foi levada para fora da sua área natural e espalha-se à custa das espécies nativas', 'ICNF, espécies exóticas invasoras em Portugal (icnf.pt) (consultado em 2026-12-03)'),
-    caso('cobra-guam', 'Pacífico', 'a cobra-castanha-arbórea, chegada por acidente à ilha de Guam, que comeu quase todas as aves da floresta', 'introduzida', 'introduzida', 'retira', 'A cobra foi levada para fora da sua área natural e comeu as espécies nativas', 'USGS, brown treesnake (usgs.gov) (consultado em 2026-12-03)'),
-    caso('orangotango-borneu', 'Ásia', 'o orangotango de Bornéu, cuja floresta é cortada para dar lugar a plantações de palmeira-de-óleo', 'habitat', 'habitat', 'contaminante', 'A floresta onde vive é cortada e o habitat desaparece', 'UICN, ficha do orangotango-de-Bornéu (iucnredlist.org) (consultado em 2026-12-03)'),
-    caso('lobo-estradas', 'Portugal', 'o lobo-ibérico, no Norte de Portugal, com o seu território cortado por estradas e urbanizações que isolam as alcateias', 'habitat', 'habitat', 'contaminante', 'O território é cortado em manchas isoladas pelas estradas', 'ICNF, conservação do lobo-ibérico em Portugal (icnf.pt) (consultado em 2026-12-03)'),
-    caso('petroleiro-galiza', 'Europa', 'um petroleiro que se partiu ao largo da Galiza e cobriu de petróleo as aves marinhas da costa', 'contaminante', 'contaminante', 'habitat', 'O petróleo derramado contamina a água e as aves', 'CEDRE, acidente do petroleiro Prestige (wwz.cedre.fr) (consultado em 2026-12-03)'),
-    caso('falcao-ddt', 'América', 'o falcão-peregrino, cujos ovos tinham a casca tão fina, por causa de um inseticida, o DDT, que se partiam quando as aves os chocavam', 'contaminante', 'contaminante', 'habitat', 'O inseticida acumulou-se na cadeia alimentar e prejudicou a reprodução', 'US Fish and Wildlife Service, recuperação do falcão-peregrino (fws.gov) (consultado em 2026-12-03)'),
-    caso('lince-retalhado', 'Portugal', 'o lince-ibérico, cujo território de mato mediterrânico foi retalhado por estradas, barragens e campos agrícolas', 'habitat', 'habitat', 'clima', 'O habitat desapareceu ou ficou cortado em manchas isoladas', 'ICNF e projeto LIFE Iberlince (iberlince.eu) (consultado em 2026-12-03)'),
-    caso('mata-atlantica', 'América', 'a Mata Atlântica do Brasil, da qual resta uma pequena parte, em manchas pequenas e separadas, onde antes havia floresta contínua', 'habitat', 'habitat', 'clima', 'A floresta foi destruída e restam manchas isoladas', 'SOS Mata Atlântica (sosma.org.br) (consultado em 2026-12-03)'),
-    caso('corais-branqueados', 'Oceânia', 'os corais da Grande Barreira de Coral, que branqueiam quando a água do mar aquece demasiado', 'clima', 'clima', 'habitat', 'A água aquece mais depressa do que os corais se conseguem adaptar', 'Great Barrier Reef Marine Park Authority (gbrmpa.gov.au) e NOAA Coral Reef Watch (consultado em 2026-12-03)'),
-    caso('pinguim-gelo', 'Pólos', 'o pinguim-imperador, que cria sobre o gelo marinho da Antártida, que se parte cada vez mais cedo, com o aquecimento', 'clima', 'clima', 'habitat', 'O clima aquece e o gelo onde cria desaparece cada vez mais cedo', 'UICN, ficha do pinguim-imperador (iucnredlist.org) (consultado em 2026-12-03)'),
+    caso('bacalhau-terra-nova', 'o bacalhau-do-atlântico nos Grandes Bancos da Terra Nova, onde durante décadas se pescou muito mais bacalhau do que a população conseguia repor', 'retira', 'retira', 'introduzida', 'Pescou-se mais bacalhau do que a população repunha', 'Fisheries and Oceans Canada, colapso do bacalhau-do-atlântico no Norte'),
+    caso('baleia-azul-caca', 'a baleia-azul, caçada em grande número no século XX até restarem poucas', 'retira', 'retira', 'introduzida', 'Caçaram-se mais baleias do que as populações conseguiam repor', 'NOAA Fisheries, ficha da baleia-azul (fisheries.noaa.gov)'),
+    caso('vespa-asiatica', 'a vespa-asiática, levada por acidente da Ásia para a Europa, que hoje caça abelhas em colmeias portuguesas', 'introduzida', 'introduzida', 'retira', 'A vespa foi levada para fora da sua área natural e espalha-se à custa das espécies nativas', 'ICNF, espécies exóticas invasoras em Portugal (icnf.pt)'),
+    caso('cobra-guam', 'a cobra-castanha-arbórea, chegada por acidente à ilha de Guam, que comeu quase todas as aves da floresta', 'introduzida', 'introduzida', 'retira', 'A cobra foi levada para fora da sua área natural e comeu as espécies nativas', 'USGS, brown treesnake (usgs.gov)'),
+    caso('orangotango-borneu', 'o orangotango de Bornéu, cuja floresta é cortada para dar lugar a plantações de palmeira-de-óleo', 'habitat', 'habitat', 'contaminante', 'A floresta onde vive é cortada e o habitat desaparece', 'UICN, ficha do orangotango-de-Bornéu (iucnredlist.org)'),
+    caso('lobo-estradas', 'o lobo-ibérico, no Norte de Portugal, com o seu território cortado por estradas e urbanizações que isolam as alcateias', 'habitat', 'habitat', 'contaminante', 'O território é cortado em manchas isoladas pelas estradas', 'ICNF, conservação do lobo-ibérico em Portugal (icnf.pt)'),
+    caso('petroleiro-galiza', 'um petroleiro que se partiu ao largo da Galiza e cobriu de petróleo as aves marinhas da costa', 'contaminante', 'contaminante', 'habitat', 'O petróleo derramado contamina a água e as aves', 'CEDRE, acidente do petroleiro Prestige (wwz.cedre.fr)'),
+    caso('falcao-ddt', 'o falcão-peregrino, cujos ovos tinham a casca tão fina, por causa de um inseticida, o DDT, que se partiam quando as aves os chocavam', 'contaminante', 'contaminante', 'habitat', 'O inseticida acumulou-se na cadeia alimentar e prejudicou a reprodução', 'US Fish and Wildlife Service, recuperação do falcão-peregrino (fws.gov)'),
+    caso('lince-retalhado', 'o lince-ibérico, cujo território de mato mediterrânico foi retalhado por estradas, barragens e campos agrícolas', 'habitat', 'habitat', 'clima', 'O habitat desapareceu ou ficou cortado em manchas isoladas', 'ICNF e projeto LIFE Iberlince (iberlince.eu)'),
+    caso('mata-atlantica', 'a Mata Atlântica do Brasil, da qual resta uma pequena parte, em manchas pequenas e separadas, onde antes havia floresta contínua', 'habitat', 'habitat', 'clima', 'A floresta foi destruída e restam manchas isoladas', 'SOS Mata Atlântica (sosma.org.br)'),
+    caso('corais-branqueados', 'os corais da Grande Barreira de Coral, que branqueiam quando a água do mar aquece demasiado', 'clima', 'clima', 'habitat', 'A água aquece mais depressa do que os corais se conseguem adaptar', 'Great Barrier Reef Marine Park Authority (gbrmpa.gov.au) e NOAA Coral Reef Watch'),
+    caso('pinguim-gelo', 'o pinguim-imperador, que cria sobre o gelo marinho da Antártida, que se parte cada vez mais cedo, com o aquecimento', 'clima', 'clima', 'habitat', 'O clima aquece e o gelo onde cria desaparece cada vez mais cedo', 'UICN, ficha do pinguim-imperador (iucnredlist.org)'),
   ];
   const ameacaDe = (s) => AMEACAS_ART[s.mecanismo];
   const EXPLICA_AMEACA = {
@@ -644,7 +675,7 @@ globalThis.Manual = globalThis.Manual || {};
     frase: (ctx, s, v) => 'A ameaça principal é ' + v + '.',
     molde: (ctx, a, b) => 'No primeiro caso, a ameaça principal é ' + a + '; no segundo caso, é ' + b + '.',
     parte: (ctx, k, s) => 'No ' + ORD[k] + ' caso, a ameaça principal é ' + s.certo + ', não ' + s.errado + '. ' + s.prova + '. ' + EXPLICA_AMEACA[s.certo],
-    codigo: (ctx, s) => codigoPar(s.certo.replace(/^(a|as) /, ''), s.errado.replace(/^(a|as) /, '')),
+    codigo: (ctx, s) => codigoPar(s.certo.replace(/^(a|as) /, ''), s.errado.replace(/^(a|as) /, ''), { 'destruição do habitat>poluição': 'fragmentacao_como_poluicao' }),
     duplo: 'errou_as_duas_ameacas',
     verificar: (ctx, s) => ameacaDe(s),
     passoVer: () => 'Ver o que acontece à espécie (retirada, introdução, contaminação, perda do habitat ou mudança do clima)',
@@ -655,20 +686,20 @@ globalThis.Manual = globalThis.Manual || {};
   // in situ = no habitat natural (áreas protegidas, Rede Natura 2000, leis, controlo de invasoras); ex situ = fora dele
   // (bancos de sementes, jardins botânicos e zoológicos, reprodução em cativeiro). tipo: reserva ou rede (códigos do
   // mini-quiz da página).
-  const estrat = (id, regiao, texto, onde, tipo, fonte) => ({ id, lugar: regiao === 'Portugal' ? 'Portugal' : 'fora de Portugal', texto, onde, tipo, certo: onde === 'no-habitat' ? 'in situ' : 'ex situ', errado: onde === 'no-habitat' ? 'ex situ' : 'in situ', fonte: fonte + ' (consultado em 2026-12-03)' });
+  const estrat = (id, regiao, texto, onde, tipo, fonte) => ({ id, lugar: regiao === 'Portugal' ? 'Portugal' : 'fora de Portugal', texto, onde, tipo, certo: onde === 'no-habitat' ? 'in situ' : 'ex situ', errado: onde === 'no-habitat' ? 'ex situ' : 'in situ', fonte });
   const ESTRATEGIAS = [
-    estrat('pnpg', 'Portugal', 'a criação do Parque Nacional da Peneda-Gerês, que protege os habitats e as espécies que lá vivem', 'no-habitat', 'reserva', 'ICNF, Parque Nacional da Peneda-Gerês (icnf.pt)'),
-    estrat('estuario-tejo', 'Portugal', 'a proteção do estuário do Tejo como reserva natural, onde as aves aquáticas continuam a viver e a alimentar-se', 'no-habitat', 'reserva', 'ICNF, Reserva Natural do Estuário do Tejo (icnf.pt)'),
-    estrat('arrabida-rn2000', 'Portugal', 'a integração da serra da Arrábida na Rede Natura 2000, para proteger os seus habitats e as suas espécies', 'no-habitat', 'rede', 'ICNF, Rede Natura 2000 (icnf.pt)'),
+    estrat('pnpg', 'Portugal', 'a criação do Parque Nacional da Peneda-Gerês, que protege os habitats, as plantas e os animais que lá vivem', 'no-habitat', 'reserva', 'ICNF, Parque Nacional da Peneda-Gerês (icnf.pt)'),
+    estrat('estuario-tejo', 'Portugal', 'a criação da Reserva Natural do Estuário do Tejo, onde as aves aquáticas continuam a viver e a alimentar-se', 'no-habitat', 'reserva', 'ICNF, Reserva Natural do Estuário do Tejo (icnf.pt)'),
+    estrat('arrabida-rn2000', 'Portugal', 'a integração da serra da Arrábida na Rede Natura 2000, que abrange os seus habitats, as suas plantas e os seus animais', 'no-habitat', 'rede', 'ICNF, Rede Natura 2000 (icnf.pt)'),
     estrat('donana', 'Europa', 'o Parque Nacional de Doñana, em Espanha, que protege a mata e as dunas onde vive o lince-ibérico', 'no-habitat', 'reserva', 'Ministerio para la Transición Ecológica de España, Parque Nacional de Doñana (miteco.gob.es)'),
     estrat('bialowieza', 'Europa', 'o Parque Nacional de Białowieża, na Polónia, que protege a floresta primitiva onde vive o bisonte-europeu', 'no-habitat', 'reserva', 'UNESCO, Białowieża Forest (whc.unesco.org)'),
-    estrat('yellowstone', 'América', 'o Parque Nacional de Yellowstone, nos Estados Unidos, onde os lobos e os bisontes vivem em liberdade', 'no-habitat', 'reserva', 'National Park Service, Yellowstone (nps.gov)'),
-    estrat('bpgv', 'Portugal', 'o Banco Português de Germoplasma Vegetal, em Braga, que guarda sementes de variedades de plantas portuguesas', 'fora-do-habitat', 'banco', 'INIAV, Banco Português de Germoplasma Vegetal (iniav.pt)'),
+    estrat('yellowstone', 'América', 'o Parque Nacional de Yellowstone, nos Estados Unidos, onde os lobos, os bisontes e as plantas dos prados vivem em liberdade', 'no-habitat', 'reserva', 'National Park Service, Yellowstone (nps.gov)'),
+    estrat('bpgv', 'Portugal', 'o Banco Português de Germoplasma Vegetal, em Braga, que protege, no frio, sementes de variedades de plantas portuguesas', 'fora-do-habitat', 'banco', 'INIAV, Banco Português de Germoplasma Vegetal (iniav.pt)'),
     estrat('jb-coimbra', 'Portugal', 'o Jardim Botânico da Universidade de Coimbra, que cultiva plantas raras fora do seu habitat natural', 'fora-do-habitat', 'jardim', 'Universidade de Coimbra, Jardim Botânico (uc.pt/jardimbotanico)'),
-    estrat('silves', 'Portugal', 'o Centro Nacional de Reprodução do Lince-Ibérico, em Silves, onde se criam linces em recintos, para reforçar as populações', 'fora-do-habitat', 'cativeiro', 'ICNF e projeto LIFE Iberlince (iberlince.eu)'),
+    estrat('silves', 'Portugal', 'o Centro Nacional de Reprodução do Lince-Ibérico, em Silves, que protege linces criados em recintos, para reforçar as populações', 'fora-do-habitat', 'cativeiro', 'ICNF e projeto LIFE Iberlince (iberlince.eu)'),
     estrat('svalbard', 'Europa', 'o cofre de sementes de Svalbard, na Noruega, onde se guardam, no frio, sementes de plantas cultivadas de todo o mundo', 'fora-do-habitat', 'banco', 'Crop Trust, Svalbard Global Seed Vault (seedvault.no)'),
-    estrat('kew-msb', 'Europa', 'o Millennium Seed Bank, em Inglaterra, que guarda sementes de milhares de espécies de plantas selvagens', 'fora-do-habitat', 'banco', 'Royal Botanic Gardens, Kew, Millennium Seed Bank (kew.org)'),
-    estrat('condor-zoo', 'América', 'a criação de condores-da-Califórnia em centros de reprodução, a partir dos últimos indivíduos recolhidos', 'fora-do-habitat', 'cativeiro', 'San Diego Zoo Wildlife Alliance (sandiegozoo.org)'),
+    estrat('kew-msb', 'Europa', 'o Millennium Seed Bank, em Inglaterra, que guarda sementes de milhares de espécies selvagens', 'fora-do-habitat', 'banco', 'Royal Botanic Gardens, Kew, Millennium Seed Bank (kew.org)'),
+    estrat('condor-zoo', 'América', 'a criação de condores-da-Califórnia em centros de reprodução, que os protegem, a partir dos últimos indivíduos recolhidos', 'fora-do-habitat', 'cativeiro', 'San Diego Zoo Wildlife Alliance (sandiegozoo.org)'),
   ];
   const estrategiaDe = (s) => (s.onde === 'no-habitat' ? 'in situ' : 'ex situ');
   const CODIGO_ESTRATEGIA = (s) => (s.certo === 'ex situ' ? 'ex_situ_como_in_situ' : s.tipo === 'rede' ? 'rede_natura_como_ex_situ' : 'reserva_natural_como_ex_situ');
@@ -744,8 +775,6 @@ globalThis.Manual = globalThis.Manual || {};
   // (Manual.dadosBiologia.listaVermelha.categorias[].descricao). A verificação (regra 5) acha a categoria pela descrição citada
   // no texto, em vez de usar o campo sigla de cada espécie.
   const ART_ESPECIE = { 'lobo-ibérico': 'o lobo-ibérico', 'foca-monge-do-mediterrâneo': 'a foca-monge-do-mediterrâneo', 'dodó': 'o dodó', 'martim-pescador-de-Guam': 'o martim-pescador-de-Guam', 'condor-da-Califórnia': 'o condor-da-Califórnia', 'baleia-azul': 'a baleia-azul', 'panda-gigante': 'o panda-gigante', jaguar: 'o jaguar' };
-  // confusão típica de cada categoria (a vizinha mais próxima na escala de gravidade)
-  const VIZINHA = { EX: 'EW', EW: 'EX', CR: 'EN', EN: 'CR', VU: 'NT', NT: 'LC', LC: 'NT' };
   // estas categorias vêm de dois sítios: a categoria da espécie e a descrição; para ter pares nos dois sentidos, o jaguar (NT)
   // confunde-se com a pouco preocupante e a descrição de NT com a vulnerável
   let cacheCategorias = null;
@@ -756,9 +785,9 @@ globalThis.Manual = globalThis.Manual || {};
     const r = [];
     const confusao = { EX: 'EW', EW: 'EX', CR: 'EN', EN: 'CR', VU: 'NT', NT: 'VU' };
     for (const s of ['EX', 'EW', 'CR', 'EN', 'VU', 'NT']) {
-      r.push({ id: 'desc-' + s, texto: 'uma espécie com a descrição «' + cat(s).descricao + '»', certo: cat(s).nome, errado: cat(confusao[s]).nome, fonte: 'Manual.dadosBiologia.listaVermelha.categorias (descrição qualitativa da UICN, iucnredlist.org, consultado em 2026-12-03)' });
+      r.push({ id: 'desc-' + s, texto: 'uma espécie com a descrição «' + cat(s).descricao + '»', certo: cat(s).nome, errado: cat(confusao[s]).nome, fonte: 'Manual.dadosBiologia.listaVermelha.categorias (descrição qualitativa da UICN, iucnredlist.org)' });
     }
-    r.push({ id: 'desc-LC', texto: 'uma espécie com a descrição «' + cat('LC').descricao + '»', certo: cat('LC').nome, errado: cat('NT').nome, fonte: 'Manual.dadosBiologia.listaVermelha.categorias (descrição qualitativa da UICN, iucnredlist.org, consultado em 2026-12-03)' });
+    r.push({ id: 'desc-LC', texto: 'uma espécie com a descrição «' + cat('LC').descricao + '»', certo: cat('LC').nome, errado: cat('NT').nome, fonte: 'Manual.dadosBiologia.listaVermelha.categorias (descrição qualitativa da UICN, iucnredlist.org)' });
     for (const e of L.especies.filter((x) => x.verificado === true)) {
       const errado = e.categoria === 'NT' ? 'LC' : confusao[e.categoria];
       r.push({

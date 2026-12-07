@@ -195,8 +195,6 @@ confundiu_saturado_com_insaturado → Confundiu hidrocarboneto saturado com insa
 confundiu_sistema_fechado_com_isolado → Confundiu sistema fechado com sistema isolado
 conglomerado_como_arenito → Tomou um conglomerado por arenito
 conjunto_de_chegada → Deu o conjunto de chegada em vez do pedido
-consumidor_como_decompositor → Tomou um consumidor por um decompositor
-consumidor_como_produtor → Tomou um consumidor por um produtor
 consumidor_de_1_ordem_como_de_2 → Tomou um consumidor de 1.ª ordem por um de 2.ª ordem
 consumidor_de_1_ordem_como_de_3 → Tomou um consumidor de 1.ª ordem por um de 3.ª ordem
 consumidor_de_2_ordem_como_de_1 → Tomou um consumidor de 2.ª ordem por um de 1.ª ordem
@@ -273,12 +271,10 @@ declive_como_r → Tomou o declive por coeficiente de correlação
 declive_e_termo_trocados → Trocou o declive com a ordenada na origem
 declive_igual_a_r → Tomou o declive da reta U–I pela resistência interna (é −r)
 declive_invertido → Dividiu u₁ por u₂ em vez de u₂ por u₁
-decompositor_como_consumidor → Tomou um decompositor por um consumidor
 decompositores_fora_do_ciclo_da_materia → Julgou que os decompositores não entram no ciclo da matéria
 delta_sem_sinal → Esqueceu o sinal de menos em Δ/4a
 densidade_trocada_na_conveccao → Trocou o fluido quente com o frio na convecção
 destruicao_do_habitat_como_alteracoes_climaticas → Tomou a destruição do habitat pelas alterações climáticas
-destruicao_do_habitat_como_poluicao → Tomou a destruição do habitat pela poluição
 desvio_medio → Calculou o desvio médio em vez do desvio padrão
 deu_a_abundancia_do_outro_isotopo → Deu a abundância do outro isótopo
 deu_a_agua_que_ficou_com_o_metal → Deu a água que ficou junto do metal em vez da água deslocada

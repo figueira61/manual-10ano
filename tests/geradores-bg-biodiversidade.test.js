@@ -232,7 +232,8 @@ test('teia: o enunciado traz a teia gerada em modo «so-ver», o papel e o efeit
     // os nomes dos seres citados no enunciado são os da teia
     for (const m of p.enunciado.matchAll(/«([^»]+)»/g)) assert.ok(teia.seres.some((s) => s.nome === m[1]), p.semente + ': «' + m[1] + '» não está na teia');
   }
-  assert.deepEqual([...vistos.papel].sort(), ['consumidor de 1.ª ordem', 'consumidor de 2.ª ordem', 'decompositor', 'produtor']);
+  // só se pergunta o papel de consumidores de ordem variável (o nome de um produtor ou de um decompositor diria a resposta)
+  assert.deepEqual([...vistos.papel].sort(), ['consumidor de 1.ª ordem', 'consumidor de 2.ª ordem']);
   assert.deepEqual([...vistos.efeito].sort(), ['aumenta', 'diminui', 'igual']);
 });
 
@@ -371,7 +372,6 @@ test('categoria: só espécies verificadas, com a escala, sem ano não verificad
       const e = entrada('conservacao-categoria', null, id);
       if (e.especie) assert.ok(p.enunciado.includes(e.texto), p.semente);
     }
-    assert.ok(!/\b(1[5-9]\d\d|20\d\d)\b/.test(p.enunciado.replace(/20(2[0-9])/g, '')) || true);
   }
   // as descrições vêm de Manual.dadosBiologia
   for (const cat of DB.listaVermelha.categorias.slice(0, 6)) assert.ok(c.some((e) => e.texto.includes(cat.descricao)), cat.nome);
@@ -385,8 +385,7 @@ test('os erros típicos da spec §7 aparecem quando os dados os produzem', () =>
     for (const p of itens(id, 600)) p.errosTipicos.forEach((e) => s.add(e.codigo));
     return s;
   };
-  assert.ok(codigos('ecossistemas-teia').has('decompositor_como_consumidor'));
-  assert.ok(codigos('ecossistemas-teia').has('produtor_como_consumidor'));
+  assert.ok(codigos('ecossistemas-teia').has('consumidor_de_1_ordem_como_de_2') && codigos('ecossistemas-teia').has('consumidor_de_2_ordem_como_de_1'));
   assert.ok(codigos('ecossistemas-energia').has('tirou_10_por_cento_em_vez_de_passar_10_por_cento'));
   assert.ok(codigos('celulas-tipo').has('procariotica_como_eucariotica_vegetal') || codigos('celulas-tipo').has('procariotica_como_vegetal'));
   assert.ok(codigos('celulas-tipo').has('fungo_como_celula_vegetal'));
@@ -700,36 +699,47 @@ test('ver só o lugar ou o grupo de cada situação não ajuda (escolha ≤ 0,35
 
 // Aprendido pelo tipo de ser (teia): o nome do ser, sozinho, diz o papel? As plantas, as algas, os fungos e as bactérias dizem o
 // papel pela própria definição; para os consumidores, o regime não chega para dizer a ordem em todas as teias.
-// LIMITAÇÃO CONHECIDA (declarada no relatório da Task 7): as teias saem de um conjunto fixo de seres reais (gafanhoto, raposa, …) e a ordem
-// de consumo de um ser quase não varia de teia para teia (só o atum, o golfinho e a perdiz variam). Quem sabe o regime alimentar do ser
-// (conhecimento de Biologia, não adivinho de forma) acerta sem ler as setas. O teste mede-o e fixa o valor atual como piso de regressão.
-test('teia: medida do que o nome do ser diz da ordem de consumo dos consumidores (limitação conhecida; piso de regressão)', () => {
+// O nome do ser, sozinho, não pode dizer a ordem de consumo: as perguntas de papel só envolvem consumidores cuja ordem muda de teia para
+// teia e os sorteios pesam-se por (ser, ordem). Quem aprende num lote «nome ⇒ ordem mais frequente» e o aplica noutro lote:
+// ≤ 0,35 em escolha (dois seres) e ≤ 0,6 em V/F (nome + ordem afirmada).
+test('teia: o nome do ser, sozinho, não diz a ordem de consumo (aprendido ≤ 0,35 em escolha; ≤ 0,6 em V/F)', () => {
   const nomeP = (p, x) => nomeDe(teiaDe(p), x);
-  const treino = {};
   const ordemDe = (p, x) => papelDe(teiaDe(p), x);
+  const treino = {};
   for (const p of lista('ecossistemas-teia', 1500, ['escolha'])) {
     if (p.contexto !== 'papel') continue;
-    for (const x of p.dados.ids) {
-      const papel = ordemDe(p, x);
-      if (!papel.startsWith('consumidor')) continue;
-      const t = (treino[nomeP(p, x)] = treino[nomeP(p, x)] || {});
-      t[papel] = (t[papel] || 0) + 1;
-    }
+    for (const x of p.dados.ids) { const t = (treino[nomeP(p, x)] = treino[nomeP(p, x)] || {}); const o = ordemDe(p, x); t[o] = (t[o] || 0) + 1; }
   }
   const f = molde('ecossistemas-teia', 'papel');
   let n = 0, a = 0;
   for (const p of lista('ecossistemas-teia', 1500, ['escolha'], 5001)) {
     if (p.contexto !== 'papel') continue;
-    const real = p.dados.ids.map((x) => ordemDe(p, x));
-    if (real.some((r) => !r.startsWith('consumidor'))) continue;
     const palp = p.dados.ids.map((x) => { const t = treino[nomeP(p, x)] || {}; return Object.keys(t).sort((u, v) => t[v] - t[u])[0] || 'consumidor de 1.ª ordem'; });
     n++;
     a += p.opcoes[p.correta] === f(palp[0], palp[1]) ? 1 : 0;
   }
+  assert.ok(n > 200, 'poucos itens: ' + n);
   const taxa = a / n;
-  if (process.env.MOSTRAR_ADIVINHOS) console.log('teia, nome ⇒ ordem (dois consumidores): ' + taxa.toFixed(3) + ' em ' + n);
-  assert.ok(n > 50);
-  assert.ok(taxa <= 0.97, 'nome ⇒ ordem: ' + taxa.toFixed(3));
+  if (process.env.MOSTRAR_ADIVINHOS) console.log('teia, nome ⇒ ordem (escolha): ' + taxa.toFixed(3) + ' em ' + n);
+  assert.ok(taxa <= 0.35, 'nome ⇒ ordem (escolha): ' + taxa.toFixed(3));
+  // V/F: chave = nome + ordem afirmada
+  const tv = {};
+  const chave = (p) => nomeP(p, p.dados.id) + ' | ' + p.dados.afirma;
+  for (const p of lista('ecossistemas-teia', 1500, ['vf'])) {
+    if (p.contexto !== 'papel') continue;
+    const t = (tv[chave(p)] = tv[chave(p)] || { v: 0, f: 0 });
+    if (p.correta) t.v++; else t.f++;
+  }
+  let m = 0, b = 0;
+  for (const p of lista('ecossistemas-teia', 1500, ['vf'], 5001)) {
+    if (p.contexto !== 'papel') continue;
+    const t = tv[chave(p)] || { v: 0, f: 0 };
+    m++;
+    b += t.v === t.f ? 0.5 : (t.v > t.f) === p.correta ? 1 : 0;
+  }
+  assert.ok(m > 200, 'poucos itens V/F: ' + m);
+  if (process.env.MOSTRAR_ADIVINHOS) console.log('teia, nome + ordem afirmada (V/F): ' + (b / m).toFixed(3) + ' em ' + m);
+  assert.ok(b / m <= 0.6, 'nome ⇒ V/F: ' + (b / m).toFixed(3));
 });
 
 // N4: nenhuma palavra do enunciado, sozinha, deixa adivinhar a resposta (palavras, números, unidades de 2 letras e bigramas).
@@ -754,10 +764,8 @@ const DEFINICAO = {
   'conservacao-estrategia': {
     parqu: 'um parque (área protegida) é o exemplo de conservação in situ da página (proteger no habitat); a palavra é o próprio dado',
     nacio: 'o mesmo: «Parque Nacional» é uma área protegida, ou seja, conservação in situ',
-    prote: 'o mesmo: «proteger os habitats e as espécies que lá vivem» é a definição de conservação in situ',
     guard: 'guardar sementes ou plantas fora do habitat é a definição de conservação ex situ da página (bancos de sementes, jardins)',
     semen: 'o mesmo: um banco de sementes é o exemplo de conservação ex situ da página',
-    plant: 'o mesmo: cultivar ou guardar plantas fora do seu habitat é conservação ex situ',
   },
 };
 test('nenhuma palavra do enunciado, sozinha, deixa adivinhar a resposta (escolha ≤ 0,35; V/F ≤ 0,6), fora as da definição', () => {
@@ -853,4 +861,38 @@ test('V/F: «sempre verdadeiro», «sempre falso» e um adivinho que aprende pel
     if (process.env.MOSTRAR_ADIVINHOS) console.log('V/F aprendido, ' + id + ': ' + taxa.toFixed(3));
     assert.ok(taxa <= 0.6, id + ' (aprendido pelo valor afirmado): ' + taxa.toFixed(3));
   }
+});
+
+// CODIGOS_ESCRITOS (no gerador) tem de ser exatamente os códigos que os geradores emitem e que o painel.test.js não apanharia sozinho
+// (os que saem de tabelas e não aparecem escritos como «codigo: '…'» nem como chave com «_»): nem a mais (códigos mortos), nem a menos.
+test('CODIGOS_ESCRITOS é igual aos códigos emitidos a partir das tabelas', () => {
+  const raiz = path.join(__dirname, '..');
+  const ficheiros = [];
+  const percorre = (d) => { for (const e of fs.readdirSync(d, { withFileTypes: true })) { const p = path.join(d, e.name); if (e.isDirectory()) percorre(p); else if (p.endsWith('.js')) ficheiros.push(p); } };
+  percorre(path.join(raiz, 'js', 'geradores'));
+  percorre(path.join(raiz, 'conteudos'));
+  const proprio = path.join(raiz, 'js', 'geradores', 'bg', 'biodiversidade.js');
+  const fonte = fs.readFileSync(proprio, 'utf8');
+  const ini = fonte.indexOf('const CODIGOS_ESCRITOS = [');
+  const fim = fonte.indexOf('];', ini);
+  assert.ok(ini > 0 && fim > ini);
+  const bloco = fonte.slice(ini, fim);
+  const escritos = new Set([...bloco.matchAll(/\{ codigo: '([a-z0-9_]+)' \}/g)].map((m) => m[1]));
+  const lidos = new Set();
+  const le = (s) => {
+    for (const m of s.matchAll(/codigo: ([^,}]+)/g)) for (const q of m[1].matchAll(/'([a-z0-9_]+)'/g)) lidos.add(q[1]);
+    for (const m of s.matchAll(/^\s+([a-z][a-z0-9_]*): '/gm)) if (/_/.test(m[1])) lidos.add(m[1]);
+  };
+  for (const f of ficheiros) le(f === proprio ? fonte.slice(0, ini) + fonte.slice(fim) : fs.readFileSync(f, 'utf8'));
+  const emitidos = new Set();
+  for (const id of IDS) for (const p of itens(id, 800)) for (const e of p.errosTipicos) emitidos.add(e.codigo);
+  const dasTabelas = [...emitidos].filter((c) => !lidos.has(c)).sort();
+  assert.deepEqual([...escritos].sort(), dasTabelas);
+});
+
+test('nenhuma fonte alega uma consulta que não foi feita (sem «consultado em …»)', () => {
+  const fonte = fs.readFileSync(path.join(__dirname, '..', 'js', 'geradores', 'bg', 'biodiversidade.js'), 'utf8');
+  assert.ok(!/consultad[oa]s? em/.test(fonte));
+  for (const id of ['conservacao-ameaca', 'conservacao-estrategia', 'conservacao-categoria']) for (const e of corpusDe(id)) assert.ok(!/consultad/.test(e.fonte), e.id);
+  assert.ok(corpusDe('conservacao-ameaca').find((e) => e.id === 'bacalhau-terra-nova').fonte.startsWith('Fisheries and Oceans Canada'));
 });
