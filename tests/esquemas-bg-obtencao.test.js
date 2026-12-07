@@ -366,7 +366,7 @@ test('bg-fotossintese-fases: nenhuma seta atravessa um texto e os textos não se
 
 test('bg-taxa-fotossintese: «Fatores» diz «fator limitante: luz» no troço inicial e «fator limitante: CO₂» no patamar', () => {
   const { M, el } = montar('bg-taxa-fotossintese', {});
-  assert.equal(achar(el, 'Fatores').getAttribute('aria-pressed'), 'true');
+  assert.equal(achar(el, 'Fatores').getAttribute('aria-selected'), 'true');
   const F = M.dadosBiologia.fatoresFotossintese;
   assert.equal(M.biologia.fatorLimitante({ luz: 5, co2: F.co2.baixo, temperatura: F.tOtima }), 'luz');
   assert.equal(M.biologia.fatorLimitante({ luz: F.luzMax, co2: F.co2.baixo, temperatura: F.tOtima }), 'co2');
@@ -417,8 +417,8 @@ test('bg-taxa-fotossintese: «Espetro» desenha as curvas de absorcao (clorofila
   const { M, el } = montar('bg-taxa-fotossintese', { separador: 'fatores' });
   assert.equal(comClasse(el, 'taxa-espetro').length, 0);
   botao(el, 'Espetro');
-  assert.equal(achar(el, 'Espetro').getAttribute('aria-pressed'), 'true');
-  assert.equal(achar(el, 'Fatores').getAttribute('aria-pressed'), 'false');
+  assert.equal(achar(el, 'Espetro').getAttribute('aria-selected'), 'true');
+  assert.equal(achar(el, 'Fatores').getAttribute('aria-selected'), 'false');
   assert.equal(el.querySelector('svg').getAttribute('viewBox'), '0 0 320 240');
   assert.ok(el.querySelector('svg').textContent.includes('absorção e eficácia'));
   assert.ok(/não a absorção/.test(ver(el)), 'o espetro de ação mede a eficácia');
@@ -459,20 +459,20 @@ test('bg-taxa-fotossintese: os dois separadores funcionam pelo teclado', () => {
   assert.equal(bs[0].getAttribute('aria-selected'), 'false');
   tecla(barra, 'ArrowLeft');
   tecla(barra, 'ArrowRight');
-  assert.equal(achar(el, 'Espetro').getAttribute('aria-pressed'), 'true');
+  assert.equal(achar(el, 'Espetro').getAttribute('aria-selected'), 'true');
   assert.ok(comClasse(el, 'taxa-espetro').length === 4);
   tecla(barra, 'ArrowRight');
-  assert.equal(achar(el, 'Espetro').getAttribute('aria-pressed'), 'true', 'não passa do fim');
+  assert.equal(achar(el, 'Espetro').getAttribute('aria-selected'), 'true', 'não passa do fim');
   tecla(barra, 'ArrowLeft');
-  assert.equal(achar(el, 'Fatores').getAttribute('aria-pressed'), 'true');
+  assert.equal(achar(el, 'Fatores').getAttribute('aria-selected'), 'true');
   tecla(barra, 'End');
-  assert.equal(achar(el, 'Espetro').getAttribute('aria-pressed'), 'true');
+  assert.equal(achar(el, 'Espetro').getAttribute('aria-selected'), 'true');
   tecla(barra, 'Home');
-  assert.equal(achar(el, 'Fatores').getAttribute('aria-pressed'), 'true');
+  assert.equal(achar(el, 'Fatores').getAttribute('aria-selected'), 'true');
   const svg = el.querySelector('svg');
   assert.equal(svg.getAttribute('tabindex'), '0');
   tecla(svg, 'ArrowRight');
-  assert.equal(achar(el, 'Espetro').getAttribute('aria-pressed'), 'true');
+  assert.equal(achar(el, 'Espetro').getAttribute('aria-selected'), 'true');
   tecla(svg, 'ArrowLeft');
   tecla(svg, 'ArrowDown');
   assert.equal(achar(el, 'duas temperaturas').getAttribute('aria-pressed'), 'true');
@@ -496,7 +496,9 @@ test('bg-taxa-fotossintese: so-ver mostra as curvas mas não o fator limitante n
 
 test('Obtenção de matéria: tema escuro ativo ao montar, sem cores fixas e só com variáveis definidas no tema escuro', () => {
   const css = fs.readFileSync(path.join(__dirname, '..', 'css', 'base.css'), 'utf8').replace(/\r\n/g, '\n');
-  const escuro = css.slice(css.indexOf(':root[data-theme="dark"] {'));
+  const iEscuro = css.indexOf(':root[data-theme="dark"] {');
+  assert.ok(iEscuro >= 0, 'falta o bloco do tema escuro em base.css');
+  const escuro = css.slice(iEscuro);
   const definidas = new Set((escuro.slice(0, escuro.indexOf('}')).match(/--[a-z0-9-]+(?=\s*:)/g) || []).concat((css.slice(0, css.indexOf('\n}')).match(/--[a-z0-9-]+(?=\s*:)/g) || [])));
   for (const [id, op] of estados()) {
     const m = montar(id, op);
@@ -541,12 +543,19 @@ test('Obtenção de matéria: sem animação e sem valores de Manual.dadosBiolog
   }
 });
 
-test('Obtenção de matéria: todos os botões de opção têm a classe botao e o par de estados em aria-pressed', () => {
+test('Obtenção de matéria: todos os botões de opção têm a classe botao e o par de estados em aria-pressed (os separadores, role=tab, usam só aria-selected)', () => {
   for (const [id, op] of [['bg-osmose', {}], ['bg-fotossintese-fases', {}], ['bg-taxa-fotossintese', {}]]) {
     const { el } = montar(id, op);
     const bs = el.querySelectorAll('button');
     assert.ok(bs.length >= 2, id);
-    bs.forEach((b) => { assert.ok(b.classes.has('botao'), id + ': ' + b.textContent); assert.ok(b.getAttribute('aria-pressed') !== null, id + ': aria-pressed ' + b.textContent); assert.equal(b.type, 'button'); });
+    bs.forEach((b) => {
+      assert.ok(b.classes.has('botao'), id + ': ' + b.textContent);
+      if (b.getAttribute('role') === 'tab') {
+        assert.equal(b.getAttribute('aria-pressed'), null, id + ': um separador não leva aria-pressed ' + b.textContent);
+        assert.ok(['true', 'false'].includes(b.getAttribute('aria-selected')), id + ': aria-selected ' + b.textContent);
+      } else assert.ok(b.getAttribute('aria-pressed') !== null, id + ': aria-pressed ' + b.textContent);
+      assert.equal(b.type, 'button');
+    });
   }
 });
 

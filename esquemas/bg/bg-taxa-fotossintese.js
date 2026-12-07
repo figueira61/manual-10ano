@@ -212,7 +212,7 @@ Manual.esquemas.registar('bg-taxa-fotossintese', {
     }
 
     function atualizar() {
-      botoesSep.forEach((b, k) => { b.setAttribute('aria-pressed', k === est.sep ? 'true' : 'false'); b.setAttribute('aria-selected', k === est.sep ? 'true' : 'false'); });
+      botoesSep.forEach((b, k) => { b.setAttribute('aria-selected', k === est.sep ? 'true' : 'false'); });
       botoesComp.forEach((b, k) => b.setAttribute('aria-pressed', k === est.comp ? 'true' : 'false'));
       if (zonaComp) zonaComp.style.display = est.sep === 'fatores' ? '' : 'none';
       svg.textContent = '';

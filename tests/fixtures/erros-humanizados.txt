@@ -1,5 +1,7 @@
 a_ao_quadrado → Multiplicou o desvio padrão por a ao quadrado
 aberto_como_fechado → Chamou fechado a um sistema que troca matéria (é aberto)
+absorcao_como_digestao_mecanica → Tomou a absorção pela digestão mecânica
+absorcao_como_digestao_quimica → Tomou a absorção pela digestão química
 achou_a_agua_linear → Tomou a molécula de água por linear
 achou_a_dispersao_mais_forte → Julgou a dispersão de London a interação mais forte
 achou_apolares_as_ligacoes → Julgou apolares ligações entre átomos diferentes
@@ -41,6 +43,9 @@ animal_como_celula_de_fungo → Tomou uma célula animal por uma célula de fung
 animal_em_meio_hipertonico_com_lise → Julgou que a célula animal sofre lise em meio hipertónico
 animal_em_meio_hipertonico_plasmolisada → Julgou que a célula animal fica plasmolisada em meio hipertónico
 animal_em_meio_hipertonico_turgida → Julgou que a célula animal fica túrgida em meio hipertónico
+animal_em_meio_hipotonico_enrugada → Julgou que a célula animal em meio hipotónico fica enrugada, quando incha e sofre lise
+animal_em_meio_hipotonico_turgida → Julgou que a célula animal em meio hipotónico fica túrgida, quando, sem parede celular, sofre lise
+animal_em_meio_isotonico_flacida → Julgou que a célula animal em meio isotónico fica flácida, quando se mantém normal
 aplicou_a_carga_aos_neutroes → Aplicou a carga do ião ao número de neutrões
 aplicou_a_fracao_uma_so_vez → Aplicou a fração da energia que se mantém uma só vez, em vez de uma vez por ressalto
 aplicou_b_antes → Somou a constante antes de multiplicar
@@ -78,6 +83,8 @@ atp_nadph_formados_na_fase_quimica_dos_tilacoides → Julgou que o ATP e o NADPH
 atp_nadph_formados_no_estroma → Julgou que o ATP e o NADPH se formam no estroma
 atp_nadph_formados_no_estroma_na_fase_quimica → Julgou que o ATP e o NADPH se formam no estroma, na fase química
 atribuiu_o_escurecimento_ao_ar → Atribuiu o escurecimento do sal de prata ao ar e não à luz
+azul_violeta_como_banda_mais_absorvida → Tomou o azul-violeta pela banda mais absorvida, quando a luz escolhida é a menos absorvida
+azul_violeta_como_banda_menos_eficaz → Tomou o azul-violeta pela banda menos eficaz no espetro de ação
 azul_violeta_como_menos_absorvida → Tomou o azul-violeta pela banda menos absorvida
 bacteria_sem_dna → Julgou que a bactéria não tem DNA
 bacterias_e_fungos_ingerem_o_alimento → Julgou que as bactérias e os fungos ingerem o alimento
@@ -107,8 +114,10 @@ calor_contido_num_corpo → Achou que um corpo contém calor (tem energia intern
 calor_so_inativa_a_enzima → Julgou que o calor só inativa a enzima, quando a desnatura de forma irreversível
 capitalizacao_anual → Usou capitalização anual quando os juros se juntam várias vezes por ano
 carne_mais_dificil_de_digerir_que_a_celulose → Julgou que a carne é mais difícil de digerir do que a celulose
+carnivoro_com_tubo_longo → Julgou que um carnívoro tem o tubo digestivo longo, quando o dos carnívoros é mais curto
 catorze_meses → Contou os 14 pagamentos como meses de trabalho
 causalidade → Concluiu que x causa y
+cavidade_gastrovascular_como_sem_sistema → Tomou uma cavidade gastrovascular por ausência de sistema digestivo
 cavidade_gastrovascular_como_tubo_completo → Tomou a cavidade gastrovascular da hidra por um tubo digestivo completo, com ânus
 cebola_com_cloroplastos → Julgou que a epiderme de cebola tem cloroplastos
 cebola_sem_parede_celular → Julgou que a epiderme de cebola não tem parede celular
@@ -126,6 +135,8 @@ classificou_como_argumento_morfologico → Classificou como morfológico um argu
 classificou_como_argumento_paleoclimatico → Classificou como paleoclimático um argumento de outro tipo
 classificou_como_argumento_paleontologico → Classificou como paleontológico um argumento de outro tipo
 cloroplasto_como_mitocondria → Tomou o cloroplasto pela mitocôndria
+co2_como_limitante_com_pouca_luz → Tomou o CO₂ pelo fator limitante, quando a luz ainda é insuficiente
+co2_como_limitante_com_temperatura_baixa → Tomou o CO₂ pelo fator limitante, quando a temperatura está longe da ótima
 cobrou_todas_as_horas → Cobrou todas as horas, e não só as que ultrapassam o limite
 codigo_numerico_como_quantitativa → Tomou um código numérico por variável quantitativa
 coeficiente_trocado → Multiplicou x pelo coeficiente errado
@@ -140,10 +151,13 @@ competicao_como_predacao → Tomou a competição por predação
 completou_o_nivel_ganhando_eletroes → Completou o nível ganhando eletrões em vez de os perder
 complexo_de_golgi_como_re_rugoso → Tomou o complexo de Golgi pelo retículo endoplasmático rugoso
 comprimento_independente_da_ordem → Achou que o comprimento da ligação não depende do número de pares partilhados
+comum_como_propria_da_fotossintese → Julgou que uma característica comum aos dois processos é própria da fotossíntese
+comum_como_propria_da_quimiossintese → Julgou que uma característica comum aos dois processos é própria da quimiossíntese
 comunidade_como_ecossistema → Tomou a comunidade por um ecossistema
 comunidade_como_populacao → Tomou a comunidade por uma população
 concavidade_trocada → Trocou o sentido da concavidade
 concentracao_de_menor_variacao_como_isotonica → Tomou a concentração de menor variação de massa pelo ponto isotónico
+concentracao_do_primeiro_valor_negativo_como_isotonica → Tomou a primeira concentração com variação negativa pelo ponto isotónico
 conducao_em_vez_de_conveccao → Confundiu convecção com condução
 conducao_em_vez_de_radiacao → Indicou condução onde a energia passa por radiação
 conducao_no_vazio → Achou que há condução no vazio
@@ -242,6 +256,8 @@ contou_uma_passagem_a_menos → Contou uma passagem de nível a menos na cadeia 
 contou_uma_passagem_so → Contou só uma passagem de energia entre níveis, em vez de duas
 contou_valores → Contou os valores diferentes em vez das observações
 contou_valores_diferentes → Contou os valores diferentes em vez das observações
+controlada_como_dependente → Tomou uma variável controlada por uma variável dependente
+controlada_como_independente → Tomou uma variável controlada por uma variável independente
 conveccao_em_vez_de_conducao → Indicou convecção onde a energia passa por condução
 conveccao_em_vez_de_radiacao → Indicou convecção onde a energia passa por radiação
 conveccao_no_vazio → Achou que há convecção no vazio
@@ -274,6 +290,8 @@ declive_invertido → Dividiu u₁ por u₂ em vez de u₂ por u₁
 decompositores_fora_do_ciclo_da_materia → Julgou que os decompositores não entram no ciclo da matéria
 delta_sem_sinal → Esqueceu o sinal de menos em Δ/4a
 densidade_trocada_na_conveccao → Trocou o fluido quente com o frio na convecção
+dependente_como_controlada → Tomou uma variável dependente por uma variável controlada
+dependente_como_independente → Tomou uma variável dependente por uma variável independente
 destruicao_do_habitat_como_alteracoes_climaticas → Tomou a destruição do habitat pelas alterações climáticas
 desvio_medio → Calculou o desvio médio em vez do desvio padrão
 deu_a_abundancia_do_outro_isotopo → Deu a abundância do outro isótopo
@@ -348,8 +366,18 @@ diferenca_desfasada → Atribuiu cada diferença à classe errada
 difusao_facilitada_como_difusao_simples → Tomou a difusão facilitada por difusão simples
 difusao_facilitada_como_endocitose → Tomou a difusão facilitada por endocitose
 difusao_facilitada_como_transporte_ativo → Tomou a difusão facilitada por transporte ativo
+difusao_simples_como_difusao_facilitada → Tomou a difusão simples pela difusão facilitada
+difusao_simples_como_osmose → Tomou a difusão simples pela osmose
+digestao_extracelular_como_extracorporal → Tomou a digestão extracelular pela extracorporal
+digestao_extracelular_como_intracelular → Tomou a digestão extracelular pela intracelular
+digestao_extracorporal_como_extracelular → Tomou a digestão extracorporal pela extracelular
+digestao_extracorporal_como_intracelular → Tomou a digestão extracorporal pela intracelular
 digestao_intracelular_como_extracelular → Tomou a digestão intracelular por extracelular
 digestao_intracelular_como_extracorporal → Tomou a digestão intracelular por extracorporal
+digestao_mecanica_como_absorcao → Tomou a digestão mecânica pela absorção
+digestao_mecanica_como_digestao_quimica → Tomou a digestão mecânica pela digestão química
+digestao_quimica_como_absorcao → Tomou a digestão química pela absorção
+digestao_quimica_como_digestao_mecanica → Tomou a digestão química pela digestão mecânica
 dilatacao_contracao_trocadas → Trocou a dilatação com a contração
 dimensao_como_variavel → Tomou a dimensão da amostra por variável
 dinossauros_com_humanos → Julgou que os dinossauros e os humanos viveram ao mesmo tempo
@@ -407,6 +435,7 @@ em_perigo_como_criticamente_em_perigo → Tomou «em perigo» por «criticamente
 emissao_ambiente_no_visivel → Julgou que à temperatura ambiente os corpos emitem sobretudo luz visível
 emparelhou_antes_de_ocupar_as_orbitais → Emparelhou os eletrões antes de ocupar as orbitais vazias
 emparelhou_os_eletroes_3d → Emparelhou eletrões em orbitais 3d degeneradas (regra de Hund)
+endocitose_como_exocitose → Tomou a endocitose pela exocitose
 endotermica_liberta → Julgou que uma reação endotérmica liberta energia
 energia_de_ionizacao_diminui_ao_longo_do_periodo → Julgou que a energia de ionização diminui ao longo do período
 energia_desaparece_na_degradacao → Achou que a energia desaparece quando se degrada
@@ -428,25 +457,41 @@ equilibrio_a_temperatura_do_corpo_frio → Achou que o equilíbrio térmico fica
 equilibrio_como_energias_internas_iguais → Confundiu equilíbrio térmico com energias internas iguais
 equilibrio_sem_emissao → Julgou que um corpo em equilíbrio térmico deixa de emitir radiação
 erosao_marinha_atribuida_ao_vento → Atribuiu ao vento a erosão feita pelo mar
+errou_as_duas_adaptacoes_ao_regime → Errou as duas adaptações do tubo digestivo ao regime alimentar
 errou_as_duas_ameacas → Errou as duas ameaças à biodiversidade
 errou_as_duas_amostras → Errou as duas amostras de mão
+errou_as_duas_amostras_de_cloroplastos → Errou as duas amostras de cloroplastos
 errou_as_duas_biomoleculas → Errou as duas biomoléculas
 errou_as_duas_camadas → Errou as duas camadas
+errou_as_duas_caracteristicas → Errou as duas características dos processos autotróficos
 errou_as_duas_categorias → Errou as duas categorias da Lista Vermelha
 errou_as_duas_descontinuidades → Errou as duas descontinuidades
 errou_as_duas_estacoes → Errou a receção das ondas nas duas estações
+errou_as_duas_experiencias → Errou as duas experiências com oxigénio marcado
+errou_as_duas_fases → Errou a fase da fotossíntese dos dois passos
+errou_as_duas_funcoes_do_tubo_digestivo → Errou as funções das duas estruturas do tubo digestivo
 errou_as_duas_interacoes → Errou as duas interações entre seres vivos
+errou_as_duas_luzes → Errou as duas luzes pedidas
 errou_as_duas_relacoes_de_idade → Errou as duas relações de idade do corte
 errou_o_expoente_na_notacao_cientifica → Errou o expoente ao passar a notação científica
 errou_os_dois_contextos → Errou o contexto tectónico dos dois vulcões
 errou_os_dois_efeitos → Errou os dois efeitos da remoção de um ser na teia
 errou_os_dois_elementos → Errou o subsistema dos dois elementos
+errou_os_dois_estados_da_celula → Errou o estado das duas células
 errou_os_dois_estados_da_enzima → Errou o estado das duas enzimas
+errou_os_dois_fatores_limitantes → Errou o fator limitante das duas folhas
+errou_os_dois_locais → Errou o local da fotossíntese dos dois passos
 errou_os_dois_niveis → Errou os dois níveis de organização ecológica
 errou_os_dois_niveis_de_biodiversidade → Errou os dois níveis de biodiversidade
 errou_os_dois_organelos → Errou os dois organelos
 errou_os_dois_papeis → Errou os dois papéis na teia alimentar
+errou_os_dois_passos_da_secrecao → Errou os dois passos da via de secreção
+errou_os_dois_processos → Errou o processo autotrófico dos dois seres
+errou_os_dois_sistemas_digestivos → Errou o sistema digestivo dos dois seres
 errou_os_dois_tipos_de_celula → Errou os dois tipos de célula
+errou_os_dois_tipos_de_digestao → Errou o tipo de digestão dos dois seres
+errou_os_dois_tipos_de_variavel → Errou o tipo das duas variáveis
+errou_os_dois_transportes → Errou o tipo dos dois transportes
 errou_os_dois_vulcoes → Errou o estado dos dois vulcões
 escalao_errado → Usou a taxa de outro escalão
 escolheu_a_zona_de_maior_comprimento_de_onda → Escolheu a zona vizinha de maior comprimento de onda
@@ -488,6 +533,7 @@ esqueceu_g_na_energia_potencial → Esqueceu g na energia potencial gravítica
 esqueceu_inverter_resistencia_equivalente → Esqueceu de inverter 1/Req na associação em paralelo
 esqueceu_mais_um → Esqueceu de somar 1 à metade
 esqueceu_multiplicar_por_x → Esqueceu de multiplicar por x
+esqueceu_o_aceitador_de_eletroes → Esqueceu que sem aceitador de eletrões não se liberta O₂, mesmo com luz
 esqueceu_o_calor_na_primeira_lei → Esqueceu o calor na Primeira Lei
 esqueceu_o_coeficiente_da_especie → Esqueceu o coeficiente da espécie na equação
 esqueceu_o_cosseno → Esqueceu o cosseno do ângulo no trabalho
@@ -527,6 +573,7 @@ esqueceu_um_intervalo → Esqueceu um dos intervalos do conjunto-solução
 esqueceu_uma_solucao → Esqueceu uma das soluções de f(x) = k
 esqueceu_valor_base → Esqueceu o valor base
 estatuto_igual_em_todas_as_escalas → Julgou que o estatuto de uma espécie é igual em todas as escalas
+estroma_como_tilacoides → Tomou o estroma pelos tilacoides
 ex_situ_como_in_situ → Tomou a conservação ex situ por in situ
 excitacao_como_ionizacao → Tomou um estado excitado pela ionização
 excitado_como_fundamental → Tomou um estado excitado pelo estado fundamental
@@ -534,6 +581,7 @@ excitado_como_impossivel → Julgou impossível uma configuração de um estado 
 excitado_julgado_de_outro_atomo → Julgou de outro átomo a configuração de um estado excitado
 excluiu_extremo → Excluiu o extremo em «no máximo»
 excluiu_pontos_de_igualdade → Deixou de fora os pontos em que f(x) = k, numa desigualdade larga
+exocitose_como_endocitose → Tomou a exocitose pela endocitose
 exotermica_absorve → Julgou que uma reação exotérmica absorve energia
 expoente_em_anos → Pôs o número de anos no expoente, em vez do de períodos
 extincao_do_permico_com_a_do_cretacico → Trocou a extinção do fim do Pérmico com a do fim do Cretácico
@@ -545,6 +593,8 @@ extremo_errado → Errou o extremo
 extremos_errados → Errou se os zeros pertencem ao conjunto
 extremos_trocados → Trocou os parênteses abertos e fechados
 extrusiva_como_intrusiva → Tomou uma rocha extrusiva (arrefecimento rápido) por intrusiva
+fase_fotoquimica_como_fase_quimica → Tomou a fase fotoquímica pela fase química
+fase_quimica_como_fase_fotoquimica → Tomou a fase química pela fase fotoquímica
 fase_quimica_so_no_escuro → Julgou que a fase química só se faz no escuro
 fator_invertido → Inverteu o fator
 fator_na_ordenada → Aplicou o fator às ordenadas
@@ -560,6 +610,7 @@ fossa_num_limite_divergente → Pôs uma fossa oceânica num limite divergente
 fosseis_dao_idade_em_anos → Julgou que os fósseis dão a idade em anos
 fossil_de_facies_como_idade → Tomou um fóssil de fácies por fóssil de idade
 fossil_de_idade_como_facies → Tomou um fóssil de idade por fóssil de fácies
+fotossintese_como_quimiossintese → Tomou a fotossíntese pela quimiossíntese
 fraca_como_nula → Tomou uma correlação fraca por nula
 fragmentacao_como_especies_invasoras → Tomou a fragmentação do habitat por espécies invasoras
 fragmentacao_como_poluicao → Tomou a fragmentação do habitat por poluição
@@ -596,6 +647,7 @@ grupo_pelos_eletroes_p → Deu o grupo só pelos eletrões p
 grupo_sem_somar_10 → Esqueceu de somar 10 ao grupo no bloco p
 grupo_so_pelos_eletroes_3d → Deu o grupo só pelos eletrões 3d
 h_igual_3g → Usou H = 3G fora da origem
+herbivoro_com_tubo_curto → Julgou que um herbívoro tem o tubo digestivo curto, quando o dos herbívoros é mais longo
 herbivoros_comem_poucas_vezes → Julgou que os herbívoros comem poucas vezes e por isso têm o tubo mais longo
 hidrosfera_como_atmosfera → Pôs na atmosfera água líquida ou sólida (é da hidrosfera)
 hidrosfera_como_biosfera → Pôs na biosfera a água onde vivem seres vivos (é da hidrosfera)
@@ -624,10 +676,13 @@ incluiu_a_hidrosfera_sem_intervir → Incluiu a hidrosfera numa interação em q
 incluiu_extremo → Incluiu o extremo em «menos de»
 incluiu_pontos_de_igualdade → Incluiu os pontos em que f(x) = k, numa desigualdade estrita
 incluiu_quociente_seguinte → Incluiu um quociente a mais
+independente_como_controlada → Tomou a variável independente por uma variável controlada
+independente_como_dependente → Tomou a variável independente pela variável dependente
 indireto_como_direto → Tomou um método indireto por direto
 infravermelho_com_lambda_menor → Julgou o comprimento de onda do infravermelho menor do que o do visível
 intensidade_como_magnitude → Tomou uma característica da intensidade pela da magnitude
 interacao_com_um_so_subsistema → Julgou que a interação envolve um só subsistema
+interpolou_com_os_pesos_trocados → Interpolou com os pesos trocados, e o resultado afastou-se do ponto isotónico
 interpretou_como_agua_pouco_funda → Interpretou a marca como depósito em água pouco funda
 interpretou_como_erupcao_submarina → Interpretou a marca como erupção submarina
 interpretou_como_glaciar → Interpretou a marca como ação de um glaciar
@@ -686,6 +741,7 @@ lipidos_como_glicidos → Tomou os lípidos pelos glícidos
 lipidos_como_polimeros → Julgou que os lípidos são polímeros
 lipidos_como_protidos → Tomou os lípidos pelos prótidos
 lisossoma_como_vacuolo_hidrico → Tomou o lisossoma pelo vacúolo hídrico
+lisossoma_como_vesicula_de_secrecao → Tomou o lisossoma pela vesícula de secreção
 lisossoma_na_via_de_secrecao → Pôs o lisossoma na via de secreção das enzimas
 lisossomas_como_organelo_sem_membrana → Julgou que os lisossomas não têm membrana
 litosfera_continental_julgada_mais_densa → Julgou que a litosfera continental é mais densa do que a oceânica
@@ -705,6 +761,7 @@ mais_quente_emite_menos → Julgou que um corpo mais quente emite menos radiaç�
 mais_votos_nao_chega → Julgou que ter mais votos dá maioria absoluta
 manto_no_modelo_fisico → Pôs o manto no modelo físico (é do composicional)
 manto_superior_como_camada_plastica → Tomou o manto superior pela camada plástica (é a astenosfera)
+marcador_da_agua_na_glicose → Julgou que o oxigénio marcado da água fica na glicose, quando sai no O₂
 marmore_como_calcario → Tomou um mármore por calcário
 marmore_como_quartzito → Tomou um mármore por quartzito
 massa_em_gramas → Usou a massa em gramas em vez de quilogramas
@@ -826,6 +883,7 @@ nucleo_como_exclusivo_das_vegetais → Julgou que o núcleo é exclusivo das cé
 nucleotido_com_aminoacido → Tomou o nucleótido por aminoácido
 o2_da_fotossintese_vem_da_glicose → Julgou que o O₂ da fotossíntese vem da glicose
 o2_da_fotossintese_vem_do_co2 → Julgou que o O₂ da fotossíntese vem do CO₂
+o2_libertado_sem_luz → Julgou que se liberta O₂ sem luz
 o_proprio_eixo → Deu o próprio eixo em vez da paralela por P
 oh_como_og → Tomou OH como OG
 ondas_l_como_mais_rapidas → Julgou que as ondas L chegam antes das ondas P
@@ -843,6 +901,7 @@ ordenada_igual_a_c → Tomou c por ordenada do vértice
 ordenada_na_origem → Deu a ordenada na origem em vez do zero da função
 ordenou_por_comprimento_de_onda → Ordenou pela energia como se fosse o comprimento de onda
 organismo_como_populacao → Tomou um organismo por uma população
+osmose_como_difusao_simples → Tomou a osmose pela difusão simples
 outro_angulo_reto_errado → Escolheu um vértice que não tem o ângulo reto
 outro_atomo_julgado_excitado → Tomou a configuração de outro átomo por um estado excitado
 outro_atomo_julgado_impossivel → Julgou impossível a configuração de outro átomo
@@ -918,6 +977,8 @@ produto_dos_seres_vivos_como_biosfera → Pôs na biosfera um produto dos seres 
 produto_sobre_soma_com_tres → Usou o produto sobre a soma com três resistências
 produtor_como_consumidor → Tomou um produtor por um consumidor
 proporcional_restos_maiores → Usou o método dos restos maiores
+propria_da_fotossintese_como_comum → Julgou que uma característica própria da fotossíntese é comum aos dois processos
+propria_da_quimiossintese_como_comum → Julgou que uma característica própria da quimiossíntese é comum aos dois processos
 protidos_como_acidos_nucleicos → Tomou os prótidos pelos ácidos nucleicos
 protidos_como_lipidos → Tomou os prótidos pelos lípidos
 prova_da_deriva_como_da_expansao → Tomou um argumento da Deriva Continental por prova da Expansão dos Fundos Oceânicos
@@ -937,6 +998,7 @@ quase_ameacada_como_vulneravel → Tomou «quase ameaçada» por «vulnerável»
 quatro_semanas → Contou 4 semanas por mês
 quebra_de_ligacao_liberta_energia → Disse que quebrar uma ligação liberta energia
 quebra_depende_do_tipo_de_reacao → Achou que a energia da quebra de ligações depende do tipo de reação
+quimiossintese_como_fotossintese → Tomou a quimiossíntese pela fotossíntese
 quociente_de_um_ponto → Dividiu a ordenada pela abcissa de um só ponto
 quociente_menor → Deu o mandato a um quociente menor
 r_como_u_sobre_i → Calculou U/I (resistência exterior) em vez da resistência interna
@@ -982,6 +1044,8 @@ segundo_com_absoluta → Deu maioria absoluta ao segundo mais votado
 segundo_com_simples → Deu maioria simples ao segundo mais votado
 sem_ligacao_como_diminui → Julgou que a população de um ser sem ligação ao retirado diminui
 sem_raiz → Esqueceu a raiz quadrada
+sem_sistema_como_cavidade_gastrovascular → Tomou a ausência de sistema digestivo por uma cavidade gastrovascular
+sem_sistema_como_tubo_completo → Tomou a ausência de sistema digestivo por um tubo digestivo completo
 sem_subtrair_minimo → Esqueceu de subtrair o mínimo
 sentido_do_calor_trocado → Trocou o sentido do calor (do corpo frio para o quente)
 sentido_horizontal_trocado → Deslocou o gráfico para o lado errado
@@ -1057,6 +1121,7 @@ somou_dois → Somou um voto a mais do que o necessário
 somou_eletroes_e_neutroes → Somou os eletrões aos neutrões
 somou_em_vez_de_multiplicar → Somou em vez de multiplicar
 somou_lambda → Somou λ a cada coordenada
+somou_o_n_em_vez_de_multiplicar → Somou o número de glicoses ao valor por glicose, em vez de multiplicar
 somou_ocular_e_objetiva → Somou a ocular e a objetiva em vez de as multiplicar
 somou_os_dois_lados_da_dorsal → Somou os dois lados da dorsal na velocidade de um só lado
 somou_os_eletroes → Somou os eletrões ao número de massa
@@ -1088,6 +1153,7 @@ taxa_anual_por_periodo → Usou a taxa anual em vez da taxa de cada período
 taxa_da_entidade → Usou a taxa paga pela entidade patronal
 taxa_mal_convertida → Não converteu a taxa de percentagem para decimal
 taxa_unica_ultimo_escalao → Aplicou a taxa do último escalão a todo o rendimento
+temperatura_como_limitante_com_pouca_luz → Tomou a temperatura pelo fator limitante, quando a luz ainda é insuficiente
 temperatura_contrai_o_gas → Disse que aquecer um gás o faz contrair
 temperatura_otima_como_limitante → Julgou que a temperatura limita o patamar quando é o CO₂ que o fixa
 temperatura_otima_das_enzimas_errada → Errou a temperatura ótima das enzimas
@@ -1097,6 +1163,7 @@ terminacao_eno_num_alcano → Usou a terminação -eno num alcano
 terminacao_ino_num_alcano → Usou a terminação -ino num alcano
 termografia_com_luz_visivel → Julgou que a termografia usa a luz visível refletida
 terra_como_sistema_aberto → Julgou que a Terra é um sistema aberto
+tilacoides_como_estroma → Tomou os tilacoides pelo estroma
 tirou_10_por_cento_em_vez_de_passar_10_por_cento → Tirou 10 % em cada nível, em vez de passar só 10 %
 tirou_3d_antes_de_4s → Tirou os eletrões 3d antes dos 4s
 todos_os_reais → Deu ℝ em vez do contradomínio
@@ -1124,6 +1191,7 @@ trabalho_do_atrito_positivo → Achou positivo o trabalho da força de atrito
 trabalho_do_peso_com_o_sinal_de_epg → Deu ao trabalho do peso o sinal da variação da energia potencial gravítica
 trabalho_fnc_sempre_negativo → Deu sinal negativo ao trabalho de uma força que aumenta a energia mecânica
 trabalho_realizado_com_sinal_positivo → Deu sinal positivo ao trabalho realizado pelo sistema
+transporte_ativo_como_difusao_facilitada → Tomou o transporte ativo pela difusão facilitada
 tratou_cm_por_ano_como_km_por_ma → Usou cm/ano como se fossem km/Ma
 tres_meios → Multiplicou por 3/2 em vez de 2/3
 triglicerideo_com_aminoacidos → Tomou os triglicerídeos por aminoácidos
@@ -1195,6 +1263,8 @@ trocou_sentido_e_estado_final → Trocou o sentido da transição e o estado fin
 trocou_sinal → Trocou o sinal
 trocou_substrato_com_produto → Trocou o substrato com o produto
 trocou_variaveis → Trocou as variáveis
+tubo_completo_como_cavidade_gastrovascular → Tomou um tubo digestivo completo por uma cavidade gastrovascular
+tubo_completo_como_sem_sistema → Tomou um tubo digestivo completo por ausência de sistema digestivo
 turismo_como_geotermia → Tomou um aproveitamento turístico por geotérmico
 ultimo_menos_primeiro → Subtraiu o último valor ao primeiro
 um_por_partido → Deu primeiro um a cada partido (ou grupo) antes de aplicar o método
@@ -1206,6 +1276,7 @@ unidades_mm_um → Não converteu os mm em µm: errou 1000 vezes na dimensão re
 usou_10_elevado_a_3_no_ppm → Usou o fator 10³ em vez de 10⁶ nas partes por milhão
 usou_a_abertura_total_como_velocidade_de_um_lado → Usou a abertura total como velocidade de um só lado da dorsal
 usou_a_agua_do_picnometro_cheio → Usou a água do picnómetro cheio em vez da água deslocada
+usou_a_agua_em_vez_do_co2 → Usou as moléculas de água em vez das de CO₂
 usou_a_altura_em_vez_do_desnivel → Usou a altura inicial em vez do desnível
 usou_a_diferenca_de_volumes → Usou a diferença dos volumes em vez do quociente
 usou_a_divisao_inteira_num_analogico → Usou a menor divisão inteira num instrumento analógico
@@ -1236,6 +1307,7 @@ usou_metade_da_divisao_num_digital → Usou metade da divisão num instrumento d
 usou_n_em_vez_de_n_ao_quadrado → Usou n em vez de n² na energia dos níveis
 usou_o_angulo_com_a_vertical → Usou o ângulo com a vertical em vez do ângulo com o deslocamento
 usou_o_angulo_ideal_dos_pares → Usou o ângulo ideal sem a repulsão dos pares não ligantes
+usou_o_atp_em_vez_do_nadph → Usou o ATP em vez do NADPH
 usou_o_dado_com_mais_algarismos → Usou os algarismos significativos do dado mais preciso
 usou_o_denominador_como_numero_de_meias_vidas → Tomou o denominador da fração pelo número de meias-vidas
 usou_o_fator_da_amplitude → Usou na energia o fator da amplitude (10 por grau)
@@ -1262,7 +1334,15 @@ variavel_como_amostra → Tomou a variável por amostra
 variavel_como_populacao → Tomou a variável por população
 vegetal_como_celula_de_fungo → Tomou uma célula vegetal por uma célula de fungo
 vegetal_como_procariotica → Tomou uma célula vegetal por uma célula procariótica
+vegetal_em_meio_hipertonico_enrugada → Julgou que a célula vegetal em meio hipertónico fica enrugada, quando fica plasmolisada
+vegetal_em_meio_hipotonico_com_lise → Julgou que a célula vegetal em meio hipotónico sofre lise, quando a parede a mantém túrgida
+vegetal_em_meio_isotonico_normal → Julgou que a célula vegetal em meio isotónico fica normal, quando fica flácida
 velocidade_em_km_h → Usou a velocidade em km/h em vez de m/s
+verde_como_banda_mais_eficaz → Tomou o verde pela banda mais eficaz no espetro de ação
+verde_como_banda_muito_absorvida → Tomou o verde por uma banda muito absorvida
+vermelho_como_banda_mais_absorvida → Tomou o vermelho pela banda mais absorvida, quando a luz escolhida é a menos absorvida
+vermelho_como_banda_mais_eficaz → Tomou o vermelho pela banda mais eficaz no espetro de ação
+vermelho_como_banda_menos_eficaz → Tomou o vermelho pela banda menos eficaz no espetro de ação
 vermelho_como_menos_absorvida → Tomou o vermelho pela banda menos absorvida
 vertice_angulo_reto → Deu o vértice do ângulo reto em vez do ponto pedido
 vetor_como_ponto → Tomou as coordenadas do vetor por coordenadas do ponto
