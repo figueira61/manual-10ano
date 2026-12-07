@@ -194,7 +194,7 @@ globalThis.Manual = globalThis.Manual || {};
               correta: false,
               explicacao: 'A hidra tem uma cavidade gastrovascular com uma só abertura, a boca: o alimento entra e os resíduos saem pelo mesmo orifício. Dos seres do quadro, só a minhoca e o humano têm tubo digestivo completo.',
               errosTipicos: [
-                { codigo: 'cavidade_gastrovascular_como_tubo_completo', explicacao: 'A hidra tem uma cavidade gastrovascular com uma só abertura e não tem ânus; por isso o seu sistema digestivo é uma cavidade (por vezes chamada tubo incompleto) e não um tubo completo.' },
+                { codigo: 'cavidade_gastrovascular_como_tubo_completo', explicacao: 'A hidra tem uma cavidade gastrovascular com uma só abertura e não tem ânus; por isso o seu sistema digestivo é uma cavidade (por vezes chamada tubo digestivo incompleto) e não um tubo completo.' },
               ],
             },
             {
