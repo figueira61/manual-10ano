@@ -303,7 +303,7 @@ globalThis.Manual = globalThis.Manual || {};
             tipo: 'esquema',
             id: 'bg-teia',
             opcoes: { semente: 5 },
-            legenda: 'A mesma teia vista como ameaça: retirar um ser é o que acontece quando uma espécie se extingue. Toca num ser, usa «Retirar» e vê como as suas presas aumentam, os seus predadores diminuem e os efeitos se propagam na teia; um ser com efeitos opostos fica incerto.',
+            legenda: 'Uma teia alimentar vista como ameaça: retirar um ser é o que acontece quando uma espécie se extingue. Toca num ser, usa «Retirar» e vê como as suas presas aumentam, os seus predadores diminuem e os efeitos se propagam na teia; um ser com efeitos opostos fica incerto.',
           },
           {
             tipo: 'texto',
