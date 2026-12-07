@@ -186,29 +186,28 @@ globalThis.Manual = globalThis.Manual || {};
   const CODIGOS_ESCRITOS = [
     { codigo: 'absorcao_como_digestao_mecanica' }, { codigo: 'absorcao_como_digestao_quimica' }, { codigo: 'animal_em_meio_hipotonico_enrugada' },
     { codigo: 'animal_em_meio_hipotonico_turgida' }, { codigo: 'animal_em_meio_isotonico_flacida' }, { codigo: 'azul_violeta_como_banda_mais_absorvida' },
-    { codigo: 'azul_violeta_como_banda_menos_eficaz' }, { codigo: 'carnivoro_com_tubo_longo' }, { codigo: 'cavidade_gastrovascular_como_sem_sistema' },
-    { codigo: 'co2_como_limitante_com_pouca_luz' }, { codigo: 'co2_como_limitante_com_temperatura_baixa' }, { codigo: 'comum_como_propria_da_fotossintese' },
-    { codigo: 'comum_como_propria_da_quimiossintese' }, { codigo: 'controlada_como_dependente' }, { codigo: 'controlada_como_independente' },
-    { codigo: 'dependente_como_controlada' }, { codigo: 'dependente_como_independente' }, { codigo: 'difusao_simples_como_difusao_facilitada' },
-    { codigo: 'difusao_simples_como_osmose' }, { codigo: 'digestao_extracelular_como_extracorporal' }, { codigo: 'digestao_extracelular_como_intracelular' },
-    { codigo: 'digestao_extracorporal_como_extracelular' }, { codigo: 'digestao_extracorporal_como_intracelular' }, { codigo: 'digestao_mecanica_como_absorcao' },
-    { codigo: 'digestao_mecanica_como_digestao_quimica' }, { codigo: 'digestao_quimica_como_absorcao' }, { codigo: 'digestao_quimica_como_digestao_mecanica' },
-    { codigo: 'endocitose_como_exocitose' }, { codigo: 'errou_as_duas_adaptacoes_ao_regime' }, { codigo: 'errou_as_duas_amostras_de_cloroplastos' },
-    { codigo: 'errou_as_duas_caracteristicas' }, { codigo: 'errou_as_duas_experiencias' }, { codigo: 'errou_as_duas_fases' },
-    { codigo: 'errou_as_duas_funcoes_do_tubo_digestivo' }, { codigo: 'errou_as_duas_luzes' }, { codigo: 'errou_os_dois_estados_da_celula' },
-    { codigo: 'errou_os_dois_fatores_limitantes' }, { codigo: 'errou_os_dois_locais' }, { codigo: 'errou_os_dois_passos_da_secrecao' },
-    { codigo: 'errou_os_dois_processos' }, { codigo: 'errou_os_dois_sistemas_digestivos' }, { codigo: 'errou_os_dois_tipos_de_digestao' },
-    { codigo: 'errou_os_dois_tipos_de_variavel' }, { codigo: 'errou_os_dois_transportes' }, { codigo: 'estroma_como_tilacoides' },
-    { codigo: 'exocitose_como_endocitose' }, { codigo: 'fase_fotoquimica_como_fase_quimica' }, { codigo: 'fase_quimica_como_fase_fotoquimica' },
+    { codigo: 'azul_violeta_como_banda_mais_eficaz' }, { codigo: 'azul_violeta_como_banda_menos_eficaz' }, { codigo: 'carnivoro_com_tubo_longo' },
+    { codigo: 'cavidade_gastrovascular_como_sem_sistema' }, { codigo: 'co2_como_limitante_com_pouca_luz' }, { codigo: 'co2_como_limitante_com_temperatura_longe_da_otima' },
+    { codigo: 'comum_como_propria_da_fotossintese' }, { codigo: 'comum_como_propria_da_quimiossintese' }, { codigo: 'controlada_como_dependente' },
+    { codigo: 'controlada_como_independente' }, { codigo: 'dependente_como_controlada' }, { codigo: 'dependente_como_independente' },
+    { codigo: 'difusao_simples_como_difusao_facilitada' }, { codigo: 'difusao_simples_como_osmose' }, { codigo: 'digestao_extracelular_como_extracorporal' },
+    { codigo: 'digestao_extracelular_como_intracelular' }, { codigo: 'digestao_extracorporal_como_extracelular' }, { codigo: 'digestao_extracorporal_como_intracelular' },
+    { codigo: 'digestao_mecanica_como_absorcao' }, { codigo: 'digestao_mecanica_como_digestao_quimica' }, { codigo: 'digestao_quimica_como_absorcao' },
+    { codigo: 'digestao_quimica_como_digestao_mecanica' }, { codigo: 'endocitose_como_exocitose' }, { codigo: 'errou_as_duas_adaptacoes_ao_regime' },
+    { codigo: 'errou_as_duas_amostras_de_cloroplastos' }, { codigo: 'errou_as_duas_caracteristicas' }, { codigo: 'errou_as_duas_experiencias' },
+    { codigo: 'errou_as_duas_fases' }, { codigo: 'errou_as_duas_funcoes_do_tubo_digestivo' }, { codigo: 'errou_as_duas_luzes' },
+    { codigo: 'errou_os_dois_estados_da_celula' }, { codigo: 'errou_os_dois_fatores_limitantes' }, { codigo: 'errou_os_dois_locais' },
+    { codigo: 'errou_os_dois_passos_da_secrecao' }, { codigo: 'errou_os_dois_processos' }, { codigo: 'errou_os_dois_sistemas_digestivos' },
+    { codigo: 'errou_os_dois_tipos_de_digestao' }, { codigo: 'errou_os_dois_tipos_de_variavel' }, { codigo: 'errou_os_dois_transportes' },
+    { codigo: 'estroma_como_tilacoides' }, { codigo: 'fase_fotoquimica_como_fase_quimica' }, { codigo: 'fase_quimica_como_fase_fotoquimica' },
     { codigo: 'fotossintese_como_quimiossintese' }, { codigo: 'herbivoro_com_tubo_curto' }, { codigo: 'independente_como_controlada' },
     { codigo: 'independente_como_dependente' }, { codigo: 'lisossoma_como_vesicula_de_secrecao' }, { codigo: 'marcador_da_agua_na_glicose' },
     { codigo: 'osmose_como_difusao_simples' }, { codigo: 'propria_da_fotossintese_como_comum' }, { codigo: 'propria_da_quimiossintese_como_comum' },
     { codigo: 'quimiossintese_como_fotossintese' }, { codigo: 'sem_sistema_como_cavidade_gastrovascular' }, { codigo: 'sem_sistema_como_tubo_completo' },
     { codigo: 'temperatura_como_limitante_com_pouca_luz' }, { codigo: 'tilacoides_como_estroma' }, { codigo: 'transporte_ativo_como_difusao_facilitada' },
-    { codigo: 'tubo_completo_como_cavidade_gastrovascular' }, { codigo: 'tubo_completo_como_sem_sistema' }, { codigo: 'vegetal_em_meio_hipertonico_enrugada' },
-    { codigo: 'vegetal_em_meio_hipotonico_com_lise' }, { codigo: 'vegetal_em_meio_isotonico_normal' }, { codigo: 'verde_como_banda_mais_eficaz' },
-    { codigo: 'verde_como_banda_muito_absorvida' }, { codigo: 'vermelho_como_banda_mais_absorvida' }, { codigo: 'vermelho_como_banda_mais_eficaz' },
-    { codigo: 'vermelho_como_banda_menos_eficaz' },
+    { codigo: 'trocou_os_comprimentos_de_onda_da_mesma_banda' }, { codigo: 'tubo_completo_como_cavidade_gastrovascular' }, { codigo: 'tubo_completo_como_sem_sistema' },
+    { codigo: 'vegetal_em_meio_hipertonico_enrugada' }, { codigo: 'vegetal_em_meio_hipotonico_com_lise' }, { codigo: 'vegetal_em_meio_isotonico_normal' },
+    { codigo: 'vermelho_como_banda_mais_absorvida' }, { codigo: 'vermelho_como_banda_mais_eficaz' }, { codigo: 'vermelho_como_banda_menos_eficaz' },
   ];
 
   // ================================================================ heterotrofia
@@ -229,7 +228,7 @@ globalThis.Manual = globalThis.Manual || {};
     dg('bolor', 'o bolor do pão, que liberta enzimas para o pão e só depois recebe as moléculas pequenas', 'extracorporal', 'intracelular', { onde: 'fora' }),
     dg('bacteria-solo', 'uma bactéria do solo, que lança enzimas para o meio e recebe as moléculas pequenas que resultam', 'extracorporal', 'intracelular', { onde: 'fora' }),
     dg('cogumelo', 'um cogumelo num tronco morto, cujas hifas deitam enzimas para a madeira e absorvem os nutrientes', 'extracorporal', 'extracelular', { onde: 'fora' }),
-    dg('levedura', 'uma levedura num sumo de fruta, que deita enzimas para o sumo e absorve os nutrientes', 'extracorporal', 'extracelular', { onde: 'fora' }),
+    dg('levedura', 'um bolor numa laranja podre, cujas hifas lançam enzimas para a polpa e absorvem os nutrientes', 'extracorporal', 'extracelular', { onde: 'fora' }),
   ];
   const TIPO_DIGESTAO = { celula: 'intracelular', cavidade: 'extracelular', fora: 'extracorporal' };
   const EXPLICA_DIGESTAO = {
@@ -384,7 +383,7 @@ globalThis.Manual = globalThis.Manual || {};
     tp('glicose-eritrocito', 'a entrada de glicose num glóbulo vermelho, por uma proteína da membrana, de uma zona mais concentrada para outra menos concentrada, sem ATP', 'facilitada', 'ativo', { via: 'proteina', energia: false }),
     tp('na-canal', 'a entrada de Na⁺ num neurónio estimulado, pelos canais de Na⁺, a favor do gradiente', 'facilitada', 'ativo', { via: 'proteina', energia: false }),
     tp('bomba-na-k', 'a expulsão de Na⁺ e a entrada de K⁺ por uma bomba da membrana de um neurónio em repouso, com gasto de ATP', 'ativo', 'facilitada', { via: 'proteina', energia: true, codigo: 'bomba_de_na_k_como_transporte_passivo' }),
-    tp('glicose-intestino', 'a absorção de glicose por uma célula do intestino delgado, contra o gradiente de concentração, com gasto de ATP', 'ativo', 'facilitada', { via: 'proteina', energia: true }),
+    tp('glicose-intestino', 'a absorção de glicose por uma célula do intestino delgado, contra o gradiente de concentração, gastando energia (indiretamente, ATP)', 'ativo', 'facilitada', { via: 'proteina', energia: true }),
     tp('fagocitose-amiba', 'a ingestão de uma bactéria por uma amiba, em que a membrana envolve a bactéria e forma uma vesícula', 'endocitose', 'exocitose', { via: 'vesicula-entra', energia: true }),
     tp('pinocitose', 'a entrada de gotas de líquido numa célula, em vesículas formadas pela membrana (pinocitose)', 'endocitose', 'exocitose', { via: 'vesicula-entra', energia: true }),
     tp('secrecao-enzimas', 'a libertação de enzimas digestivas por uma célula do pâncreas, em que a vesícula de secreção se funde com a membrana', 'exocitose', 'endocitose', { via: 'vesicula-sai', energia: true, codigo: 'secrecao_por_endocitose' }),
@@ -416,7 +415,7 @@ globalThis.Manual = globalThis.Manual || {};
     codigos: {
       'simples>facilitada': 'difusao_simples_como_difusao_facilitada', 'facilitada>simples': 'difusao_facilitada_como_difusao_simples',
       'facilitada>ativo': 'difusao_facilitada_como_transporte_ativo', 'ativo>facilitada': 'transporte_ativo_como_difusao_facilitada',
-      'endocitose>exocitose': 'endocitose_como_exocitose', 'exocitose>endocitose': 'exocitose_como_endocitose',
+      'endocitose>exocitose': 'endocitose_como_exocitose', 'exocitose>endocitose': 'secrecao_por_endocitose',
       'osmose>simples': 'osmose_como_difusao_simples', 'simples>osmose': 'difusao_simples_como_osmose',
     },
     duplo: 'errou_os_dois_transportes',
@@ -431,7 +430,7 @@ globalThis.Manual = globalThis.Manual || {};
   // em relação ao interior da célula. Só o tecido vegetal (batata ou cenoura) tem números (modelo); a célula animal fica
   // qualitativa. solutos: o meio tem menos, igual ou mais solutos do que o interior; ou cInt e cExt (mol/dm³, modelo).
   const NOME_MEIO = { hipotonico: 'hipotónico', isotonico: 'isotónico', hipertonico: 'hipertónico' };
-  const DESC_MEIO = { hipotonico: 'com menos solutos do que o interior da célula', isotonico: 'com a mesma concentração de solutos do que o interior da célula', hipertonico: 'com mais solutos do que o interior da célula' };
+  const DESC_MEIO = { hipotonico: 'com menos solutos do que o interior da célula', isotonico: 'com a mesma concentração de solutos que o interior da célula', hipertonico: 'com mais solutos do que o interior da célula' };
   const SOLUTOS_FORA = { menos: 0.5, igual: 1, mais: 2 };
   const meioDe = (s) => (s.cInt !== undefined ? Bio().meioRelativo(s.cInt, s.cExt) : Bio().meioRelativo(1, SOLUTOS_FORA[s.solutos]));
   const estadoDe = (s) => Bio().estadoCelula(s.tipo, meioDe(s));
@@ -460,7 +459,7 @@ globalThis.Manual = globalThis.Manual || {};
       ],
       'animal|isotonico': [
         ['um glóbulo vermelho humano colocado num meio isotónico', {}],
-        ['uma célula da mucosa da boca, em contacto com um meio com a mesma concentração de solutos do que o seu interior', { solutos: 'igual' }],
+        ['uma célula da mucosa da boca, em contacto com um meio com a mesma concentração de solutos que o seu interior', { solutos: 'igual' }],
         ['um linfócito mergulhado em soro fisiológico, que tem a concentração de solutos do plasma', { solutos: 'igual' }],
       ],
       'vegetal|hipotonico': [
@@ -475,7 +474,7 @@ globalThis.Manual = globalThis.Manual || {};
       ],
       'vegetal|isotonico': [
         ['uma célula da epiderme de cebola colocada num meio isotónico', {}],
-        ['uma célula de um cilindro de batata (tecido vegetal), num meio com a mesma concentração de solutos do que o seu interior', { solutos: 'igual' }],
+        ['uma célula de um cilindro de batata (tecido vegetal), num meio com a mesma concentração de solutos que o seu interior', { solutos: 'igual' }],
         ['um cilindro de batata (tecido vegetal; modelo) mergulhado numa solução de sacarose de ' + mol(cIso) + ', igual à do interior das células', { cInt: cIso, cExt: cIso }],
       ],
     };
@@ -746,7 +745,7 @@ globalThis.Manual = globalThis.Manual || {};
   const glicoses = (n) => (n === 1 ? 'uma molécula de glicose' : n + ' moléculas de glicose');
   registar({
     subtema: 'fotossintese', tipo: 'balanco', nome: 'Balanço de CO₂, ATP e NADPH para n moléculas de glicose', formatos: ['numerica'], contextos: ['atp', 'nadph', 'co2'],
-    codigos: ['usou_o_nadph_em_vez_do_atp', 'usou_o_atp_em_vez_do_nadph', 'usou_a_agua_em_vez_do_co2', 'contou_so_uma_glicose', 'somou_o_n_em_vez_de_multiplicar'],
+    codigos: ['usou_o_nadph_em_vez_do_atp', 'usou_o_atp_em_vez_do_nadph', 'usou_o_nadph_em_vez_do_co2', 'contou_so_uma_glicose', 'somou_o_n_em_vez_de_multiplicar'],
     gerar(semente, { formato, contexto, rng }) {
       return tentar(() => {
         const n = inteiro(rng, 1, 6);
@@ -757,7 +756,7 @@ globalThis.Manual = globalThis.Manual || {};
         const erros = [];
         if (contexto === 'atp') erros.push({ codigo: 'usou_o_nadph_em_vez_do_atp', valor: P.nadph * n, explicacao: 'Respondeste ' + P.nadph * n + ': usaste os ' + P.nadph + ' NADPH por glicose. O ATP gasto por glicose é ' + P.atp + ': ' + n + ' × ' + P.atp + ' = ' + resposta + '.' });
         if (contexto === 'nadph') erros.push({ codigo: 'usou_o_atp_em_vez_do_nadph', valor: P.atp * n, explicacao: 'Respondeste ' + P.atp * n + ': usaste os ' + P.atp + ' ATP por glicose. O NADPH gasto por glicose é ' + P.nadph + ': ' + n + ' × ' + P.nadph + ' = ' + resposta + '.' });
-        if (contexto === 'co2') erros.push({ codigo: 'usou_a_agua_em_vez_do_co2', valor: P.h2o * n, explicacao: 'Respondeste ' + P.h2o * n + ': usaste as ' + P.h2o + ' moléculas de água por glicose. O CO₂ fixado por glicose é ' + P.co2 + ': ' + n + ' × ' + P.co2 + ' = ' + resposta + '.' });
+        if (contexto === 'co2') erros.push({ codigo: 'usou_o_nadph_em_vez_do_co2', valor: P.nadph * n, explicacao: 'Respondeste ' + P.nadph * n + ': usaste os ' + P.nadph + ' NADPH por glicose. O CO₂ fixado por glicose é ' + P.co2 + ': ' + n + ' × ' + P.co2 + ' = ' + resposta + '.' });
         erros.push({ codigo: 'contou_so_uma_glicose', valor: por, explicacao: 'Respondeste ' + por + ': é o valor de uma só glicose. Para ' + glicoses(n) + ', ' + n + ' × ' + por + ' = ' + resposta + '.' });
         erros.push({ codigo: 'somou_o_n_em_vez_de_multiplicar', valor: por + n, explicacao: 'Respondeste ' + (por + n) + ': somaste ' + n + ' a ' + por + ', em vez de multiplicares. Cada glicose gasta ' + por + ', e ' + n + ' glicoses gastam ' + n + ' × ' + por + ' = ' + resposta + '.' });
         const ex = {
@@ -800,17 +799,17 @@ globalThis.Manual = globalThis.Manual || {};
   ];
   const HILL = [
     or('hill-1', 'cloroplastos isolados de espinafre, iluminados, com um aceitador de eletrões e sem CO₂', 'liberta', 'nao', { luz: true, aceitador: true, codigo: 'o2_da_fotossintese_vem_do_co2' }),
-    or('hill-2', 'tilacoides isolados, iluminados, com um aceitador artificial de eletrões e sem CO₂', 'liberta', 'nao', { luz: true, aceitador: true, codigo: 'o2_da_fotossintese_vem_do_co2' }),
+    or('hill-2', 'tilacoides isolados (sem estroma), iluminados, com um aceitador artificial de eletrões e sem CO₂', 'liberta', 'nao', { luz: true, aceitador: true, codigo: 'o2_da_fotossintese_vem_do_co2' }),
     or('hill-3', 'cloroplastos de ervilha, expostos à luz, com um aceitador de eletrões e sem CO₂ dissolvido', 'liberta', 'nao', { luz: true, aceitador: true, codigo: 'o2_da_fotossintese_vem_do_co2' }),
-    or('hill-4', 'uma suspensão de cloroplastos sob luz intensa, com aceitador de eletrões e sem nenhum CO₂', 'liberta', 'nao', { luz: true, aceitador: true, codigo: 'o2_da_fotossintese_vem_do_co2' }),
+    or('hill-4', 'uma suspensão de tilacoides (sem estroma) sob luz intensa, com aceitador de eletrões e sem nenhum CO₂', 'liberta', 'nao', { luz: true, aceitador: true, codigo: 'o2_da_fotossintese_vem_do_co2' }),
     or('hill-5', 'tilacoides de uma ervilha, sob luz, com aceitador de eletrões, num meio sem CO₂', 'liberta', 'nao', { luz: true, aceitador: true, codigo: 'o2_da_fotossintese_vem_do_co2' }),
     or('hill-6', 'cloroplastos isolados, com luz e um aceitador de eletrões, sem CO₂ no frasco', 'liberta', 'nao', { luz: true, aceitador: true, codigo: 'o2_da_fotossintese_vem_do_co2' }),
     or('hill-7', 'cloroplastos isolados, mantidos no escuro, com um aceitador de eletrões e sem CO₂', 'nao', 'liberta', { luz: false, aceitador: true, codigo: 'o2_libertado_sem_luz' }),
-    or('hill-8', 'cloroplastos isolados, com luz mas sem aceitador de eletrões e sem CO₂', 'nao', 'liberta', { luz: true, aceitador: false, codigo: 'esqueceu_o_aceitador_de_eletroes' }),
+    or('hill-8', 'tilacoides isolados (sem estroma), com luz mas sem aceitador de eletrões e sem CO₂', 'nao', 'liberta', { luz: true, aceitador: false, codigo: 'esqueceu_o_aceitador_de_eletroes' }),
     or('hill-9', 'uma suspensão de cloroplastos às escuras, com um aceitador de eletrões e com CO₂', 'nao', 'liberta', { luz: false, aceitador: true, codigo: 'o2_libertado_sem_luz' }),
-    or('hill-10', 'cloroplastos isolados, expostos à luz e sem aceitador de eletrões, mesmo com CO₂ no meio', 'nao', 'liberta', { luz: true, aceitador: false, codigo: 'esqueceu_o_aceitador_de_eletroes' }),
-    or('hill-11', 'tilacoides isolados, sem iluminação, com aceitador artificial de eletrões', 'nao', 'liberta', { luz: false, aceitador: true, codigo: 'o2_libertado_sem_luz' }),
-    or('hill-12', 'tilacoides isolados, com luz e sem nenhum aceitador de eletrões', 'nao', 'liberta', { luz: true, aceitador: false, codigo: 'esqueceu_o_aceitador_de_eletroes' }),
+    or('hill-10', 'tilacoides isolados (sem estroma), expostos à luz e sem aceitador de eletrões', 'nao', 'liberta', { luz: true, aceitador: false, codigo: 'esqueceu_o_aceitador_de_eletroes' }),
+    or('hill-11', 'cloroplastos isolados, sem iluminação, com aceitador artificial de eletrões', 'nao', 'liberta', { luz: false, aceitador: true, codigo: 'o2_libertado_sem_luz' }),
+    or('hill-12', 'tilacoides de espinafre (sem estroma), com luz e sem nenhum aceitador de eletrões', 'nao', 'liberta', { luz: true, aceitador: false, codigo: 'esqueceu_o_aceitador_de_eletroes' }),
   ];
   const CLAUSULA_ORIGEM = {
     o2: 'o ¹⁸O aparece no O₂ libertado', glicose: 'o ¹⁸O aparece na glicose e na água formada',
@@ -819,15 +818,15 @@ globalThis.Manual = globalThis.Manual || {};
   const EXPLICA_ORIGEM = {
     o2: 'O O₂ vem da água: na fotólise a água é dividida e o seu oxigénio sai como O₂. Por isso, com H₂¹⁸O, o ¹⁸O aparece no O₂ libertado.',
     glicose: 'O oxigénio do CO₂ passa para a glicose e para a água formada na fase química (6 CO₂ + 12 H₂O → C₆H₁₂O₆ + 6 O₂ + 6 H₂O), e o O₂ vem da água, não do CO₂. Por isso, com C¹⁸O₂, o ¹⁸O aparece na glicose e na água formada, e não no O₂.',
-    liberta: 'Na reação de Hill, os cloroplastos isolados libertam O₂ com luz e um aceitador de eletrões, mesmo sem CO₂: o O₂ vem da água (fotólise), por isso não precisa do CO₂.',
-    nao: 'A fotólise da água precisa de luz e de um aceitador para os eletrões (em vez do NADP⁺): sem um deles não se liberta O₂, mesmo que haja CO₂.',
+    liberta: 'Na reação de Hill, os cloroplastos ou tilacoides isolados libertam O₂ com luz e um aceitador de eletrões, mesmo sem CO₂: o O₂ vem da água (fotólise), por isso não precisa do CO₂.',
+    nao: 'Sem luz não há fotólise; sem aceitador, os eletrões libertados não têm para onde ir: os tilacoides isolados não têm estroma nem NADP⁺ (o aceitador natural de eletrões), por isso, sem um aceitador adicionado, não se liberta O₂.',
   };
   registarGrelha({
     subtema: 'fotossintese', tipo: 'origem', nome: 'Origem do O₂ e experiências (¹⁸O e reação de Hill)', contextos: ['marcador', 'hill'],
     situacoes: (ctx) => (ctx === 'marcador' ? MARCADOR : HILL),
     criterio: (ctx) => (ctx === 'marcador'
       ? { passo: 'Lembrar de onde vem o O₂', porque: 'O O₂ da fotossíntese vem da **água**, na fotólise. O oxigénio do **CO₂** passa para a glicose e para a água formada na fase química: 6 CO₂ + 12 H₂O → C₆H₁₂O₆ + 6 O₂ + 6 H₂O.' }
-      : { passo: 'Lembrar a reação de Hill', porque: 'Na **reação de Hill**, cloroplastos isolados, com luz e um aceitador de eletrões (em vez do NADP⁺), libertam O₂ sem CO₂: o O₂ vem da água, e a fotólise precisa de luz e de um aceitador de eletrões.' }),
+      : { passo: 'Lembrar a reação de Hill', porque: 'Na **reação de Hill**, cloroplastos ou tilacoides isolados, com luz e um aceitador de eletrões (que faz o papel do NADP⁺, o aceitador natural), libertam O₂ sem CO₂: o O₂ vem da água. Sem luz não há fotólise, e tilacoides isolados, sem estroma nem NADP⁺, só libertam O₂ se houver um aceitador de eletrões.' }),
     explica: (ctx, s) => EXPLICA_ORIGEM[s.certo],
     enunciado2: (ctx, s1, s2) => (ctx === 'marcador'
       ? 'Em duas experiências com oxigénio marcado (¹⁸O), usam-se, no primeiro caso, ' + s1.texto + '. No segundo, usam-se ' + s2.texto + '. Depois de algum tempo, onde se encontra o ¹⁸O em cada caso?'
@@ -849,6 +848,16 @@ globalThis.Manual = globalThis.Manual || {};
   // Manual.biologia.fatorLimitante; a temperatura ótima (30 °C) nunca é «o fator limitante». Unidades arbitrárias.
   const NOME_FATOR = { luz: 'a luz', co2: 'o CO₂', temperatura: 'a temperatura' };
   let cacheLimitante = null;
+  // Limite de cada fator no modelo de Blackman (a taxa que esse fator, sozinho, permitiria): luz = alfa × luz; CO₂ = kCo2 × teor;
+  // temperatura = kTemp × (1 − ((T − tÓtima) / larguraT)²). A taxa é o menor dos três (Manual.biologia.taxaFotossintese).
+  function limitesDe(c) {
+    const F = DB().fatoresFotossintese;
+    return {
+      luz: Math.round(F.alfa * c.luz * 10) / 10,
+      co2: Math.round(F.kCo2 * c.co2 * 10) / 10,
+      temperatura: Math.round(F.kTemp * Math.max(0, 1 - ((c.temperatura - F.tOtima) / F.larguraT) ** 2) * 10) / 10,
+    };
+  }
   function situacoesLimitante() {
     if (cacheLimitante) return cacheLimitante;
     const F = DB().fatoresFotossintese;
@@ -856,79 +865,64 @@ globalThis.Manual = globalThis.Manual || {};
     const porFator = { luz: [], co2: [], temperatura: [] };
     for (const T of [15, 20, 25, F.tOtima, 35, 40]) for (const co2 of [0.04, 0.06, 0.08, 0.1, 0.15]) for (const luz of [20, 30, 40, 50, 60, 70, 80, 90]) {
       const base = { luz, co2, temperatura: T };
-      const luz2 = luz + 20, co22 = Math.round((co2 + 0.04) * 100) / 100, T2 = T === F.tOtima ? F.tOtima + 5 : F.tOtima;
-      const taxa0 = Bio().taxaFotossintese(base);
-      const sobe = {
-        luz: Bio().taxaFotossintese(Object.assign({}, base, { luz: luz2 })) > taxa0 + 1e-9,
-        co2: Bio().taxaFotossintese(Object.assign({}, base, { co2: co22 })) > taxa0 + 1e-9,
-        temperatura: Bio().taxaFotossintese(Object.assign({}, base, { temperatura: T2 })) > taxa0 + 1e-9,
-      };
-      const aumentam = Object.keys(sobe).filter((k) => sobe[k]);
+      const l = limitesDe(base);
+      const v = Object.values(l).sort((x, y) => x - y);
       const certo = Bio().fatorLimitante(base);
-      if (aumentam.length !== 1 || aumentam[0] !== certo) continue;
+      if (v[1] - v[0] < 4 || l[certo] !== v[0]) continue;
       if (T === F.tOtima && certo === 'temperatura') continue;
-      porFator[certo].push({ base, luz2, co22, T2, sobe, certo });
+      porFator[certo].push({ base, l, certo });
     }
-    // 10 cenários de cada fator, espalhados pela grelha
-    // (round-robin pelas temperaturas, para que nenhuma temperatura denuncie o fator)
+    // 10 cenários de cada fator, espalhados pela grelha (round-robin pelas temperaturas)
     const escolhidos = [];
     for (const k of Object.keys(porFator)) {
       const porT = {};
       for (const c of porFator[k]) (porT[c.base.temperatura] = porT[c.base.temperatura] || []).push(c);
       const Ts = Object.keys(porT).sort((x, y) => x - y);
       const sel = [];
-      for (let ronda = 0; sel.length < 10 && ronda < 6; ronda++) for (const T of Ts) {
+      for (let ronda = 0; sel.length < 10 && ronda < 8; ronda++) for (const T of Ts) {
         const g = porT[T];
         if (sel.length < 10 && ronda < g.length) sel.push(g[(ronda * 5 + Ts.indexOf(T) * 3) % g.length]);
       }
       escolhidos.push(...sel.filter((c, i) => sel.indexOf(c) === i));
     }
-    const dec1 = (x) => dec(x);
     const r = escolhidos.map((c, i) => {
-      const { base, luz2, co22, T2, sobe, certo } = c;
-      const efeito = (nome, de, para, k) => 'aumentar só ' + nome + ' ' + de + ' ' + para + (sobe[k] ? ' faz a taxa subir' : ' não altera a taxa');
-      const texto = 'uma folha com luz ' + base.luz + ', CO₂ a ' + dec1(base.co2) + ' % e ' + base.temperatura + ' °C. Nesta folha, '
-        + efeito('a luz', 'de ' + base.luz, 'para ' + luz2, 'luz') + '; ' + efeito('o CO₂', 'de ' + dec1(base.co2) + ' %', 'para ' + dec1(co22) + ' %', 'co2') + '; '
-        + (base.temperatura === F.tOtima ? 'subir só a temperatura de ' + base.temperatura + ' °C para ' + T2 + ' °C' : 'pôr só a temperatura nos ' + T2 + ' °C') + (sobe.temperatura ? ' faz a taxa subir' : ' não altera a taxa');
+      const { base, l, certo } = c;
+      const texto = 'uma folha com luz ' + base.luz + ', CO₂ a ' + dec(base.co2) + ' % e ' + base.temperatura + ' °C. Nestas condições, a luz permitiria, sozinha, uma taxa de '
+        + dec(l.luz) + '; o CO₂, de ' + dec(l.co2) + '; e a temperatura, de ' + dec(l.temperatura);
       const errado = certo === 'luz' ? (i % 2 ? 'co2' : 'temperatura')
         : certo === 'co2' ? (base.temperatura === F.tOtima ? 'temperatura' : 'luz')
           : (i % 2 ? 'co2' : 'luz');
-      return f('luz' + base.luz + '-co2' + String(base.co2).replace('.', '') + '-t' + base.temperatura, texto, certo, errado, { base, luz2, co22, T2 });
+      return f('luz' + base.luz + '-co2' + String(base.co2).replace('.', '') + '-t' + base.temperatura, texto, certo, errado, { base, l });
     });
     return (cacheLimitante = r);
   }
   const EXPLICA_LIMITANTE = {
-    luz: 'Só aumentar a luz faz a taxa subir: é a luz que limita (o troço inicial da curva, a subir).',
-    co2: 'Só aumentar o CO₂ faz a taxa subir: é o CO₂ que limita, e a luz já não limita (patamar). A temperatura ótima do modelo não é o fator limitante.',
-    temperatura: 'Só pôr a temperatura nos 30 °C (a ótima do modelo) faz a taxa subir: é a temperatura que limita, por estar longe do ótimo.',
+    luz: () => 'O menor dos limites é o da luz: é a luz que limita (o troço inicial da curva, a subir).',
+    co2: () => 'O menor dos limites é o do CO₂: é o CO₂ que limita, e a luz já não limita (patamar). A temperatura ótima do modelo não é o fator limitante.',
+    temperatura: () => 'O menor dos limites é o da temperatura: é a temperatura que limita, por estar longe da ótima (' + DB().fatoresFotossintese.tOtima + ' °C).',
   };
   registarGrelha({
     subtema: 'fotossintese', tipo: 'limitante', nome: 'Fator limitante da fotossíntese (modelo)',
     situacoes: () => situacoesLimitante(),
-    criterio: () => ({ passo: 'Lembrar o fator limitante', porque: 'A taxa de fotossíntese depende da **luz**, do **CO₂** e da **temperatura**. O fator limitante é o que está em menor quantidade em relação ao necessário: só aumentá-lo faz subir a taxa, e aumentar os outros não a altera. Neste modelo (unidades arbitrárias, não são medições), à temperatura ótima de ' + DB().fatoresFotossintese.tOtima + ' °C a temperatura não limita.' }),
-    explica: (ctx, s) => EXPLICA_LIMITANTE[s.certo],
+    criterio: () => ({ passo: 'Lembrar o fator limitante', porque: 'A taxa de fotossíntese depende da **luz**, do **CO₂** e da **temperatura**. O fator limitante é o que está em menor quantidade em relação ao necessário: aumentá-lo faz subir a taxa. No modelo (unidades arbitrárias, não são medições), a taxa é o menor dos limites de cada fator, e o fator limitante é o que dá esse menor limite. À temperatura ótima de ' + DB().fatoresFotossintese.tOtima + ' °C, a temperatura não limita.' }),
+    explica: (ctx, s) => EXPLICA_LIMITANTE[s.certo](),
     enunciado2: (ctx, s1, s2) => 'Num modelo da fotossíntese (unidades arbitrárias), considera duas folhas. A primeira é ' + s1.texto + '. A segunda é ' + s2.texto + '. Que fator limita a taxa em cada folha?',
     enunciado1: (ctx, s) => 'Num modelo da fotossíntese (unidades arbitrárias), considera ' + s.texto + '. ',
     clausula: (ctx, v) => 'o fator limitante é ' + NOME_FATOR[v],
     codigos: {
       'luz>co2': 'co2_como_limitante_com_pouca_luz', 'luz>temperatura': 'temperatura_como_limitante_com_pouca_luz',
       'co2>temperatura': 'temperatura_otima_como_limitante', 'co2>luz': 'luz_como_limitante_no_patamar',
-      'temperatura>co2': 'co2_como_limitante_com_temperatura_baixa', 'temperatura>luz': 'luz_como_limitante_no_patamar',
+      'temperatura>co2': 'co2_como_limitante_com_temperatura_longe_da_otima', 'temperatura>luz': 'luz_como_limitante_no_patamar',
     },
     duplo: 'errou_os_dois_fatores_limitantes',
     figura: () => ({ id: 'bg-taxa-fotossintese', opcoes: { separador: 'fatores', comparar: 'co2', modo: 'so-ver' } }),
     verificar: (ctx, s) => {
-      // pelo efeito de aumentar cada fator, em vez de fatorLimitante
-      const r0 = Bio().taxaFotossintese(s.base);
-      const sobe = (c) => Bio().taxaFotossintese(c) > r0 + 1e-9;
-      const f = [];
-      if (sobe(Object.assign({}, s.base, { luz: s.luz2 }))) f.push('luz');
-      if (sobe(Object.assign({}, s.base, { co2: s.co22 }))) f.push('co2');
-      if (sobe(Object.assign({}, s.base, { temperatura: s.T2 }))) f.push('temperatura');
-      return f.length === 1 ? f[0] : null;
+      // o menor dos três limites mostrados no enunciado (por outro caminho que Manual.biologia.fatorLimitante)
+      const ks = ['luz', 'co2', 'temperatura'].sort((x, y) => s.l[x] - s.l[y]);
+      return s.l[ks[1]] - s.l[ks[0]] >= 4 ? ks[0] : null;
     },
-    passoVer: () => 'Ver que fator, ao aumentar, faz subir a taxa',
-    calc: (ctx, s) => txt('só aumentar ' + NOME_FATOR[s.certo].replace(/^(a|o) /, '').replace('CO₂', 'CO2') + ' faz subir a taxa') + ' \\Rightarrow ' + txt('fator limitante ' + NOME_FATOR[s.certo].replace('CO₂', 'CO2')),
+    passoVer: () => 'Ver qual dos três limites é o menor',
+    calc: (ctx, s) => txt('luz') + ' ' + A.tex(s.l.luz) + ',\\ ' + txt('CO2') + ' ' + A.tex(s.l.co2) + ',\\ ' + txt('temperatura') + ' ' + A.tex(s.l.temperatura) + ' \\Rightarrow ' + txt('o menor é ' + NOME_FATOR[s.certo].replace('CO₂', 'CO2')),
   });
 
   // ---------------------------------------------------------------- cor mais ou menos absorvida
@@ -939,28 +933,42 @@ globalThis.Manual = globalThis.Manual || {};
   const PIG_COR = { clorofilaA: 'pela clorofila a', clorofilaB: 'pela clorofila b', carotenoides: 'pelos carotenoides' };
   const bandaDe = (nm) => DB().bandasCor.find((b) => nm >= b.de && nm <= b.ate).nome;
   const sublinhado = (t) => t.replace('-', '_');
-  const codigoCor = (pig, sentido, eNm) => {
+  // Erro: se a luz errada está noutra banda, o código diz a banda (tomada pela mais ou pela menos absorvida, ou eficaz); se está na
+  // mesma banda, trocou os dois comprimentos de onda (lê-se o pico da curva).
+  const codigoCor = (pig, sentido, certoNm, eNm) => {
     const banda = bandaDe(eNm);
+    if (banda === bandaDe(certoNm)) return 'trocou_os_comprimentos_de_onda_da_mesma_banda';
     if (pig === 'acao') return sublinhado(banda) + '_como_banda_' + (sentido === 'mais' ? 'mais' : 'menos') + '_eficaz';
-    if (sentido === 'mais') return banda === 'verde' ? 'verde_como_banda_muito_absorvida' : sublinhado(banda) + '_como_banda_mais_absorvida';
-    if (banda === 'verde') return pig === 'carotenoides' ? 'verde_como_menos_absorvida_pelos_carotenoides' : 'verde_como_banda_menos_absorvida';
-    return sublinhado(banda) + '_como_menos_absorvida';
+    return sublinhado(banda) + (sentido === 'mais' ? '_como_banda_mais_absorvida' : '_como_menos_absorvida');
   };
-  const NM = [420, 440, 460, 480, 520, 540, 560, 580, 620, 640, 660, 680];
+  // Pares de comprimentos de onda: poucos de bandas diferentes e sobretudo da mesma banda, em que a resposta depende do pico da curva
+  // (o que não se adivinha pela banda). Em cada tipo de par (AA, AR, RR), metade ganha o comprimento mais curto e metade o mais longo.
   let cacheCor = null;
   function situacoesCor() {
     if (cacheCor) return cacheCor;
     const cr = sit(FONTE_FOT);
     const r = [];
+    const NM = [];
+    for (let n = 410; n <= 690; n += 10) if (n !== 500 && n !== 600) NM.push(n);
+    const letra = { 'azul-violeta': 'A', verde: 'V', vermelho: 'R' };
+    const tipo = (n1, n2) => letra[bandaDe(n1)] + letra[bandaDe(n2)];
+    const espalha = (l, k) => (l.length <= k ? l : Array.from({ length: k }, (_, i) => l[Math.floor(((i + 0.5) * l.length) / k)]));
     for (const pig of ['clorofilaA', 'clorofilaB', 'carotenoides', 'acao']) {
-      const pares = [];
+      const celulas = {};
       for (const n1 of NM) for (const n2 of NM) {
-        if (n1 >= n2 || bandaDe(n1) === bandaDe(n2)) continue;
-        if (Math.abs(Bio().absorcao(pig, n1) - Bio().absorcao(pig, n2)) < 0.15) continue;
-        pares.push([n1, n2]);
+        if (n1 >= n2) continue;
+        const d = Bio().absorcao(pig, n1) - Bio().absorcao(pig, n2);
+        if (Math.abs(d) < 0.15) continue;
+        const t = tipo(n1, n2);
+        if (!['AA', 'AR', 'RR'].includes(t)) continue;
+        ((celulas[t] = celulas[t] || { c: [], l: [] })[d > 0 ? 'c' : 'l']).push([n1, n2]);
       }
-      const passo = Math.max(1, Math.floor(pares.length / 8));
-      pares.filter((_, i) => i % passo === 0).slice(0, 8).forEach(([n1, n2], i) => {
+      const pares = [];
+      for (const [t, g] of Object.entries(celulas)) {
+        const k = pig === 'carotenoides' ? (t === 'AA' ? 3 : 2) : 2;
+        pares.push(...espalha(g.c, k), ...espalha(g.l, k));
+      }
+      pares.forEach(([n1, n2], i) => {
         for (const sentido of ['mais', 'menos']) {
           const maior = Bio().absorcao(pig, n1) > Bio().absorcao(pig, n2) ? n1 : n2;
           const menor = maior === n1 ? n2 : n1;
@@ -969,7 +977,7 @@ globalThis.Manual = globalThis.Manual || {};
           const [x, y] = (i % 2 ? [n2, n1] : [n1, n2]);
           const quanto = pig === 'acao' ? 'é ' + sentido + ' eficaz na fotossíntese (o espetro de ação mede a eficácia)' : 'é ' + sentido + ' absorvida ' + PIG_COR[pig];
           r.push(cr(pig + '-' + n1 + '-' + n2 + '-' + sentido, 'as luzes de ' + x + ' nm e de ' + y + ' nm, e pergunta-se qual delas ' + quanto,
-            'a luz de ' + certo + ' nm', 'a luz de ' + errado + ' nm', { pigmento: pig, sentido, nm: [n1, n2], codigo: codigoCor(pig, sentido, errado) }));
+            certo === n1 ? 'curto' : 'longo', certo === n1 ? 'longo' : 'curto', { pigmento: pig, sentido, nm: [n1, n2], certoNm: certo, codigo: codigoCor(pig, sentido, certo, errado) }));
         }
       });
     }
@@ -987,28 +995,28 @@ globalThis.Manual = globalThis.Manual || {};
     const [n1, n2] = s.nm;
     const maior = lido(s.pigmento, n1) > lido(s.pigmento, n2) ? n1 : n2;
     const menor = maior === n1 ? n2 : n1;
-    return 'a luz de ' + (s.sentido === 'mais' ? maior : menor) + ' nm';
+    return (s.sentido === 'mais' ? maior : menor) === n1 ? 'curto' : 'longo';
   };
   const explicaCor = (s) => {
     const [n1, n2] = s.nm;
     const v = (nm) => dec(Math.round(lido(s.pigmento, nm) * 100) / 100);
     const quem = s.pigmento === 'acao' ? 'eficácia relativa' : 'absorção relativa';
-    return 'Na curva do modelo, a ' + quem + ' é ' + v(n1) + ' a ' + n1 + ' nm (banda ' + bandaDe(n1) + ') e ' + v(n2) + ' a ' + n2 + ' nm (banda ' + bandaDe(n2) + '), por isso ' + s.certo.replace(/^a /, 'a ') + ' é a ' + s.sentido + (s.pigmento === 'acao' ? ' eficaz.' : ' absorvida.');
+    return 'Na curva do modelo, a ' + quem + ' é ' + v(n1) + ' a ' + n1 + ' nm (banda ' + bandaDe(n1) + ') e ' + v(n2) + ' a ' + n2 + ' nm (banda ' + bandaDe(n2) + '), por isso a luz de ' + s.certoNm + ' nm é a ' + s.sentido + (s.pigmento === 'acao' ? ' eficaz.' : ' absorvida.');
   };
   registarGrelha({
     subtema: 'fotossintese', tipo: 'cor', nome: 'Cor mais ou menos absorvida pelos pigmentos (modelo)',
     situacoes: () => situacoesCor(),
-    criterio: () => ({ passo: 'Ler as curvas do modelo', porque: 'Os pigmentos absorvem mais as bandas azul-violeta e vermelho e menos a banda verde (que inclui o amarelo): a folha reflete o verde, por isso parece-nos verde. O espetro de ação mostra a eficácia de cada cor na fotossíntese, e não a absorção. As curvas são um modelo, não medições.' }),
+    criterio: () => ({ passo: 'Ler as curvas do modelo', porque: 'As clorofilas absorvem sobretudo o azul-violeta e o vermelho, e os carotenoides sobretudo o azul-violeta; em média, a banda verde (que inclui o amarelo) é a menos absorvida: a folha reflete o verde, por isso parece-nos verde. O espetro de ação mostra a eficácia de cada cor na fotossíntese, e não a absorção. As curvas são um modelo, não medições.' }),
     explica: (ctx, s) => explicaCor(s),
-    enunciado2: (ctx, s1, s2) => cabecalhoCor() + 'No primeiro caso, considera ' + s1.texto + '. No segundo, considera ' + s2.texto + '. Qual é a luz pedida em cada caso?',
+    enunciado2: (ctx, s1, s2) => cabecalhoCor() + 'No primeiro caso, considera ' + s1.texto + '. No segundo, considera ' + s2.texto + '. Em cada caso, a luz pedida é a de menor ou a de maior comprimento de onda?',
     enunciado1: (ctx, s) => cabecalhoCor() + 'Considera ' + s.texto + '. ',
-    clausula: (ctx, v) => 'é ' + v,
+    clausula: (ctx, v) => 'é a luz de ' + (v === 'curto' ? 'menor' : 'maior') + ' comprimento de onda',
     codigos: {},
     duplo: 'errou_as_duas_luzes',
     figura: () => ({ id: 'bg-taxa-fotossintese', opcoes: { separador: 'espetro', modo: 'so-ver' } }),
     verificar: (ctx, s) => certoCor(s),
     passoVer: () => 'Ler os dois valores nos pontos tabelados do espetro',
-    calc: (ctx, s) => txt(s.nm[0] + ' nm') + ' \\rightarrow ' + A.tex(Math.round(lido(s.pigmento, s.nm[0]) * 100) / 100) + ',\\ ' + txt(s.nm[1] + ' nm') + ' \\rightarrow ' + A.tex(Math.round(lido(s.pigmento, s.nm[1]) * 100) / 100) + ' \\Rightarrow ' + txt(certoCor(s)),
+    calc: (ctx, s) => txt(s.nm[0] + ' nm') + ' \\rightarrow ' + A.tex(Math.round(lido(s.pigmento, s.nm[0]) * 100) / 100) + ',\\ ' + txt(s.nm[1] + ' nm') + ' \\rightarrow ' + A.tex(Math.round(lido(s.pigmento, s.nm[1]) * 100) / 100) + ' \\Rightarrow ' + txt(certoCor(s) === 'curto' ? 'a de menor comprimento de onda' : 'a de maior comprimento de onda'),
   });
 
   // ---------------------------------------------------------------- fotossíntese ou quimiossíntese
@@ -1018,15 +1026,15 @@ globalThis.Manual = globalThis.Manual || {};
   const qm = sit(FONTE_FOT);
   const SERES = [
     qm('cianobacteria', 'uma cianobactéria que vive à superfície da água, onde recebe a luz do sol', 'foto', 'quimio', { energia: 'luz' }),
-    qm('alga-poca', 'uma alga verde numa poça de maré, exposta ao sol durante o dia', 'foto', 'quimio', { energia: 'luz' }),
-    qm('sobreiro', 'o sobreiro de uma encosta, exposto à luz direta durante o dia', 'foto', 'quimio', { energia: 'luz' }),
+    qm('alga-poca', 'uma alga verde numa poça de maré exposta ao sol durante o dia', 'foto', 'quimio', { energia: 'luz' }),
+    qm('sobreiro', 'o sobreiro (Quercus suber) de uma encosta exposto à luz direta durante o dia', 'foto', 'quimio', { energia: 'luz' }),
     qm('fitoplancton', 'algas unicelulares do fitoplâncton dos oceanos, na camada iluminada da água', 'foto', 'quimio', { energia: 'luz' }),
-    qm('alga-vermelha', 'uma alga vermelha numa rocha do litoral, coberta pela água na maré cheia', 'foto', 'quimio', { energia: 'luz' }),
+    qm('alga-vermelha', 'uma alga vermelha (Rhodophyta) numa rocha do litoral, coberta pela água na maré cheia', 'foto', 'quimio', { energia: 'luz' }),
     qm('erva-prado', 'uma erva do prado, que cresce em dias soalheiros de primavera', 'foto', 'quimio', { energia: 'luz' }),
-    qm('bacterias-fonte', 'bactérias de uma fonte hidrotermal que oxidam o H₂S', 'quimio', 'foto', { energia: 'oxidacao' }),
+    qm('bacterias-fonte', 'bactérias de uma fonte hidrotermal, que oxidam o H₂S', 'quimio', 'foto', { energia: 'oxidacao' }),
     qm('bacterias-nitrificantes', 'microrganismos do solo que oxidam o amoníaco (NH₃) a nitrito', 'quimio', 'foto', { energia: 'oxidacao' }),
-    qm('bacterias-ferro', 'microrganismos de uma mina escura que oxidam o ferro (Fe²⁺) da água', 'quimio', 'foto', { energia: 'oxidacao' }),
-    qm('arqueias-h2', 'arqueias de águas profundas que oxidam o hidrogénio (H₂) para fixar o CO₂', 'quimio', 'foto', { energia: 'oxidacao' }),
+    qm('bacterias-ferro', 'microrganismos de uma mina escura, que oxidam o ferro (Fe²⁺) da água', 'quimio', 'foto', { energia: 'oxidacao' }),
+    qm('arqueias-h2', 'arqueias de águas profundas, que oxidam o hidrogénio (H₂) para fixar o CO₂', 'quimio', 'foto', { energia: 'oxidacao' }),
     qm('bacterias-gruta', 'seres unicelulares de uma gruta que oxidam compostos de enxofre das rochas', 'quimio', 'foto', { energia: 'oxidacao' }),
     qm('simbiontes-verme', 'bactérias que vivem em vermes do fundo do mar e oxidam o H₂S', 'quimio', 'foto', { energia: 'oxidacao' }),
   ];

@@ -503,7 +503,7 @@ globalThis.Manual = globalThis.Manual || {};
           },
           {
             tipo: 'texto',
-            texto: '**Pigmentos e espetros.** Os pigmentos são as **clorofilas** (a e b) e os **carotenoides**. O **espetro de absorção** de um pigmento mostra quanta luz absorve a cada comprimento de onda. O **espetro de ação** mostra a **eficácia** de cada comprimento de onda na fotossíntese (a taxa de fotossíntese que produz), e não a absorção. Nas curvas do esquema (um modelo), os pigmentos absorvem mais as bandas **' + MAIS + '** (' + nm(MAIS) + ') e **' + SEGUNDA + '** (' + nm(SEGUNDA) + ', que inclui o laranja) e absorvem menos a banda **' + MENOS + '** (' + nm(MENOS) + ', que inclui o amarelo). Como a luz verde é a menos absorvida, a folha reflete-a e parece-nos verde.',
+            texto: '**Pigmentos e espetros.** Os pigmentos são as **clorofilas** (a e b) e os **carotenoides**. O **espetro de absorção** de um pigmento mostra quanta luz absorve a cada comprimento de onda. O **espetro de ação** mostra a **eficácia** de cada comprimento de onda na fotossíntese (a taxa de fotossíntese que produz), e não a absorção. Nas curvas do esquema (um modelo), as clorofilas absorvem sobretudo as bandas **' + MAIS + '** (' + nm(MAIS) + ') e **' + SEGUNDA + '** (' + nm(SEGUNDA) + ', que inclui o laranja), os carotenoides absorvem sobretudo a banda **' + MAIS + '**, e, em média, a banda **' + MENOS + '** (' + nm(MENOS) + ', que inclui o amarelo) é a menos absorvida. Como a luz verde é a menos absorvida em média, a folha reflete-a e parece-nos verde.',
           },
           {
             tipo: 'esquema',
@@ -594,7 +594,7 @@ globalThis.Manual = globalThis.Manual || {};
           'Fase fotoquímica (tilacoides, precisa de luz): fotólise da água (o O₂ vem da água), redução do NADP⁺ a NADPH e formação de ATP (fosforilação).',
           'Fase química (estroma, ciclo de Calvin): não precisa de luz diretamente, mas depende do ATP e do NADPH; fixa CO₂ e forma glicose.',
           'Balanço por glicose: ' + POR.co2 + ' CO₂, ' + POR.atp + ' ATP e ' + POR.nadph + ' NADPH.',
-          'Os pigmentos absorvem mais o azul-violeta e o vermelho e menos o verde; o espetro de ação mede a eficácia de cada cor.',
+          'As clorofilas absorvem sobretudo o azul-violeta e o vermelho, e os carotenoides sobretudo o azul-violeta; em média, o verde é a banda menos absorvida; o espetro de ação mede a eficácia de cada cor.',
           'Os fatores limitantes são a luz, o CO₂ e a temperatura; a quimiossíntese usa a energia de reações com substâncias inorgânicas, em vez da luz.',
         ],
         quiz: (() => {

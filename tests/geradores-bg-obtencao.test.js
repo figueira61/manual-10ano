@@ -150,18 +150,24 @@ test('o valor certo de cada situação de corpus é o que as definições das p�
   }
 });
 
-test('fator limitante: o certo é Manual.biologia.fatorLimitante; só aumentar esse fator faz subir a taxa; a temperatura ótima nunca é o limitante', () => {
+test('fator limitante: cada situação declara os três limites; o certo é o menor (Blackman) e coincide com Manual.biologia.fatorLimitante; a temperatura ótima nunca é o limitante', () => {
   const c = corpusDe('fotossintese-limitante');
   assert.ok(c.length >= 10);
   const F = DB.fatoresFotossintese;
   for (const e of c) {
     assert.equal(Bio.fatorLimitante(e.base), e.certo, e.id);
     assert.ok(!(e.base.temperatura === F.tOtima && e.certo === 'temperatura'), e.id + ': temperatura ótima como limitante');
-    const t0 = Bio.taxaFotossintese(e.base);
-    assert.ok(Bio.taxaFotossintese(Object.assign({}, e.base, { [e.certo === 'co2' ? 'co2' : e.certo === 'luz' ? 'luz' : 'temperatura']: { luz: e.luz2, co2: e.co22, temperatura: e.T2 }[e.certo] })) > t0, e.id);
+    const l = [e.l.luz, e.l.co2, e.l.temperatura].sort((x, y) => x - y);
+    assert.equal(e.l[e.certo], l[0], e.id + ': o certo é o menor limite');
+    assert.ok(l[1] - l[0] >= 4, e.id + ': margem entre os dois menores limites');
+    assert.ok(Math.abs(Bio.taxaFotossintese(e.base) - l[0]) < 0.06, e.id + ': taxa = menor limite');
   }
   for (const f of ['luz', 'co2', 'temperatura']) assert.ok(c.filter((e) => e.certo === f).length >= 2, f);
-  for (const p of itens('fotossintese-limitante', 300)) assert.ok(!/ 30 °C.*temperatura é o fator limitante|temperatura é o fator limitante.*30 °C/.test(p.enunciado));
+  // o enunciado traz os três limites em u.a. e não diz qual manipulação sobe a taxa
+  for (const p of itens('fotossintese-limitante', 300)) {
+    assert.match(p.enunciado, /permitiria, sozinha/, p.semente);
+    assert.ok(!/faz a taxa subir|não altera a taxa/.test(p.enunciado.split(/Nestas condições/)[0] + (p.enunciado.match(/Nestas condições[^]*/) || [''])[0]), p.semente);
+  }
   const errosT = new Set();
   for (const p of itens('fotossintese-limitante', 400)) p.errosTipicos.forEach((e) => errosT.add(e.codigo));
   for (const k of ['luz_como_limitante_no_patamar', 'temperatura_otima_como_limitante']) assert.ok(errosT.has(k), k);
@@ -182,7 +188,6 @@ test('meio: o estado da célula vem sempre de Manual.biologia.estadoCelula; só 
     assert.ok(c.length >= 10);
     for (const e of c) {
       const meio = e.cInt !== undefined ? Bio.meioRelativo(e.cInt, e.cExt) : Bio.meioRelativo(1, { menos: 0.5, igual: 1, mais: 2 }[e.solutos]);
-      assert.equal(Bio.estadoCelula(e.tipo, meio), e.certo === Bio.estadoCelula(e.tipo, meio) ? e.certo : null, e.id);
       assert.equal(e.certo, Bio.estadoCelula(e.tipo, meio), e.id);
       assert.notEqual(e.errado, e.certo);
       if (e.tipo === 'animal') assert.ok(!/\d|mol\/dm/.test(e.texto), e.id + ': números numa célula animal');
@@ -281,6 +286,7 @@ test('transporte: a bomba de Na⁺/K⁺ é transporte ativo; nenhuma resolução
   for (const p of itens('membrana-transportes-transporte', 600)) p.errosTipicos.forEach((e) => cs.add(e.codigo));
   assert.ok(cs.has('bomba_de_na_k_como_transporte_passivo'));
   assert.ok(cs.has('difusao_facilitada_como_transporte_ativo') && cs.has('secrecao_por_endocitose'));
+  for (const p of itens('membrana-transportes-transporte', 300)) for (const r of p.resolucao) assert.ok(!/(^|[^a-zà-ú])só\b/i.test(r.replace(/^\*\*[^*]*\*\*/, '')), p.semente + ': «só» numa resolução: ' + r);
 });
 
 test('secreção: a ordem é RE → complexo de Golgi → vesícula → exocitose em todas as resoluções', () => {
@@ -330,7 +336,7 @@ test('balanço: n de 1 a 6 glucoses, tolerância 0 e a resposta é a de Manual.b
     for (const e of p.errosTipicos) { codigos.add(e.codigo); assert.notEqual(e.valor, p.resposta); }
   }
   assert.deepEqual([...ns].sort(), [1, 2, 3, 4, 5, 6]);
-  for (const c of ['contou_so_uma_glicose', 'somou_o_n_em_vez_de_multiplicar', 'usou_o_nadph_em_vez_do_atp', 'usou_o_atp_em_vez_do_nadph', 'usou_a_agua_em_vez_do_co2']) assert.ok(codigos.has(c), c);
+  for (const c of ['contou_so_uma_glicose', 'somou_o_n_em_vez_de_multiplicar', 'usou_o_nadph_em_vez_do_atp', 'usou_o_atp_em_vez_do_nadph', 'usou_o_nadph_em_vez_do_co2']) assert.ok(codigos.has(c), c);
 });
 
 test('origem: o O₂ vem da água em todas as resoluções; «o O₂ vem do CO₂» só aparece como erro típico', () => {
@@ -360,16 +366,38 @@ test('cor: cada item diz a gama das três bandas (azul-violeta 400–500, verde 
   const c = corpusDe('fotossintese-cor');
   assert.ok(c.some((e) => e.pigmento === 'acao') && c.some((e) => e.pigmento === 'carotenoides'));
   const banda = (nm) => B.find((b) => nm >= b.de && nm <= b.ate).nome;
+  const tipo = (e) => e.nm.map(banda).sort().join('/');
   for (const e of c) {
     const [n1, n2] = e.nm;
-    assert.notEqual(banda(n1), banda(n2), e.id);
     const v = (nm) => Bio.absorcao(e.pigmento, nm);
-    const maior = v(n1) > v(n2) ? n1 : n2;
-    assert.equal(e.certo, 'a luz de ' + (e.sentido === 'mais' ? maior : maior === n1 ? n2 : n1) + ' nm', e.id);
     assert.ok(Math.abs(v(n1) - v(n2)) >= 0.15, e.id);
+    const maior = v(n1) > v(n2) ? Math.min(n1, n2) === n1 ? 'curto' : 'longo' : Math.min(n1, n2) === n1 ? 'longo' : 'curto';
+    assert.equal(e.certo, e.sentido === 'mais' ? maior : maior === 'curto' ? 'longo' : 'curto', e.id);
+    assert.equal(e.certoNm, e.certo === 'curto' ? Math.min(n1, n2) : Math.max(n1, n2), e.id);
+    // verificação independente da tabela: se as bandas são diferentes, o resultado concorda com a ordem das bandas do modelo (absorcaoPorBanda);
+    // só vale nos pares entre bandas diferentes cuja ordem média não é contrariada pelos picos (aqui é só consistência, não prova)
   }
-  // o verde não é sempre a menos absorvida: há situações em que a banda certa de «menos» não é o verde
-  assert.ok(c.some((e) => e.sentido === 'menos' && banda(parseInt(e.certo.match(/[0-9]+/)[0], 10)) !== 'verde'));
+  // balanceamento: em cada pigmento e sentido, o tipo de bandas e o sentido do comprimento de onda não decidem a resposta (≈ metade cada)
+  const grupos = {};
+  for (const e of c) {
+    const g = e.pigmento + ' ' + tipo(e);
+    (grupos[g] = grupos[g] || { curto: 0, longo: 0 })[e.certo]++;
+  }
+  for (const [g, v] of Object.entries(grupos)) assert.ok(Math.abs(v.curto - v.longo) <= 1, g + ': ' + JSON.stringify(v));
+  // só células de bandas AA / AR / RR (as que não são decididas só pela banda)
+  for (const e of c) assert.ok(['azul-violeta/azul-violeta', 'azul-violeta/vermelho', 'vermelho/vermelho'].includes(tipo(e)), e.id + ': ' + tipo(e));
+  // quando as bandas são diferentes, a banda média mais absorvida (absorcaoPorBanda) não decide sozinha: erra em cerca de metade dos pares
+  let ord = 0, cruz = 0;
+  for (const e of c) {
+    const [n1, n2] = e.nm;
+    if (banda(n1) === banda(n2)) continue;
+    const rank = Bio.absorcaoPorBanda(e.pigmento).map((x) => x.nome);
+    const nmMais = rank.indexOf(banda(n1)) < rank.indexOf(banda(n2)) ? n1 : n2;
+    const nmCerto = e.sentido === 'mais' ? nmMais : nmMais === n1 ? n2 : n1;
+    cruz++;
+    if (nmCerto === e.certoNm) ord++;
+  }
+  assert.ok(cruz >= 20 && ord / cruz >= 0.3 && ord / cruz <= 0.9, 'banda média vs resposta: ' + ord + '/' + cruz);
 });
 
 test('quimiossíntese: seres e afirmações; fotossíntese, quimiossíntese e características comuns', () => {
@@ -641,12 +669,6 @@ const termos = (t) => (t.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').
 const tokens = (t) => { const s = termos(t); return new Set([...s, ...s.slice(1).map((w, i) => s[i] + ' ' + w)]); };
 // Palavras excluídas, cada uma com a razão: são a própria definição do valor (o dado que decide).
 const DEFINICAO = {
-  'fotossintese-limitante': {
-    subir: 'o resultado de aumentar cada fator é o critério do fator limitante (só aumentar o limitante faz a taxa subir); ler esse resultado é a tarefa',
-    altera: 'o mesmo: «não altera a taxa» é o resultado do aumento de um fator que não limita',
-    faz: 'o mesmo: «faz a taxa subir» é o resultado do aumento do fator limitante',
-    taxa: 'o mesmo: a taxa de fotossíntese é a grandeza cujo aumento define o limitante',
-  },
   'heterotrofia-digestao': {
     vacuo: 'o vacúolo digestivo é a definição de digestão intracelular da página (a degradação faz-se dentro da célula, num vacúolo)',
     celul: 'o mesmo: «dentro da célula» é a própria definição de digestão intracelular',
@@ -747,8 +769,94 @@ test('CODIGOS_ESCRITOS é igual aos códigos emitidos a partir das tabelas', () 
   assert.deepEqual([...escritos].sort(), dasTabelas);
 });
 
-test('nenhuma fonte alega uma consulta que não foi feita (sem «consultado em …»); os modelos dizem «Modelo baseado em»', () => {
+test('nenhuma fonte alega uma consulta que não foi feita (sem «consultado em …»); as situações de osmose com números e de fotossíntese declaram o modelo', () => {
   const fonte = fs.readFileSync(path.join(__dirname, '..', 'js', 'geradores', 'bg', 'obtencao-materia.js'), 'utf8');
   assert.ok(!/consultad[oa]s? em/.test(fonte));
   for (const id of GRELHAS) for (const ctx of G.contextosDe(G.obter(id))) for (const e of corpusDe(id, ctx)) assert.ok(!/consultad/.test(e.fonte), e.id);
+  for (const id of ['fotossintese-limitante', 'fotossintese-cor']) for (const p of itens(id, 100, ['escolha'])) assert.match(p.enunciado + ' ' + p.resolucao.join(' '), /modelo/i, id + ' ' + p.semente);
 });
+
+// I1: sem aceitador, só há ausência de O₂ em tilacoides isolados (sem estroma nem NADP⁺); cloroplastos intactos libertam O₂.
+test('Hill: as situações «sem aceitador» são de tilacoides isolados, nunca de cloroplastos intactos nem «mesmo com CO₂»', () => {
+  for (const e of corpusDe('fotossintese-origem', 'hill')) {
+    assert.ok(!/mesmo com CO₂/.test(e.texto), e.id);
+    if (e.certo === 'nao' && e.luz && !e.aceitador) { assert.match(e.texto, /tilacoides/, e.id); assert.ok(!/cloroplastos/.test(e.texto), e.id); }
+  }
+  const txt = fs.readFileSync(path.join(__dirname, '..', 'js', 'geradores', 'bg', 'obtencao-materia.js'), 'utf8');
+  assert.ok(/sem estroma|NADP⁺/.test(txt));
+});
+
+// I4: um classificador aprendido (naive Bayes sobre a FORMA do texto da situação: comprimento, número de palavras, vírgulas, parênteses, algarismos)
+// treinado em metade das situações do corpus e testado nos itens feitos só com as situações da outra metade (20 divisões determinísticas; média).
+// Treinar e testar nas mesmas situações só mediria a memória do corpus (cada situação tem uma forma única), não o atalho de quem olha para a forma.
+// As palavras de conteúdo não entram: aprender «cogumelo ⇒ extracelular» é saber a matéria, e as palavras sozinhas já estão no teste das palavras (com DEFINICAO).
+test('um adivinho aprendido pela forma da situação (treino em metade das situações, teste na outra) acerta ≤ 0,35 (escolha) e ≤ 0,6 (V/F)', () => {
+  const falhas = [];
+  const tab = {};
+  for (const id of GRELHAS) {
+    for (const ctx of G.contextosDe(G.obter(id))) {
+      const corpus = corpusDe(id, ctx);
+      const por = Object.fromEntries(corpus.map((e) => [e.id, e]));
+      const Ls = corpus.map((e) => e.texto.length).sort((x, y) => x - y);
+      const Ns = corpus.map((e) => e.texto.split(/[ ]+/).length).sort((x, y) => x - y);
+      const decil = (x, v) => Math.min(4, Math.floor((x.filter((y) => y < v).length / x.length) * 5));
+      const W = (e) => ['L' + decil(Ls, e.texto.length), 'N' + decil(Ns, e.texto.split(/[ ]+/).length), 'v' + Math.min(3, (e.texto.match(/,/g) || []).length), 'p' + /[(]/.test(e.texto), 'd' + /[0-9]/.test(e.texto)];
+      const vf = lista(id, 1200, ['vf']).filter((p) => p.contexto === ctx);
+      const esc = lista(id, 1200, ['escolha']).filter((p) => p.contexto === ctx);
+      let sv = 0, se = 0;
+      const K = 20;
+      for (let k = 0; k < K; k++) {
+        let x = 12345 + 977 * k;
+        const ordem = corpus.map((e) => { x = (x * 1103515245 + 12345) % 2147483648; return [x, e.id]; }).sort((p, q) => p[0] - q[0]).map((p) => p[1]);
+        const treino = new Set(ordem.slice(0, Math.ceil(ordem.length / 2)));
+        const nv = {}, nw = {}, vocab = new Set();
+        for (const i of treino) {
+          const e = por[i];
+          nv[e.certo] = (nv[e.certo] || 0) + 1;
+          for (const w of W(e)) { (nw[e.certo] = nw[e.certo] || {})[w] = (nw[e.certo][w] || 0) + 1; vocab.add(w); }
+        }
+        const valores = [...new Set(corpus.map((e) => e.certo))];
+        const tot = Object.fromEntries(valores.map((v) => [v, Object.values(nw[v] || {}).reduce((p, q) => p + q, 0)]));
+        const prediz = (e) => {
+          let melhor = null, ms = -Infinity;
+          for (const v of valores) {
+            let sc = Math.log((nv[v] || 0) + 1);
+            for (const w of W(e)) sc += Math.log((((nw[v] || {})[w] || 0) + 1) / (tot[v] + vocab.size + 1));
+            if (sc > ms) { ms = sc; melhor = v; }
+          }
+          return melhor;
+        };
+        const tv = vf.filter((p) => !treino.has(p.dados.id));
+        const te = esc.filter((p) => p.dados.ids.every((i) => !treino.has(i)));
+        sv += tv.length ? tv.reduce((q, p) => q + ((prediz(por[p.dados.id]) === p.dados.afirma) === p.correta ? 1 : 0), 0) / tv.length : 0.5;
+        se += te.length ? te.reduce((q, p) => q + regraDupla(id, prediz)(p), 0) / te.length : 0.25;
+      }
+      sv /= K; se /= K;
+      tab[id + ' [' + ctx + ']'] = se.toFixed(3) + ' / ' + sv.toFixed(3);
+      if (se > 0.35) falhas.push(id + ' [' + ctx + '] escolha ' + se.toFixed(3));
+      if (sv > 0.6) falhas.push(id + ' [' + ctx + '] V/F ' + sv.toFixed(3));
+    }
+  }
+  if (process.env.MOSTRAR_ADIVINHOS) console.log('aprendido pela forma: ' + JSON.stringify(tab, null, 1));
+  assert.deepEqual(falhas, []);
+});
+
+// I2: nas cores, um adivinho aprendido pelo tipo de situação (pigmento + sentido + tipo de bandas) não passa dos limites reais.
+test('cor: um adivinho aprendido por (pigmento, sentido, bandas) acerta ≤ 0,35 (escolha) e ≤ 0,6 (V/F)', () => {
+  const id = 'fotossintese-cor';
+  const B = DB.bandasCor;
+  const banda = (nm) => B.find((b) => nm >= b.de && nm <= b.ate).nome;
+  const chave = (e) => e.pigmento + ' ' + e.sentido + ' ' + e.nm.map(banda).sort().join('/');
+  const por = Object.fromEntries(corpusDe(id).map((e) => [e.id, e]));
+  const cont = {};
+  for (const p of lista(id, 1500, ['vf'])) { const e = por[p.dados.id]; (cont[chave(e)] = cont[chave(e)] || { curto: 0, longo: 0 })[e.certo]++; }
+  const prediz = (e) => { const t = cont[chave(e)] || { curto: 0, longo: 0 }; return t.curto >= t.longo ? 'curto' : 'longo'; };
+  const vf = lista(id, 1500, ['vf'], 5001);
+  const tv = vf.reduce((s, p) => s + ((prediz(por[p.dados.id]) === p.dados.afirma) === p.correta ? 1 : 0), 0) / vf.length;
+  const esc = lista(id, 1500, ['escolha'], 5001);
+  const te = esc.reduce((s, p) => s + regraDupla(id, prediz)(p), 0) / esc.length;
+  if (process.env.MOSTRAR_ADIVINHOS) console.log('cor por (pigmento, sentido, bandas): escolha ' + te.toFixed(3) + ', V/F ' + tv.toFixed(3));
+  assert.ok(te <= 0.35, 'escolha ' + te.toFixed(3));
+  assert.ok(tv <= 0.6, 'V/F ' + tv.toFixed(3));
+});
+

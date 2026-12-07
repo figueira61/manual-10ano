@@ -84,6 +84,7 @@ atp_nadph_formados_no_estroma → Julgou que o ATP e o NADPH se formam no estrom
 atp_nadph_formados_no_estroma_na_fase_quimica → Julgou que o ATP e o NADPH se formam no estroma, na fase química
 atribuiu_o_escurecimento_ao_ar → Atribuiu o escurecimento do sal de prata ao ar e não à luz
 azul_violeta_como_banda_mais_absorvida → Tomou o azul-violeta pela banda mais absorvida, quando a luz escolhida é a menos absorvida
+azul_violeta_como_banda_mais_eficaz → Tomou o azul-violeta pela banda mais eficaz no espetro de ação
 azul_violeta_como_banda_menos_eficaz → Tomou o azul-violeta pela banda menos eficaz no espetro de ação
 azul_violeta_como_menos_absorvida → Tomou o azul-violeta pela banda menos absorvida
 bacteria_sem_dna → Julgou que a bactéria não tem DNA
@@ -136,7 +137,7 @@ classificou_como_argumento_paleoclimatico → Classificou como paleoclimático u
 classificou_como_argumento_paleontologico → Classificou como paleontológico um argumento de outro tipo
 cloroplasto_como_mitocondria → Tomou o cloroplasto pela mitocôndria
 co2_como_limitante_com_pouca_luz → Tomou o CO₂ pelo fator limitante, quando a luz ainda é insuficiente
-co2_como_limitante_com_temperatura_baixa → Tomou o CO₂ pelo fator limitante, quando a temperatura está longe da ótima
+co2_como_limitante_com_temperatura_longe_da_otima → Tomou o CO₂ pelo fator limitante, quando a temperatura está longe da ótima
 cobrou_todas_as_horas → Cobrou todas as horas, e não só as que ultrapassam o limite
 codigo_numerico_como_quantitativa → Tomou um código numérico por variável quantitativa
 coeficiente_trocado → Multiplicou x pelo coeficiente errado
@@ -533,7 +534,7 @@ esqueceu_g_na_energia_potencial → Esqueceu g na energia potencial gravítica
 esqueceu_inverter_resistencia_equivalente → Esqueceu de inverter 1/Req na associação em paralelo
 esqueceu_mais_um → Esqueceu de somar 1 à metade
 esqueceu_multiplicar_por_x → Esqueceu de multiplicar por x
-esqueceu_o_aceitador_de_eletroes → Esqueceu que sem aceitador de eletrões não se liberta O₂, mesmo com luz
+esqueceu_o_aceitador_de_eletroes → Esqueceu que, sem aceitador de eletrões, os tilacoides isolados não libertam O₂, mesmo com luz
 esqueceu_o_calor_na_primeira_lei → Esqueceu o calor na Primeira Lei
 esqueceu_o_coeficiente_da_especie → Esqueceu o coeficiente da espécie na equação
 esqueceu_o_cosseno → Esqueceu o cosseno do ângulo no trabalho
@@ -581,7 +582,6 @@ excitado_como_impossivel → Julgou impossível uma configuração de um estado 
 excitado_julgado_de_outro_atomo → Julgou de outro átomo a configuração de um estado excitado
 excluiu_extremo → Excluiu o extremo em «no máximo»
 excluiu_pontos_de_igualdade → Deixou de fora os pontos em que f(x) = k, numa desigualdade larga
-exocitose_como_endocitose → Tomou a exocitose pela endocitose
 exotermica_absorve → Julgou que uma reação exotérmica absorve energia
 expoente_em_anos → Pôs o número de anos no expoente, em vez do de períodos
 extincao_do_permico_com_a_do_cretacico → Trocou a extinção do fim do Pérmico com a do fim do Cretácico
@@ -1251,6 +1251,7 @@ trocou_o_sinal_do_expoente → Trocou o sinal do expoente
 trocou_o_ultimo_quociente → Trocou os dois últimos quocientes na comparação
 trocou_ondas_l_com_r → Trocou as ondas L com as ondas R
 trocou_ondas_p_com_s → Trocou as ondas P com as ondas S
+trocou_os_comprimentos_de_onda_da_mesma_banda → Trocou os dois comprimentos de onda da mesma banda, sem ler o pico da curva
 trocou_os_dois_subsistemas_da_interacao → Indicou dois subsistemas que não intervêm na interação
 trocou_os_indices → Trocou os índices da fórmula na massa molar
 trocou_os_volumes_na_diluicao → Trocou os volumes na diluição (ci·Vf = cf·Vi)
@@ -1276,7 +1277,6 @@ unidades_mm_um → Não converteu os mm em µm: errou 1000 vezes na dimensão re
 usou_10_elevado_a_3_no_ppm → Usou o fator 10³ em vez de 10⁶ nas partes por milhão
 usou_a_abertura_total_como_velocidade_de_um_lado → Usou a abertura total como velocidade de um só lado da dorsal
 usou_a_agua_do_picnometro_cheio → Usou a água do picnómetro cheio em vez da água deslocada
-usou_a_agua_em_vez_do_co2 → Usou as moléculas de água em vez das de CO₂
 usou_a_altura_em_vez_do_desnivel → Usou a altura inicial em vez do desnível
 usou_a_diferenca_de_volumes → Usou a diferença dos volumes em vez do quociente
 usou_a_divisao_inteira_num_analogico → Usou a menor divisão inteira num instrumento analógico
@@ -1313,6 +1313,7 @@ usou_o_denominador_como_numero_de_meias_vidas → Tomou o denominador da fraçã
 usou_o_fator_da_amplitude → Usou na energia o fator da amplitude (10 por grau)
 usou_o_fator_da_energia → Usou na amplitude o fator da energia (cerca de 32 por grau)
 usou_o_nadph_em_vez_do_atp → Usou os NADPH por glicose em vez dos ATP
+usou_o_nadph_em_vez_do_co2 → Usou o NADPH em vez do CO₂
 usou_o_ponto → Dividiu as coordenadas do ponto em vez das do vetor diretor
 usou_o_seno_em_vez_do_cosseno → Usou o seno do ângulo em vez do cosseno
 usou_o_volume_de_agua_adicionado → Usou o volume de água adicionado em vez do volume final
@@ -1338,8 +1339,6 @@ vegetal_em_meio_hipertonico_enrugada → Julgou que a célula vegetal em meio hi
 vegetal_em_meio_hipotonico_com_lise → Julgou que a célula vegetal em meio hipotónico sofre lise, quando a parede a mantém túrgida
 vegetal_em_meio_isotonico_normal → Julgou que a célula vegetal em meio isotónico fica normal, quando fica flácida
 velocidade_em_km_h → Usou a velocidade em km/h em vez de m/s
-verde_como_banda_mais_eficaz → Tomou o verde pela banda mais eficaz no espetro de ação
-verde_como_banda_muito_absorvida → Tomou o verde por uma banda muito absorvida
 vermelho_como_banda_mais_absorvida → Tomou o vermelho pela banda mais absorvida, quando a luz escolhida é a menos absorvida
 vermelho_como_banda_mais_eficaz → Tomou o vermelho pela banda mais eficaz no espetro de ação
 vermelho_como_banda_menos_eficaz → Tomou o vermelho pela banda menos eficaz no espetro de ação
