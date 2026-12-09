@@ -41,7 +41,7 @@ Manual.esquemas = Manual.esquemas || {};
           { id: 'feixe', rotulo: 'Feixe condutor', descricao: 'Conjunto de xilema e de floema lado a lado; na monocotiledónea os feixes estão dispersos por todo o caule (feixes dispersos), sem formar um anel.',
             explodir: { dx: 24, dy: 0 }, ancora: { x: 236, y: 110 }, desenhar: feixe },
           { id: 'xilema', rotulo: 'Xilema', descricao: 'Tecido condutor que transporta a seiva xilémica (bruta); em cada feixe tem poucos vasos, mas largos.',
-            explodir: { dx: -20, dy: 20 }, ancora: { x: 115, y: 150 }, desenhar: xilema },
+            explodir: { dx: -20, dy: 20 }, ancora: { x: 120.5, y: 150 }, desenhar: xilema },
           { id: 'floema', rotulo: 'Floema', descricao: 'Tecido condutor que transporta a seiva floémica (elaborada); em cada feixe fica junto ao xilema.',
             explodir: { dx: 18, dy: -16 }, ancora: { x: 185, y: 70 }, desenhar: floema },
         ],

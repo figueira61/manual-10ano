@@ -14,13 +14,14 @@ Manual.esquemas = Manual.esquemas || {};
     g.appendChild(cs('ellipse', { cx: CX, cy: CY, rx: 135, ry: 80, fill: 'none', stroke: T, 'stroke-width': 3 }));
   };
   const interna = (g, cs) => {
-    g.appendChild(cs('ellipse', { cx: CX, cy: CY, rx: 123, ry: 68, fill: 'none', stroke: T, 'stroke-width': 1.5 }));
+    g.appendChild(cs('ellipse', { cx: CX, cy: CY, rx: 123, ry: 68, fill: 'none', stroke: 'var(--cor-4)', 'stroke-width': 3 }));
   };
   const cristas = (g, cs) => {
+    // cada crista é uma dobra da membrana interna: começa e acaba na elipse da membrana interna
     for (const [x, sinal] of [[70, -1], [150, -1], [230, -1], [110, 1], [190, 1]]) {
-      const y0 = yInterna(x, sinal);
-      const y1 = y0 - sinal * 38;
-      g.appendChild(cs('path', { d: caminho([[x - 6, y0], [x - 6, y0 - sinal * 14], [x + 6, y0 - sinal * 24], [x + 6, y1]]), fill: 'none', stroke: 'var(--cor-4)', 'stroke-width': 3, 'stroke-linejoin': 'round', 'stroke-linecap': 'round' }));
+      const ya = yInterna(x - 7, sinal); const yb = yInterna(x + 7, sinal);
+      const fundo = (ya + yb) / 2 - sinal * 34;
+      g.appendChild(cs('path', { d: caminho([[x - 7, ya], [x - 7, fundo], [x + 7, fundo], [x + 7, yb]]), fill: 'none', stroke: 'var(--cor-4)', 'stroke-width': 3, 'stroke-linejoin': 'round', 'stroke-linecap': 'round' }));
     }
   };
   const espaco = (g, cs) => {
@@ -44,12 +45,12 @@ Manual.esquemas = Manual.esquemas || {};
         largura: 300,
         altura: 220,
         partes: [
-          { id: 'externa', rotulo: 'Membrana externa', descricao: 'Membrana lisa que limita a mitocôndria, onde ocorre a maior parte da respiração aeróbia (as etapas depois da glicólise), e a separa do hialoplasma, onde ocorre a glicólise.',
-            explodir: { dx: -18, dy: 0 }, ancora: { x: 22, y: 110 }, desenhar: externa },
+          { id: 'externa', rotulo: 'Membrana externa', descricao: 'Membrana lisa que envolve a mitocôndria, o organelo onde ocorre a maior parte da respiração aeróbia (as etapas depois da glicólise). Separa-a do hialoplasma, onde ocorre a glicólise.',
+            explodir: { dx: -18, dy: 0 }, ancora: { x: 60, y: 50 }, desenhar: externa },
           { id: 'interna', rotulo: 'Membrana interna', descricao: 'Membrana mais seletiva, com dobras para o interior (as cristas), que limita a matriz.',
-            explodir: { dx: 0, dy: -18 }, ancora: { x: 70, y: 58 }, desenhar: interna },
+            explodir: { dx: 0, dy: -18 }, ancora: { x: 60, y: 156 }, desenhar: interna },
           { id: 'cristas', rotulo: 'Cristas', descricao: 'Dobras da membrana interna, com a cadeia transportadora de eletrões e a ATP sintase: aí o O₂ é o aceitador final e forma-se a maior parte do ATP.',
-            explodir: { dx: 0, dy: 18 }, ancora: { x: 150, y: 86 }, desenhar: cristas },
+            explodir: { dx: 0, dy: 18 }, ancora: { x: 150, y: 74 }, desenhar: cristas },
           { id: 'espaco', rotulo: 'Espaço intermembranar', descricao: 'Espaço estreito entre as duas membranas, onde se acumulam os protões (H⁺) bombeados pela cadeia transportadora.',
             explodir: { dx: 18, dy: -14 }, ancora: { x: 240, y: 57 }, desenhar: espaco },
           { id: 'matriz', rotulo: 'Matriz', descricao: 'Meio interior à membrana interna, onde ocorre o ciclo de Krebs, que liberta CO₂ e forma NADH e FADH₂ (e 2 ATP por glicose).',

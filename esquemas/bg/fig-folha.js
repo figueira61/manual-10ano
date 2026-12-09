@@ -23,7 +23,7 @@ Manual.esquemas = Manual.esquemas || {};
     }
   };
   const lacunoso = (g, cs) => {
-    for (const [cx, cy, rx, ry] of [[45, 118, 14, 10], [80, 140, 16, 11], [60, 155, 12, 8], [110, 118, 14, 10], [120, 150, 14, 9], [150, 128, 12, 9], [155, 156, 14, 8], [185, 112, 12, 9], [255, 140, 14, 10], [250, 112, 12, 9], [100, 105, 8, 5]]) {
+    for (const [cx, cy, rx, ry] of [[45, 118, 14, 10], [80, 140, 16, 11], [60, 155, 12, 8], [110, 118, 14, 10], [120, 150, 14, 9], [150, 128, 12, 9], [155, 156, 14, 8], [268, 150, 9, 7], [268, 118, 9, 7], [100, 105, 8, 5]]) {
       g.appendChild(cs('ellipse', { cx, cy, rx, ry, fill: 'var(--cor-3)', 'fill-opacity': 0.3, stroke: T, 'stroke-width': 0.8 }));
     }
     g.appendChild(cs('circle', { cx: 220, cy: 135, r: 30, fill: 'none', stroke: 'var(--cor-4)', 'stroke-width': 2, 'stroke-dasharray': '4 3' }));
@@ -62,7 +62,7 @@ Manual.esquemas = Manual.esquemas || {};
           { id: 'xilema', rotulo: 'Xilema', descricao: 'Tecido condutor da nervura que leva a seiva xilémica (bruta) às células da folha; fica do lado da página superior.',
             explodir: { dx: 28, dy: -12 }, ancora: { x: 220, y: 115 }, desenhar: xilema },
           { id: 'floema', rotulo: 'Floema', descricao: 'Tecido condutor da nervura que recolhe a seiva floémica (elaborada) formada na folha; fica do lado da página inferior.',
-            explodir: { dx: 28, dy: 12 }, ancora: { x: 220, y: 160 }, desenhar: floema },
+            explodir: { dx: 28, dy: 12 }, ancora: { x: 220, y: 154 }, desenhar: floema },
           { id: 'epiderme-inf', rotulo: 'Epiderme inferior', descricao: 'Camada de células vivas que protege a face inferior da folha; tem mais estomas do que a superior.',
             explodir: { dx: 0, dy: 16 }, ancora: { x: 160, y: 180 }, desenhar: epidermeInf },
           { id: 'estoma', rotulo: 'Estoma', descricao: 'Abertura da epiderme entre duas células-guarda, por onde entram o CO₂ e saem o O₂ e o vapor de água.',

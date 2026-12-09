@@ -171,7 +171,7 @@ test('figuras de Biologia: juntas e separadas, tudo o que se desenha fica dentro
 
 test('figuras de Biologia: nenhuma legenda lateral é cortada (480, 600 e 900 px)', () => {
   for (const id of IDS) {
-    for (const largura of [480, 600, 900]) {
+    for (const largura of [480, 540, 600, 900]) {
       const { el } = montar(id, largura);
       const lgs = Array.from(el.querySelectorAll('g')).filter((g) => g.classes.has('figura-legenda'));
       assert.equal(lgs.length, CONTAGEM[id], id);
@@ -235,7 +235,7 @@ test('fig-mitocondria: texto fiel ao da página (a maior parte, ciclo de Krebs, 
 test('fig-xilema-floema: vasos e traqueídos são células mortas; o tubo crivoso tem células vivas sem núcleo', () => {
   const id = 'fig-xilema-floema';
   assert.match(desc(id, 'Elemento de vaso'), /células mortas/);
-  assert.match(desc(id, 'Traqueído'), /células mortas/);
+  assert.match(desc(id, 'Traqueído'), /[Cc]élulas mortas/);
   assert.match(desc(id, 'Tubo crivoso'), /células vivas sem núcleo/);
   assert.ok(!/mortas/.test(desc(id, 'Tubo crivoso')));
   assert.match(ROTULOS[id].join('|'), /Célula de companhia/);
@@ -293,4 +293,35 @@ test('fig-pulmao e fig-branquia: trocas gasosas descritas nas peças certas', ()
   assert.match(desc('fig-pulmao', 'Alvéolo'), /O₂/);
   assert.match(desc('fig-pulmao', 'Capilares'), /sangue venoso/);
   assert.match(desc('fig-branquia', 'Lamela'), /sentidos opostos/);
+});
+
+test('fig-coracao-anfibio: a aurícula esquerda recebe sangue só dos pulmões (nada de pele)', () => {
+  assert.ok(!/pele/.test(desc('fig-coracao-anfibio', 'Aurícula esquerda')));
+  assert.match(desc('fig-coracao-anfibio', 'Aurícula esquerda'), /pulmões/);
+  assert.match(desc('fig-coracao-anfibio', 'Aurícula direita'), /veias cavas/);
+});
+
+test('corações: vasos e sentido do sangue escritos na figura (texto e texto alternativo)', () => {
+  const id = 'fig-coracao-mamifero';
+  const { el } = montar(id);
+  const texto = el.textContent + ' ' + todasDescricoes(id).join(' ');
+  for (const v of ['veias cavas', 'artéria pulmonar', 'aorta', 'veias pulmonares']) assert.ok(texto.includes(v), v);
+  assert.ok(Array.from(el.querySelectorAll('text')).some((t) => t.textContent === 'veias cavas'), 'rótulo desenhado');
+  assert.ok(el.querySelectorAll('path').length >= 6, 'setas desenhadas');
+  assert.match(montar('fig-coracao-anfibio').el.textContent, /veias pulmonares/);
+  assert.match(montar('fig-coracao-peixe').el.textContent, /brânquias/);
+});
+
+test('fig-mitocondria: cada crista começa e acaba na elipse da membrana interna', () => {
+  const { el } = montar('fig-mitocondria');
+  const g = partesDe(el)[2];
+  const paths = Array.from(g.querySelectorAll('path')).filter((p) => p.getAttribute('d'));
+  assert.equal(paths.length, 5);
+  for (const p of paths) {
+    const pts = pontos(p.getAttribute('d'));
+    for (const [x, y] of [pts[0], pts[pts.length - 1]]) {
+      const v = ((x - 150) / 123) ** 2 + ((y - 110) / 68) ** 2;
+      assert.ok(Math.abs(v - 1) < 0.01, 'extremo fora da membrana interna: ' + x + ',' + y);
+    }
+  }
 });

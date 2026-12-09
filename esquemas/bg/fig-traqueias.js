@@ -29,7 +29,7 @@ Manual.esquemas = Manual.esquemas || {};
         altura: 220,
         partes: [
           { id: 'espiraculo', rotulo: 'Espiráculo', descricao: 'Pequena abertura na superfície do corpo do inseto por onde o ar entra nas traqueias e sai delas; pode abrir e fechar.',
-            explodir: { dx: -14, dy: 0 }, ancora: { x: 40, y: 150 }, desenhar: espiraculo },
+            explodir: { dx: -14, dy: 0 }, ancora: { x: 40, y: 110 }, desenhar: espiraculo },
           { id: 'traqueiola', rotulo: 'Traqueíola', descricao: 'Ramificação finíssima das traqueias que chega junto das células e lhes leva o O₂ e delas recolhe o CO₂, sem o sangue transportar os gases.',
             explodir: { dx: 14, dy: 0 }, ancora: { x: 150, y: 70 }, desenhar: traqueiola },
         ],
