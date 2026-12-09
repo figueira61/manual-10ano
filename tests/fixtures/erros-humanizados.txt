@@ -24,6 +24,8 @@ ag_como_terco → Tomou AG como um terço da mediana
 agua_como_composto_ionico → Tomou a água por um composto iónico
 agua_deslocada_sem_somar_o_metal → Calculou a água deslocada sem somar a massa do metal
 agua_linear → Disse que a molécula de água é linear
+agua_por_difusao_simples_e_ioes_por_osmose → Julgou que a água entra por difusão simples e os iões por osmose
+agua_por_transporte_ativo_e_ioes_por_osmose → Trocou os processos da raiz: a água por transporte ativo e os iões por osmose
 agua_torna_a_lava_acida → Julgou que a água do mar torna a lava ácida
 alargada_como_amostra → Tomou a população alargada como se fosse a amostra
 alcool_por_ter_oxigenio → Julgou álcool um composto só por ter oxigénio
@@ -38,6 +40,7 @@ amostra_como_populacao → Tomou a amostra como se fosse a população
 amostra_como_variavel → Tomou a amostra como se fosse a variável
 amperimetro_em_paralelo → Ligou o amperímetro em paralelo em vez de em série
 amplitude_total → Deu a amplitude em vez da amplitude interquartil
+anfibio_com_uma_auricula → Julgou que o coração do anfíbio tem uma só aurícula
 angulo_reto_errado → Errou o ângulo reto
 animal_como_celula_de_fungo → Tomou uma célula animal por uma célula de fungo
 animal_em_meio_hipertonico_com_lise → Julgou que a célula animal sofre lise em meio hipertónico
@@ -67,6 +70,8 @@ arredondou_a_menos_algarismos → Arredondou a menos algarismos significativos d
 arredondou_as_quotas → Arredondou as quotas proporcionais, e o total não bateu certo
 arredondou_e_somou_um → Arredondou e somou um a mais
 arredondou_p_para_baixo → Arredondou a posição p para baixo
+arteria_pulmonar_com_sangue_arterial → Julgou que a artéria pulmonar leva sangue arterial
+arteria_pulmonar_como_veia_pulmonar → Tomou a artéria pulmonar pela veia pulmonar (sangue arterial dos pulmões ao coração)
 as_duas_alternadas_como_continuas → Tomou duas correntes alternadas por contínuas
 as_duas_continuas_como_alternadas → Tomou duas correntes contínuas por alternadas
 associou_a_zona_errada → Associou a série de riscas à zona errada do espectro
@@ -141,6 +146,9 @@ co2_como_limitante_com_temperatura_longe_da_otima → Tomou o CO₂ pelo fator l
 cobrou_todas_as_horas → Cobrou todas as horas, e não só as que ultrapassam o limite
 codigo_numerico_como_quantitativa → Tomou um código numérico por variável quantitativa
 coeficiente_trocado → Multiplicou x pelo coeficiente errado
+coesao_como_adesao → Tomou a coesão (entre moléculas de água) pela adesão (às paredes dos vasos)
+coesao_como_pressao_radicular → Tomou a coesão da coluna de água pela pressão radicular
+coesao_como_tensao → Tomou a coesão da coluna de água pela tensão criada pela transpiração
 coletor_trocou_com_a_placa → No coletor solar, trocou a função de uma peça com a da placa absorsora
 coletor_trocou_com_o_isolamento → No coletor solar, trocou a função de uma peça com a do isolamento térmico
 coletor_trocou_com_o_vidro → No coletor solar, trocou a função de uma peça com a da cobertura de vidro
@@ -268,6 +276,10 @@ converteu_minutos_em_segundos_com_3600 → Converteu minutos em segundos multipl
 converteu_nm_como_micrometro → Usou 1 nm = 10⁻⁶ m
 coordenada_errada → Usou a coordenada errada
 coordenadas_trocadas → Trocou as coordenadas
+coracao_do_peixe_com_camaras_para_cada_sangue → Julgou que o coração do peixe tem câmaras separadas para o sangue venoso e o arterial
+coracao_do_peixe_com_mistura_de_sangue → Julgou que no coração do peixe o sangue venoso e o arterial se misturam
+coracao_do_peixe_com_sangue_arterial → Julgou que o coração do peixe recebe sangue arterial
+corante_conduzido_pelo_floema → Julgou que o corante sobe no floema, quando sobe no xilema
 corrente_em_miliamperes → Usou a corrente em miliamperes em vez de amperes
 covalente_entre_atomos_iguais → Julgou covalente a ligação entre átomos de um metal
 covalente_entre_metal_e_nao_metal → Julgou covalente a ligação entre um metal e um não metal
@@ -425,11 +437,15 @@ dobrou_em_vez_de_elevar_ao_quadrado → Multiplicou por 2 em vez de elevar ao qu
 dois_tercos → Deu dois terços da mediana em vez de um terço
 dois_tercos_dos_votos → Exigiu dois terços dos votos
 doze_meses → Contou só 12 salários
+dupla_incompleta_como_circulacao_simples → Tomou a circulação dupla incompleta pela simples (uma só passagem pelo coração)
 ec_constante_implica_em_constante → Achou que energia cinética constante implica energia mecânica constante
 ecossistema_como_comunidade → Tomou o ecossistema por uma comunidade
 edificado_como_geotermia → Tomou o uso do basalto na construção por aproveitamento geotérmico
 efeito_indireto_como_igual → Julgou que um efeito indireto na teia não existe e a população não muda
 eixo_reflexao_trocado → Trocou o eixo da reflexão
+elemento_de_vaso_como_celula_de_companhia → Tomou o elemento de vaso (xilema) por uma célula de companhia (floema)
+elemento_de_vaso_como_fibra → Tomou o elemento de vaso, que forma o tubo condutor, por uma fibra, que só dá sustentação
+elemento_de_vaso_como_tubo_crivoso → Tomou o elemento de vaso (xilema) por um tubo crivoso (floema)
 elevou_a_resistencia_ao_quadrado → Elevou a resistência ao quadrado em vez da corrente
 em_perigo_como_criticamente_em_perigo → Tomou «em perigo» por «criticamente em perigo»
 emissao_ambiente_no_visivel → Julgou que à temperatura ambiente os corpos emitem sobretudo luz visível
@@ -456,6 +472,8 @@ epicentro_como_local_de_maior_magnitude → Julgou que a magnitude é maior no e
 equilibrio_a_temperatura_do_corpo_frio → Achou que o equilíbrio térmico fica à temperatura do corpo mais frio
 equilibrio_como_energias_internas_iguais → Confundiu equilíbrio térmico com energias internas iguais
 equilibrio_sem_emissao → Julgou que um corpo em equilíbrio térmico deixa de emitir radiação
+eritrocitos_abaixo_do_normal_pelo_maximo → Disse que os eritrócitos estão abaixo do normal por comparar com o máximo do intervalo
+eritrocitos_acima_do_normal_pelo_minimo → Disse que os eritrócitos estão acima do normal por comparar com o mínimo do intervalo
 erosao_marinha_atribuida_ao_vento → Atribuiu ao vento a erosão feita pelo mar
 errou_as_duas_adaptacoes_ao_regime → Errou as duas adaptações do tubo digestivo ao regime alimentar
 errou_as_duas_ameacas → Errou as duas ameaças à biodiversidade
@@ -599,6 +617,13 @@ fator_na_ordenada → Aplicou o fator às ordenadas
 fator_nao_invertido → Não inverteu o fator
 fator_so_na_primeira → Aplicou o fator só à primeira coordenada
 fechado_como_aberto → Chamou aberto a um sistema que só troca energia (é fechado)
+feixes_dispersos_como_dicotiledonea → Julgou que os feixes condutores dispersos são de uma dicotiledónea
+feixes_dispersos_como_planta_avascular → Julgou que uma planta avascular tem feixes condutores
+floema_do_dreno_para_a_fonte → Trocou a fonte com o dreno no sentido da seiva floémica
+floema_movido_pela_pressao_radicular → Julgou que a seiva floémica é movida pela pressão radicular
+floema_movido_pela_tensao_da_transpiracao → Julgou que a seiva floémica é movida pela tensão da transpiração, como a xilémica
+floema_sempre_para_a_raiz → Julgou que a seiva floémica vai sempre para a raiz, sem ver a fonte e o dreno
+floema_voltado_para_a_pagina_superior → Julgou que o floema fica voltado para a página superior da folha
 forca_sobrestimada → Exagerou a força da relação
 forca_subestimada → Subestimou a força da relação
 formacao_de_ligacao_absorve_energia → Disse que formar uma ligação absorve energia
@@ -679,6 +704,8 @@ independente_como_controlada → Tomou a variável independente por uma variáve
 independente_como_dependente → Tomou a variável independente pela variável dependente
 indireto_como_direto → Tomou um método indireto por direto
 infravermelho_com_lambda_menor → Julgou o comprimento de onda do infravermelho menor do que o do visível
+inseto_com_capilares → Julgou que o inseto tem capilares, que são do sistema fechado
+inseto_com_sistema_fechado → Tomou o sistema de transporte aberto do inseto por fechado
 intensidade_como_magnitude → Tomou uma característica da intensidade pela da magnitude
 interacao_com_um_so_subsistema → Julgou que a interação envolve um só subsistema
 interpolou_com_os_pesos_trocados → Interpolou com os pesos trocados, e o resultado afastou-se do ponto isotónico
@@ -702,6 +729,7 @@ inverteu_o_principio_da_intersecao → Inverteu o princípio da interseção
 inverteu_o_principio_da_sobreposicao → Inverteu o princípio da sobreposição
 inverteu_quebradas_e_formadas → Fez formadas − quebradas (sinal de ΔH trocado)
 inverteu_razao → Inverteu a razão
+ioes_por_osmose_sem_atp → Julgou que os iões entram por osmose, sem gasto de ATP
 ionica_entre_nao_metais → Julgou iónica a ligação entre não metais
 ionizacao_como_excitacao → Tomou a ionização por um estado excitado
 irs_depois_ss → Aplicou o IRS depois de descontar a Segurança Social
@@ -736,6 +764,7 @@ ligacoes_polares_logo_molecula_polar → Julgou que ligações polares tornam se
 limite_divergente_como_ponto_quente → Pôs num ponto quente um vulcão de limite divergente
 limites_em_vez_de_partes → Aplicou cada taxa ao limite do escalão
 linear_logo_apolar → Julgou apolar uma molécula linear com pontas diferentes
+linfa_com_eritrocitos → Julgou que a linfa tem eritrócitos
 lipidos_como_glicidos → Tomou os lípidos pelos glícidos
 lipidos_como_polimeros → Julgou que os lípidos são polímeros
 lipidos_como_protidos → Tomou os lípidos pelos prótidos
@@ -969,6 +998,7 @@ predador_direto_como_aumenta → Julgou que a população do predador direto aum
 preencheu_3d_antes_de_4s → Preencheu o 3d antes do 4s
 prefixo_errado → Usou o prefixo errado para o número de carbonos
 presa_direta_como_diminui → Julgou que a população da presa direta diminui ao retirar o predador
+pressao_radicular_como_forca_principal → Julgou que a pressão radicular é a principal força da subida da seiva, mesmo com transpiração alta
 primario_como_secundario → Tomou vulcanismo primário por secundário
 procariotica_como_vegetal → Tomou uma célula procariótica por uma célula vegetal
 processo_espontaneo_reversivel → Achou que um processo espontâneo se inverte sozinho
@@ -1011,6 +1041,7 @@ raio_diminui_ao_descer_no_grupo → Julgou que o raio diminui ao descer no grupo
 raio_e_o_segundo_membro → Tomou o segundo membro, r², por raio
 raio_inscrito → Deu o raio da circunferência inscrita
 raio_no_segundo_membro → Escreveu o raio, e não o seu quadrado, no segundo membro
+raiz_com_feixes_como_no_caule → Julgou que na raiz o xilema e o floema ficam lado a lado no mesmo feixe, como no caule
 raiz_dupla_contada_duas_vezes → Contou a raiz dupla duas vezes
 ramo_errado → Usou o ramo errado da função
 razao_invertida → Inverteu a razão
@@ -1046,6 +1077,7 @@ sem_raiz → Esqueceu a raiz quadrada
 sem_sistema_como_cavidade_gastrovascular → Tomou a ausência de sistema digestivo por uma cavidade gastrovascular
 sem_sistema_como_tubo_completo → Tomou a ausência de sistema digestivo por um tubo digestivo completo
 sem_subtrair_minimo → Esqueceu de subtrair o mínimo
+sentido_da_arteria_pulmonar_invertido → Inverteu o sentido da artéria pulmonar: o sangue venoso vai do coração para os pulmões
 sentido_do_calor_trocado → Trocou o sentido do calor (do corpo frio para o quente)
 sentido_horizontal_trocado → Deslocou o gráfico para o lado errado
 separou_o_carboxilo_em_dois_grupos → Separou o grupo carboxilo em álcool e cetona
@@ -1132,6 +1164,7 @@ somou_termo_quadratico → Somou o termo −5t² em vez de o subtrair
 ss_depois_irs → Aplicou a Segurança Social depois do IRS
 subduccao_atribuida_a_espessura → Atribuiu a subducção à espessura da placa, e não à densidade
 subduccao_como_ponto_quente → Pôs num ponto quente um vulcão de zona de subducção
+subida_mais_rapida_por_pressao_radicular → Atribuiu à pressão radicular a subida mais rápida com transpiração alta
 subsistema_como_sistema_fechado → Julgou que os subsistemas terrestres são sistemas fechados
 subtracao_trocada → Fez a subtração pela ordem trocada
 subtraiu_a_carga_ao_numero_de_massa → Contou os eletrões a partir do número de massa
@@ -1265,6 +1298,7 @@ trocou_substrato_com_produto → Trocou o substrato com o produto
 trocou_variaveis → Trocou as variáveis
 tubo_completo_como_cavidade_gastrovascular → Tomou um tubo digestivo completo por uma cavidade gastrovascular
 tubo_completo_como_sem_sistema → Tomou um tubo digestivo completo por ausência de sistema digestivo
+tubo_crivoso_como_celula_morta → Julgou que os tubos crivosos são células mortas
 turismo_como_geotermia → Tomou um aproveitamento turístico por geotérmico
 ultimo_menos_primeiro → Subtraiu o último valor ao primeiro
 um_por_partido → Deu primeiro um a cada partido (ou grupo) antes de aplicar o método
@@ -1358,6 +1392,7 @@ volume_molar_fora_de_ptn → Usou o volume molar de PTN noutras condições
 votos_dos_outros → Contou os votos de todos os adversários
 votos_novos → Contou votos novos que não existem
 vulneravel_como_quase_ameacada → Tomou «vulnerável» por «quase ameaçada»
+xilema_e_floema_misturados_na_nervura → Julgou que o xilema e o floema estão misturados na nervura, sem posição fixa
 xisto_como_argilito → Tomou um xisto por argilito
 zero_com_sinal_trocado → Trocou o sinal do zero
 zeros_com_sinal_trocado → Trocou o sinal dos zeros

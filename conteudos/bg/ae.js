@@ -5,6 +5,7 @@ Manual.ae = Manual.ae || {};
 // docs/referencias/ae-bg-10-2026.txt). Frases literais e por ordem, com as linhas partidas pela extração do PDF juntas de
 // novo; como nas outras disciplinas, cada frase começa com maiúscula e acaba em ponto final (no texto oficial começam com
 // minúscula e acabam em «;»). Depois da Geologia vêm as 16 frases de Biologia (pp. 14–17 do texto oficial: 5 de «Biodiversidade» e 11 de «Obtenção de matéria»); no texto extraído do PDF falta o índice de «CO₂» e de «H₂O», que aqui se escrevem com índices. Cada frase fica no subtema da spec §4.
+// No fim do ficheiro, Manual.aeBgBiologia2 leva as 15 frases seguintes do texto oficial (Domínios 5–6: Distribuição de matéria e Transformação e utilização de energia pelos seres vivos).
 // As AE põem a datação e a Tectónica de Placas no tema «Estrutura e dinâmica da geosfera»; o manual da aluna trata-as no
 // Domínio 1, por isso ficam nos subtemas de «Geologia e métodos» (spec §2). As frases do tema «Estrutura e dinâmica da
 // geosfera» tratadas no Domínio 2 (vulcanismo, sismologia e estrutura interna) vêm a seguir, também pela ordem do texto oficial.
@@ -52,4 +53,30 @@ Manual.ae.bg = [
   'Efetuar o balanço dos produtos das fases química e fotoquímica.',
   'Comparar a fotossíntese com a quimiossíntese, identificando diferenças e semelhanças entre os dois processos.',
   'Interpretar dados experimentais sobre fotossíntese (por exemplo: espetro de absorção dos pigmentos, variáveis que afetam a taxa fotossintética), mobilizando conhecimentos de Química(energia dos eletrões nos átomos, processos exoenergéticos e endoenergéticos).',
+];
+
+// Fase 4C (Domínios 5–6): as 15 frases de Biologia das AE que vêm a seguir às de «Obtenção de matéria» no texto oficial
+// (pp. 18–20 de docs/referencias/ae-bg-10-2026.txt): 7 de «Distribuição de matéria» e 8 de «Transformação e utilização de energia
+// pelos seres vivos». Frases literais e pela ordem do texto oficial, com as linhas partidas pela extração do PDF juntas de novo;
+// como nas outras, cada frase começa com maiúscula e acaba em ponto final (no texto oficial começam com minúscula e acabam em «;»).
+// Ficam à parte de Manual.ae.bg até o índice publicado ganhar os dois temas (Task 12); então passam para o fim de Manual.ae.bg.
+// Cada frase fica no subtema da spec §4.
+Manual.aeBgBiologia2 = [
+  // ---------- Distribuição de matéria ----------
+  'Localizar os tecidos condutores em estruturas da raiz, do caule e das folhas de monocotiledóneas/dicotiledóneas.',
+  'Caracterizar as diferentes células que constituem o xilema e o floema, relacionando-as com as suas características funcionais.',
+  'Interpretar dados experimentais sobre mecanismos de transporte em xilema e floema.',
+  'Explicar movimentos de fluidos nas plantas vasculares com base em modelos (pressão radicular; tensão-coesão-adesão; fluxo de massa), integrando aspetos funcionais e estruturais.',
+  'Planificar e executar atividades laboratoriais/experimentais relativas ao transporte nas plantas, problematizando, formulando hipóteses e avaliando criticamente procedimentos e resultados.',
+  'Relacionar características estruturais e funcionais de diferentes sistemas de transporte (sistemas abertos e fechados; circulação simples/dupla incompleta/completa) de animais (inseto, anelídeo, peixe, anfíbio, ave, mamífero) com o seu grau de complexidade e de adaptação às condições do meio em que vivem.',
+  'Interpretar dados sobre composição de fluidos circulantes (sangue e linfa dos mamíferos) e sua função de transporte.',
+  // ---------- Transformação e utilização de energia pelos seres vivos ----------
+  'Comparar os processos de fermentação (alcoólica, lática) e respiração aeróbia, identificando etapas comuns, sua localização na célula, reações de fosforilação/desfosforilação, oxidação/redução e produtos.',
+  'Comparar fermentação e respiração aeróbia em termos do nível do balanço energético destes processos.',
+  'Interpretar dados experimentais relativos a fermentação e respiração aeróbia mobilizando conhecimentos de Química (processos exoenergéticos e endoenergéticos).',
+  'Relacionar a ultraestrutura de células procarióticas e eucarióticas (mitocôndria) com as etapas da fermentação e respiração.',
+  'Planificar e realizar atividades laboratoriais/experimentais sobre metabolismo (fabrico de pão ou bebidas fermentadas por leveduras), problematizando, formulando hipóteses e avaliando criticamente procedimentos e resultados.',
+  'Interpretar dados experimentais sobre mecanismos de abertura e fecho de estomas e de regulação de trocas gasosas com o meio externo.',
+  'Observar estomas, realizando procedimentos laboratoriais e registos legendados das observações efetuadas.',
+  'Relacionar a diversidade de estruturas respiratórias (tegumento, traqueias, brânquias, pulmões) dos animais (inseto, anelídeo, peixe, anfíbio, ave, mamífero) e o seu grau de complexidade com a atividade dos mesmos e a adaptação às condições do meio em que vivem.',
 ];
