@@ -101,10 +101,10 @@ Manual.esquemas.registar('bg-estoma', {
       const aberto = r.ostiolo === 'aberto';
       // células anexas (ao lado) e células-guarda; no modo so-ver as guarda ficam num estado neutro
       [10, 230].forEach((x) => svgEl('rect', { x, y: 44, width: 80, height: 132, rx: 14, fill: 'var(--cor-2)', 'fill-opacity': 0.25, stroke: 'var(--cor-eixos)', 'stroke-width': 1.5 }, svg));
-      const folga = soVer ? 22 : (aberto ? 30 : 15);
+      const folga = soVer ? 18 : (aberto ? 30 : 15); // o ostíolo é o espaço entre as células-guarda (fundo à vista); no so-ver, folga fixa e quase nula
       const rx = soVer ? 17 : (r.turgidas ? 20 : 15);
       const ry = soVer ? 62 : (r.turgidas ? 66 : 60);
-      [150 - folga, 150 + folga].forEach((cx) => svgEl('ellipse', Object.assign({ cx, cy: 110, rx, ry, fill: 'var(--cor-3)', 'fill-opacity': 0.35, stroke: 'var(--cor-3)', 'stroke-width': 1.8 }, soVer ? {} : { class: 'estoma-guarda', 'data-turgida': String(r.turgidas) }), svg));
+      [150 - folga, 150 + folga].forEach((cx) => svgEl('ellipse', Object.assign({ cx, cy: 110, rx, ry, fill: 'var(--cor-3)', 'fill-opacity': 0.35, stroke: 'var(--cor-3)', 'stroke-width': 1.8 }, soVer ? {} : { class: 'estoma-guarda', 'data-turgida': String(r.turgidas), 'data-ostiolo': r.ostiolo }), svg));
       texto(150, 18, condicoes(), 'middle', { fill: 'var(--texto-suave)' });
       texto(150, 32, 'células-guarda', 'middle');
       texto(50, 194, 'células anexas');
@@ -113,9 +113,6 @@ Manual.esquemas.registar('bg-estoma', {
         svg.setAttribute('aria-label', 'Estoma visto de cima, com duas células-guarda e células anexas; condições: ' + condicoes() + '.');
         return r;
       }
-      // ostíolo
-      if (aberto) svgEl('ellipse', { class: 'estoma-ostiolo', 'data-estado': 'aberto', cx: 150, cy: 110, rx: folga - rx, ry: 54, fill: 'var(--cor-5)', 'fill-opacity': 0.5, stroke: 'var(--cor-eixos)', 'stroke-width': 1, 'stroke-dasharray': '3 2' }, svg);
-      else svgEl('path', { class: 'estoma-ostiolo', 'data-estado': 'fechado', d: 'M150 60 L150 160', fill: 'none', stroke: 'var(--texto)', 'stroke-width': 2.5, 'stroke-linecap': 'round' }, svg);
       texto(150, 214, 'ostíolo ' + r.ostiolo);
       // K⁺ e água: o sentido vem da regra (entra = para dentro das células-guarda)
       [[150 - folga, -1], [150 + folga, 1]].forEach(([cx, lado]) => {

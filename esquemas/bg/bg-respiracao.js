@@ -79,8 +79,8 @@ Manual.esquemas.registar('bg-respiracao', {
       raiz.appendChild(zonaOrg);
     }
 
-    const W = 320;
-    const H = soVer ? 200 : 290;
+    const W = 240; // largura estreita: o texto fica maior quando o esquema é reduzido num telemóvel
+    const H = soVer ? 160 : 230; // a altura do modo completo ajusta-se ao número de etapas
     const svg = svgEl('svg', Object.assign({ viewBox: '0 0 ' + W + ' ' + H, width: '100%', class: 'resp-svg' },
       soVer ? { role: 'img' } : { role: 'group', tabindex: '0' }), raiz);
     svg.style.maxWidth = '520px';
@@ -111,14 +111,14 @@ Manual.esquemas.registar('bg-respiracao', {
     // ---------- modo so-ver: só as condições ----------
     function desenharCondicoes() {
       svg.setAttribute('aria-label', 'Esquema de uma ' + CELULA_ORG[est.org] + ' que recebe glicose, ' + (est.o2 ? 'em meio com O₂.' : 'em meio sem O₂.'));
-      svgEl('ellipse', { cx: 160, cy: 100, rx: 90, ry: 66, fill: 'var(--cor-1)', 'fill-opacity': 0.15, stroke: 'var(--cor-eixos)', 'stroke-width': 1.5 }, svg);
-      texto(160, 104, CELULA_ORG[est.org]);
-      seta(8, 100, 62, 100, 'var(--texto)', 'resp-entrada-glicose');
-      texto(34, 90, 'glicose');
+      svgEl('ellipse', { cx: 120, cy: 80, rx: 68, ry: 50, fill: 'var(--cor-1)', 'fill-opacity': 0.15, stroke: 'var(--cor-eixos)', 'stroke-width': 1.5 }, svg);
+      texto(120, 84, CELULA_ORG[est.org], 'middle', { 'font-size': 10 });
+      seta(4, 80, 48, 80, 'var(--texto)', 'resp-entrada-glicose');
+      texto(26, 70, 'glicose', 'middle', { 'font-size': 10 });
       if (est.o2) {
-        seta(312, 100, 258, 100, 'var(--texto)', 'resp-entrada-o2');
-        texto(285, 90, 'O₂');
-      } else texto(285, 104, 'sem O₂');
+        seta(236, 80, 192, 80, 'var(--texto)', 'resp-entrada-o2');
+        texto(214, 70, 'O₂', 'middle', { 'font-size': 10 });
+      } else texto(214, 84, 'sem O₂', 'middle', { 'font-size': 10 });
     }
 
     // ---------- modo completo ----------
@@ -138,21 +138,20 @@ Manual.esquemas.registar('bg-respiracao', {
       const bal = B.balancoRespiracao(processo, 1);
       const g = Manual.dadosBiologia.respiracao.porGlicose;
       svg.setAttribute('aria-label', 'Esquema da respiração de uma glicose ' + (est.o2 ? 'com O₂' : 'sem O₂ numa ' + (est.org === 'levedura' ? 'levedura' : 'célula muscular'))
-        + ': ' + etapas.map((e) => e.nome + (e.estado === 'para' ? ' (parada)' : '')).join(', ') + '; ' + bal.atp + ' ATP no total. Setas esquerda e direita: com ou sem O₂; cima e baixo: levedura ou célula muscular.');
-      const ALT = 40, PASSO = 46;
+        + ': ' + etapas.map((e) => e.nome + (e.estado === 'para' ? ' (parada)' : '')).join(', ') + '; ' + bal.atp + ' ATP no total. Setas esquerda e direita: com ou sem O₂.' + (est.o2 ? '' : ' Setas cima e baixo: levedura ou célula muscular.'));
+      const ALT = 36, PASSO = 42;
+      const local = (e) => e.local + (e.local === 'matriz' || e.local === 'cristas' ? ' (mitocôndria)' : '');
       etapas.forEach((e, i) => {
-        const y = 8 + i * PASSO, para = e.estado === 'para';
+        const y = 6 + i * PASSO, para = e.estado === 'para';
         svgEl('rect', Object.assign({
-          class: 'resp-etapa', 'data-etapa': e.etapa, 'data-estado': e.estado, x: 8, y, width: 304, height: ALT, rx: 6,
+          class: 'resp-etapa', 'data-etapa': e.etapa, 'data-estado': e.estado, x: 4, y, width: 232, height: ALT, rx: 6,
           fill: para ? 'none' : 'var(--cor-1)', 'fill-opacity': 0.2, stroke: para ? 'var(--cor-eixos)' : 'var(--cor-1)', 'stroke-width': 1.5,
         }, para ? { 'stroke-dasharray': '5 3' } : {}), svg);
-        texto(16, y + 16, e.nome, 'start', { 'font-size': 10, fill: para ? 'var(--texto-suave)' : 'var(--texto)' });
-        texto(16, y + 31, 'local: ' + e.local, 'start', { fill: 'var(--texto-suave)' });
-        texto(304, y + 16, para ? '0 ATP' : e.atp + ' ATP', 'end', { 'font-size': 10 });
-        texto(304, y + 31, para ? 'parada' : 'decorre', 'end', { fill: 'var(--texto-suave)' });
+        texto(10, y + 15, e.nome, 'start', { 'font-size': 10.5, fill: para ? 'var(--texto-suave)' : 'var(--texto)' });
+        texto(10, y + 29, local(e) + ' · ' + (para ? 'parada' : e.atp + ' ATP'), 'start', { 'font-size': 10, fill: 'var(--texto-suave)' });
       });
-      // barra de ATP: 8 unidades de largura por ATP, de 16 até 304 (36 ATP)
-      const UN = 8, X0 = 16, YB = 244;
+      // barra de ATP: 6 unidades de largura por ATP, de 12 até 228 (36 ATP), logo a seguir à última etapa
+      const UN = 6, X0 = 12, YB = 6 + (etapas.length - 1) * PASSO + ALT + 10;
       svgEl('rect', { x: X0, y: YB, width: 36 * UN, height: 14, fill: 'none', stroke: 'var(--cor-eixos)', 'stroke-width': 1 }, svg);
       const partes = est.o2
         ? [['glicolise', g.glicolise.atp, 'var(--cor-2)'], ['krebs', g.krebs.atp, 'var(--cor-3)'], ['cadeia', g.cadeia.atp, 'var(--cor-1)']]
@@ -162,8 +161,9 @@ Manual.esquemas.registar('bg-respiracao', {
         svgEl('rect', { class: 'resp-barra-seg', 'data-etapa': k, 'data-atp': String(n), x, y: YB, width: n * UN, height: 14, fill: cor, 'fill-opacity': 0.8, stroke: 'none' }, svg);
         x += n * UN;
       });
-      texto(160, 274, est.o2 ? 'glicólise ' + g.glicolise.atp + ' + Krebs ' + g.krebs.atp + ' + cadeia ' + g.cadeia.atp + ' = ' + bal.atp + ' ATP' : 'glicólise ' + g.glicolise.atp + ' = ' + bal.atp + ' ATP');
-      texto(160, 286, 'ATP por glicose (escala da barra: 36 ATP)', 'middle', { fill: 'var(--texto-suave)' });
+      texto(120, YB + 28, est.o2 ? 'glicólise ' + g.glicolise.atp + ' + Krebs ' + g.krebs.atp + ' + cadeia ' + g.cadeia.atp + ' = ' + bal.atp + ' ATP' : 'glicólise ' + g.glicolise.atp + ' = ' + bal.atp + ' ATP', 'middle', { 'font-size': 9.5 });
+      texto(120, YB + 41, 'ATP por glicose (escala: 36 ATP)', 'middle', { 'font-size': 9, fill: 'var(--texto-suave)' });
+      svg.setAttribute('viewBox', '0 0 ' + W + ' ' + (YB + 48));
       return { processo, etapas, bal };
     }
 
@@ -178,10 +178,10 @@ Manual.esquemas.registar('bg-respiracao', {
       linha('Produtos finais', { aerobia: bal.co2 + ' CO₂ + ' + bal.h2o + ' H₂O', alcoolica: bal.etanol + ' etanol + ' + bal.co2 + ' CO₂', latica: bal.acidoLatico + ' ácido lático' }[processo]);
       zonaTexto.appendChild(dl);
       const ol = criar('ol', 'resp-etapas');
-      etapas.forEach((e, i) => {
+      etapas.forEach((e) => {
         const t = e.estado === 'para'
-          ? (i + 1) + '. ' + e.nome + ' (' + e.local + '): parada sem O₂.'
-          : (i + 1) + '. ' + e.nome + ' (' + e.local + '): entra ' + e.entradas.join(', ') + '; sai ' + e.saidas.join(', ') + '; ' + e.atp + ' ATP.';
+          ? e.nome + ' (' + e.local + '): parada sem O₂.'
+                      : e.nome + ' (' + e.local + '): entra ' + e.entradas.join(', ') + '; sai ' + e.saidas.join(', ') + '; ' + e.atp + ' ATP.';
         ol.appendChild(criar('li', 'resp-etapa-texto', t));
       });
       zonaTexto.appendChild(ol);
@@ -192,7 +192,7 @@ Manual.esquemas.registar('bg-respiracao', {
         resumo.textContent = 'Sem O₂ (' + NOME_ORG[est.org] + '): glicólise e ' + (est.org === 'levedura' ? 'fermentação alcoólica (etanol e CO₂)' : 'fermentação lática (ácido lático)')
           + ', ' + bal.atp + ' ATP por glicose; as etapas depois da glicólise estão paradas.';
         zonaTexto.appendChild(criar('p', 'esq-legenda', 'Porquê: sem O₂ a cadeia para, o NAD⁺ e o FAD não se regeneram e o ciclo de Krebs também para.'));
-        zonaTexto.appendChild(criar('p', 'esq-legenda', 'A glicólise ocorre no hialoplasma e é comum à fermentação e à respiração. A redução do ácido pirúvico regenera o NAD⁺ de que a glicólise precisa para continuar, por isso o rendimento é de apenas ' + bal.atp + ' ATP por glicose.'));
+        zonaTexto.appendChild(criar('p', 'esq-legenda', 'A glicólise ocorre no hialoplasma e é comum à fermentação e à respiração. A redução do ácido pirúvico regenera o NAD⁺ de que a glicólise precisa para continuar. Só a glicólise produz ATP, por isso o rendimento é de apenas ' + bal.atp + ' ATP por glicose.'));
       }
       zonaTexto.appendChild(criar('p', 'esq-legenda', 'Modelo qualitativo por glicose: contagens de ATP do manual, não são medições.'));
       zonaTexto.appendChild(fonte('resp-fonte', Manual.dadosBiologia.fontes.respiracao));
@@ -216,7 +216,7 @@ Manual.esquemas.registar('bg-respiracao', {
           ev.preventDefault();
           est.o2 = ev.key === 'ArrowLeft';
           atualizar();
-        } else if (ev.key === 'ArrowUp' || ev.key === 'ArrowDown') {
+        } else if (!est.o2 && (ev.key === 'ArrowUp' || ev.key === 'ArrowDown')) {
           ev.preventDefault();
           est.org = ev.key === 'ArrowUp' ? 'levedura' : 'musculo';
           atualizar();

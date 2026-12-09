@@ -198,4 +198,4 @@ self.LISTA_CACHE = [
   "vendor/supabase/LICENSE.txt",
   "vendor/supabase/supabase.js"
 ];
-self.VERSAO_CACHE = 'b998dbb273';
+self.VERSAO_CACHE = '380f8e5149';

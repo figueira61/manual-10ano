@@ -169,7 +169,7 @@ test('bg-respiracao, com O₂: 4 etapas com os locais de etapasRespiracao e uma 
   const svg = el.querySelector('svg').textContent;
   for (const e of etapas) {
     assert.ok(svg.includes(e.nome), e.nome);
-    assert.ok(svg.includes('local: ' + e.local), e.local);
+    assert.ok(svg.includes(e.local), e.local);
   }
   assert.deepEqual(etapas.map((e) => e.local), ['hialoplasma', 'matriz', 'matriz', 'cristas']);
   const seg = comClasse(el, 'resp-barra-seg');
@@ -177,12 +177,14 @@ test('bg-respiracao, com O₂: 4 etapas com os locais de etapasRespiracao e uma 
   assert.deepEqual(seg.map((s) => Number(s.getAttribute('data-atp'))), [g.glicolise.atp, g.krebs.atp, g.cadeia.atp]);
   assert.deepEqual(seg.map((s) => Number(s.getAttribute('data-atp'))), [2, 2, 32]);
   assert.equal(seg.reduce((n, s) => n + Number(s.getAttribute('data-atp')), 0), 36);
-  assert.equal(seg.reduce((n, s) => n + Number(s.getAttribute('width')), 0), 36 * 8, 'larguras proporcionais ao ATP');
+  const un = Number(seg[0].getAttribute('width')) / 2;
+  seg.forEach((x) => assert.equal(Number(x.getAttribute('width')), Number(x.getAttribute('data-atp')) * un, 'larguras proporcionais ao ATP'));
   assert.ok(svg.includes('= 36 ATP'));
   assert.equal(valor(el, 'ATP por glicose'), '36');
   assert.equal(valor(el, 'Processo'), 'respiração aeróbia');
   assert.equal(valor(el, 'Produtos finais'), '6 CO₂ + 6 H₂O');
-  assert.ok(/Krebs[^.]*ATP|2 ATP/.test(ver(el)));
+  const krebs = comClasse(el, 'resp-etapa-texto').find((l) => /ciclo de Krebs/.test(l.textContent)).textContent;
+  assert.ok(/sai [^;]*ATP; 2 ATP./.test(krebs), krebs);
   assert.ok(ver(el).includes('a mitocôndria é onde ocorre a maior parte da respiração aeróbia (as etapas depois da glicólise)'.replace(/^a/, 'A')));
   assert.ok(ver(el).includes('A glicólise ocorre no hialoplasma e é comum à fermentação e à respiração'));
   assert.ok(!/parada/.test(ver(el)), 'com O₂ nada está parado');
@@ -299,7 +301,10 @@ test('bg-estoma: nos 8 casos (luz × água × CO₂) o estado mostrado é o de e
     assert.equal(valor(el, 'K⁺'), r.k === 'entra' ? 'entra nas células-guarda' : 'sai das células-guarda', ctx);
     assert.equal(valor(el, 'Água'), r.agua === 'entra' ? 'entra por osmose' : 'sai por osmose', ctx);
     assert.equal(valor(el, 'Células-guarda'), r.turgidas ? 'túrgidas' : 'flácidas', ctx);
-    assert.equal(comClasse(el, 'estoma-ostiolo')[0].getAttribute('data-estado'), r.ostiolo, ctx);
+    comClasse(el, 'estoma-guarda').forEach((g) => assert.equal(g.getAttribute('data-ostiolo'), r.ostiolo, ctx));
+    const [ge, gd] = comClasse(el, 'estoma-guarda').map((g) => ({ cx: Number(g.getAttribute('cx')), rx: Number(g.getAttribute('rx')) }));
+    const abertura = (gd.cx - gd.rx) - (ge.cx + ge.rx);
+    assert.equal(abertura > 5, r.ostiolo === 'aberto', ctx + ': o ostíolo é o espaço entre as células-guarda (' + abertura + ')');
     comClasse(el, 'estoma-seta-k').forEach((s) => assert.equal(s.getAttribute('data-sentido'), r.k, ctx));
     comClasse(el, 'estoma-seta-agua').forEach((s) => assert.equal(s.getAttribute('data-sentido'), r.agua, ctx));
     assert.equal(comClasse(el, 'estoma-seta-k').length, 2, ctx);
@@ -357,13 +362,22 @@ test('bg-estoma, modo so-ver: só as condições e os nomes das células, sem es
     assert.equal(el.querySelectorAll('button').length, 0);
     assert.equal(el.querySelectorAll('dl').length, 0);
     assert.equal(el.querySelectorAll('details').length, 0);
-    assert.equal(comClasse(el, 'estoma-ostiolo').length + comClasse(el, 'estoma-seta-k').length + comClasse(el, 'estoma-seta-agua').length + comClasse(el, 'estoma-guarda').length, 0);
+    assert.equal(comClasse(el, 'estoma-seta-k').length + comClasse(el, 'estoma-seta-agua').length + comClasse(el, 'estoma-guarda').length, 0);
     assert.ok(t.includes(c.luz ? 'com luz' : 'sem luz') && t.includes(c.aguaSolo ? 'com água no solo' : 'sem água no solo') && t.includes(c.co2Alto ? 'CO₂ alto' : 'CO₂ baixo'), t);
     assert.ok(t.includes('células-guarda') && t.includes('células anexas'));
   }
   // o desenho é o mesmo em todas as condições (não revela o estado)
-  const geom = (c) => comTexto(montar('bg-estoma', Object.assign({ modo: 'so-ver' }, c)).el, 'x') + todos(montar('bg-estoma', Object.assign({ modo: 'so-ver' }, c)).el.querySelector('svg')).filter((e) => e.tagName === 'ellipse').map((e) => e.getAttribute('cx') + ',' + e.getAttribute('rx') + ',' + e.getAttribute('ry')).join(';');
-  assert.equal(geom(CASOS[0]), geom(CASOS[CASOS.length - 1]));
+  // desenho idêntico: etiquetas e atributos de todos os elementos, menos o texto das condições (que varia de propósito)
+  const geom = (c) => todos(montar('bg-estoma', Object.assign({ modo: 'so-ver' }, c)).el.querySelector('svg')).filter((e) => e.tagName)
+    .filter((e) => !(String(e.tagName).toLowerCase() === 'text' && /·/.test(e.textContent)))
+    .map((e) => String(e.tagName).toLowerCase() + JSON.stringify(e.attrs || {}) + (String(e.tagName).toLowerCase() === 'text' ? e.textContent : '')).join('|');
+  const ref = geom(CASOS[0]);
+  assert.ok(/ellipse/.test(ref) && ref.length > 200, 'o desenho tem conteúdo');
+  for (const c of CASOS) assert.equal(geom(c), ref, 'so-ver: desenho igual em todas as condições ' + JSON.stringify(c));
+  // e o espaço entre as células-guarda é quase nulo (não parece «aberto»)
+  const el0 = montar('bg-estoma', { modo: 'so-ver' }).el;
+  const ell = todos(el0.querySelector('svg')).filter((e) => String(e.tagName).toLowerCase() === 'ellipse').map((e) => ({ cx: Number(e.getAttribute('cx')), rx: Number(e.getAttribute('rx')) }));
+  assert.ok((ell[1].cx - ell[1].rx) - (ell[0].cx + ell[0].rx) <= 3, 'folga neutra pequena');
 });
 
 // ---------------------------------------------------------------- comum
