@@ -20,6 +20,7 @@ self.LISTA_CACHE = [
   "conteudos/mat-a/geometria-sintetica.js",
   "css/base.css",
   "esquemas/bg/bg-ciclo-rochas.js",
+  "esquemas/bg/bg-circulacao.js",
   "esquemas/bg/bg-decaimento.js",
   "esquemas/bg/bg-enzima.js",
   "esquemas/bg/bg-epicentro.js",
@@ -30,6 +31,7 @@ self.LISTA_CACHE = [
   "esquemas/bg/bg-nomograma.js",
   "esquemas/bg/bg-ondas.js",
   "esquemas/bg/bg-osmose.js",
+  "esquemas/bg/bg-seiva.js",
   "esquemas/bg/bg-sombra.js",
   "esquemas/bg/bg-taxa-fotossintese.js",
   "esquemas/bg/bg-teia.js",
@@ -194,4 +196,4 @@ self.LISTA_CACHE = [
   "vendor/supabase/LICENSE.txt",
   "vendor/supabase/supabase.js"
 ];
-self.VERSAO_CACHE = 'e321cfa96b';
+self.VERSAO_CACHE = '00b4a46272';
