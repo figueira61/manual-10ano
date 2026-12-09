@@ -19,6 +19,7 @@ Manual.esquemas.registar('bg-circulacao', {
     const soVer = opcoes.modo === 'so-ver';
     const f1 = (v) => Math.round(v * 10) / 10;
     const ANIMAIS = [['peixe', 'peixe'], ['anfibio', 'anfíbio'], ['ave', 'ave'], ['mamifero', 'mamífero']];
+    const ARTIGO = { peixe: 'um', anfibio: 'um', ave: 'uma', mamifero: 'um' };
     const IDS = ANIMAIS.map((a) => a[0]);
     const V = 'var(--cor-1)', A = 'var(--cor-2)', M = 'var(--cor-3)', N = 'var(--cor-eixos)';
     const COR = { venoso: V, arterial: A, misturado: M };
@@ -114,17 +115,19 @@ Manual.esquemas.registar('bg-circulacao', {
         texto(15, 106 + i * 14, t, 'start');
       });
     }
+    // Destino ou origem do vaso: dá o sentido do sangue, por isso não se escreve no modo so-ver.
+    const sub = (x, y, t) => { if (!soVer) texto(x, y, t, 'middle', { fill: 'var(--texto-suave)' }); };
     // Vasos que entram e saem do coração de dupla circulação (cores pela função tipoSangueVaso; anfíbio: saídas misturadas).
     function vasosDupla(misto) {
       const t = (v) => B.tipoSangueVaso(v);
       vaso('veias-cavas', t('veias-cavas'), 115, 28, 115, 66);
-      texto(115, 12, 'veias cavas'); texto(115, 23, 'do corpo', 'middle', { fill: 'var(--texto-suave)' });
+      texto(115, 12, 'veias cavas'); sub(115, 23, 'do corpo');
       vaso('veias-pulmonares', t('veias-pulmonares'), 205, 28, 205, 66);
-      texto(205, 12, 'veias pulmonares'); texto(205, 23, 'dos pulmões', 'middle', { fill: 'var(--texto-suave)' });
+      texto(205, 12, 'veias pulmonares'); sub(205, 23, 'dos pulmões');
       vaso('arteria-pulmonar', misto ? 'misturado' : t('arteria-pulmonar'), 115, 180, 115, 214);
-      if (misto) { texto(115, 226, 'artéria'); texto(115, 237, 'para pulmões e pele', 'middle', { fill: 'var(--texto-suave)' }); } else { texto(115, 226, 'artéria pulmonar'); texto(115, 237, 'para os pulmões', 'middle', { fill: 'var(--texto-suave)' }); }
+      if (misto) { texto(115, 226, 'artéria'); sub(115, 237, 'para pulmões e pele'); } else { texto(115, 226, 'artéria pulmonar'); sub(115, 237, 'para os pulmões'); }
       vaso('aorta', misto ? 'misturado' : t('aorta'), 205, 180, 205, 214);
-      texto(205, 226, 'aorta'); texto(205, 237, 'para o corpo', 'middle', { fill: 'var(--texto-suave)' });
+      texto(205, 226, 'aorta'); sub(205, 237, 'para o corpo');
     }
 
     function peixe() {
@@ -147,12 +150,13 @@ Manual.esquemas.registar('bg-circulacao', {
       vasosDupla(true);
       camara('auricula-direita', 'auricula', 115, 92, 36, 24, 'venoso', ['aurícula', 'direita']);
       camara('auricula-esquerda', 'auricula', 205, 92, 36, 24, 'arterial', ['aurícula', 'esquerda']);
-      camara('ventriculo', 'ventriculo', 160, 150, 80, 34, 'misturado', ['ventrículo']);
+      camara('ventriculo', 'ventriculo', 160, 150, 80, 34, 'misturado', []);
+      texto(160, 141, 'ventrículo');
       passagem(115, 117, 130, 'venoso');
       passagem(205, 117, 130, 'arterial');
       if (!soVer) {
-        svgEl('ellipse', { class: 'circ-mistura', 'data-camara': 'ventriculo', cx: 160, cy: 161, rx: 52, ry: 14, fill: 'none', stroke: 'var(--texto)', 'stroke-width': 1.5, 'stroke-dasharray': '4 3' }, svg);
-        texto(160, 164, 'mistura de sangue');
+        svgEl('ellipse', { class: 'circ-mistura', 'data-camara': 'ventriculo', cx: 160, cy: 167, rx: 52, ry: 12, fill: 'none', stroke: 'var(--texto)', 'stroke-width': 1.5, 'stroke-dasharray': '4 3' }, svg);
+        texto(160, 170, 'mistura de sangue');
       }
       legenda([['venoso', 'venoso'], ['arterial', 'arterial'], ['misturado', 'misturado']]);
     }
@@ -174,9 +178,9 @@ Manual.esquemas.registar('bg-circulacao', {
       const nome = ANIMAIS.find((a) => a[0] === est.animal)[1];
       const t = B.tipoCirculacao(est.animal);
       if (est.animal === 'peixe') peixe(); else if (est.animal === 'anfibio') anfibio(); else dupla();
-      svg.setAttribute('aria-label', 'Esquema do coração e dos vasos principais de um ' + nome + (soVer ? '' : ' (' + t.circulacao + '). Setas esquerda e direita: animal.'));
+      svg.setAttribute('aria-label', 'Esquema do coração e dos vasos principais de ' + ARTIGO[est.animal] + ' ' + nome + (soVer ? '' : ' (' + t.circulacao + '). Setas esquerda e direita: animal.'));
       if (soVer) {
-        resumo.textContent = 'Esquema do coração e dos vasos principais de um ' + nome + '.';
+        resumo.textContent = 'Esquema do coração e dos vasos principais de ' + ARTIGO[est.animal] + ' ' + nome + '.';
         return;
       }
       const percurso = B.percursoSangue(est.animal);
@@ -195,7 +199,7 @@ Manual.esquemas.registar('bg-circulacao', {
       resumo.textContent = nome[0].toUpperCase() + nome.slice(1) + ': circulação ' + t.circulacao + ', ' + t.auriculas + ' aurícula' + (t.auriculas > 1 ? 's' : '') + ' e '
         + t.ventriculos + ' ventrículo' + (t.ventriculos > 1 ? 's' : '') + (t.mistura ? '; o sangue mistura-se no ventrículo' : '') + '.';
       let leg = 'Esquema ilustrativo, sem escala. A direita do animal fica à esquerda de quem olha. Azul: sangue venoso; laranja: sangue arterial.';
-      if (t.mistura) leg += ' Verde: sangue misturado (o venoso e o arterial encontram-se no ventrículo único).';
+      if (t.mistura) leg += ' Verde: sangue misturado (o venoso e o arterial encontram-se no ventrículo único). A pele também oxigena o sangue, que regressa à aurícula direita; só o sangue dos pulmões volta à aurícula esquerda.';
       zonaTexto.appendChild(criar('p', 'esq-legenda', leg));
       const d = criar('details', 'esq-legenda esq-fonte');
       d.appendChild(criar('summary', '', 'Fonte'));

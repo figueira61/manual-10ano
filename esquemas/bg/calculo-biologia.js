@@ -304,10 +304,11 @@ Manual.biologia = (function () {
     const c = animal(a);
     return { sistema: c.sistema, circulacao: c.circulacao ?? null, auriculas: c.auriculas ?? null, ventriculos: c.ventriculos ?? null, mistura: a === 'anfibio' };
   }
-  // No anfíbio simplifica-se: o sangue de «pulmões e pele» volta à aurícula esquerda (como em muitos manuais).
+  // No anfíbio a artéria pulmocutânea leva o sangue do ventrículo aos pulmões e à pele; só o dos pulmões volta à aurícula esquerda
+  // (o da pele regressa à aurícula direita, com o dos outros órgãos: «órgãos e pele»).
   const PERCURSOS = {
     peixe: ['ventrículo', 'brânquias', 'órgãos', 'aurícula'],
-    anfibio: ['ventrículo', 'pulmões e pele', 'aurícula esquerda', 'ventrículo', 'órgãos', 'aurícula direita'],
+    anfibio: ['ventrículo', 'pulmões', 'aurícula esquerda', 'ventrículo', 'órgãos e pele', 'aurícula direita'],
     dupla: ['ventrículo direito', 'artéria pulmonar', 'pulmões', 'veias pulmonares', 'aurícula esquerda', 'ventrículo esquerdo', 'artéria aorta', 'órgãos', 'veias cavas', 'aurícula direita'],
   };
   function percursoSangue(a) {
@@ -362,7 +363,7 @@ Manual.biologia = (function () {
   function subidaSeiva({ transpiracao, aguaSolo }) {
     const n = Object.hasOwn(NIVEL_TRANSPIRACAO, transpiracao) ? NIVEL_TRANSPIRACAO[transpiracao] : 0;
     if (!n) throw new Error(`biologia: transpiração desconhecida: ${transpiracao}`);
-    // Sem água no solo o fluxo pára (velocidade 0), mas a tensão no xilema é máxima (3): o potencial hídrico fica mais negativo.
+    // Sem água no solo o fluxo para (velocidade 0), mas a tensão no xilema é máxima (3): o potencial hídrico fica mais negativo.
     return { tensao: aguaSolo ? n : 3, velocidade: aguaSolo ? n : 0, pressaoRadicularRelevante: !!aguaSolo && transpiracao === 'baixa' };
   }
   // O fluxo de massa vai da fonte para o dreno, em qualquer sentido. Cada argumento é o nome de um caso do catálogo

@@ -444,7 +444,7 @@ test('percursoSangue e passagensCoracao', () => {
     assert.deepEqual(B.percursoSangue(a), ['ventrículo direito', 'artéria pulmonar', 'pulmões', 'veias pulmonares', 'aurícula esquerda', 'ventrículo esquerdo', 'artéria aorta', 'órgãos', 'veias cavas', 'aurícula direita']);
   }
   assert.deepEqual(B.percursoSangue('peixe'), ['ventrículo', 'brânquias', 'órgãos', 'aurícula']);
-  assert.deepEqual(B.percursoSangue('anfibio'), ['ventrículo', 'pulmões e pele', 'aurícula esquerda', 'ventrículo', 'órgãos', 'aurícula direita']);
+  assert.deepEqual(B.percursoSangue('anfibio'), ['ventrículo', 'pulmões', 'aurícula esquerda', 'ventrículo', 'órgãos e pele', 'aurícula direita']);
   assert.throws(() => B.percursoSangue('inseto'));
   assert.throws(() => B.passagensCoracao('minhoca'));
 });

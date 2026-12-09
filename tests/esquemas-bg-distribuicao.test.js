@@ -206,7 +206,7 @@ test('bg-seiva, «Xilema»: sem água no solo o fluxo pára (velocidade 0) e a t
   assert.equal(valor(el, 'Tensão no xilema'), '3 de 3');
   assert.equal(valor(el, 'Velocidade da subida'), '0 de 3');
   assert.equal(comClasse(el, 'seiva-seta-xilema').length, 0);
-  assert.ok(/fluxo pára/.test(ver(el)) && /tensão/.test(ver(el)));
+  assert.ok(/fluxo para/.test(ver(el)) && /tensão/.test(ver(el)));
   botao(el, 'transpiração baixa');
   assert.equal(valor(el, 'Tensão no xilema'), '3 de 3', 'solo seco: tensão máxima mesmo com transpiração baixa');
   assert.equal(valor(el, 'Pressão radicular'), 'pouco relevante');
@@ -375,7 +375,7 @@ test('bg-circulacao, modo so-ver: sem controlos, sem tipo de circulação, sem c
     const { el } = montar('bg-circulacao', { animal: id, modo: 'so-ver' });
     const tudo = ver(el) + ' ' + rotulosAria(el);
     assert.equal(el.querySelectorAll('button').length, 0, id);
-    assert.ok(!/simples|dupla|incompleta|completa|mistura|venoso|arterial|aberto|fechado|passagens|percurso/i.test(tudo), id + ': ' + tudo);
+    assert.ok(!/simples|dupla|incompleta|completa|mistura|venoso|arterial|aberto|fechado|passagens|percurso|do corpo|dos pulmões|(?<!\p{L})para(?!\p{L})/iu.test(tudo), id + ': ' + tudo);
     assert.equal(comClasse(el, 'circ-seta').length, 0, id);
     assert.equal(comClasse(el, 'circ-mistura').length, 0, id);
     for (const v of comClasse(el, 'circ-vaso')) assert.equal(v.getAttribute('data-sangue'), null, id);
@@ -521,4 +521,21 @@ test('Distribuição de matéria: os estados mudam o resumo (aria-live)', () => 
   const antesB = b.el.querySelector('p.esq-resumo').textContent;
   botao(b.el, 'mamífero');
   assert.notEqual(b.el.querySelector('p.esq-resumo').textContent, antesB);
+});
+
+test('Distribuição de matéria: fontes vêm de dadosBiologia, artigos e concordâncias do modo so-ver, e a nota da pele no anfíbio', () => {
+  const x = montar('bg-seiva', {});
+  assert.ok(ver(x.el).includes(x.M.dadosBiologia.fontes.seiva));
+  assert.ok(/^Modelo baseado em/.test(x.M.dadosBiologia.fontes.seiva) && !/consultad/.test(x.M.dadosBiologia.fontes.seiva));
+  const f = montar('bg-seiva', { separador: 'floema' });
+  assert.ok(ver(f.el).includes(f.M.dadosBiologia.fontes.floema));
+  assert.equal(ver(f.el).split('Hipótese').length, 1);
+  const resumo = (op) => montar('bg-seiva', Object.assign({ separador: 'floema', modo: 'so-ver' }, op)).el.querySelector('p.esq-resumo').textContent;
+  assert.ok(resumo({ cenario: 0 }).includes('a folha adulta e a raiz, ligadas'), resumo({ cenario: 0 }));
+  assert.ok(resumo({ cenario: 3 }).includes('com o tubérculo e o gomo apical, ligados'), resumo({ cenario: 3 }));
+  assert.ok(resumo({ cenario: 4 }).includes('o fruto, ligados'));
+  assert.ok(/de uma ave/.test(montar('bg-circulacao', { animal: 'ave', modo: 'so-ver' }).el.querySelector('p.esq-resumo').textContent));
+  const an = montar('bg-circulacao', { animal: 'anfibio' });
+  assert.ok(/pele também oxigena/.test(ver(an.el)) && /aurícula direita/.test(ver(an.el)));
+  assert.equal(an.M.biologia.percursoSangue('anfibio')[5], 'aurícula direita');
 });

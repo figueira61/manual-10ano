@@ -3,7 +3,7 @@ Manual.esquemas = Manual.esquemas || {};
 
 // Esquema bg-seiva: dois separadores (modelos qualitativos, sem unidades).
 // «Xilema»: a transpiração (baixa, média, alta) e a água no solo dão a tensão na coluna de água e a velocidade de subida da
-// seiva xilémica (bruta), com a pressão radicular à parte (Manual.biologia.subidaSeiva). Sem água no solo o fluxo pára e a
+// seiva xilémica (bruta), com a pressão radicular à parte (Manual.biologia.subidaSeiva). Sem água no solo o fluxo para e a
 // tensão sobe ao máximo (regra de subidaSeiva).
 // «Floema (Münch)»: cenários fonte → dreno que são todos pares válidos de Manual.biologia.sentidoFloema (4 do catálogo e 2 com
 // um fruto a uma altura explícita, abaixo ou acima da folha); mostra os passos do fluxo de massa e o sentido (desce ou sobe).
@@ -26,10 +26,10 @@ Manual.esquemas.registar('bg-seiva', {
     const ROTULO_TRANSP = { baixa: 'transpiração baixa', media: 'transpiração média', alta: 'transpiração alta' };
     // Alturas só para o desenho dos casos do catálogo (a ordem vem do catálogo de sentidoFloema, não destas alturas).
     const ORGAOS = {
-      'folha-adulta': { nome: 'folha adulta', h: 1 },
-      raiz: { nome: 'raiz', h: -0.25 },
-      tuberculo: { nome: 'tubérculo', h: -0.1 },
-      'gomo-apical': { nome: 'gomo apical', h: 2 },
+      'folha-adulta': { nome: 'folha adulta', h: 1, fem: true },
+      raiz: { nome: 'raiz', h: -0.25, fem: true },
+      tuberculo: { nome: 'tubérculo', h: -0.1, fem: false },
+      'gomo-apical': { nome: 'gomo apical', h: 2, fem: false },
     };
     const folha = { orgao: 'folha adulta', altura: 1 };
     const CENARIOS = [
@@ -40,7 +40,8 @@ Manual.esquemas.registar('bg-seiva', {
       { rotulo: 'folha adulta → fruto (abaixo da folha)', f: folha, d: { orgao: 'fruto', altura: 0.5 } },
       { rotulo: 'folha adulta → fruto (acima da folha)', f: folha, d: { orgao: 'fruto', altura: 1.5 } },
     ];
-    const infoOrgao = (o) => (typeof o === 'string' ? ORGAOS[o] : { nome: o.orgao, h: o.altura });
+    const infoOrgao = (o) => (typeof o === 'string' ? ORGAOS[o] : { nome: o.orgao, h: o.altura, fem: o.orgao !== 'fruto' });
+    const comArtigo = (o) => (o.fem ? 'a ' : 'o ') + o.nome;
 
     // estado inicial: opções primeiro; a semente decide o resto
     const rng = Number.isFinite(opcoes.semente) ? Manual.aleatorio.criar(Math.floor(opcoes.semente) >>> 0) : null;
@@ -58,6 +59,12 @@ Manual.esquemas.registar('bg-seiva', {
       if (classe) e.className = classe;
       if (texto !== undefined) e.textContent = texto;
       return e;
+    }
+    function fonte(classe, t) {
+      const d = criar('details', 'esq-legenda esq-fonte');
+      d.appendChild(criar('summary', '', 'Fonte'));
+      d.appendChild(criar('p', classe, t));
+      return d;
     }
     function svgEl(nome, atributos, pai) {
       const e = document.createElementNS(NS, nome);
@@ -197,9 +204,10 @@ Manual.esquemas.registar('bg-seiva', {
       zonaTexto.appendChild(dl);
       resumo.textContent = 'Xilema, transpiração ' + NOME_TRANSP[est.transp] + ', ' + (est.solo ? 'solo com água' : 'sem água no solo') + ': tensão ' + r.tensao + ' de 3, velocidade de subida '
         + r.velocidade + ' de 3, pressão radicular ' + (r.pressaoRadicularRelevante ? 'relevante' : 'pouco relevante') + '.';
-      if (!est.solo) zonaTexto.appendChild(criar('p', 'esq-legenda', 'Sem água no solo o fluxo pára (velocidade 0) e a tensão no xilema sobe ao máximo: a coluna de água deixa de ser reposta, mas continua a ser puxada pela transpiração.'));
+      if (!est.solo) zonaTexto.appendChild(criar('p', 'esq-legenda', 'Sem água no solo o fluxo para (velocidade 0) e a tensão no xilema sobe ao máximo: a coluna de água deixa de ser reposta, mas continua a ser puxada pela transpiração.'));
       zonaTexto.appendChild(criar('p', 'esq-legenda', 'A seiva xilémica (bruta), água com sais minerais, sobe pelo xilema porque a transpiração cria tensão na coluna de água, que se mantém contínua pela coesão entre as moléculas de água e pela adesão às paredes dos vasos (teoria da tensão-coesão-adesão). A pressão radicular empurra a seiva por baixo, mas só conta quando quase não há transpiração (de noite, com o solo húmido).'));
-      zonaTexto.appendChild(criar('p', 'esq-legenda', 'Modelo qualitativo: níveis de 1 a 3, sem unidades, não são medições. Baseado na teoria da tensão-coesão-adesão (Campbell Biology, cap. 36), a confirmar.'));
+      zonaTexto.appendChild(criar('p', 'esq-legenda', 'Modelo qualitativo: níveis de 0 a 3, sem unidades, não são medições.'));
+      zonaTexto.appendChild(fonte('seiva-fonte', Manual.dadosBiologia.fontes.seiva));
     }
 
     // ---------- separador «Floema (Münch)» ----------
@@ -217,7 +225,7 @@ Manual.esquemas.registar('bg-seiva', {
       svgEl('rect', { x: XT - 4, y: 24, width: 8, height: 181, fill: 'var(--cor-5)', 'fill-opacity': 0.3, stroke: 'var(--cor-eixos)', 'stroke-width': 1 }, svg);
       const organo = (x, y, o, papel, cor, classe) => {
         svgEl('path', { d: 'M' + (x < XT ? x + 12 : x - 12) + ' ' + y + ' L' + (x < XT ? XT - 4 : XT + 4) + ' ' + y, fill: 'none', stroke: 'var(--cor-eixos)', 'stroke-width': 1.5 }, svg);
-        svgEl('circle', { class: classe, 'data-y': String(y), cx: x, cy: y, r: 12, fill: cor, 'fill-opacity': soVer ? 0.15 : 0.45, stroke: soVer ? 'var(--cor-eixos)' : cor, 'stroke-width': 1.8 }, svg);
+        svgEl('circle', { class: classe, 'data-y': String(y), cx: x, cy: y, r: 12, fill: soVer ? 'var(--cor-eixos)' : cor, 'fill-opacity': soVer ? 0.15 : 0.45, stroke: soVer ? 'var(--cor-eixos)' : cor, 'stroke-width': 1.8 }, svg);
         if (y > 120) { // por cima do círculo
           texto(x, y - 17, o.nome);
           if (!soVer) texto(x, y - 28, '(' + papel + ')', 'middle', { fill: 'var(--texto-suave)' });
@@ -229,7 +237,7 @@ Manual.esquemas.registar('bg-seiva', {
       organo(XS, yf, fo, 'fonte', 'var(--cor-2)', 'floema-fonte');
       organo(XD, yd, dr, 'dreno', 'var(--cor-1)', 'floema-dreno');
       if (soVer) {
-        resumo.textContent = 'Esquema de uma planta com a ' + fo.nome + ' e ' + (dr.nome === 'raiz' ? 'a ' : 'o ') + dr.nome + ', ligados pelo caule.';
+        resumo.textContent = 'Esquema de uma planta com ' + comArtigo(fo) + ' e ' + comArtigo(dr) + ', ' + (fo.fem && dr.fem ? 'ligadas' : 'ligados') + ' pelo caule.';
         return;
       }
       seta(XT + 14, yf, XT + 14, yd, 'var(--texto)', 'floema-seta', { 'data-sentido': sentido });
@@ -249,7 +257,8 @@ Manual.esquemas.registar('bg-seiva', {
       zonaTexto.appendChild(ol);
       resumo.textContent = 'Floema, ' + c.rotulo + ': a seiva floémica (elaborada) ' + sentido + ', da fonte (' + fo.nome + ') para o dreno (' + dr.nome + ').';
       zonaTexto.appendChild(criar('p', 'esq-legenda', 'O fluxo de massa vai sempre da fonte para o dreno, em qualquer sentido; o sentido depende de onde estão a fonte e o dreno. Nos cenários do fruto a altura é a do cenário (fruto a 0,5 m, abaixo da folha, ou a 1,5 m, acima; folha a 1 m).'));
-      zonaTexto.appendChild(criar('p', 'esq-legenda', 'Modelo qualitativo: o esquema não tem escala. Baseado em Campbell Biology, cap. 36 (hipótese do fluxo de massa), a confirmar.'));
+      zonaTexto.appendChild(criar('p', 'esq-legenda', 'Modelo qualitativo: o esquema não tem escala.'));
+      zonaTexto.appendChild(fonte('seiva-fonte', Manual.dadosBiologia.fontes.floema));
     }
 
     function atualizar() {
