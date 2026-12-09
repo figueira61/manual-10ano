@@ -252,22 +252,17 @@ Manual.biologia = (function () {
 
   // ---------- respiração e fermentação (Domínio 5) ----------
 
-  // Por glicose. As chaves que não se aplicam valem 0. Aeróbia: C₆H₁₂O₆ + 6 O₂ → 6 CO₂ + 6 H₂O (+ 36 ATP).
-  const POR_GLICOSE = {
-    aerobia: { co2: 6, o2: 6, h2o: 6, etanol: 0, acidoLatico: 0 },
-    alcoolica: { co2: 2, o2: 0, h2o: 0, etanol: 2, acidoLatico: 0 },
-    latica: { co2: 0, o2: 0, h2o: 0, etanol: 0, acidoLatico: 2 },
-  };
-  const ATP_PROCESSO = () => ({ aerobia: D().respiracao.porGlicose.aerobia, alcoolica: D().respiracao.porGlicose.fermentacao, latica: D().respiracao.porGlicose.fermentacao });
+  // Por glicose (dados em D().respiracao.processos). As chaves que não se aplicam valem 0.
   function processo(p) {
-    if (!POR_GLICOSE[p]) throw new Error(`biologia: processo desconhecido: ${p}`);
-    return p;
+    const t = D().respiracao.processos;
+    if (!Object.hasOwn(t, p)) throw new Error(`biologia: processo desconhecido: ${p}`);
+    return t[p];
   }
   function balancoRespiracao(p, n) {
-    processo(p);
+    const t = processo(p);
     positivo(n, 'o número de glicoses');
-    const r = { atp: ATP_PROCESSO()[p] * n };
-    for (const [k, v] of Object.entries(POR_GLICOSE[p])) r[k] = v * n;
+    const r = {};
+    for (const [k, v] of Object.entries(t)) r[k] = v * n;
     return r;
   }
 
@@ -293,14 +288,14 @@ Manual.biologia = (function () {
   // Sem O₂ a cadeia para; o NAD⁺ e o FAD não se regeneram, por isso formação de acetil-CoA e ciclo de Krebs também param.
   const SEM_O2 = { glicolise: 'continua', reducaoPiruvato: 'continua', acetilCoA: 'para', krebs: 'para', cadeia: 'para' };
   function semO2(etapa) {
-    if (!SEM_O2[etapa]) throw new Error(`biologia: etapa desconhecida: ${etapa}`);
+    if (!Object.hasOwn(SEM_O2, etapa)) throw new Error(`biologia: etapa desconhecida: ${etapa}`);
     return SEM_O2[etapa];
   }
 
   // ---------- circulação e sangue (Domínio 6) ----------
 
   function animal(a) {
-    const c = D().circulacao[a];
+    const c = Object.hasOwn(D().circulacao, a) ? D().circulacao[a] : null;
     if (!c) throw new Error(`biologia: animal desconhecido: ${a}`);
     return c;
   }
@@ -309,6 +304,7 @@ Manual.biologia = (function () {
     const c = animal(a);
     return { sistema: c.sistema, circulacao: c.circulacao ?? null, auriculas: c.auriculas ?? null, ventriculos: c.ventriculos ?? null, mistura: a === 'anfibio' };
   }
+  // No anfíbio simplifica-se: o sangue de «pulmões e pele» volta à aurícula esquerda (como em muitos manuais).
   const PERCURSOS = {
     peixe: ['ventrículo', 'brânquias', 'órgãos', 'aurícula'],
     anfibio: ['ventrículo', 'pulmões e pele', 'aurícula esquerda', 'ventrículo', 'órgãos', 'aurícula direita'],
@@ -316,7 +312,7 @@ Manual.biologia = (function () {
   };
   function percursoSangue(a) {
     animal(a);
-    const p = a === 'ave' || a === 'mamifero' ? PERCURSOS.dupla : PERCURSOS[a];
+    const p = a === 'ave' || a === 'mamifero' ? PERCURSOS.dupla : PERCURSOS[a]; // `a` já validado por animal()
     if (!p) throw new Error(`biologia: sem percurso em vasos para: ${a}`);
     return [...p];
   }
@@ -327,16 +323,16 @@ Manual.biologia = (function () {
   }
   const SANGUE_VASO = { 'arteria-pulmonar': 'venoso', 'veias-pulmonares': 'arterial', aorta: 'arterial', 'veias-cavas': 'venoso' };
   function tipoSangueVaso(v) {
-    if (!SANGUE_VASO[v]) throw new Error(`biologia: vaso desconhecido: ${v}`);
+    if (!Object.hasOwn(SANGUE_VASO, v)) throw new Error(`biologia: vaso desconhecido: ${v}`);
     return SANGUE_VASO[v];
   }
   function foraDoNormal(grandeza, valor, sexo) {
     numero(valor, 'o valor');
     const S = D().sangue;
-    let faixa = S[grandeza];
+    let faixa = Object.hasOwn(S, grandeza) ? S[grandeza] : null;
     if (!Array.isArray(faixa) && grandeza !== 'eritrocitos') throw new Error(`biologia: grandeza desconhecida: ${grandeza}`);
     if (grandeza === 'eritrocitos') {
-      faixa = S.eritrocitos[sexo];
+      faixa = Object.hasOwn(S.eritrocitos, sexo) ? S.eritrocitos[sexo] : null;
       if (!faixa) throw new Error('biologia: o sexo («mulher» ou «homem») é obrigatório para os eritrócitos');
     }
     return valor < faixa[0] ? 'baixo' : valor > faixa[1] ? 'alto' : 'normal';
@@ -344,7 +340,7 @@ Manual.biologia = (function () {
 
   // ---------- leveduras, estomas e seiva (Domínios 5–6, modelo) ----------
 
-  // Taxa (mL/min) = taxaMax × fator: sobe linearmente de 0 a 0 °C até 1 no início do ótimo, fica em 1 no ótimo e desce
+  // Taxa (mL/min) = taxaMax × fator: sobe linearmente de 0 (a 0 °C) até 1 no início do ótimo, fica em 1 no ótimo e desce
   // linearmente até 0 à temperatura de desnaturação. Sem glicose não há fermentação.
   function co2Leveduras({ t, glicose, minutos }) {
     numero(t, 't');
@@ -356,24 +352,32 @@ Manual.biologia = (function () {
     return limpa(taxaMax * f * minutos);
   }
   function estadoEstoma({ luz, aguaSolo, co2Alto }) {
-    const aberto = !!aguaSolo && !!luz && !co2Alto;
+    for (const [v, nome] of [[luz, 'luz'], [aguaSolo, 'aguaSolo'], [co2Alto, 'co2Alto']]) if (typeof v !== 'boolean') throw new Error(`biologia: ${nome} tem de ser verdadeiro ou falso`);
+    const aberto = aguaSolo && luz && !co2Alto;
     return aberto
       ? { k: 'entra', agua: 'entra', turgidas: true, ostiolo: 'aberto' }
       : { k: 'sai', agua: 'sai', turgidas: false, ostiolo: 'fechado' };
   }
   const NIVEL_TRANSPIRACAO = { baixa: 1, media: 2, alta: 3 };
   function subidaSeiva({ transpiracao, aguaSolo }) {
-    const n = NIVEL_TRANSPIRACAO[transpiracao];
+    const n = Object.hasOwn(NIVEL_TRANSPIRACAO, transpiracao) ? NIVEL_TRANSPIRACAO[transpiracao] : 0;
     if (!n) throw new Error(`biologia: transpiração desconhecida: ${transpiracao}`);
-    const nivel = aguaSolo ? n : 0;
-    return { tensao: nivel, velocidade: nivel, pressaoRadicularRelevante: !!aguaSolo && transpiracao === 'baixa' };
+    // Sem água no solo o fluxo pára (velocidade 0), mas a tensão no xilema é máxima (3): o potencial hídrico fica mais negativo.
+    return { tensao: aguaSolo ? n : 3, velocidade: aguaSolo ? n : 0, pressaoRadicularRelevante: !!aguaSolo && transpiracao === 'baixa' };
   }
-  // O fluxo de massa vai da fonte para o dreno; «sobe» se o dreno está acima da fonte (alturas em D().floema.alturas).
+  // O fluxo de massa vai da fonte para o dreno, em qualquer sentido. Cada argumento é o nome de um caso do catálogo
+  // D().floema.casos (só pares inequívocos) ou `{ orgao, altura }` (metros, cenário explícito): então compara-se a altura.
+  // Qualquer outro par do catálogo, alturas iguais ou argumentos de tipos diferentes lançam erro.
   function sentidoFloema(fonte, dreno) {
-    const h = D().floema.alturas;
-    for (const o of [fonte, dreno]) if (!(o in h)) throw new Error(`biologia: órgão desconhecido: ${o}`);
-    if (fonte === dreno) throw new Error('biologia: a fonte e o dreno têm de ser órgãos diferentes');
-    return h[dreno] > h[fonte] ? 'sobe' : 'desce';
+    const casos = D().floema.casos;
+    if (typeof fonte === 'string' && typeof dreno === 'string') {
+      if (!Object.hasOwn(casos, fonte) || !Object.hasOwn(casos[fonte], dreno)) throw new Error(`biologia: par sem sentido fixo no catálogo: ${fonte} → ${dreno}`);
+      return casos[fonte][dreno];
+    }
+    const cenario = (o) => o !== null && typeof o === 'object' && typeof o.orgao === 'string' && Number.isFinite(o.altura);
+    if (!cenario(fonte) || !cenario(dreno)) throw new Error('biologia: fonte e dreno são ambos nomes do catálogo ou ambos { orgao, altura }');
+    if (fonte.altura === dreno.altura) throw new Error('biologia: alturas iguais: o sentido não se define');
+    return dreno.altura > fonte.altura ? 'sobe' : 'desce';
   }
 
   return {

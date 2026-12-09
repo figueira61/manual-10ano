@@ -161,6 +161,12 @@ Manual.dadosBiologia = (function () {
   // oxidativa 32 ATP; respiração aeróbia 36 ATP no total (2 + 2 + 32); fermentação 2 ATP (só a glicólise).
   const respiracao = {
     porGlicose: { glicolise: { atp: 2, nadh: 2 }, krebs: { atp: 2 }, cadeia: { atp: 32 }, aerobia: 36, fermentacao: 2 },
+    // Por glicose: aeróbia C₆H₁₂O₆ + 6 O₂ → 6 CO₂ + 6 H₂O; alcoólica → 2 etanol + 2 CO₂; lática → 2 ácido lático.
+    processos: {
+      aerobia: { atp: 36, co2: 6, o2: 6, h2o: 6, etanol: 0, acidoLatico: 0 },
+      alcoolica: { atp: 2, co2: 2, o2: 0, h2o: 0, etanol: 2, acidoLatico: 0 },
+      latica: { atp: 2, co2: 0, o2: 0, h2o: 0, etanol: 0, acidoLatico: 2 },
+    },
     locais: { glicolise: 'hialoplasma', acetilCoA: 'matriz', krebs: 'matriz', cadeia: 'cristas' },
   };
 
@@ -185,9 +191,10 @@ Manual.dadosBiologia = (function () {
   // Modelo da atividade de leveduras (fermentação alcoólica) em função da temperatura; `taxaMax` em mL de CO₂ por minuto.
   const leveduras = { tOtima: [30, 35], tDesnatura: 50, taxaMax: 0.5 };
 
-  // Catálogo de alturas (em metros, a partir do solo, de uma árvore ou planta alta) usado só para decidir se o floema
-  // transporta para cima ou para baixo: raiz e tubérculo abaixo do solo; folha, fruto, flor e gomo acima.
-  const floema = { alturas: { raiz: -2, tuberculo: -1, folha: 2, fruto: 3, flor: 4, gomo: 5 } };
+  // Casos inequívocos do sentido do fluxo de massa no floema (da fonte para o dreno): uma folha adulta (fonte) abastece a raiz
+  // e o tubérculo (abaixo) e o gomo apical (acima); o tubérculo, na primavera, mobiliza reservas para o gomo apical. Os outros
+  // pares dependem da posição dos órgãos na planta: Manual.biologia.sentidoFloema pede então as alturas explícitas.
+  const floema = { casos: { 'folha-adulta': { raiz: 'desce', tuberculo: 'desce', 'gomo-apical': 'sobe' }, tuberculo: { 'gomo-apical': 'sobe' } } };
 
   const fontes = {
     dimensoes: 'Modelo baseado em Campbell Biology (Urry et al.), cap. 6, e Alberts, Molecular Biology of the Cell, cap. 1: dimensões típicas de células e organelos em µm.',
@@ -202,11 +209,11 @@ Manual.dadosBiologia = (function () {
     eficienciaTrofica: 'Modelo baseado em Campbell Biology, cap. 55: regra dos 10 % (aproximação).',
     listaVermelha: 'Categorias descritas qualitativamente segundo a UICN (iucnredlist.org). Verificado em 2026-12-03 (fontes secundárias): lobo-ibérico EN (Livro Vermelho dos Mamíferos de Portugal Continental, 2023, só território continental); foca-monge CR (só a população da Madeira, Livro Vermelho dos Vertebrados de Portugal, 2005); jaguar NT (2017); condor-da-Califórnia CR (2020); panda-gigante VU (2016); dodó EX (2024); categoria EW do martim-pescador-de-Guam e EN da baleia-azul. Por conhecimento, a confirmar: raposa LC; categorias e anos do tilacino (EX, 2016), do rinoceronte-negro (CR, 2020), do tigre (EN, 2022) e do lobo-cinzento (LC, 2018); anos da baleia-azul (2018) e do martim-pescador-de-Guam (2016).',
     teia: 'Regimes alimentares simplificados a partir de conhecimento geral; a confirmar em FishBase, no Livro Vermelho dos Mamíferos de Portugal e no Atlas das Aves Nidificantes.',
-    respiracao: 'Balanço por glicose a confirmar em Campbell Biology, cap. 9, e num manual português de Biologia e Geologia do 10.º ano (glicólise 2 ATP, ciclo de Krebs 2 ATP, cadeia transportadora 32 ATP; total aeróbio 36 ATP).',
+    respiracao: 'Balanço por glicose e equações a confirmar em Campbell Biology, cap. 9, e num manual português de Biologia e Geologia do 10.º ano (glicólise 2 ATP, ciclo de Krebs 2 ATP, cadeia transportadora 32 ATP; total aeróbio 36 ATP; C₆H₁₂O₆ + 6 O₂ → 6 CO₂ + 6 H₂O; fermentação alcoólica 2 etanol + 2 CO₂; fermentação lática 2 ácido lático; 2 ATP nas duas).',
     circulacao: 'Conhecimento geral, a confirmar em Campbell Biology, cap. 42, e num manual português de Biologia e Geologia do 10.º ano (sistema aberto e fechado; circulação simples, dupla incompleta e dupla completa).',
     sangue: 'Valores de referência aproximados de adultos, a confirmar em Campbell Biology, cap. 42, e em tabelas laboratoriais correntes; variam com o laboratório.',
     leveduras: 'Modelo baseado em atividade laboratorial corrente (fermentação por leveduras em função da temperatura; ótimo ≈ 30–35 °C, desnaturação a partir de ≈ 50 °C); a taxa é um modelo, não uma medição.',
-    floema: 'Modelo baseado em Campbell Biology, cap. 36 (fluxo de massa do floema: da fonte para o dreno); as alturas dos órgãos são um catálogo de exemplo, a confirmar.',
+    floema: 'Modelo baseado em Campbell Biology, cap. 36 (fluxo de massa do floema: da fonte para o dreno, em qualquer sentido); os casos tabelados (folha adulta, tubérculo, raiz, gomo apical) são um catálogo simplificado, a confirmar; nos outros casos o sentido vem das alturas do cenário.',
   };
 
   return { dimensoes, dimensoesNm, microscopio, enzimas, espetros, fotossintese, osmose, fatoresFotossintese, bandasCor, eficienciaTrofica, listaVermelha, teia, respiracao, circulacao, sangue, leveduras, floema, fontes };

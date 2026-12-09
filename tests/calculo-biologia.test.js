@@ -362,6 +362,8 @@ test('Dom. 5–6 dados: balanço da respiração, circulação e sangue', () => 
   assert.equal(r.aerobia, 36);
   assert.equal(r.fermentacao, 2);
   assert.equal(D.respiracao.locais.glicolise, 'hialoplasma');
+  assert.equal(D.respiracao.processos.aerobia.atp, D.respiracao.porGlicose.aerobia);
+  assert.equal(D.respiracao.processos.alcoolica.atp, D.respiracao.porGlicose.fermentacao);
   assert.equal(D.circulacao.inseto.sistema, 'aberto');
   assert.equal(D.circulacao.minhoca.sistema, 'fechado');
   assert.deepEqual(D.sangue.eritrocitos, { mulher: [4.0, 5.0], homem: [4.5, 5.5] });
@@ -422,6 +424,7 @@ test('semO2: só a glicólise (e a redução do piruvato) continua; Krebs, aceti
   assert.equal(B.semO2('reducaoPiruvato'), 'continua');
   for (const x of ['acetilCoA', 'krebs', 'cadeia']) assert.equal(B.semO2(x), 'para', x);
   assert.throws(() => B.semO2('xpto'));
+  assert.throws(() => B.semO2('toString'));
 });
 
 test('tipoCirculacao: anfíbio mistura; inseto e minhoca sem circulação simples/dupla', () => {
@@ -441,7 +444,7 @@ test('percursoSangue e passagensCoracao', () => {
     assert.deepEqual(B.percursoSangue(a), ['ventrículo direito', 'artéria pulmonar', 'pulmões', 'veias pulmonares', 'aurícula esquerda', 'ventrículo esquerdo', 'artéria aorta', 'órgãos', 'veias cavas', 'aurícula direita']);
   }
   assert.deepEqual(B.percursoSangue('peixe'), ['ventrículo', 'brânquias', 'órgãos', 'aurícula']);
-  assert.ok(B.percursoSangue('anfibio').includes('ventrículo'));
+  assert.deepEqual(B.percursoSangue('anfibio'), ['ventrículo', 'pulmões e pele', 'aurícula esquerda', 'ventrículo', 'órgãos', 'aurícula direita']);
   assert.throws(() => B.percursoSangue('inseto'));
   assert.throws(() => B.passagensCoracao('minhoca'));
 });
@@ -465,6 +468,7 @@ test('foraDoNormal: eritrócitos dependem do sexo; limites inclusivos', () => {
   assert.equal(B.foraDoNormal('leucocitos', 11000), 'normal');
   assert.equal(B.foraDoNormal('plaquetas', 450000), 'alto');
   assert.throws(() => B.foraDoNormal('xpto', 1));
+  assert.throws(() => B.foraDoNormal('eritrocitos', 4, 'toString'));
 });
 
 test('co2Leveduras: zero sem glicose ou desnaturadas; cresce com o tempo; ótimo perto de 32 °C', () => {
@@ -489,6 +493,7 @@ test('estadoEstoma: a falta de água sobrepõe-se à luz; CO₂ alto fecha', () 
   assert.equal(B.estadoEstoma({ luz: false, aguaSolo: true, co2Alto: false }).ostiolo, 'fechado');
   assert.equal(B.estadoEstoma({ luz: true, aguaSolo: true, co2Alto: true }).ostiolo, 'fechado');
   assert.equal(B.estadoEstoma({ luz: false, aguaSolo: false, co2Alto: true }).ostiolo, 'fechado');
+  assert.throws(() => B.estadoEstoma({ luz: true, aguaSolo: true }));
 });
 
 test('subidaSeiva: tensão e velocidade crescem com a transpiração; pressão radicular só com baixa e solo húmido', () => {
@@ -500,24 +505,25 @@ test('subidaSeiva: tensão e velocidade crescem com a transpiração; pressão r
     assert.ok(s.tensao >= 0 && s.tensao <= 3 && s.velocidade >= 0 && s.velocidade <= 3, t);
     assert.equal(s.pressaoRadicularRelevante, t === 'baixa', t);
     const seco = B.subidaSeiva({ transpiracao: t, aguaSolo: false });
-    assert.equal(seco.tensao, 0);
+    assert.equal(seco.tensao, 3); // sem água no solo a tensão é máxima, mas a velocidade é nula
     assert.equal(seco.velocidade, 0);
     assert.equal(seco.pressaoRadicularRelevante, false);
   }
   assert.throws(() => B.subidaSeiva({ transpiracao: 'xpto', aguaSolo: true }));
 });
 
-test('sentidoFloema: segue o catálogo de alturas de dadosBiologia.floema', () => {
-  assert.equal(B.sentidoFloema('folha', 'raiz'), 'desce');
-  assert.equal(B.sentidoFloema('folha', 'tuberculo'), 'desce');
-  assert.equal(B.sentidoFloema('folha', 'fruto'), 'sobe');
-  assert.equal(B.sentidoFloema('raiz', 'gomo'), 'sobe');
-  assert.equal(B.sentidoFloema('fruto', 'raiz'), 'desce');
-  const h = D.floema.alturas;
-  for (const f of Object.keys(h)) for (const d of Object.keys(h)) {
-    if (f !== d) assert.equal(B.sentidoFloema(f, d), h[d] > h[f] ? 'sobe' : 'desce', f + '→' + d);
-  }
-  assert.throws(() => B.sentidoFloema('folha', 'xpto'));
-  assert.throws(() => B.sentidoFloema('xpto', 'raiz'));
-  assert.throws(() => B.sentidoFloema('folha', 'folha'));
+test('sentidoFloema: casos do catálogo e cenários com alturas explícitas', () => {
+  assert.equal(B.sentidoFloema('folha-adulta', 'raiz'), 'desce');
+  assert.equal(B.sentidoFloema('folha-adulta', 'tuberculo'), 'desce');
+  assert.equal(B.sentidoFloema('folha-adulta', 'gomo-apical'), 'sobe');
+  assert.equal(B.sentidoFloema('tuberculo', 'gomo-apical'), 'sobe');
+  // o fruto pode estar abaixo ou acima da folha: o sentido segue as alturas do cenário
+  assert.equal(B.sentidoFloema({ orgao: 'folha-adulta', altura: 2 }, { orgao: 'fruto', altura: 1 }), 'desce');
+  assert.equal(B.sentidoFloema({ orgao: 'folha-adulta', altura: 2 }, { orgao: 'fruto', altura: 3 }), 'sobe');
+  assert.throws(() => B.sentidoFloema('folha', 'fruto'));
+  assert.throws(() => B.sentidoFloema('folha-adulta', 'fruto'));
+  assert.throws(() => B.sentidoFloema('raiz', 'folha-adulta'));
+  assert.throws(() => B.sentidoFloema('toString', 'raiz'));
+  assert.throws(() => B.sentidoFloema({ orgao: 'folha-adulta', altura: 2 }, { orgao: 'fruto', altura: 2 }));
+  assert.throws(() => B.sentidoFloema('folha-adulta', { orgao: 'fruto', altura: 2 }));
 });
