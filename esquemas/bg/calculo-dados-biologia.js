@@ -215,6 +215,7 @@ Manual.dadosBiologia = (function () {
     leveduras: 'Modelo baseado em atividade laboratorial corrente (fermentação por leveduras em função da temperatura; ótimo ≈ 30–35 °C, desnaturação a partir de ≈ 50 °C); a taxa é um modelo, não uma medição.',
     seiva: 'Modelo baseado em Campbell Biology, cap. 36 (teoria da tensão-coesão-adesão e pressão radicular): níveis qualitativos de 1 a 3 (0 sem fluxo), em unidades arbitrárias, a confirmar num manual português de Biologia e Geologia do 10.º ano; não são medições.',
     floema: 'Modelo baseado em Campbell Biology, cap. 36 (fluxo de massa do floema: da fonte para o dreno, em qualquer sentido); os casos tabelados (folha adulta, tubérculo, raiz, gomo apical) são um catálogo simplificado, a confirmar; nos outros casos o sentido vem das alturas do cenário.',
+    estoma: 'Modelo baseado em Campbell Biology, cap. 36 (abertura e fecho dos estomas: entrada de K⁺, osmose e turgescência das células-guarda); a regra com luz, água no solo e CO₂ é uma simplificação do 10.º ano, a confirmar num manual português de Biologia e Geologia.',
   };
 
   return { dimensoes, dimensoesNm, microscopio, enzimas, espetros, fotossintese, osmose, fatoresFotossintese, bandasCor, eficienciaTrofica, listaVermelha, teia, respiracao, circulacao, sangue, leveduras, floema, fontes };
