@@ -548,7 +548,7 @@ globalThis.Manual = globalThis.Manual || {};
               ['**RE rugoso**', 'sim; com ribossomas na superfície', 'síntese e transporte de proteínas'],
               ['**RE liso**', 'sim; sem ribossomas', 'síntese de lípidos e desintoxicação'],
               ['**Complexo de Golgi**', 'sim', 'modifica, armazena e empacota proteínas e lípidos em vesículas'],
-              ['**Mitocôndria**', 'duas membranas', 'onde ocorre a respiração aeróbia, que liberta a energia dos nutrientes e a guarda em ATP'],
+              ['**Mitocôndria**', 'duas membranas', 'onde ocorre a maior parte da respiração aeróbia (as etapas depois da glicólise), que liberta a energia dos nutrientes e a guarda em ATP'],
               ['**Lisossoma**', 'sim', 'digestão intracelular, com enzimas hidrolíticas'],
               ['**Ribossomas**', 'sem membrana', 'síntese de proteínas'],
               ['**Centríolos**', 'sem membrana', 'organizam o fuso acromático na divisão celular (nas células animais)'],
@@ -625,10 +625,10 @@ globalThis.Manual = globalThis.Manual || {};
             'Não tem DNA, porque só tem ribossomas no seu citoplasma.',
           ];
           const o4 = [
-            'Os lisossomas, que fazem a digestão intracelular.',
-            'As mitocôndrias, onde decorre a respiração aeróbia.',
-            'O complexo de Golgi, que empacota proteínas.',
-            'Os ribossomas, onde se faz a síntese de proteínas.',
+            'Os lisossomas, onde as enzimas hidrolíticas fazem a digestão intracelular de partículas.',
+            'As mitocôndrias, onde ocorre a maior parte da respiração aeróbia (as etapas depois da glicólise).',
+            'O complexo de Golgi, que modifica, armazena e empacota proteínas em vesículas.',
+            'Os ribossomas, pequenos corpos de RNA e proteínas, que sintetizam as proteínas da célula.',
           ];
           const o5 = [
             'Têm um núcleo com invólucro nuclear e nucléolo visível.',

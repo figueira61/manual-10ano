@@ -85,7 +85,7 @@ Manual.esquemas = Manual.esquemas || {};
             explodir: { dx: 30, dy: 2 }, ancora: { x: 195, y: 112 }, desenhar: reLiso },
           { id: 'golgi', rotulo: 'Complexo de Golgi', descricao: 'Pilha de sacos achatados que modifica, armazena e empacota proteínas e lípidos em vesículas, para serem exportados ou usados na célula.',
             explodir: { dx: -12, dy: 26 }, ancora: { x: 124, y: 196 }, desenhar: golgi },
-          { id: 'mitocondria', rotulo: 'Mitocôndria', descricao: 'Organelo com duas membranas onde ocorre a respiração aeróbia, que liberta a energia dos nutrientes e a guarda em ATP.',
+          { id: 'mitocondria', rotulo: 'Mitocôndria', descricao: 'Organelo com duas membranas onde ocorre a maior parte da respiração aeróbia (as etapas depois da glicólise), que liberta a energia dos nutrientes e a guarda em ATP.',
             explodir: { dx: 24, dy: 22 }, ancora: { x: 200, y: 200 }, desenhar: mitocondria },
           { id: 'lisossoma', rotulo: 'Lisossoma', descricao: 'Vesícula com enzimas hidrolíticas que fazem a digestão intracelular de substâncias e de organelos velhos.',
             explodir: { dx: -26, dy: 16 }, ancora: { x: 48, y: 158 }, desenhar: lisossoma },

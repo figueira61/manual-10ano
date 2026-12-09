@@ -921,7 +921,7 @@ globalThis.Manual = globalThis.Manual || {};
   const ART_ORG = { 'mitocôndria': 'a mitocôndria', cloroplasto: 'o cloroplasto', 'complexo de Golgi': 'o complexo de Golgi', 'RE rugoso': 'o RE rugoso', ribossomas: 'os ribossomas', lisossoma: 'o lisossoma', 'vacúolo hídrico': 'o vacúolo hídrico' };
   const organeloDe = (s) => (ORGANELOS[s.funcao] || {}).nome;
   const EXPLICA_ORG = (s) => ({
-    'mitocôndria': 'É onde ocorre a respiração aeróbia, que liberta a energia dos nutrientes e a guarda em ATP: a mitocôndria, com duas membranas.',
+    'mitocôndria': 'É onde ocorre a maior parte da respiração aeróbia (as etapas depois da glicólise), que liberta a energia dos nutrientes e a guarda em ATP: a mitocôndria, com duas membranas.',
     cloroplasto: 'É onde ocorre a fotossíntese: o cloroplasto, com duas membranas e clorofila.',
     'complexo de Golgi': 'Modifica, armazena e empacota proteínas e lípidos em vesículas: é o complexo de Golgi.',
     'RE rugoso': 'Tem ribossomas à superfície e faz a síntese e o transporte de proteínas: é o RE rugoso.',
@@ -934,7 +934,7 @@ globalThis.Manual = globalThis.Manual || {};
   registarGrelha({
     subtema: 'celulas', tipo: 'organelo', nome: 'Organelo pela função ou pela descrição',
     situacoes: () => ORGANELOS_CORPUS,
-    criterio: () => ({ passo: 'Lembrar a função de cada organelo', porque: 'A **mitocôndria** (duas membranas) é onde ocorre a respiração aeróbia. O **cloroplasto** (duas membranas) é onde ocorre a fotossíntese. O **complexo de Golgi** modifica, armazena e empacota proteínas e lípidos. O **RE rugoso** (com ribossomas à superfície) sintetiza e transporta proteínas. Os **ribossomas** fazem a síntese de proteínas e não têm membrana. O **lisossoma** faz a digestão intracelular. O **vacúolo hídrico** armazena água e mantém a célula túrgida.' }),
+    criterio: () => ({ passo: 'Lembrar a função de cada organelo', porque: 'A **mitocôndria** (duas membranas) é onde ocorre a maior parte da respiração aeróbia (as etapas depois da glicólise). O **cloroplasto** (duas membranas) é onde ocorre a fotossíntese. O **complexo de Golgi** modifica, armazena e empacota proteínas e lípidos. O **RE rugoso** (com ribossomas à superfície) sintetiza e transporta proteínas. Os **ribossomas** fazem a síntese de proteínas e não têm membrana. O **lisossoma** faz a digestão intracelular. O **vacúolo hídrico** armazena água e mantém a célula túrgida.' }),
     explica: (ctx, s) => EXPLICA_ORG(s),
     enunciado2: (ctx, s1, s2) => 'Considera duas descrições. A primeira é ' + s1.texto + '; a segunda é ' + s2.texto + '. A que organelo corresponde cada uma?',
     enunciado1: (ctx, s) => 'Considera esta descrição: ' + s.texto + '. ',
