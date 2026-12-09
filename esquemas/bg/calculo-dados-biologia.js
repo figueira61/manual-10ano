@@ -155,6 +155,40 @@ Manual.dadosBiologia = (function () {
     ],
   };
 
+  // ---------- Domínios 5–6 (respiração, circulação, sangue, leveduras, floema) ----------
+
+  // Balanço por glicose (eucariotas): glicólise 2 ATP + 2 NADH; ciclo de Krebs 2 ATP; cadeia transportadora e fosforilação
+  // oxidativa 32 ATP; respiração aeróbia 36 ATP no total (2 + 2 + 32); fermentação 2 ATP (só a glicólise).
+  const respiracao = {
+    porGlicose: { glicolise: { atp: 2, nadh: 2 }, krebs: { atp: 2 }, cadeia: { atp: 32 }, aerobia: 36, fermentacao: 2 },
+    locais: { glicolise: 'hialoplasma', acetilCoA: 'matriz', krebs: 'matriz', cadeia: 'cristas' },
+  };
+
+  // `sistema`: aberto (inseto: sem capilares, o sangue banha as células) ou fechado. Aurículas e ventrículos só nos que têm coração com câmaras.
+  const circulacao = {
+    inseto: { sistema: 'aberto' },
+    minhoca: { sistema: 'fechado' },
+    peixe: { sistema: 'fechado', auriculas: 1, ventriculos: 1, circulacao: 'simples' },
+    anfibio: { sistema: 'fechado', auriculas: 2, ventriculos: 1, circulacao: 'dupla incompleta' },
+    ave: { sistema: 'fechado', auriculas: 2, ventriculos: 2, circulacao: 'dupla completa' },
+    mamifero: { sistema: 'fechado', auriculas: 2, ventriculos: 2, circulacao: 'dupla completa' },
+  };
+
+  // Valores de referência aproximados de um adulto saudável. Eritrócitos em milhões por mm³; leucócitos e plaquetas por mm³.
+  const sangue = {
+    plasmaPct: 55,
+    eritrocitos: { mulher: [4.0, 5.0], homem: [4.5, 5.5] },
+    leucocitos: [4000, 11000],
+    plaquetas: [150000, 400000],
+  };
+
+  // Modelo da atividade de leveduras (fermentação alcoólica) em função da temperatura; `taxaMax` em mL de CO₂ por minuto.
+  const leveduras = { tOtima: [30, 35], tDesnatura: 50, taxaMax: 0.5 };
+
+  // Catálogo de alturas (em metros, a partir do solo, de uma árvore ou planta alta) usado só para decidir se o floema
+  // transporta para cima ou para baixo: raiz e tubérculo abaixo do solo; folha, fruto, flor e gomo acima.
+  const floema = { alturas: { raiz: -2, tuberculo: -1, folha: 2, fruto: 3, flor: 4, gomo: 5 } };
+
   const fontes = {
     dimensoes: 'Modelo baseado em Campbell Biology (Urry et al.), cap. 6, e Alberts, Molecular Biology of the Cell, cap. 1: dimensões típicas de células e organelos em µm.',
     dimensoesNm: 'Modelo baseado em Alberts, Molecular Biology of the Cell, cap. 1 e 11 (ribossoma ≈ 25 nm; espessura da membrana 7–10 nm).',
@@ -168,7 +202,12 @@ Manual.dadosBiologia = (function () {
     eficienciaTrofica: 'Modelo baseado em Campbell Biology, cap. 55: regra dos 10 % (aproximação).',
     listaVermelha: 'Categorias descritas qualitativamente segundo a UICN (iucnredlist.org). Verificado em 2026-12-03 (fontes secundárias): lobo-ibérico EN (Livro Vermelho dos Mamíferos de Portugal Continental, 2023, só território continental); foca-monge CR (só a população da Madeira, Livro Vermelho dos Vertebrados de Portugal, 2005); jaguar NT (2017); condor-da-Califórnia CR (2020); panda-gigante VU (2016); dodó EX (2024); categoria EW do martim-pescador-de-Guam e EN da baleia-azul. Por conhecimento, a confirmar: raposa LC; categorias e anos do tilacino (EX, 2016), do rinoceronte-negro (CR, 2020), do tigre (EN, 2022) e do lobo-cinzento (LC, 2018); anos da baleia-azul (2018) e do martim-pescador-de-Guam (2016).',
     teia: 'Regimes alimentares simplificados a partir de conhecimento geral; a confirmar em FishBase, no Livro Vermelho dos Mamíferos de Portugal e no Atlas das Aves Nidificantes.',
+    respiracao: 'Balanço por glicose a confirmar em Campbell Biology, cap. 9, e num manual português de Biologia e Geologia do 10.º ano (glicólise 2 ATP, ciclo de Krebs 2 ATP, cadeia transportadora 32 ATP; total aeróbio 36 ATP).',
+    circulacao: 'Conhecimento geral, a confirmar em Campbell Biology, cap. 42, e num manual português de Biologia e Geologia do 10.º ano (sistema aberto e fechado; circulação simples, dupla incompleta e dupla completa).',
+    sangue: 'Valores de referência aproximados de adultos, a confirmar em Campbell Biology, cap. 42, e em tabelas laboratoriais correntes; variam com o laboratório.',
+    leveduras: 'Modelo baseado em atividade laboratorial corrente (fermentação por leveduras em função da temperatura; ótimo ≈ 30–35 °C, desnaturação a partir de ≈ 50 °C); a taxa é um modelo, não uma medição.',
+    floema: 'Modelo baseado em Campbell Biology, cap. 36 (fluxo de massa do floema: da fonte para o dreno); as alturas dos órgãos são um catálogo de exemplo, a confirmar.',
   };
 
-  return { dimensoes, dimensoesNm, microscopio, enzimas, espetros, fotossintese, osmose, fatoresFotossintese, bandasCor, eficienciaTrofica, listaVermelha, teia, fontes };
+  return { dimensoes, dimensoesNm, microscopio, enzimas, espetros, fotossintese, osmose, fatoresFotossintese, bandasCor, eficienciaTrofica, listaVermelha, teia, respiracao, circulacao, sangue, leveduras, floema, fontes };
 })();

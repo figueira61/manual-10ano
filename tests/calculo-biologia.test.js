@@ -349,3 +349,175 @@ test('listaVermelha: cada espécie tem `verificado` booleano; só as confirmadas
   assert.deepEqual(verdadeiras, ['baleia-azul', 'condor-da-Califórnia', 'dodó', 'foca-monge-do-mediterrâneo', 'jaguar', 'lobo-ibérico', 'martim-pescador-de-Guam', 'panda-gigante']);
   for (const n of ['martim-pescador-de-Guam', 'baleia-azul']) assert.equal(L.especies.find((s) => s.nome === n).anoVerificado, false, n);
 });
+
+// ---------- Domínios 5–6: respiração, circulação, sangue, leveduras, estomas, seiva ----------
+
+test('Dom. 5–6 dados: balanço da respiração, circulação e sangue', () => {
+  const r = D.respiracao.porGlicose;
+  assert.equal(r.glicolise.atp, 2);
+  assert.equal(r.glicolise.nadh, 2);
+  assert.equal(r.krebs.atp, 2);
+  assert.equal(r.cadeia.atp, 32);
+  assert.equal(r.glicolise.atp + r.krebs.atp + r.cadeia.atp, r.aerobia);
+  assert.equal(r.aerobia, 36);
+  assert.equal(r.fermentacao, 2);
+  assert.equal(D.respiracao.locais.glicolise, 'hialoplasma');
+  assert.equal(D.circulacao.inseto.sistema, 'aberto');
+  assert.equal(D.circulacao.minhoca.sistema, 'fechado');
+  assert.deepEqual(D.sangue.eritrocitos, { mulher: [4.0, 5.0], homem: [4.5, 5.5] });
+  assert.equal(D.sangue.plasmaPct, 55);
+  assert.deepEqual(D.leveduras.tOtima, [30, 35]);
+  assert.equal(D.leveduras.tDesnatura, 50);
+});
+
+test('fontes: cada bloco novo tem fonte, sem «consultad», e os modelos dizem «Modelo baseado em»', () => {
+  for (const k of ['respiracao', 'circulacao', 'sangue', 'leveduras', 'floema']) {
+    assert.equal(typeof D.fontes[k], 'string', k);
+    assert.ok(D.fontes[k].length > 20, k);
+  }
+  for (const [k, t] of Object.entries(D.fontes)) assert.ok(!/consultad/i.test(t), 'consultad em ' + k);
+  for (const k of ['leveduras', 'floema']) assert.match(D.fontes[k], /^Modelo baseado em/, k);
+  for (const k of ['respiracao', 'circulacao', 'sangue']) assert.match(D.fontes[k], /a confirmar em/, k);
+});
+
+test('balancoRespiracao: por glicose e escalado por n; chaves que não se aplicam valem 0', () => {
+  const a = B.balancoRespiracao('aerobia', 2);
+  assert.equal(a.atp, 72);
+  assert.deepEqual(a, { atp: 72, co2: 12, o2: 12, h2o: 12, etanol: 0, acidoLatico: 0 });
+  assert.deepEqual(B.balancoRespiracao('alcoolica', 3), { atp: 6, co2: 6, o2: 0, h2o: 0, etanol: 6, acidoLatico: 0 });
+  assert.deepEqual(B.balancoRespiracao('latica', 1), { atp: 2, co2: 0, o2: 0, h2o: 0, etanol: 0, acidoLatico: 2 });
+  assert.throws(() => B.balancoRespiracao('xpto', 1));
+  assert.throws(() => B.balancoRespiracao('aerobia', 0));
+});
+
+test('etapasRespiracao: aeróbia soma 36 ATP; O₂ só na cadeia; Krebs tem ATP nas saídas', () => {
+  const e = B.etapasRespiracao('aerobia', {});
+  assert.deepEqual(e.map((x) => x.etapa), ['glicolise', 'acetilCoA', 'krebs', 'cadeia']);
+  assert.equal(e.reduce((s, x) => s + x.atp, 0), D.respiracao.porGlicose.aerobia);
+  const comO2 = e.filter((x) => x.entradas.includes('O₂')).map((x) => x.etapa);
+  assert.deepEqual(comO2, ['cadeia']);
+  const krebs = e.find((x) => x.etapa === 'krebs');
+  assert.equal(krebs.atp, 2);
+  assert.ok(krebs.saidas.includes('ATP'));
+  assert.deepEqual(e.map((x) => x.local), ['hialoplasma', 'matriz', 'matriz', 'cristas']);
+  assert.ok(!e.some((x) => x.saidas.concat(x.entradas).includes('O₂') && x.etapa !== 'cadeia'));
+});
+
+test('etapasRespiracao: procariótica usa citoplasma e membrana; fermentação regenera NAD⁺', () => {
+  const p = B.etapasRespiracao('aerobia', { procariotica: true });
+  assert.deepEqual(p.map((x) => x.local), ['citoplasma', 'citoplasma', 'citoplasma', 'membrana']);
+  for (const proc of ['alcoolica', 'latica']) {
+    const f = B.etapasRespiracao(proc, {});
+    assert.deepEqual(f.map((x) => x.etapa), ['glicolise', 'reducaoPiruvato']);
+    assert.equal(f.reduce((s, x) => s + x.atp, 0), D.respiracao.porGlicose.fermentacao);
+    assert.ok(f[1].saidas.includes('NAD⁺'));
+    assert.ok(!f.some((x) => x.entradas.includes('O₂')));
+  }
+  assert.deepEqual(B.etapasRespiracao('alcoolica', { procariotica: true }).map((x) => x.local), ['citoplasma', 'citoplasma']);
+  assert.throws(() => B.etapasRespiracao('xpto', {}));
+});
+
+test('semO2: só a glicólise (e a redução do piruvato) continua; Krebs, acetil-CoA e cadeia param', () => {
+  assert.equal(B.semO2('glicolise'), 'continua');
+  assert.equal(B.semO2('reducaoPiruvato'), 'continua');
+  for (const x of ['acetilCoA', 'krebs', 'cadeia']) assert.equal(B.semO2(x), 'para', x);
+  assert.throws(() => B.semO2('xpto'));
+});
+
+test('tipoCirculacao: anfíbio mistura; inseto e minhoca sem circulação simples/dupla', () => {
+  assert.deepEqual(B.tipoCirculacao('anfibio'), { sistema: 'fechado', circulacao: 'dupla incompleta', auriculas: 2, ventriculos: 1, mistura: true });
+  for (const a of ['peixe', 'ave', 'mamifero']) assert.equal(B.tipoCirculacao(a).mistura, false, a);
+  assert.equal(B.tipoCirculacao('peixe').circulacao, 'simples');
+  assert.equal(B.tipoCirculacao('ave').circulacao, 'dupla completa');
+  assert.deepEqual(B.tipoCirculacao('inseto'), { sistema: 'aberto', circulacao: null, auriculas: null, ventriculos: null, mistura: false });
+  assert.deepEqual(B.tipoCirculacao('minhoca'), { sistema: 'fechado', circulacao: null, auriculas: null, ventriculos: null, mistura: false });
+  assert.throws(() => B.tipoCirculacao('dragao'));
+});
+
+test('percursoSangue e passagensCoracao', () => {
+  assert.equal(B.passagensCoracao('peixe'), 1);
+  for (const a of ['anfibio', 'ave', 'mamifero']) assert.equal(B.passagensCoracao(a), 2, a);
+  for (const a of ['ave', 'mamifero']) {
+    assert.deepEqual(B.percursoSangue(a), ['ventrículo direito', 'artéria pulmonar', 'pulmões', 'veias pulmonares', 'aurícula esquerda', 'ventrículo esquerdo', 'artéria aorta', 'órgãos', 'veias cavas', 'aurícula direita']);
+  }
+  assert.deepEqual(B.percursoSangue('peixe'), ['ventrículo', 'brânquias', 'órgãos', 'aurícula']);
+  assert.ok(B.percursoSangue('anfibio').includes('ventrículo'));
+  assert.throws(() => B.percursoSangue('inseto'));
+  assert.throws(() => B.passagensCoracao('minhoca'));
+});
+
+test('tipoSangueVaso: a artéria pulmonar leva sangue venoso e as veias pulmonares arterial', () => {
+  assert.equal(B.tipoSangueVaso('arteria-pulmonar'), 'venoso');
+  assert.equal(B.tipoSangueVaso('veias-pulmonares'), 'arterial');
+  assert.equal(B.tipoSangueVaso('aorta'), 'arterial');
+  assert.equal(B.tipoSangueVaso('veias-cavas'), 'venoso');
+  assert.throws(() => B.tipoSangueVaso('xpto'));
+});
+
+test('foraDoNormal: eritrócitos dependem do sexo; limites inclusivos', () => {
+  assert.equal(B.foraDoNormal('eritrocitos', 4.2, 'mulher'), 'normal');
+  assert.equal(B.foraDoNormal('eritrocitos', 4.2, 'homem'), 'baixo');
+  assert.equal(B.foraDoNormal('eritrocitos', 5.2, 'mulher'), 'alto');
+  assert.equal(B.foraDoNormal('eritrocitos', 5.5, 'homem'), 'normal');
+  assert.throws(() => B.foraDoNormal('eritrocitos', 4.2));
+  assert.throws(() => B.foraDoNormal('eritrocitos', 4.2, 'outro'));
+  assert.equal(B.foraDoNormal('leucocitos', 3000), 'baixo');
+  assert.equal(B.foraDoNormal('leucocitos', 11000), 'normal');
+  assert.equal(B.foraDoNormal('plaquetas', 450000), 'alto');
+  assert.throws(() => B.foraDoNormal('xpto', 1));
+});
+
+test('co2Leveduras: zero sem glicose ou desnaturadas; cresce com o tempo; ótimo perto de 32 °C', () => {
+  assert.equal(B.co2Leveduras({ t: 32, glicose: false, minutos: 30 }), 0);
+  assert.equal(B.co2Leveduras({ t: 50, glicose: true, minutos: 30 }), 0);
+  assert.equal(B.co2Leveduras({ t: 60, glicose: true, minutos: 30 }), 0);
+  const a = B.co2Leveduras({ t: 32, glicose: true, minutos: 30 });
+  assert.ok(a > B.co2Leveduras({ t: 15, glicose: true, minutos: 30 }));
+  assert.ok(a > B.co2Leveduras({ t: 45, glicose: true, minutos: 30 }));
+  assert.ok(B.co2Leveduras({ t: 32, glicose: true, minutos: 60 }) > a);
+  assert.ok(B.co2Leveduras({ t: 15, glicose: true, minutos: 30 }) < B.co2Leveduras({ t: 25, glicose: true, minutos: 30 }));
+  assert.ok(B.co2Leveduras({ t: 45, glicose: true, minutos: 30 }) < B.co2Leveduras({ t: 40, glicose: true, minutos: 30 }));
+  assert.equal(B.co2Leveduras({ t: 32, glicose: true, minutos: 0 }), 0);
+  assert.throws(() => B.co2Leveduras({ t: 32, glicose: true, minutos: -1 }));
+});
+
+test('estadoEstoma: a falta de água sobrepõe-se à luz; CO₂ alto fecha', () => {
+  const sem = B.estadoEstoma({ luz: true, aguaSolo: false, co2Alto: false });
+  assert.equal(sem.ostiolo, 'fechado');
+  assert.deepEqual(sem, { k: 'sai', agua: 'sai', turgidas: false, ostiolo: 'fechado' });
+  assert.deepEqual(B.estadoEstoma({ luz: true, aguaSolo: true, co2Alto: false }), { k: 'entra', agua: 'entra', turgidas: true, ostiolo: 'aberto' });
+  assert.equal(B.estadoEstoma({ luz: false, aguaSolo: true, co2Alto: false }).ostiolo, 'fechado');
+  assert.equal(B.estadoEstoma({ luz: true, aguaSolo: true, co2Alto: true }).ostiolo, 'fechado');
+  assert.equal(B.estadoEstoma({ luz: false, aguaSolo: false, co2Alto: true }).ostiolo, 'fechado');
+});
+
+test('subidaSeiva: tensão e velocidade crescem com a transpiração; pressão radicular só com baixa e solo húmido', () => {
+  const nivel = (t) => B.subidaSeiva({ transpiracao: t, aguaSolo: true });
+  assert.ok(nivel('alta').velocidade > nivel('media').velocidade && nivel('media').velocidade > nivel('baixa').velocidade);
+  assert.ok(nivel('alta').tensao > nivel('baixa').tensao);
+  for (const t of ['baixa', 'media', 'alta']) {
+    const s = nivel(t);
+    assert.ok(s.tensao >= 0 && s.tensao <= 3 && s.velocidade >= 0 && s.velocidade <= 3, t);
+    assert.equal(s.pressaoRadicularRelevante, t === 'baixa', t);
+    const seco = B.subidaSeiva({ transpiracao: t, aguaSolo: false });
+    assert.equal(seco.tensao, 0);
+    assert.equal(seco.velocidade, 0);
+    assert.equal(seco.pressaoRadicularRelevante, false);
+  }
+  assert.throws(() => B.subidaSeiva({ transpiracao: 'xpto', aguaSolo: true }));
+});
+
+test('sentidoFloema: segue o catálogo de alturas de dadosBiologia.floema', () => {
+  assert.equal(B.sentidoFloema('folha', 'raiz'), 'desce');
+  assert.equal(B.sentidoFloema('folha', 'tuberculo'), 'desce');
+  assert.equal(B.sentidoFloema('folha', 'fruto'), 'sobe');
+  assert.equal(B.sentidoFloema('raiz', 'gomo'), 'sobe');
+  assert.equal(B.sentidoFloema('fruto', 'raiz'), 'desce');
+  const h = D.floema.alturas;
+  for (const f of Object.keys(h)) for (const d of Object.keys(h)) {
+    if (f !== d) assert.equal(B.sentidoFloema(f, d), h[d] > h[f] ? 'sobe' : 'desce', f + '→' + d);
+  }
+  assert.throws(() => B.sentidoFloema('folha', 'xpto'));
+  assert.throws(() => B.sentidoFloema('xpto', 'raiz'));
+  assert.throws(() => B.sentidoFloema('folha', 'folha'));
+});

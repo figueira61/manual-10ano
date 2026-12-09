@@ -250,11 +250,139 @@ Manual.biologia = (function () {
     return r;
   }
 
+  // ---------- respiração e fermentação (Domínio 5) ----------
+
+  // Por glicose. As chaves que não se aplicam valem 0. Aeróbia: C₆H₁₂O₆ + 6 O₂ → 6 CO₂ + 6 H₂O (+ 36 ATP).
+  const POR_GLICOSE = {
+    aerobia: { co2: 6, o2: 6, h2o: 6, etanol: 0, acidoLatico: 0 },
+    alcoolica: { co2: 2, o2: 0, h2o: 0, etanol: 2, acidoLatico: 0 },
+    latica: { co2: 0, o2: 0, h2o: 0, etanol: 0, acidoLatico: 2 },
+  };
+  const ATP_PROCESSO = () => ({ aerobia: D().respiracao.porGlicose.aerobia, alcoolica: D().respiracao.porGlicose.fermentacao, latica: D().respiracao.porGlicose.fermentacao });
+  function processo(p) {
+    if (!POR_GLICOSE[p]) throw new Error(`biologia: processo desconhecido: ${p}`);
+    return p;
+  }
+  function balancoRespiracao(p, n) {
+    processo(p);
+    positivo(n, 'o número de glicoses');
+    const r = { atp: ATP_PROCESSO()[p] * n };
+    for (const [k, v] of Object.entries(POR_GLICOSE[p])) r[k] = v * n;
+    return r;
+  }
+
+  // Etapas por glicose. `etapa` é o identificador (usado por semO2); o O₂ só entra na cadeia transportadora.
+  function etapasRespiracao(p, { procariotica = false } = {}) {
+    processo(p);
+    const g = D().respiracao.porGlicose;
+    const L = D().respiracao.locais;
+    const cito = procariotica ? 'citoplasma' : null;
+    const gli = { etapa: 'glicolise', nome: 'glicólise', local: cito || L.glicolise, entradas: ['glicose', 'NAD⁺', 'ADP + Pi'], saidas: ['piruvato', 'NADH', 'ATP'], atp: g.glicolise.atp };
+    if (p === 'aerobia') {
+      return [
+        gli,
+        { etapa: 'acetilCoA', nome: 'formação de acetil-CoA', local: cito || L.acetilCoA, entradas: ['piruvato', 'NAD⁺'], saidas: ['acetil-CoA', 'CO₂', 'NADH'], atp: 0 },
+        { etapa: 'krebs', nome: 'ciclo de Krebs', local: cito || L.krebs, entradas: ['acetil-CoA', 'NAD⁺', 'FAD', 'ADP + Pi'], saidas: ['CO₂', 'NADH', 'FADH₂', 'ATP'], atp: g.krebs.atp },
+        { etapa: 'cadeia', nome: 'cadeia transportadora de eletrões', local: procariotica ? 'membrana' : L.cadeia, entradas: ['NADH', 'FADH₂', 'O₂', 'ADP + Pi'], saidas: ['H₂O', 'NAD⁺', 'FAD', 'ATP'], atp: g.cadeia.atp },
+      ];
+    }
+    const produto = p === 'alcoolica' ? ['etanol', 'CO₂'] : ['ácido lático'];
+    return [gli, { etapa: 'reducaoPiruvato', nome: 'redução do piruvato', local: cito || L.glicolise, entradas: ['piruvato', 'NADH'], saidas: [...produto, 'NAD⁺'], atp: 0 }];
+  }
+
+  // Sem O₂ a cadeia para; o NAD⁺ e o FAD não se regeneram, por isso formação de acetil-CoA e ciclo de Krebs também param.
+  const SEM_O2 = { glicolise: 'continua', reducaoPiruvato: 'continua', acetilCoA: 'para', krebs: 'para', cadeia: 'para' };
+  function semO2(etapa) {
+    if (!SEM_O2[etapa]) throw new Error(`biologia: etapa desconhecida: ${etapa}`);
+    return SEM_O2[etapa];
+  }
+
+  // ---------- circulação e sangue (Domínio 6) ----------
+
+  function animal(a) {
+    const c = D().circulacao[a];
+    if (!c) throw new Error(`biologia: animal desconhecido: ${a}`);
+    return c;
+  }
+  // inseto e minhoca: sem circulação simples/dupla nem aurículas e ventrículos (circulacao: null); só o anfíbio mistura sangue.
+  function tipoCirculacao(a) {
+    const c = animal(a);
+    return { sistema: c.sistema, circulacao: c.circulacao ?? null, auriculas: c.auriculas ?? null, ventriculos: c.ventriculos ?? null, mistura: a === 'anfibio' };
+  }
+  const PERCURSOS = {
+    peixe: ['ventrículo', 'brânquias', 'órgãos', 'aurícula'],
+    anfibio: ['ventrículo', 'pulmões e pele', 'aurícula esquerda', 'ventrículo', 'órgãos', 'aurícula direita'],
+    dupla: ['ventrículo direito', 'artéria pulmonar', 'pulmões', 'veias pulmonares', 'aurícula esquerda', 'ventrículo esquerdo', 'artéria aorta', 'órgãos', 'veias cavas', 'aurícula direita'],
+  };
+  function percursoSangue(a) {
+    animal(a);
+    const p = a === 'ave' || a === 'mamifero' ? PERCURSOS.dupla : PERCURSOS[a];
+    if (!p) throw new Error(`biologia: sem percurso em vasos para: ${a}`);
+    return [...p];
+  }
+  function passagensCoracao(a) {
+    const c = animal(a);
+    if (!c.circulacao) throw new Error(`biologia: sem passagens pelo coração para: ${a}`);
+    return c.circulacao === 'simples' ? 1 : 2;
+  }
+  const SANGUE_VASO = { 'arteria-pulmonar': 'venoso', 'veias-pulmonares': 'arterial', aorta: 'arterial', 'veias-cavas': 'venoso' };
+  function tipoSangueVaso(v) {
+    if (!SANGUE_VASO[v]) throw new Error(`biologia: vaso desconhecido: ${v}`);
+    return SANGUE_VASO[v];
+  }
+  function foraDoNormal(grandeza, valor, sexo) {
+    numero(valor, 'o valor');
+    const S = D().sangue;
+    let faixa = S[grandeza];
+    if (!Array.isArray(faixa) && grandeza !== 'eritrocitos') throw new Error(`biologia: grandeza desconhecida: ${grandeza}`);
+    if (grandeza === 'eritrocitos') {
+      faixa = S.eritrocitos[sexo];
+      if (!faixa) throw new Error('biologia: o sexo («mulher» ou «homem») é obrigatório para os eritrócitos');
+    }
+    return valor < faixa[0] ? 'baixo' : valor > faixa[1] ? 'alto' : 'normal';
+  }
+
+  // ---------- leveduras, estomas e seiva (Domínios 5–6, modelo) ----------
+
+  // Taxa (mL/min) = taxaMax × fator: sobe linearmente de 0 a 0 °C até 1 no início do ótimo, fica em 1 no ótimo e desce
+  // linearmente até 0 à temperatura de desnaturação. Sem glicose não há fermentação.
+  function co2Leveduras({ t, glicose, minutos }) {
+    numero(t, 't');
+    numero(minutos, 'os minutos');
+    if (minutos < 0) throw new Error('biologia: os minutos não podem ser negativos');
+    const { tOtima, tDesnatura, taxaMax } = D().leveduras;
+    if (!glicose || t >= tDesnatura || t <= 0) return 0;
+    const f = t < tOtima[0] ? t / tOtima[0] : t <= tOtima[1] ? 1 : (tDesnatura - t) / (tDesnatura - tOtima[1]);
+    return limpa(taxaMax * f * minutos);
+  }
+  function estadoEstoma({ luz, aguaSolo, co2Alto }) {
+    const aberto = !!aguaSolo && !!luz && !co2Alto;
+    return aberto
+      ? { k: 'entra', agua: 'entra', turgidas: true, ostiolo: 'aberto' }
+      : { k: 'sai', agua: 'sai', turgidas: false, ostiolo: 'fechado' };
+  }
+  const NIVEL_TRANSPIRACAO = { baixa: 1, media: 2, alta: 3 };
+  function subidaSeiva({ transpiracao, aguaSolo }) {
+    const n = NIVEL_TRANSPIRACAO[transpiracao];
+    if (!n) throw new Error(`biologia: transpiração desconhecida: ${transpiracao}`);
+    const nivel = aguaSolo ? n : 0;
+    return { tensao: nivel, velocidade: nivel, pressaoRadicularRelevante: !!aguaSolo && transpiracao === 'baixa' };
+  }
+  // O fluxo de massa vai da fonte para o dreno; «sobe» se o dreno está acima da fonte (alturas em D().floema.alturas).
+  function sentidoFloema(fonte, dreno) {
+    const h = D().floema.alturas;
+    for (const o of [fonte, dreno]) if (!(o in h)) throw new Error(`biologia: órgão desconhecido: ${o}`);
+    if (fonte === dreno) throw new Error('biologia: a fonte e o dreno têm de ser órgãos diferentes');
+    return h[dreno] > h[fonte] ? 'sobe' : 'desce';
+  }
+
   return {
     ampliacaoTotal, dimensaoRealUm,
     LIMITES_ENZIMA, estadoEnzima, atividadeEnzima,
     meioRelativo, estadoCelula, sentidoAgua, variacaoMassa, pontoIsotonico, modeloOsmose,
     balancoFotossintese, taxaFotossintese, fatorLimitante, absorcao, absorcaoPorBanda,
     energiaNivel, gerarTeia, papelNaTeia, efeitoRemocao,
+    balancoRespiracao, etapasRespiracao, semO2, tipoCirculacao, percursoSangue, passagensCoracao, tipoSangueVaso, foraDoNormal,
+    co2Leveduras, estadoEstoma, subidaSeiva, sentidoFloema,
   };
 })();
