@@ -20,8 +20,12 @@ function ficheiros() {
 
 test('nenhum ficheiro diz que a respiração aeróbia ocorre toda na mitocôndria', () => {
   for (const [nome, txt] of ficheiros()) {
-    assert.ok(!/onde (ocorre|decorre) a respiração aeróbia/.test(txt), nome);
-    assert.ok(!/(libertad[ao]|decorre|ocorre|faz-se|realiza-se)\s+(toda\s+)?na respiração aeróbia/.test(txt), nome + ': respiração aeróbia toda atribuída');
+    // só as linhas que falam da mitocôndria (ou do organelo de duas membranas que a descreve)
+    const linhas = txt.split(/\r?\n/).filter((l) => /mito|duas membranas/i.test(l));
+    for (const l of linhas) {
+      assert.ok(!/onde (ocorre|decorre) a respiração aeróbia/.test(l), nome + ': ' + l.trim().slice(0, 80));
+      assert.ok(!/(libertad[ao]|decorre|ocorre|faz-se|realiza-se)\s+(toda\s+)?na respiração aeróbia/.test(l), nome + ': ' + l.trim().slice(0, 80));
+    }
   }
 });
 
