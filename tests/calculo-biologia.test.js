@@ -276,6 +276,15 @@ test('efeitoRemocao: «igual» só sem nenhuma ligação alimentar ao ser retira
   assert.equal(B.efeitoRemocao(t, 'aguia').alga, 'igual');
 });
 
+test('efeitoRemocao: retirar um decompositor deixa todos os outros seres «incerto» (reciclam a matéria dos produtores)', () => {
+  const r = B.efeitoRemocao(fixa, 'x');
+  assert.deepEqual(r, { a: 'incerto', f: 'incerto', b: 'incerto', c: 'incerto', d: 'incerto' });
+  for (let sem = 1; sem <= 300; sem++) {
+    const t = B.gerarTeia(M.aleatorio.criar(sem));
+    for (const d of t.seres.filter((x) => x.tipo === 'decompositor')) assert.ok(Object.values(B.efeitoRemocao(t, d.id)).every((e) => e === 'incerto'), sem);
+  }
+});
+
 test('efeitoRemocao: nas teias geradas, «igual» nunca tem caminho (em nenhum sentido) até ao ser retirado', () => {
   for (let sem = 1; sem <= 3000; sem++) {
     const t = B.gerarTeia(M.aleatorio.criar(sem));

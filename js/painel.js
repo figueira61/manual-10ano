@@ -1235,8 +1235,8 @@ globalThis.Manual = globalThis.Manual || {};
     luz_como_limitante_no_patamar: 'Julgou que a luz limita a taxa no patamar',
     temperatura_otima_como_limitante: 'Julgou que a temperatura limita o patamar quando é o CO₂ que o fixa',
     fase_quimica_so_no_escuro: 'Julgou que a fase química só se faz no escuro',
-    azul_violeta_como_menos_absorvida: 'Escolheu a luz azul-violeta como a menos absorvida das duas, quando a menos absorvida era a outra',
-    vermelho_como_menos_absorvida: 'Escolheu a luz vermelha como a menos absorvida das duas, quando a menos absorvida era a outra',
+    azul_violeta_como_menos_absorvida: 'Tomou a luz azul-violeta pela menos absorvida, quando havia outra menos absorvida',
+    vermelho_como_menos_absorvida: 'Tomou a luz vermelha pela menos absorvida, quando havia outra menos absorvida',
     // Biodiversidade (geradores)
     acidos_nucleicos_como_protidos: 'Tomou os ácidos nucleicos pelos prótidos',
     alteracoes_climaticas_como_destruicao_do_habitat: 'Tomou as alterações climáticas pela destruição do habitat',

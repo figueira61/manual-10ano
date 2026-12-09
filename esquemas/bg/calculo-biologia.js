@@ -238,10 +238,11 @@ Manual.biologia = (function () {
       }
     }
     const r = {};
+    const retiradoDecompositor = ser(teia, id).tipo === 'decompositor'; // recicla a matéria dos produtores: efeito difícil de prever
     for (const s of teia.seres) {
       if (s.id === id) continue;
       const e = efeitos.get(s.id);
-      if (s.tipo === 'decompositor') r[s.id] = 'incerto';
+      if (retiradoDecompositor || s.tipo === 'decompositor') r[s.id] = 'incerto';
       else if (!ligados.has(s.id)) r[s.id] = 'igual';
       else if (!e || e.size > 1) r[s.id] = 'incerto';
       else r[s.id] = [...e][0];

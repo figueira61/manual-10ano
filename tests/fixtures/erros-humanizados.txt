@@ -86,7 +86,7 @@ atribuiu_o_escurecimento_ao_ar → Atribuiu o escurecimento do sal de prata ao a
 azul_violeta_como_banda_mais_absorvida → Escolheu a luz azul-violeta como a mais absorvida das duas, quando a mais absorvida era a outra
 azul_violeta_como_banda_mais_eficaz → Tomou o azul-violeta pela banda mais eficaz no espetro de ação
 azul_violeta_como_banda_menos_eficaz → Tomou o azul-violeta pela banda menos eficaz no espetro de ação
-azul_violeta_como_menos_absorvida → Escolheu a luz azul-violeta como a menos absorvida das duas, quando a menos absorvida era a outra
+azul_violeta_como_menos_absorvida → Tomou a luz azul-violeta pela menos absorvida, quando havia outra menos absorvida
 bacteria_sem_dna → Julgou que a bactéria não tem DNA
 bacterias_e_fungos_ingerem_o_alimento → Julgou que as bactérias e os fungos ingerem o alimento
 balao_para_medir_o_volume_a_retirar → Usou o balão volumétrico para medir o volume a retirar
@@ -1342,7 +1342,7 @@ velocidade_em_km_h → Usou a velocidade em km/h em vez de m/s
 vermelho_como_banda_mais_absorvida → Escolheu a luz vermelha como a mais absorvida das duas, quando a mais absorvida era a outra
 vermelho_como_banda_mais_eficaz → Tomou o vermelho pela banda mais eficaz no espetro de ação
 vermelho_como_banda_menos_eficaz → Tomou o vermelho pela banda menos eficaz no espetro de ação
-vermelho_como_menos_absorvida → Escolheu a luz vermelha como a menos absorvida das duas, quando a menos absorvida era a outra
+vermelho_como_menos_absorvida → Tomou a luz vermelha pela menos absorvida, quando havia outra menos absorvida
 vertice_angulo_reto → Deu o vértice do ângulo reto em vez do ponto pedido
 vetor_como_ponto → Tomou as coordenadas do vetor por coordenadas do ponto
 vetor_menos_ponto → Errou o sinal ao passar o ponto para o outro membro
