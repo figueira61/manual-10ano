@@ -900,8 +900,8 @@ globalThis.Manual = globalThis.Manual || {};
   };
   const orgel = (id, texto, funcao, errado) => ({ id, texto, funcao, membranas: ORGANELOS[funcao].membranas, certo: ORGANELOS[funcao].nome, errado, fonte: FONTE_ORG });
   const ORGANELOS_CORPUS = [
-    orgel('mito-cristas', 'o organelo de duas membranas, a interna com pregas, onde a energia dos nutrientes é libertada na respiração aeróbia e guardada em ATP', 'respiracao', 'cloroplasto'),
-    orgel('mito-atp', 'o organelo de duas membranas que fornece o ATP de que a célula precisa, e existe em quase todas as células eucarióticas', 'respiracao', 'cloroplasto'),
+    orgel('mito-cristas', 'o organelo de duas membranas, a interna com pregas, onde a energia dos nutrientes é libertada na maior parte da respiração aeróbia e guardada em ATP', 'respiracao', 'cloroplasto'),
+    orgel('mito-atp', 'o organelo de duas membranas que fornece a maior parte do ATP da célula, e existe em quase todas as células eucarióticas', 'respiracao', 'cloroplasto'),
     orgel('cloro-clorofila', 'o organelo de duas membranas, com clorofila, onde a luz é usada para fabricar matéria orgânica', 'fotossintese', 'mitocôndria'),
     orgel('cloro-verde', 'o organelo verde das células vegetais e de algumas algas, onde ocorre a fotossíntese', 'fotossintese', 'mitocôndria'),
     orgel('golgi-sacos', 'o organelo formado por sacos achatados e empilhados que modifica, armazena e empacota proteínas e lípidos em vesículas, que depois transporta', 'empacota', 'RE rugoso'),

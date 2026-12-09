@@ -625,10 +625,10 @@ globalThis.Manual = globalThis.Manual || {};
             'Não tem DNA, porque só tem ribossomas no seu citoplasma.',
           ];
           const o4 = [
-            'Os lisossomas, onde as enzimas hidrolíticas fazem a digestão intracelular de partículas.',
+            'Os lisossomas, onde as enzimas hidrolíticas fazem a digestão intracelular de material.',
             'As mitocôndrias, onde ocorre a maior parte da respiração aeróbia (as etapas depois da glicólise).',
-            'O complexo de Golgi, que modifica, armazena e empacota proteínas em vesículas.',
-            'Os ribossomas, pequenos corpos de RNA e proteínas, que sintetizam as proteínas da célula.',
+            'O complexo de Golgi, que modifica, armazena e empacota proteínas e lípidos em vesículas.',
+            'Os ribossomas, pequenos corpos de RNA e proteínas, que fabricam as proteínas da célula.',
           ];
           const o5 = [
             'Têm um núcleo com invólucro nuclear e nucléolo visível.',
