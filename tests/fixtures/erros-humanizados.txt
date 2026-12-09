@@ -24,8 +24,7 @@ ag_como_terco → Tomou AG como um terço da mediana
 agua_como_composto_ionico → Tomou a água por um composto iónico
 agua_deslocada_sem_somar_o_metal → Calculou a água deslocada sem somar a massa do metal
 agua_linear → Disse que a molécula de água é linear
-agua_por_difusao_simples_e_ioes_por_osmose → Julgou que a água entra por difusão simples e os iões por osmose
-agua_por_transporte_ativo_e_ioes_por_osmose → Trocou os processos da raiz: a água por transporte ativo e os iões por osmose
+agua_por_transporte_ativo → Julgou que a água entra na raiz por transporte ativo, com gasto de ATP
 agua_torna_a_lava_acida → Julgou que a água do mar torna a lava ácida
 alargada_como_amostra → Tomou a população alargada como se fosse a amostra
 alcool_por_ter_oxigenio → Julgou álcool um composto só por ter oxigénio
@@ -472,8 +471,6 @@ epicentro_como_local_de_maior_magnitude → Julgou que a magnitude é maior no e
 equilibrio_a_temperatura_do_corpo_frio → Achou que o equilíbrio térmico fica à temperatura do corpo mais frio
 equilibrio_como_energias_internas_iguais → Confundiu equilíbrio térmico com energias internas iguais
 equilibrio_sem_emissao → Julgou que um corpo em equilíbrio térmico deixa de emitir radiação
-eritrocitos_abaixo_do_normal_pelo_maximo → Disse que os eritrócitos estão abaixo do normal por comparar com o máximo do intervalo
-eritrocitos_acima_do_normal_pelo_minimo → Disse que os eritrócitos estão acima do normal por comparar com o mínimo do intervalo
 erosao_marinha_atribuida_ao_vento → Atribuiu ao vento a erosão feita pelo mar
 errou_as_duas_adaptacoes_ao_regime → Errou as duas adaptações do tubo digestivo ao regime alimentar
 errou_as_duas_ameacas → Errou as duas ameaças à biodiversidade
@@ -619,7 +616,6 @@ fator_so_na_primeira → Aplicou o fator só à primeira coordenada
 fechado_como_aberto → Chamou aberto a um sistema que só troca energia (é fechado)
 feixes_dispersos_como_dicotiledonea → Julgou que os feixes condutores dispersos são de uma dicotiledónea
 feixes_dispersos_como_planta_avascular → Julgou que uma planta avascular tem feixes condutores
-floema_do_dreno_para_a_fonte → Trocou a fonte com o dreno no sentido da seiva floémica
 floema_movido_pela_pressao_radicular → Julgou que a seiva floémica é movida pela pressão radicular
 floema_movido_pela_tensao_da_transpiracao → Julgou que a seiva floémica é movida pela tensão da transpiração, como a xilémica
 floema_sempre_para_a_raiz → Julgou que a seiva floémica vai sempre para a raiz, sem ver a fonte e o dreno
@@ -670,6 +666,7 @@ grupo_pelos_eletroes_p → Deu o grupo só pelos eletrões p
 grupo_sem_somar_10 → Esqueceu de somar 10 ao grupo no bloco p
 grupo_so_pelos_eletroes_3d → Deu o grupo só pelos eletrões 3d
 h_igual_3g → Usou H = 3G fora da origem
+hemolinfa_do_inseto_com_gases → Julgou que a hemolinfa do inseto leva o O₂ e o CO₂ às células e aos órgãos respiratórios
 herbivoro_com_tubo_curto → Julgou que um herbívoro tem o tubo digestivo curto, quando o dos herbívoros é mais longo
 herbivoros_comem_poucas_vezes → Julgou que os herbívoros comem poucas vezes e por isso têm o tubo mais longo
 hidrosfera_como_atmosfera → Pôs na atmosfera água líquida ou sólida (é da hidrosfera)
@@ -704,7 +701,6 @@ independente_como_controlada → Tomou a variável independente por uma variáve
 independente_como_dependente → Tomou a variável independente pela variável dependente
 indireto_como_direto → Tomou um método indireto por direto
 infravermelho_com_lambda_menor → Julgou o comprimento de onda do infravermelho menor do que o do visível
-inseto_com_capilares → Julgou que o inseto tem capilares, que são do sistema fechado
 inseto_com_sistema_fechado → Tomou o sistema de transporte aberto do inseto por fechado
 intensidade_como_magnitude → Tomou uma característica da intensidade pela da magnitude
 interacao_com_um_so_subsistema → Julgou que a interação envolve um só subsistema
@@ -753,6 +749,7 @@ leu_acumulada → Leu a frequência acumulada em vez da absoluta
 leu_mal_o_corte → Leu mal a abscissa de um ponto de interseção
 leu_minutos_e_segundos_como_decimal → Escreveu minutos e segundos como se fossem décimas de minuto
 leu_o_angulo_no_desenho → Leu o ângulo no desenho plano da molécula
+leucocitos_abaixo_do_normal_pelo_maximo → Disse que os leucócitos estão abaixo do normal por comparar com o máximo do intervalo
 ligacao_de_hidrogenio_com_h_ligado_a_c → Viu ligações de hidrogénio com H ligado ao carbono
 ligacao_de_hidrogenio_com_h_ligado_a_cl → Viu ligações de hidrogénio com H ligado ao cloro
 ligacao_de_hidrogenio_sem_h → Viu ligações de hidrogénio numa molécula sem hidrogénio
@@ -966,6 +963,7 @@ pilha_como_alternada → Julgou que uma pilha fornece corrente alternada
 piramidal_sem_par_nao_ligante → Deu geometria piramidal sem par não ligante no átomo central
 placa_continental_em_subduccao → Julgou que a placa continental mergulha sob a oceânica
 plano_coordenado → Deu o plano coordenado em vez do plano por P
+plaquetas_com_o_intervalo_dos_leucocitos → Usou o intervalo dos leucócitos para as plaquetas
 polissacarideos_como_fosfolipidos → Tomou os polissacarídeos pelos fosfolípidos da membrana
 poluicao_como_destruicao_do_habitat → Tomou a poluição pela destruição do habitat
 ponto_medio_cateto → Deu o ponto médio de um cateto
@@ -1164,7 +1162,6 @@ somou_termo_quadratico → Somou o termo −5t² em vez de o subtrair
 ss_depois_irs → Aplicou a Segurança Social depois do IRS
 subduccao_atribuida_a_espessura → Atribuiu a subducção à espessura da placa, e não à densidade
 subduccao_como_ponto_quente → Pôs num ponto quente um vulcão de zona de subducção
-subida_mais_rapida_por_pressao_radicular → Atribuiu à pressão radicular a subida mais rápida com transpiração alta
 subsistema_como_sistema_fechado → Julgou que os subsistemas terrestres são sistemas fechados
 subtracao_trocada → Fez a subtração pela ordem trocada
 subtraiu_a_carga_ao_numero_de_massa → Contou os eletrões a partir do número de massa
@@ -1199,6 +1196,7 @@ terra_como_sistema_aberto → Julgou que a Terra é um sistema aberto
 tilacoides_como_estroma → Tomou os tilacoides pelo estroma
 tirou_10_por_cento_em_vez_de_passar_10_por_cento → Tirou 10 % em cada nível, em vez de passar só 10 %
 tirou_3d_antes_de_4s → Tirou os eletrões 3d antes dos 4s
+todos_normais_por_olhar_so_o_maximo → Julgou que todos os valores estão normais por olhar só ao máximo e esquecer o mínimo
 todos_os_reais → Deu ℝ em vez do contradomínio
 tomada_como_continua → Julgou que a tomada de casa fornece corrente contínua
 tomou_a_como_numero_de_neutroes → Tomou o número de massa como número de neutrões
@@ -1251,6 +1249,7 @@ trocou_eixos → Trocou os eixos
 trocou_emissao_com_absorcao → Trocou emissão com absorção
 trocou_epicentro_com_hipocentro → Trocou o epicentro com o hipocentro
 trocou_epsilon_e_r → Trocou a força eletromotriz com a resistência interna
+trocou_fonte_com_dreno → Trocou a fonte com o dreno no sentido da seiva floémica
 trocou_formacao_com_decomposicao → Trocou a formação do ozono com a decomposição
 trocou_fossil_de_idade_com_facies → Trocou fóssil de idade com fóssil de fácies
 trocou_gutenberg_com_lehmann → Trocou a descontinuidade de Gutenberg com a de Lehmann

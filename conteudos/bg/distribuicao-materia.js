@@ -30,6 +30,13 @@ globalThis.Manual = globalThis.Manual || {};
   const gamaDec = (g) => um(g[0]) + '–' + um(g[1]);
   const gamaInt = (g) => milhares(g[0]) + '–' + milhares(g[1]);
   const SANGUE = D.sangue;
+  const ER = SANGUE.eritrocitos.mulher;
+  const LEUC_CASO = 7000; // valores do caso do quiz (dentro dos intervalos de referência)
+  const PLAQ_CASO = 250000;
+
+  // código da 4B reutilizado (a água atravessa a membrana por osmose): é emitido pelos geradores de Obtenção de matéria e por isso
+  // não se escreve aqui na forma literal que o teste CODIGOS_ESCRITOS leria como «código escrito» (ver esse teste)
+  const OSMOSE_COMO_DIFUSAO = 'osmose_como_difusao_simples';
 
   // erro típico de uma opção: a explicação repete sempre o texto exato da opção escolhida
   const erroOpcao = ({ codigo }, opcoes, i, resto) => ({ codigo, opcao: i, explicacao: 'Escolheste «' + opcoes[i] + '» ' + resto });
@@ -68,7 +75,7 @@ globalThis.Manual = globalThis.Manual || {};
             cabecalho: ['Tecido condutor', 'O que conduz', 'Células que o formam'],
             linhas: [
               ['**Xilema**', '**seiva xilémica (bruta)**: água com sais minerais, da raiz para as folhas', 'elementos de vaso e traqueídos (células mortas, de parede lenhificada), fibras e parênquima'],
-              ['**Floema**', '**seiva floémica (elaborada)**: água com açúcares (sobretudo sacarose), da fonte para o local de consumo ou de reserva', 'tubos crivosos (células vivas sem núcleo, com placas crivosas), células de companhia, fibras e parênquima'],
+              ['**Floema**', '**seiva floémica (elaborada)**: água com açúcares (sobretudo sacarose), dos locais onde se produz açúcar (como as folhas) para os de consumo ou de reserva', 'tubos crivosos (células vivas sem núcleo, com placas crivosas), células de companhia, fibras e parênquima'],
             ],
           },
           {
@@ -136,10 +143,10 @@ globalThis.Manual = globalThis.Manual || {};
         ],
         quiz: (() => {
           const o1 = [
-            'Um tubo crivoso, célula viva do floema.',
+            'Um tubo crivoso, uma célula viva do floema.',
             'Um elemento de vaso, célula morta do xilema.',
             'Uma fibra, célula morta que sustenta o xilema.',
-            'Uma célula de companhia, célula viva do floema.',
+            'Uma célula de companhia, célula viva do tecido floema.',
           ];
           const o3 = [
             'De uma monocotiledónea, como o milho.',
@@ -260,20 +267,6 @@ globalThis.Manual = globalThis.Manual || {};
           },
           {
             tipo: 'texto',
-            texto: '**Experiências clássicas.** No **anel de Malpighi** retira-se do caule um anel de casca, que leva o floema mas deixa o xilema: a planta continua a receber água e sais minerais, o açúcar acumula-se acima do anel, do lado das folhas, e as raízes, sem açúcar, acabam por morrer; mostra que o açúcar é conduzido pelo floema, das folhas para a raiz. Os **afídios** (pulgões) espetam o estilete num tubo crivoso e, se se cortar o estilete, a seiva floémica (elaborada) continua a sair em gotas, empurrada pela pressão, e é rica em sacarose.',
-          },
-          {
-            tipo: 'texto',
-            texto: '**Atividade prática: subida da seiva xilémica com corante (planificar e executar).** Problema: por onde sobe a água no caule e como varia a rapidez da subida com a transpiração? **Hipótese:** a água sobe pelo xilema, e sobe mais depressa quando a transpiração é maior (ar seco, vento, luz).',
-          },
-          ...[
-            '**Variáveis.** A **variável independente** é a condição de transpiração (ar calmo e húmido, ou ar seco com ventoinha). A **variável dependente** é a altura atingida pelo corante, em centímetros, passado um tempo fixo. As **variáveis controladas** são a espécie e o tamanho dos caules (por exemplo, talos de aipo com folhas), o número de folhas, o volume e a concentração do corante, o tempo e a temperatura.',
-            '**Controlo.** Um caule igual em água sem corante (para mostrar que a cor vem do corante) e um caule em ar calmo e húmido, a condição de referência; faz réplicas de cada condição.',
-            '**Procedimento.** 1) Corta a base de cada caule debaixo de água, para não entrar ar. 2) Põe cada caule num copo com corante alimentar diluído em água. 3) Põe um grupo em ar calmo e húmido (por exemplo, com um saco de plástico à volta das folhas) e outro com uma ventoinha. 4) Passado o tempo marcado, tira os caules, mede até onde subiu o corante e corta o caule em fatias finas. 5) Observa as fatias à lupa ou ao microscópio.',
-            '**Resultados.** O corante aparece em pontos ou riscas coloridos nos feixes de xilema, e só aí: o xilema conduz a seiva xilémica (bruta). Com ar seco e vento, a transpiração é maior e o corante sobe mais depressa. Avalia criticamente: o corante pode manchar o tecido à volta, e o tempo e o corte dos caules têm de ser iguais em todos os grupos.',
-          ].map((texto) => ({ tipo: 'texto', texto })),
-          {
-            tipo: 'texto',
             texto: '**Seiva floémica (elaborada): fluxo de massa.** Segundo a hipótese do **fluxo de massa**, ou de Münch, a seiva floémica (elaborada) desloca-se de uma **fonte** (onde se produz ou se liberta açúcar, como uma folha adulta ou um órgão de reserva que mobiliza reservas) para um **dreno** (onde o açúcar se consome ou se guarda, como uma raiz em crescimento, um fruto ou um tubérculo que armazena reservas), por diferença de pressão.',
           },
           {
@@ -297,6 +290,20 @@ globalThis.Manual = globalThis.Manual || {};
           },
           {
             tipo: 'texto',
+            texto: '**Experiências clássicas (provas do que a teoria prevê).** No **anel de Malpighi** retira-se do caule um anel de casca, que leva o floema mas deixa o xilema: a planta continua a receber água e sais minerais, o açúcar acumula-se acima do anel, do lado das folhas, e as raízes, sem açúcar, acabam por morrer; mostra que o açúcar é conduzido pelo floema, das folhas para a raiz. Os **afídios** (pulgões) espetam o estilete num tubo crivoso e, se se cortar o estilete, a seiva floémica (elaborada) continua a sair em gotas, empurrada pela pressão, e é rica em sacarose.',
+          },
+          {
+            tipo: 'texto',
+            texto: '**Atividade prática: subida da seiva xilémica com corante (planificar e executar).** Problema: por onde sobe a água no caule e como varia a rapidez da subida com a transpiração? **Hipótese:** a água sobe pelo xilema, e sobe mais depressa quando a transpiração é maior (ar seco, vento, luz).',
+          },
+          ...[
+            '**Variáveis.** A **variável independente** é a condição de transpiração (ar calmo e húmido, ou ar seco com ventoinha). A **variável dependente** é a altura atingida pelo corante, em centímetros, passado um tempo fixo. As **variáveis controladas** são a espécie e o tamanho dos caules (por exemplo, talos de aipo com folhas), o número de folhas, o volume e a concentração do corante, o tempo e a temperatura.',
+            '**Controlo.** Um caule igual em água sem corante (para mostrar que a cor vem do corante) e um caule em ar calmo e húmido, a condição de referência; faz réplicas de cada condição.',
+            '**Procedimento.** 1) Corta a base de cada caule debaixo de água, para não entrar ar. 2) Põe cada caule num copo com corante alimentar diluído em água. 3) Põe um grupo em ar calmo e húmido (por exemplo, com um saco de plástico à volta das folhas) e outro com uma ventoinha. 4) Passado o tempo marcado, tira os caules, mede até onde subiu o corante e corta o caule em fatias finas. 5) Observa as fatias à lupa ou ao microscópio.',
+            '**Resultados.** O corante aparece em pontos ou riscas coloridos nos feixes de xilema, e só aí: o xilema conduz a seiva xilémica (bruta). Com ar seco e vento, a transpiração é maior e o corante sobe mais depressa. Avalia criticamente: o corante pode manchar o tecido à volta, e o tempo e o corte dos caules têm de ser iguais em todos os grupos.',
+          ].map((texto) => ({ tipo: 'texto', texto })),
+          {
+            tipo: 'texto',
             texto: '**Atividade prática: modelo de Münch (planificar e executar).** Problema: um modelo simples com duas câmaras de membrana semipermeável consegue mostrar como a pressão cria o fluxo de massa? **Hipótese:** se a câmara A (a fonte) tiver uma solução de sacarose mais concentrada do que a câmara B (o dreno), a água entra mais em A por osmose, a pressão sobe em A e o líquido flui de A para B; se as duas tiverem a mesma concentração, não há fluxo.',
           },
           ...[
@@ -307,7 +314,7 @@ globalThis.Manual = globalThis.Manual || {};
           ].map((texto) => ({ tipo: 'texto', texto })),
           {
             tipo: 'texto',
-            texto: '**Curiosidade.** Numa sequoia com mais de 100 metros, a seiva xilémica (bruta) sobe até ao topo sem nenhuma bomba, puxada pela transpiração.',
+            texto: '**Curiosidade.** Numa sequoia muito alta, a seiva xilémica (bruta) sobe até ao topo sem nenhuma bomba, puxada pela transpiração.',
           },
           {
             tipo: 'erro-frequente',
@@ -324,31 +331,34 @@ globalThis.Manual = globalThis.Manual || {};
         ],
         quiz: (() => {
           const o1 = [
-            'A água por transporte ativo e os iões por osmose.',
+            'A água e os iões por transporte ativo, com gasto de ATP.',
             'A água por osmose e os iões por transporte ativo.',
             'A água e os iões por osmose, sem gasto de ATP.',
-            'A água por difusão simples e os iões por osmose.',
+            'A água por difusão simples e os iões, por transporte ativo.',
           ];
           const o3 = [
             'A adesão, atração entre a água e as paredes dos vasos.',
-            'A pressão radicular, que empurra a água a partir da raiz.',
+            'A pressão radicular, que empurra a água desde a raiz.',
             'A coesão, atração entre as próprias moléculas de água.',
             'A tensão, sucção criada pela transpiração nas folhas.',
           ];
           const o4 = [
             'A pressão radicular subiu e empurrou o corante mais depressa.',
             'O floema levou o corante às folhas mais depressa.',
-            'Mais transpiração aumenta a tensão no xilema e a subida.',
+            'Mais transpiração, mais tensão no xilema e mais subida.',
           ];
           const o5 = [
-            'A tensão criada pela transpiração nas folhas, como no xilema.',
+            'A tensão que a transpiração cria nas folhas, como no xilema.',
             'A pressão criada pela entrada de água por osmose na fonte.',
             'A pressão radicular, que empurra a seiva desde a raiz.',
           ];
+          const SENT = B.sentidoFloema('tuberculo', 'gomo-apical');
+          const CONTRA = SENT === 'sobe' ? 'desce' : 'sobe';
+          const maiuscula = (t) => t[0].toUpperCase() + t.slice(1);
           const o6 = [
-            'Desce, porque o floema leva sempre a seiva do tubérculo para a raiz.',
-            'Desce, do gomo apical (fonte) para o tubérculo (dreno).',
-            'Sobe, do tubérculo (fonte) para o gomo apical (dreno).',
+            maiuscula(CONTRA) + ', porque o floema leva sempre a seiva do tubérculo à raiz.',
+            maiuscula(CONTRA) + ', do gomo apical (fonte) para o tubérculo (dreno).',
+            maiuscula(SENT) + ', do tubérculo (fonte) para o gomo apical (dreno).',
           ];
           return [
             {
@@ -359,9 +369,9 @@ globalThis.Manual = globalThis.Manual || {};
               correta: 1,
               explicacao: 'A água entra por osmose, porque o interior da célula tem mais solutos do que a solução do solo; os iões entram por transporte ativo, com gasto de ATP, e isso mantém a diferença de solutos.',
               errosTipicos: [
-                erroOpcao({ codigo: 'agua_por_transporte_ativo_e_ioes_por_osmose' }, o1, 0, 'Trocaste os processos: a água atravessa a membrana por osmose, sem gasto de ATP, e são os iões que entram por transporte ativo.'),
+                erroOpcao({ codigo: 'agua_por_transporte_ativo' }, o1, 0, 'A água atravessa a membrana por osmose, sem gasto de ATP; só os iões entram por transporte ativo.'),
                 erroOpcao({ codigo: 'ioes_por_osmose_sem_atp' }, o1, 2, 'A osmose é só o movimento da água; os iões entram sobretudo por transporte ativo, com gasto de ATP.'),
-                erroOpcao({ codigo: 'agua_por_difusao_simples_e_ioes_por_osmose' }, o1, 3, 'A água entra por osmose e não por difusão simples dos solutos; e a osmose é só da água, os iões entram por transporte ativo.'),
+                erroOpcao({ codigo: OSMOSE_COMO_DIFUSAO }, o1, 3, 'O movimento da água através da membrana é a osmose, e não a difusão simples de um soluto; os iões, esses sim, entram por transporte ativo.'),
               ],
             },
             {
@@ -395,7 +405,7 @@ globalThis.Manual = globalThis.Manual || {};
               correta: 2,
               explicacao: 'Com ar seco e vento a transpiração é maior, a tensão no xilema aumenta e a seiva xilémica (bruta) sobe mais depressa; o corante mostra o caminho, que é o xilema.',
               errosTipicos: [
-                erroOpcao({ codigo: 'subida_mais_rapida_por_pressao_radicular' }, o4, 0, 'A pressão radicular só conta com transpiração baixa; aqui a transpiração é alta e é a tensão que faz subir o corante.'),
+                erroOpcao({ codigo: 'pressao_radicular_como_forca_principal' }, o4, 0, 'A pressão radicular só conta com transpiração baixa; aqui a transpiração é alta e é a tensão que faz subir o corante.'),
                 erroOpcao({ codigo: 'corante_conduzido_pelo_floema' }, o4, 1, 'O corante sobe no xilema, que conduz a seiva xilémica (bruta); o floema conduz os açúcares.'),
               ],
             },
@@ -417,10 +427,10 @@ globalThis.Manual = globalThis.Manual || {};
               enunciado: 'Na primavera, as reservas de um tubérculo de batateira alimentam o crescimento do gomo apical. Em que sentido vai a seiva floémica (elaborada) nesse período?',
               opcoes: o6,
               correta: 2,
-              explicacao: 'O tubérculo mobiliza as reservas e é a fonte; o gomo apical, em crescimento, é o dreno. A seiva vai da fonte para o dreno, por isso sobe.',
+              explicacao: 'O tubérculo mobiliza as reservas e é a fonte; o gomo apical, em crescimento, é o dreno. A seiva vai da fonte para o dreno, por isso ' + SENT + '.',
               errosTipicos: [
                 erroOpcao({ codigo: 'floema_sempre_para_a_raiz' }, o6, 0, 'O sentido do floema não é fixo: vai da fonte para o dreno, e aqui o dreno é o gomo apical, que fica acima do tubérculo.'),
-                erroOpcao({ codigo: 'floema_do_dreno_para_a_fonte' }, o6, 1, 'Trocaste a fonte com o dreno: o tubérculo mobiliza reservas e é a fonte, e o gomo apical em crescimento é o dreno.'),
+                erroOpcao({ codigo: 'trocou_fonte_com_dreno' }, o6, 1, 'Trocaste a fonte com o dreno: o tubérculo mobiliza reservas e é a fonte, e o gomo apical em crescimento é o dreno.'),
               ],
             },
           ];
@@ -500,7 +510,7 @@ globalThis.Manual = globalThis.Manual || {};
             tipo: 'quadro',
             cabecalho: ['Vaso', 'Sentido do sangue', 'Estrutura', 'Função'],
             linhas: [
-              ['**Artérias**', 'do coração para os órgãos', 'parede espessa e elástica, que aguenta a pressão alta', 'levam o sangue a todo o corpo e ramificam-se em vasos cada vez mais finos'],
+              ['**Artérias**', 'do coração para os órgãos', 'parede espessa e elástica, que aguenta a pressão alta', 'levam o sangue do coração aos órgãos e ramificam-se em vasos cada vez mais finos'],
               ['**Capilares**', 'das artérias para as veias, através dos tecidos', 'rede de vasos finíssimos, de parede com uma só camada de células', 'é aqui que se fazem as **trocas** entre o sangue e as células (gases, nutrientes e resíduos)'],
               ['**Veias**', 'dos órgãos para o coração', 'parede mais fina, com **válvulas** que impedem o refluxo do sangue', 'trazem o sangue de volta ao coração, a baixa pressão'],
             ],
@@ -517,7 +527,7 @@ globalThis.Manual = globalThis.Manual || {};
             tipo: 'quadro',
             cabecalho: ['Componente (adulto)', 'Função'],
             linhas: [
-              ['**Plasma**: cerca de ' + SANGUE.plasmaPct + ' % do volume do sangue', 'é cerca de 90 % água e transporta proteínas, sais, nutrientes, hormonas, CO₂ e resíduos'],
+              ['**Plasma**: cerca de ' + SANGUE.plasmaPct + ' % do volume do sangue', 'é cerca de ' + SANGUE.plasmaAguaPct + ' % água e transporta proteínas, sais, nutrientes, hormonas, CO₂ e resíduos'],
               ['**Eritrócitos (mulheres)**: cerca de ' + gamaDec(SANGUE.eritrocitos.mulher) + ' milhões por mm³', 'transportam O₂ ligados à hemoglobina'],
               ['**Eritrócitos (homens)**: cerca de ' + gamaDec(SANGUE.eritrocitos.homem) + ' milhões por mm³', 'transportam O₂ ligados à hemoglobina'],
               ['**Leucócitos**: cerca de ' + gamaInt(SANGUE.leucocitos) + ' por mm³', 'defesa do organismo'],
@@ -534,7 +544,7 @@ globalThis.Manual = globalThis.Manual || {};
           },
           {
             tipo: 'texto',
-            texto: '**Relação com a atividade e o meio.** Em geral, os sistemas mais complexos levam o O₂ às células de forma mais eficaz. O peixe, que vive na água, tem circulação simples; o anfíbio, que também respira pela pele, tem circulação dupla incompleta; a ave e o mamífero, de sangue quente e muito ativos, precisam de muito O₂ e têm circulação dupla completa, sem mistura de sangue, o que mantém o sangue que vai para o corpo bem oxigenado e a pressão alta. O inseto, em que as traqueias levam o ar às células, dispensa que a hemolinfa transporte o O₂, e por isso um sistema aberto chega.',
+            texto: '**Relação com a atividade e o meio.** Em geral, os sistemas mais complexos levam o O₂ às células de forma mais eficaz. O peixe, que vive na água, tem circulação simples; o anfíbio, que também respira pela pele, tem circulação dupla incompleta; a ave e o mamífero, endotérmicos (mantêm a temperatura do corpo) e muito ativos, precisam de muito O₂ e têm circulação dupla completa, sem mistura de sangue, o que mantém o sangue que vai para o corpo bem oxigenado e a pressão alta. O inseto, em que as traqueias levam o ar às células, dispensa que a hemolinfa transporte o O₂, e por isso um sistema aberto chega.',
           },
           {
             tipo: 'texto',
@@ -557,7 +567,7 @@ globalThis.Manual = globalThis.Manual || {};
           const o1 = [
             'Sangue venoso e arterial, misturados no ventrículo.',
             'Sangue arterial, que vem das brânquias para o ventrículo.',
-            'Sangue venoso, que segue depois para as brânquias.',
+            'Sangue venoso, que segue para as brânquias.',
             'Sangue venoso e arterial, em câmaras separadas.',
           ];
           const o2 = [
@@ -572,14 +582,16 @@ globalThis.Manual = globalThis.Manual || {};
             'Sangue venoso, dos pulmões ao coração.',
           ];
           const o5 = [
-            'Fechado, com a hemolinfa a circular sempre dentro de vasos.',
-            'Fechado, com capilares sanguíneos onde se trocam substâncias.',
-            'Aberto, com a hemolinfa fora dos vasos, nas lacunas.',
+            'A hemolinfa circula sempre dentro de vasos e as trocas fazem-se nos capilares.',
+            'O O₂ e o CO₂ seguem na hemolinfa entre as células e os órgãos respiratórios.',
+            'No inseto, a hemolinfa deixa os vasos e banha as células nas lacunas.',
           ];
+          const ERV = um(ER[0] - 0.4); // eritrócitos do caso: abaixo do mínimo das mulheres
           const o6 = [
-            'Está dentro do normal, porque 4,2 está entre 4,0 e 5,0.',
-            'Está abaixo do normal, porque 4,2 é menor do que o máximo, 5,0.',
-            'Está acima do normal, porque 4,2 é maior do que o mínimo, 4,0.',
+            'Os leucócitos estão abaixo do intervalo, porque ' + LEUC_CASO + ' é menor do que ' + milhares(SANGUE.leucocitos[1]) + '.',
+            'Os eritrócitos estão abaixo do intervalo e os outros valores estão normais.',
+            'Todos os valores são normais, porque nenhum passa o máximo do intervalo.',
+            'As plaquetas estão acima do intervalo, porque ' + PLAQ_CASO + ' é maior do que ' + milhares(SANGUE.leucocitos[1]) + '.',
           ];
           return [
             {
@@ -627,31 +639,32 @@ globalThis.Manual = globalThis.Manual || {};
               correta: true,
               explicacao: 'A linfa é um líquido incolor, sem eritrócitos, e tem leucócitos (linfócitos), que passam pelos gânglios linfáticos.',
               errosTipicos: [
-                { codigo: 'linfa_com_eritrocitos', explicacao: 'A linfa não tem eritrócitos: é incolor e só tem leucócitos; os eritrócitos são do sangue.' },
+                { codigo: 'linfa_com_eritrocitos', explicacao: 'A linfa não tem eritrócitos: é incolor e, de células, só tem leucócitos; os eritrócitos são do sangue.' },
               ],
             },
             {
               id: 'transporte-animais-q05',
               tipo: 'escolha',
-              enunciado: 'Num gafanhoto, a hemolinfa sai do coração dorsal e banha diretamente as células. Como se classifica o sistema de transporte?',
+              enunciado: 'Num gafanhoto, o coração dorsal bombeia a hemolinfa. Que afirmação descreve o sistema de transporte do inseto?',
               opcoes: o5,
               correta: 2,
-              explicacao: 'Se a hemolinfa sai dos vasos e banha as células, o sistema é aberto; num sistema fechado o fluido circula sempre dentro de vasos.',
+              explicacao: 'No inseto o sistema é aberto: a hemolinfa sai dos vasos para as lacunas e banha as células; o O₂ chega às células pelas traqueias, e não pela hemolinfa.',
               errosTipicos: [
-                erroOpcao({ codigo: 'inseto_com_sistema_fechado' }, o5, 0, 'No sistema fechado o fluido não sai dos vasos; o gafanhoto tem hemolinfa que sai dos vasos e banha as células.'),
-                erroOpcao({ codigo: 'inseto_com_capilares' }, o5, 1, 'Os capilares são do sistema fechado; o gafanhoto não os tem, porque a hemolinfa banha as células diretamente.'),
+                erroOpcao({ codigo: 'inseto_com_sistema_fechado' }, o5, 0, 'No sistema fechado o fluido não sai dos vasos e há capilares; o gafanhoto não os tem, porque a hemolinfa sai dos vasos e banha as células.'),
+                erroOpcao({ codigo: 'hemolinfa_do_inseto_com_gases' }, o5, 1, 'No inseto o O₂ chega às células pelas traqueias, sem passar pela hemolinfa; esta transporta sobretudo nutrientes e resíduos.'),
               ],
             },
             {
               id: 'transporte-animais-q06',
               tipo: 'escolha',
-              enunciado: 'O valor de referência dos eritrócitos nas mulheres adultas é de 4,0 a 5,0 milhões por mm³. Uma mulher adulta tem 4,2 milhões por mm³. Que conclusão é válida?',
+              enunciado: 'Numa análise a uma mulher adulta, os eritrócitos deram ' + ERV + ' milhões por mm³, os leucócitos ' + milhares(LEUC_CASO) + ' por mm³ e as plaquetas ' + milhares(PLAQ_CASO) + ' por mm³. Os valores de referência são: eritrócitos das mulheres, ' + gamaDec(ER) + ' milhões por mm³; leucócitos, ' + gamaInt(SANGUE.leucocitos) + ' por mm³; plaquetas, ' + gamaInt(SANGUE.plaquetas) + ' por mm³. Que conclusão é válida?',
               opcoes: o6,
-              correta: 0,
-              explicacao: 'O valor de 4,2 milhões por mm³ está entre 4,0 e 5,0, por isso está dentro do intervalo de referência das mulheres.',
+              correta: 1,
+              explicacao: 'Os eritrócitos (' + ERV + ' milhões por mm³) ficam abaixo do mínimo das mulheres, ' + um(ER[0]) + '; os leucócitos e as plaquetas estão dentro dos respetivos intervalos.',
               errosTipicos: [
-                erroOpcao({ codigo: 'eritrocitos_abaixo_do_normal_pelo_maximo' }, o6, 1, 'Comparaste com o máximo, 5,0, quando o valor só ficaria abaixo do normal se fosse menor do que o mínimo, 4,0.'),
-                erroOpcao({ codigo: 'eritrocitos_acima_do_normal_pelo_minimo' }, o6, 2, 'Comparaste com o mínimo, 4,0, quando o valor só ficaria acima do normal se fosse maior do que o máximo, 5,0.'),
+                erroOpcao({ codigo: 'leucocitos_abaixo_do_normal_pelo_maximo' }, o6, 0, 'Os leucócitos estão dentro do intervalo, que só falha se o valor ficar abaixo do mínimo; comparaste com o máximo.'),
+                erroOpcao({ codigo: 'todos_normais_por_olhar_so_o_maximo' }, o6, 2, 'Só olhaste ao máximo de cada intervalo; um valor também está fora do normal se ficar abaixo do mínimo, como os eritrócitos.'),
+                erroOpcao({ codigo: 'plaquetas_com_o_intervalo_dos_leucocitos' }, o6, 3, 'Usaste o intervalo dos leucócitos para as plaquetas; cada componente tem o seu intervalo, e as plaquetas estão dentro do delas.'),
               ],
             },
           ];

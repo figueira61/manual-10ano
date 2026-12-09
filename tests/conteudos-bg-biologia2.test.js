@@ -52,7 +52,10 @@ function oficialEsquerda() {
   assert.ok(i0 > 0, 'não encontrei as páginas de Distribuição de matéria no texto oficial');
   const CABECALHO = /^(ORIENTADAS|PÁG[.]|APRENDIZAGENS|ORGANIZADOR|O aluno deve|ALUNOS|[(]Exemplos|Tema( |$))/;
   let t = '';
-  for (const bruta of linhas.slice(i0, i0 + 82)) {
+  // a janela acaba na linha da última frase das AE de Biologia (estruturas respiratórias), e não num número fixo de linhas
+  const i1 = linhas.findIndex((l, i) => i > i0 && /às condições do meio em que vivem[.]?\s*$/.test(l) && /respiratórias|dos animais|adapta|vivem/.test(l) && linhas.slice(i0, i).some((x) => /estruturas respiratórias/.test(x)));
+  assert.ok(i1 > i0, 'não encontrei o fim das AE de Biologia no texto oficial');
+  for (const bruta of linhas.slice(i0, i1 + 1)) {
     if (CABECALHO.test(bruta.trim())) continue;
     const l = bruta.replace(/^\S.*?\s{2,}/, '').trim().replace(/\s{2,}.*$/, '').replace(/^§\s*/, '');
     if (!l) continue;
@@ -157,7 +160,9 @@ test('distribuição de matéria: cada opção errada e cada V/F tem o seu erro 
 test('distribuição de matéria: códigos de erro únicos no tema e que não repetem os de Geologia nem os da 4B', () => {
   const todos = subtemas().flatMap((s) => s.quiz.flatMap((p) => (p.errosTipicos || []).map((e) => e.codigo)));
   assert.ok(todos.length >= 20);
-  assert.equal(new Set(todos).size, todos.length, 'código repetido no tema');
+  // o mesmo erro de conceção (pressão radicular como força principal da subida) aparece em duas perguntas e tem um só código
+  const repetidos = todos.filter((c, i) => todos.indexOf(c) !== i);
+  assert.deepEqual([...new Set(repetidos)], ['pressao_radicular_como_forca_principal'], 'código repetido no tema');
   assert.ok(todos.every((c) => /^[a-z0-9_]+$/.test(c)));
   const outros = ['conteudos/bg/geologia-metodos.js', 'conteudos/bg/geosfera.js', 'conteudos/bg/biodiversidade.js', 'conteudos/bg/obtencao-materia.js']
     .map((f) => fs.readFileSync(path.join(RAIZ, f), 'utf8')).join('\n');
@@ -413,4 +418,90 @@ test('distribuição de matéria: curiosidades de uma só frase e terminologia d
   assert.ok(!/replicação|tradução|transcrição/i.test(todo));
   // a respiração e as trocas gasosas são de outros subtemas (Tasks 7+)
   assert.ok(!/ciclo de Krebs|fermentação/i.test(todo));
+});
+
+// ---------- valores só de Manual.dadosBiologia; um erro de conceção, um código; ordem das secções ----------
+test('distribuição de matéria: todos os valores do sangue no tema são os de Manual.dadosBiologia.sangue (texto, quadros e perguntas)', () => {
+  const { Manual } = carregarTudo();
+  const S = Manual.dadosBiologia.sangue;
+  const um = (x) => x.toFixed(1).replace('.', ',');
+  const mil = (n) => (n >= 10000 ? String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ' ') : String(n));
+  const permitidas = new Set([
+    um(S.eritrocitos.mulher[0]) + '–' + um(S.eritrocitos.mulher[1]),
+    um(S.eritrocitos.homem[0]) + '–' + um(S.eritrocitos.homem[1]),
+    mil(S.leucocitos[0]) + '–' + mil(S.leucocitos[1]),
+    mil(S.plaquetas[0]) + '–' + mil(S.plaquetas[1]),
+  ]);
+  const t = JSON.stringify(porId()['transporte-animais']);
+  const intervalos = [...t.matchAll(/[0-9][0-9 ]*(?:,[0-9]+)?–[0-9][0-9 ]*(?:,[0-9]+)?/g)].map((m) => m[0].trim());
+  assert.ok(intervalos.length >= 5, 'poucos intervalos encontrados: ' + intervalos.length);
+  for (const r of intervalos) assert.ok(permitidas.has(r), 'intervalo que não vem de dadosBiologia: ' + r);
+  // percentagens do plasma
+  const pcts = [...t.matchAll(/([0-9]+) %/g)].map((m) => Number(m[1]));
+  assert.deepEqual([...new Set(pcts)].sort((a, b) => a - b), [S.plasmaPct, S.plasmaAguaPct].sort((a, b) => a - b));
+  assert.equal(S.plasmaAguaPct, 90);
+  assert.match(Manual.dadosBiologia.fontes.sangue, /90 %/);
+  // a pergunta de leitura de análises usa os intervalos dos dados, só de mulheres
+  const q = porId()['transporte-animais'].quiz.find((p) => p.id === 'transporte-animais-q06');
+  for (const r of [...permitidas].filter((x) => x !== um(S.eritrocitos.homem[0]) + '–' + um(S.eritrocitos.homem[1]))) assert.ok(q.enunciado.includes(r), 'q06 sem ' + r);
+  assert.ok(!q.enunciado.includes(um(S.eritrocitos.homem[0])), 'q06 mistura o intervalo dos homens');
+  // o caso do enunciado: eritrócitos abaixo do mínimo, leucócitos e plaquetas dentro, segundo Manual.biologia.foraDoNormal
+  const nums = (g) => Number(g.replace(/ /g, '').replace(',', '.'));
+  const e = q.enunciado.match(/eritrócitos deram ([0-9,]+) milhões/)[1];
+  const l = q.enunciado.match(/leucócitos ([0-9 ]+) por/)[1];
+  const p = q.enunciado.match(/plaquetas ([0-9 ]+) por/)[1];
+  assert.equal(Manual.biologia.foraDoNormal('eritrocitos', nums(e), 'mulher'), 'baixo');
+  assert.equal(Manual.biologia.foraDoNormal('leucocitos', nums(l)), 'normal');
+  assert.equal(Manual.biologia.foraDoNormal('plaquetas', nums(p)), 'normal');
+  assert.match(q.opcoes[q.correta], /^Os eritrócitos estão abaixo/);
+  assert.match(q.enunciado, /mulher/);
+  assert.ok(!/homem/.test(q.enunciado));
+});
+
+test('distribuição de matéria: um erro de conceção, um código (nenhum código novo repete um dos geradores ou de EXCECOES com outro nome de erro)', () => {
+  const { Manual } = carregarTudo();
+  const REUTILIZADOS = ['osmose_como_difusao_simples']; // código da 4B reutilizado de propósito (a água entra por osmose, não por difusão simples)
+  const todos = subtemas().flatMap((s) => s.quiz.flatMap((p) => (p.errosTipicos || []).map((e) => e.codigo)));
+  const geradores = [];
+  const pasta = path.join(RAIZ, 'js/geradores');
+  const ler = (d) => fs.readdirSync(d, { withFileTypes: true }).forEach((x) => (x.isDirectory() ? ler(path.join(d, x.name)) : geradores.push(fs.readFileSync(path.join(d, x.name), 'utf8'))));
+  ler(pasta);
+  const fonteGeradores = geradores.join('\n');
+  for (const c of todos) {
+    if (REUTILIZADOS.includes(c)) { assert.ok(fonteGeradores.includes(c), 'reutilizado mas inexistente: ' + c); continue; }
+    assert.ok(!fonteGeradores.includes(c), 'código já usado num gerador: ' + c);
+  }
+  // dois códigos novos nunca têm o mesmo texto em EXCECOES
+  const textos = [...new Set(todos)].filter((c) => !REUTILIZADOS.includes(c)).map((c) => Manual.painel.EXCECOES[c]);
+  assert.equal(new Set(textos).size, textos.length);
+  // os dois erros de «pressão radicular» da subida da seiva são um só código
+  const comPressao = [...new Set(todos)].filter((c) => /pressao_radicular/.test(c));
+  assert.deepEqual(comPressao.sort(), ['coesao_como_pressao_radicular', 'floema_movido_pela_pressao_radicular', 'pressao_radicular_como_forca_principal']);
+  assert.equal(todos.filter((c) => c === 'pressao_radicular_como_forca_principal').length, 2);
+  assert.ok(!('subida_mais_rapida_por_pressao_radicular' in Manual.painel.EXCECOES));
+  assert.ok(!(('floema_do_dreno_para_a_fonte') in Manual.painel.EXCECOES));
+  // transporte-plantas-q01: um erro por opção (água por osmose, iões por transporte ativo)
+  const q1 = porId()['transporte-plantas'].quiz.find((p) => p.id === 'transporte-plantas-q01');
+  assert.deepEqual(q1.errosTipicos.map((e) => e.codigo).sort(), ['agua_por_transporte_ativo', 'ioes_por_osmose_sem_atp', 'osmose_como_difusao_simples']);
+  assert.ok(q1.opcoes.every((o) => (o.match(/ por /g) || []).length <= 2));
+});
+
+test('distribuição de matéria: transporte-plantas segue o índice do manual (spec §9): raiz → xilema → floema → atividades, com as experiências depois da teoria', () => {
+  const b = porId()['transporte-plantas'].essencial;
+  const pos = (re) => b.findIndex((x) => x.tipo === 'texto' && re.test(x.texto));
+  const posEsq = (id, sep) => b.findIndex((x) => x.id === id && (x.opcoes || {}).separador === sep);
+  const ordem = [
+    pos(/^[*][*]Absorção de água/),
+    pos(/^[*][*]Pressão radicular/),
+    pos(/^[*][*]Tensão-coesão-adesão/),
+    posEsq('bg-seiva', 'xilema'),
+    pos(/^[*][*]Seiva floémica \(elaborada\): fluxo de massa/),
+    pos(/^[*][*]Os passos do fluxo de massa/),
+    posEsq('bg-seiva', 'floema'),
+    pos(/^[*][*]Experiências clássicas/),
+    pos(/^[*][*]Atividade prática: subida da seiva xilémica com corante/),
+    pos(/^[*][*]Atividade prática: modelo de Münch/),
+  ];
+  assert.ok(ordem.every((i) => i >= 0), 'falta uma secção: ' + ordem.join(','));
+  assert.deepEqual([...ordem].sort((x, y) => x - y), ordem, 'secções fora de ordem: ' + ordem.join(','));
 });

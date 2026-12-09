@@ -368,6 +368,7 @@ test('Dom. 5–6 dados: balanço da respiração, circulação e sangue', () => 
   assert.equal(D.circulacao.minhoca.sistema, 'fechado');
   assert.deepEqual(D.sangue.eritrocitos, { mulher: [4.0, 5.0], homem: [4.5, 5.5] });
   assert.equal(D.sangue.plasmaPct, 55);
+  assert.equal(D.sangue.plasmaAguaPct, 90);
   assert.deepEqual(D.leveduras.tOtima, [30, 35]);
   assert.equal(D.leveduras.tDesnatura, 50);
 });

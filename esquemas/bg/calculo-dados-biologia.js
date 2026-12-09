@@ -183,6 +183,7 @@ Manual.dadosBiologia = (function () {
   // Valores de referência aproximados de um adulto saudável. Eritrócitos em milhões por mm³; leucócitos e plaquetas por mm³.
   const sangue = {
     plasmaPct: 55,
+    plasmaAguaPct: 90, // percentagem de água no plasma
     eritrocitos: { mulher: [4.0, 5.0], homem: [4.5, 5.5] },
     leucocitos: [4000, 11000],
     plaquetas: [150000, 400000],
@@ -211,7 +212,7 @@ Manual.dadosBiologia = (function () {
     teia: 'Regimes alimentares simplificados a partir de conhecimento geral; a confirmar em FishBase, no Livro Vermelho dos Mamíferos de Portugal e no Atlas das Aves Nidificantes.',
     respiracao: 'Balanço por glicose e equações a confirmar em Campbell Biology, cap. 9, e num manual português de Biologia e Geologia do 10.º ano (glicólise 2 ATP, ciclo de Krebs 2 ATP, cadeia transportadora 32 ATP; total aeróbio 36 ATP; C₆H₁₂O₆ + 6 O₂ → 6 CO₂ + 6 H₂O; fermentação alcoólica 2 etanol + 2 CO₂; fermentação lática 2 ácido lático; 2 ATP nas duas).',
     circulacao: 'Conhecimento geral, a confirmar em Campbell Biology, cap. 42, e num manual português de Biologia e Geologia do 10.º ano (sistema aberto e fechado; circulação simples, dupla incompleta e dupla completa).',
-    sangue: 'Valores de referência aproximados de adultos, a confirmar em Campbell Biology, cap. 42, e em tabelas laboratoriais correntes; variam com o laboratório.',
+    sangue: 'Valores de referência aproximados de adultos, a confirmar em Campbell Biology, cap. 42, e em tabelas laboratoriais correntes (plasma ≈ 55 % do volume do sangue e ≈ 90 % de água); variam com o laboratório.',
     leveduras: 'Modelo baseado em atividade laboratorial corrente (fermentação por leveduras em função da temperatura; ótimo ≈ 30–35 °C, desnaturação a partir de ≈ 50 °C); a taxa é um modelo, não uma medição.',
     seiva: 'Modelo baseado em Campbell Biology, cap. 36 (teoria da tensão-coesão-adesão e pressão radicular): níveis qualitativos de 1 a 3 (0 sem fluxo), em unidades arbitrárias, a confirmar num manual português de Biologia e Geologia do 10.º ano; não são medições.',
     floema: 'Modelo baseado em Campbell Biology, cap. 36 (fluxo de massa do floema: da fonte para o dreno, em qualquer sentido); os casos tabelados (folha adulta, tubérculo, raiz, gomo apical) são um catálogo simplificado, a confirmar; nos outros casos o sentido vem das alturas do cenário.',
