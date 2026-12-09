@@ -272,17 +272,17 @@ Manual.biologia = (function () {
     const g = D().respiracao.porGlicose;
     const L = D().respiracao.locais;
     const cito = procariotica ? 'citoplasma' : null;
-    const gli = { etapa: 'glicolise', nome: 'glicólise', local: cito || L.glicolise, entradas: ['glicose', 'NAD⁺', 'ADP + Pi'], saidas: ['piruvato', 'NADH', 'ATP'], atp: g.glicolise.atp };
+    const gli = { etapa: 'glicolise', nome: 'glicólise', local: cito || L.glicolise, entradas: ['glicose', 'NAD⁺', 'ADP + Pi'], saidas: ['ácido pirúvico', 'NADH', 'ATP'], atp: g.glicolise.atp };
     if (p === 'aerobia') {
       return [
         gli,
-        { etapa: 'acetilCoA', nome: 'formação de acetil-CoA', local: cito || L.acetilCoA, entradas: ['piruvato', 'NAD⁺'], saidas: ['acetil-CoA', 'CO₂', 'NADH'], atp: 0 },
+        { etapa: 'acetilCoA', nome: 'formação de acetil-CoA', local: cito || L.acetilCoA, entradas: ['ácido pirúvico', 'NAD⁺'], saidas: ['acetil-CoA', 'CO₂', 'NADH'], atp: 0 },
         { etapa: 'krebs', nome: 'ciclo de Krebs', local: cito || L.krebs, entradas: ['acetil-CoA', 'NAD⁺', 'FAD', 'ADP + Pi'], saidas: ['CO₂', 'NADH', 'FADH₂', 'ATP'], atp: g.krebs.atp },
         { etapa: 'cadeia', nome: 'cadeia transportadora de eletrões', local: procariotica ? 'membrana' : L.cadeia, entradas: ['NADH', 'FADH₂', 'O₂', 'ADP + Pi'], saidas: ['H₂O', 'NAD⁺', 'FAD', 'ATP'], atp: g.cadeia.atp },
       ];
     }
     const produto = p === 'alcoolica' ? ['etanol', 'CO₂'] : ['ácido lático'];
-    return [gli, { etapa: 'reducaoPiruvato', nome: 'redução do piruvato', local: cito || L.glicolise, entradas: ['piruvato', 'NADH'], saidas: [...produto, 'NAD⁺'], atp: 0 }];
+    return [gli, { etapa: 'reducaoPiruvato', nome: 'redução do ácido pirúvico', local: cito || L.glicolise, entradas: ['ácido pirúvico', 'NADH'], saidas: [...produto, 'NAD⁺'], atp: 0 }];
   }
 
   // Sem O₂ a cadeia para; o NAD⁺ e o FAD não se regeneram, por isso formação de acetil-CoA e ciclo de Krebs também param.

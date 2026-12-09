@@ -419,7 +419,7 @@ test('etapasRespiracao: procariótica usa citoplasma e membrana; fermentação r
   assert.throws(() => B.etapasRespiracao('xpto', {}));
 });
 
-test('semO2: só a glicólise (e a redução do piruvato) continua; Krebs, acetil-CoA e cadeia param', () => {
+test('semO2: só a glicólise (e a redução do ácido pirúvico) continua; Krebs, acetil-CoA e cadeia param', () => {
   assert.equal(B.semO2('glicolise'), 'continua');
   assert.equal(B.semO2('reducaoPiruvato'), 'continua');
   for (const x of ['acetilCoA', 'krebs', 'cadeia']) assert.equal(B.semO2(x), 'para', x);
