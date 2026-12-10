@@ -3,6 +3,7 @@ self.LISTA_CACHE = [
   "conteudos/bg/ae.js",
   "conteudos/bg/biodiversidade.js",
   "conteudos/bg/distribuicao-materia.js",
+  "conteudos/bg/energia.js",
   "conteudos/bg/geologia-metodos.js",
   "conteudos/bg/geosfera.js",
   "conteudos/bg/obtencao-materia.js",
@@ -199,4 +200,4 @@ self.LISTA_CACHE = [
   "vendor/supabase/LICENSE.txt",
   "vendor/supabase/supabase.js"
 ];
-self.VERSAO_CACHE = '8f3b2fa4d6';
+self.VERSAO_CACHE = '056bb8943a';

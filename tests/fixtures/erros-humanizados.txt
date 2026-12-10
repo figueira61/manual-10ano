@@ -14,6 +14,7 @@ achou_que_moleculas_menores_se_atraem_mais → Julgou que moléculas mais pequen
 achou_que_mudava_de_nivel_no_periodo → Julgou que, no mesmo período, os eletrões de valência mudam de nível
 achou_radical_qualquer_atomo_isolado → Julgou radical qualquer átomo isolado
 achou_radical_uma_molecula_estavel → Tomou uma molécula estável por um radical
+acido_piruvico_acumula_sem_reducao → Julgou que o ácido pirúvico se acumula, sem ser reduzido, quando falta O₂
 acido_por_ter_oh → Julgou ácido carboxílico um composto só por ter −OH
 acido_sem_oh → Escolheu ácido carboxílico sem haver −OH no carbono do C=O
 acidos_nucleicos_como_protidos → Tomou os ácidos nucleicos pelos prótidos
@@ -87,6 +88,7 @@ atp_nadph_formados_na_fase_quimica_dos_tilacoides → Julgou que o ATP e o NADPH
 atp_nadph_formados_no_estroma → Julgou que o ATP e o NADPH se formam no estroma
 atp_nadph_formados_no_estroma_na_fase_quimica → Julgou que o ATP e o NADPH se formam no estroma, na fase química
 atribuiu_o_escurecimento_ao_ar → Atribuiu o escurecimento do sal de prata ao ar e não à luz
+ave_com_alveolos → Julgou que a ave tem alvéolos, como o mamífero
 azul_violeta_como_banda_mais_absorvida → Escolheu a luz azul-violeta como a mais absorvida das duas, quando a mais absorvida era a outra
 azul_violeta_como_banda_mais_eficaz → Tomou o azul-violeta pela banda mais eficaz no espetro de ação
 azul_violeta_como_banda_menos_eficaz → Tomou o azul-violeta pela banda menos eficaz no espetro de ação
@@ -103,6 +105,7 @@ biosfera_como_atmosfera → Pôs na atmosfera um ser vivo (é da biosfera)
 biosfera_como_geosfera → Pôs na geosfera um ser vivo (é da biosfera)
 biosfera_como_hidrosfera → Pôs na hidrosfera um ser vivo que vive na água (é da biosfera)
 bomba_de_na_k_como_transporte_passivo → Tomou um transporte ativo (como a bomba de Na⁺/K⁺) por transporte passivo
+branquias_funcionam_fora_da_agua → Julgou que as brânquias retiram o O₂ do ar, fora da água
 calcario_como_marmore → Tomou um calcário por mármore
 calcario_metamorfizado_como_ardosia → Julgou que o calcário metamorfizado dá ardósia
 calcario_metamorfizado_como_quartzito → Julgou que o calcário metamorfizado dá quartzito
@@ -117,6 +120,7 @@ calculou_oh → Calculou todo o segmento OH em vez de GH
 calor_cedido_com_sinal_positivo → Contou o calor cedido como positivo
 calor_contido_num_corpo → Achou que um corpo contém calor (tem energia interna; calor é energia transferida)
 calor_so_inativa_a_enzima → Julgou que o calor só inativa a enzima, quando a desnatura de forma irreversível
+capilares_impedem_a_difusao → Julgou que os capilares impedem a difusão dos gases
 capitalizacao_anual → Usou capitalização anual quando os juros se juntam várias vezes por ano
 carne_mais_dificil_de_digerir_que_a_celulose → Julgou que a carne é mais difícil de digerir do que a celulose
 carnivoro_com_tubo_longo → Julgou que um carnívoro tem o tubo digestivo longo, quando o dos carnívoros é mais curto
@@ -126,6 +130,7 @@ cavidade_gastrovascular_como_sem_sistema → Tomou uma cavidade gastrovascular p
 cavidade_gastrovascular_como_tubo_completo → Tomou uma cavidade gastrovascular (como a da hidra ou da planária) por um tubo digestivo completo, com ânus
 cebola_com_cloroplastos → Julgou que a epiderme de cebola tem cloroplastos
 cebola_sem_parede_celular → Julgou que a epiderme de cebola não tem parede celular
+celulas_anexas_controlam_o_estoma → Julgou que são as células anexas, e não as células-guarda, que abrem e fecham o estoma
 celulose_como_reserva_animal → Tomou a celulose por reserva de energia dos animais
 centro_de_massa_so_em_repouso → Achou que o modelo do centro de massa só serve para corpos parados
 centro_de_massa_so_para_corpos_pequenos → Achou que o modelo do centro de massa só serve para corpos pequenos
@@ -140,8 +145,11 @@ classificou_como_argumento_morfologico → Classificou como morfológico um argu
 classificou_como_argumento_paleoclimatico → Classificou como paleoclimático um argumento de outro tipo
 classificou_como_argumento_paleontologico → Classificou como paleontológico um argumento de outro tipo
 cloroplasto_como_mitocondria → Tomou o cloroplasto pela mitocôndria
+co2_abre_o_estoma → Julgou que o CO₂ abre o estoma
+co2_alto_abre_o_estoma → Julgou que o CO₂ alto abre mais os estomas
 co2_como_limitante_com_pouca_luz → Tomou o CO₂ pelo fator limitante, quando a luz ainda é insuficiente
 co2_como_limitante_com_temperatura_longe_da_otima → Tomou o CO₂ pelo fator limitante, quando a temperatura está longe da ótima
+co2_nao_afeta_o_estoma → Julgou que o CO₂ não afeta a abertura do estoma
 cobrou_todas_as_horas → Cobrou todas as horas, e não só as que ultrapassam o limite
 codigo_numerico_como_quantitativa → Tomou um código numérico por variável quantitativa
 coeficiente_trocado → Multiplicou x pelo coeficiente errado
@@ -263,6 +271,8 @@ contou_uma_passagem_a_mais → Contou uma passagem de nível a mais na cadeia al
 contou_uma_passagem_so → Contou menos passagens de energia entre níveis do que as que há na cadeia (por exemplo, só uma em vez de duas)
 contou_valores → Contou os valores diferentes em vez das observações
 contou_valores_diferentes → Contou os valores diferentes em vez das observações
+contracorrente_acelera_a_agua → Julgou que a contracorrente serve para a água passar mais depressa nas lamelas
+contracorrente_mistura_agua_e_sangue → Julgou que na contracorrente a água se mistura com o sangue
 controlada_como_dependente → Tomou uma variável controlada por uma variável dependente
 controlada_como_independente → Tomou uma variável controlada por uma variável independente
 conveccao_em_vez_de_conducao → Indicou convecção onde a energia passa por condução
@@ -588,7 +598,11 @@ esqueceu_um_intervalo → Esqueceu um dos intervalos do conjunto-solução
 esqueceu_uma_solucao → Esqueceu uma das soluções de f(x) = k
 esqueceu_valor_base → Esqueceu o valor base
 estatuto_igual_em_todas_as_escalas → Julgou que o estatuto de uma espécie é igual em todas as escalas
+estoma_aberto_so_pela_luz → Julgou que a luz abre o estoma mesmo sem água
+estoma_meio_aberto_com_luz_e_sem_agua → Julgou que a luz e a falta de água se compensam e deixam o estoma meio aberto
+estomas_abertos_sem_perda_de_agua → Julgou que com os estomas abertos a planta não perde água
 estroma_como_tilacoides → Tomou o estroma pelos tilacoides
+etapas_procariontes_so_no_citoplasma → Julgou que nos procariontes as etapas depois da glicólise ocorrem só no citoplasma
 excitacao_como_ionizacao → Tomou um estado excitado pela ionização
 excitado_como_fundamental → Tomou um estado excitado pelo estado fundamental
 excitado_como_impossivel → Julgou impossível uma configuração de um estado excitado
@@ -616,6 +630,9 @@ fator_so_na_primeira → Aplicou o fator só à primeira coordenada
 fechado_como_aberto → Chamou aberto a um sistema que só troca energia (é fechado)
 feixes_dispersos_como_dicotiledonea → Julgou que os feixes condutores dispersos são de uma dicotiledónea
 feixes_dispersos_como_planta_avascular → Julgou que uma planta avascular tem feixes condutores
+fermentacao_com_cadeia_transportadora → Julgou que a fermentação usa a cadeia transportadora, com menos O₂
+fermentacao_com_produtos_da_respiracao → Deu os produtos da respiração aeróbia (CO₂ e H₂O) como produtos da fermentação lática
+fermentacao_sem_glicolise → Julgou que a fermentação não tem glicólise
 floema_movido_pela_pressao_radicular → Julgou que a seiva floémica é movida pela pressão radicular
 floema_movido_pela_tensao_da_transpiracao → Julgou que a seiva floémica é movida pela tensão da transpiração, como a xilémica
 floema_sempre_para_a_raiz → Julgou que a seiva floémica vai sempre para a raiz, sem ver a fonte e o dreno
@@ -655,6 +672,7 @@ geosfera_como_atmosfera → Pôs na atmosfera um material rochoso transportado p
 geosfera_como_biosfera → Pôs na biosfera um elemento da geosfera
 geosfera_como_hidrosfera → Pôs na hidrosfera um material rochoso (é da geosfera)
 glicidos_como_lipidos → Tomou os glícidos pelos lípidos
+glicolise_precisa_de_o2 → Julgou que a glicólise precisa de O₂
 gnaisse_como_granito → Tomou um gnaisse por granito
 gobele_para_medir → Usou o gobelé para medir um volume rigoroso
 golgi_como_organelo_sem_membrana → Julgou que o complexo de Golgi não tem membrana
@@ -701,6 +719,8 @@ independente_como_controlada → Tomou a variável independente por uma variáve
 independente_como_dependente → Tomou a variável independente pela variável dependente
 indireto_como_direto → Tomou um método indireto por direto
 infravermelho_com_lambda_menor → Julgou o comprimento de onda do infravermelho menor do que o do visível
+inseto_com_pulmoes → Julgou que o inseto respira por pulmões
+inseto_com_respiracao_cutanea → Julgou que o inseto respira pela pele, como a minhoca
 inseto_com_sistema_fechado → Tomou o sistema de transporte aberto do inseto por fechado
 intensidade_como_magnitude → Tomou uma característica da intensidade pela da magnitude
 interacao_com_um_so_subsistema → Julgou que a interação envolve um só subsistema
@@ -737,9 +757,13 @@ juro_simples → Usou juro simples em vez de juro composto
 justificou_com_a_carga_nuclear_ao_contrario → Justificou o raio com a carga nuclear ao contrário
 justificou_pela_repulsao_entre_eletroes → Justificou a energia de ionização só pela repulsão entre eletrões
 justificou_pelo_numero_de_eletroes_de_valencia → Justificou pelo número de eletrões de valência, que é igual no grupo
+k_sai_na_abertura_do_estoma → Julgou que o estoma abre quando o K⁺ sai das células-guarda
+krebs_continua_porque_nao_usa_o2 → Julgou que o ciclo de Krebs continua sem O₂ por o O₂ não entrar nele, quando sem a cadeia o NAD⁺ e o FAD não se regeneram
+krebs_sem_atp → Julgou que o ciclo de Krebs não produz ATP
 kwh_como_3600_joules → Usou 1 kWh = 3600 J
 lado_trocado → Escolheu o lado errado do zero
 lambda_no_ponto → Multiplicou λ pelo ponto em vez de pelo vetor
+latica_como_alcoolica → Tomou a fermentação lática por alcoólica (etanol e CO₂ nas células musculares)
 lava_acida_como_fluida → Julgou que uma lava ácida é fluida
 lava_basica_como_viscosa → Julgou que a lava basáltica é muito viscosa
 lava_rica_em_silica_como_basica → Chamou básica a uma lava rica em sílica
@@ -784,6 +808,7 @@ maioria_simples → Escolheu o vencedor pelos primeiros lugares em vez de pelos 
 mais_hidrogenios_insaturado → Chamou insaturado ao composto com o máximo de hidrogénios
 mais_quente_emite_menos → Julgou que um corpo mais quente emite menos radiação
 mais_votos_nao_chega → Julgou que ter mais votos dá maioria absoluta
+mamifero_com_fluxo_unidirecional → Julgou que no mamífero o ar passa num só sentido, como na ave
 manto_no_modelo_fisico → Pôs o manto no modelo físico (é do composicional)
 manto_superior_como_camada_plastica → Tomou o manto superior pela camada plástica (é a astenosfera)
 marcador_da_agua_na_glicose → Julgou que o oxigénio marcado da água fica na glicose, quando sai no O₂
@@ -906,9 +931,14 @@ nao_viu_resposta_voluntaria → Não viu que a amostra era de resposta voluntár
 negou_as_ondas_s_antes_da_sombra → Julgou que as ondas S não chegam antes do início da zona de sombra
 nucleo_como_exclusivo_das_vegetais → Julgou que o núcleo é exclusivo das células vegetais
 nucleotido_com_aminoacido → Tomou o nucleótido por aminoácido
+o2_aceitador_na_formacao_de_acetil_coa → Julgou que o O₂ se junta aos eletrões na formação de acetil-CoA
+o2_aceitador_na_glicolise → Julgou que o O₂ se junta aos eletrões na glicólise
+o2_aceitador_no_ciclo_de_krebs → Julgou que o O₂ se junta aos eletrões no ciclo de Krebs
 o2_da_fotossintese_vem_da_glicose → Julgou que o O₂ da fotossíntese vem da glicose
 o2_da_fotossintese_vem_do_co2 → Julgou que o O₂ da fotossíntese vem do CO₂
+o2_difunde_mais_depressa_na_agua → Julgou que o O₂ se difunde mais depressa na água do que no ar
 o2_libertado_sem_luz → Julgou que se liberta O₂ sem luz
+o2_nao_se_dissolve_na_agua → Julgou que o O₂ não se dissolve na água
 o_proprio_eixo → Deu o próprio eixo em vez da paralela por P
 oh_como_og → Tomou OH como OG
 ondas_l_como_mais_rapidas → Julgou que as ondas L chegam antes das ondas P
@@ -963,6 +993,7 @@ pilha_como_alternada → Julgou que uma pilha fornece corrente alternada
 piramidal_sem_par_nao_ligante → Deu geometria piramidal sem par não ligante no átomo central
 placa_continental_em_subduccao → Julgou que a placa continental mergulha sob a oceânica
 plano_coordenado → Deu o plano coordenado em vez do plano por P
+plantas_so_trocam_gases_pelos_estomas → Julgou que as plantas só trocam gases pelos estomas, esquecendo as lentículas e a raiz
 plaquetas_com_o_intervalo_dos_leucocitos → Usou o intervalo dos leucócitos para as plaquetas
 polissacarideos_como_fosfolipidos → Tomou os polissacarídeos pelos fosfolípidos da membrana
 poluicao_como_destruicao_do_habitat → Tomou a poluição pela destruição do habitat
@@ -995,9 +1026,12 @@ predacao_como_parasitismo → Tomou a predação por parasitismo
 predador_direto_como_aumenta → Julgou que a população do predador direto aumenta ao retirar a presa
 preencheu_3d_antes_de_4s → Preencheu o 3d antes do 4s
 prefixo_errado → Usou o prefixo errado para o número de carbonos
+pregas_diminuem_a_area_de_troca → Julgou que as pregas da superfície respiratória diminuem a área de troca
 presa_direta_como_diminui → Julgou que a população da presa direta diminui ao retirar o predador
 pressao_radicular_como_forca_principal → Julgou que a pressão radicular é a principal força da subida da seiva, mesmo com transpiração alta
 primario_como_secundario → Tomou vulcanismo primário por secundário
+procarionte_com_mitocondrias → Julgou que os procariontes têm mitocôndrias
+procarionte_sem_respiracao_aerobia → Julgou que os procariontes, sem mitocôndrias, não fazem respiração aeróbia
 procariotica_como_vegetal → Tomou uma célula procariótica por uma célula vegetal
 processo_espontaneo_reversivel → Achou que um processo espontâneo se inverte sozinho
 produto_dos_seres_vivos_como_biosfera → Pôs na biosfera um produto dos seres vivos (o oxigénio é da atmosfera)
@@ -1045,6 +1079,8 @@ ramo_errado → Usou o ramo errado da função
 razao_invertida → Inverteu a razão
 re_rugoso_como_complexo_de_golgi → Tomou o retículo endoplasmático rugoso pelo complexo de Golgi
 rede_natura_como_ex_situ → Tomou a Rede Natura 2000 por conservação ex situ
+reducao_do_acido_piruvico_gasta_atp → Julgou que a redução do ácido pirúvico gasta ATP
+reducao_do_acido_piruvico_precisa_de_o2 → Julgou que a redução do ácido pirúvico, na fermentação, precisa de O₂
 refletiu_a_translacao → Refletiu também a translação
 refletiu_em_ox → Refletiu no eixo Ox
 refletiu_em_oy → Refletiu no eixo Oy
@@ -1064,6 +1100,7 @@ reticulo_rugoso_como_ribossomas → Tomou o retículo endoplasmático rugoso pel
 ribossomas_como_organelo_membranar → Julgou que os ribossomas são organelos com membrana
 rocha_biogenica_como_biosfera → Pôs na biosfera uma rocha formada por seres vivos
 rodou_90 → Rodou 90° em vez de dar meia-volta
+sacos_aereos_com_trocas_gasosas → Julgou que os sacos aéreos da ave fazem trocas gasosas
 saida_por_endocitose → Tomou a exocitose (saída de substâncias da célula) por endocitose
 saltou_o_divisor_1 → Começou a dividir pelo 2.º divisor (sem a coluna ÷ 1)
 secundario_como_primario → Tomou vulcanismo secundário por primário
@@ -1176,6 +1213,7 @@ subtraiu_percentagem → Retirou a percentagem ao montante em vez de dividir
 subtraiu_quadrados → Subtraiu os quadrados em vez de os somar
 subtraiu_sempre_a_mesma_altura → Tirou sempre a mesma altura em cada ressalto
 subtraiu_taxa → Multiplicou por 1 − taxa em vez de dividir por 1 + taxa
+superficie_respiratoria_seca → Julgou que uma superfície respiratória eficiente é seca, quando tem de ser húmida
 supos_que_todo_o_gelo_funde → Supôs que todo o gelo funde
 taxa_1_1 → Pôs um zero a mais ao converter a taxa para decimal
 taxa_anual_por_periodo → Usou a taxa anual em vez da taxa de cada período
