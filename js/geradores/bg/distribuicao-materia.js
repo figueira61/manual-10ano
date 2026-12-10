@@ -1199,12 +1199,41 @@ globalThis.Manual = globalThis.Manual || {};
   const partilha = (a, b) => palavrasDe(a).some((w) => palavrasDe(b).includes(w));
   const textoSeg = (y, animal) => ART_SEG[animal] + ', o passo pedido, neste percurso do sangue, é «' + y + '».';
   const PERGUNTA_SEG = (d, x) => (d === 1 ? 'logo a seguir a «' + x + '»' : 'logo antes de «' + x + '»');
+  // Escolha: as 4 opções são 4 passos do ciclo sem dois seguidos (se dois fossem vizinhos, o que tem o antecessor entre as opções nunca seria
+  // o certo, porque o antecessor é X) sorteados primeiro, sem olhar para X; depois o certo é um deles ao acaso e a direção é uma das que
+  // lhe dão um X válido. Assim o mesmo conjunto de opções serve a todos os seus quatro passos como resposta certa e ao dois sentidos,
+  // e decorar «este conjunto → esta opção» não ajuda, nem com muito treino.
+  function sorteioSegEscolha(rng) {
+    const animal = escolher(rng, ANIMAIS_SEG.escolha);
+    const r = rotaDe(animal);
+    const n = r.length;
+    const vizinhas = (i, j) => { const k = Math.abs(i - j); return k === 1 || k === n - 1; };
+    for (let t = 0; t < 400; t++) {
+      const pos = [];
+      for (let q = 0; q < 60 && pos.length < 4; q++) {
+        const i = inteiro(rng, 0, n - 1);
+        if (!pos.includes(i) && pos.every((j) => !vizinhas(i, j))) pos.push(i);
+      }
+      if (pos.length < 4) continue;
+      const m = escolher(rng, pos);
+      const ds = [1, -1].filter((d) => !partilha(r[m], r[(m - d + n) % n]));
+      if (!ds.length) continue;
+      const d = escolher(rng, ds);
+      const x = r[(m - d + n) % n];
+      const certo = r[m];
+      const inverso = vizinhoDe(r, x, -d);
+      const salto = vizinhoDe(r, x, 2 * d);
+      const classe = (y) => (y === inverso ? 'inverso' : y === salto ? 'salto' : 'longe');
+      return { animal, r, d, x, certo, candidatos: pos.filter((i) => i !== m).map((i) => ({ y: r[i], classe: classe(r[i]) })) };
+    }
+    return null;
+  }
   function sorteioSeg(rng, formato) {
+    if (formato === 'escolha') return sorteioSegEscolha(rng);
     const animal = escolher(rng, ANIMAIS_SEG[formato]);
     const r = rotaDe(animal);
     const d = rng() < 0.5 ? 1 : -1;
-    // na escolha, X é um passo cujo vizinho não repete palavras de X (o eco do enunciado não denuncia a certa)
-    const x = escolher(rng, r.filter((p) => unico(r, p) && (formato === 'vf' || !partilha(vizinhoDe(r, p, d), p))));
+    const x = escolher(rng, r.filter((p) => unico(r, p)));
     const certo = vizinhoDe(r, x, d);
     const inverso = vizinhoDe(r, x, -d);
     const salto = vizinhoDe(r, x, 2 * d);
@@ -1226,6 +1255,7 @@ globalThis.Manual = globalThis.Manual || {};
     gerar(semente, { formato, contexto, rng }) {
       return tentar(() => {
         const S = sorteioSeg(rng, formato);
+        if (!S) return null;
         const base = {
           enunciado: 'No percurso do sangue ' + DO_ANIMAL[S.animal] + ', que se repete em ciclo (depois do último passo volta o primeiro), ',
           resolucao: RESOLUCAO_SEG(S.animal === 'anfibio' ? 'anfibio' : 'dupla', S),
@@ -1247,10 +1277,8 @@ globalThis.Manual = globalThis.Manual || {};
             verificacao: Object.assign(base.verificacao, { valor: verdadeira }),
           });
         }
-        const pool = S.candidatos.slice();
-        const dist = [];
-        while (dist.length < 3 && pool.length) dist.push(pool.splice(inteiro(rng, 0, pool.length - 1), 1)[0]);
-        if (dist.length < 3) return null;
+        const dist = S.candidatos;
+        if (dist.length !== 3) return null;
         const ex2 = Object.assign(base, { enunciado: base.enunciado + 'que passo vem ' + PERGUNTA_SEG(S.d, S.x) + '?' });
         return A.fecharTexto(rng, ex2, textoSeg(S.certo, S.animal), dist.map((e) => ({ codigo: codigoSeg(e.classe, S.d), texto: textoSeg(e.y, S.animal), explicacao: 'Escolheste «' + textoSeg(e.y, S.animal).replace(/\.$/, '') + '». ' + EXPLICA_SEG(S, e.y, e.classe) })), textoSeg(vizinhoDe(rotaDe(S.animal), S.x, S.d), S.animal));
       });

@@ -1346,7 +1346,7 @@ globalThis.Manual = globalThis.Manual || {};
     passo_seguinte_como_anterior: 'Tomou o passo seguinte do percurso do sangue pelo anterior',
     vizinho_do_percurso_nao_reconhecido: 'Não reconheceu o passo vizinho no percurso do sangue',
     passo_do_percurso_saltado: 'Saltou um passo do percurso do sangue',
-    passo_longe_do_percurso: 'Deu como seguinte um passo que não vem logo a seguir no percurso do sangue',
+    passo_longe_do_percurso: 'Deu como vizinho um passo que não é vizinho no percurso do sangue',
     errou_o_sangue_dos_dois_vasos: 'Errou o tipo de sangue (venoso ou arterial) dos dois vasos',
     // Transformação de energia (mini-quiz)
     o2_aceitador_na_glicolise: 'Julgou que o O₂ se junta aos eletrões na glicólise',

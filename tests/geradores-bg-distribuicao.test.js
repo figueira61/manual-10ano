@@ -516,7 +516,7 @@ test('passo vizinho (escolha): cada passo é a resposta certa em alguns itens e 
     });
   }
   for (const [o, v] of Object.entries(vezes)) assert.equal(v.size, 2, o);
-  assert.ok(codigos.size === 4, [...codigos].join());
+  assert.ok(codigos.size >= 3, [...codigos].join());
 });
 
 test('consequência: cada situação descreve a função e o componente certo é o do quadro da página; nunca nomeia o componente', () => {
@@ -634,6 +634,32 @@ test('snapshot: não há linhas de códigos falsos e cada código emitido tem li
   const emitidos = new Set();
   for (const id of IDS) for (const p of itens(id, 300)) for (const e of p.errosTipicos) emitidos.add(e.codigo);
   for (const c of emitidos) assert.ok(chaves.includes(c), 'falta no snapshot: ' + c);
+});
+
+// R1: o conjunto das opções não aponta para a resposta, nem com muito treino (treino em muitas sementes, teste em sementes novas)
+test('passo vizinho (escolha): decorar «este conjunto de opções → esta resposta» com 30000 sementes de treino acerta ≤ 0,35 em 3000 sementes novas', () => {
+  const chave = (p) => p.opcoes.slice().sort().join(' | ');
+  const taxaCom = (treinoN) => {
+    const treino = {};
+    for (let s = 1; s <= treinoN; s++) {
+      const p = G.gerar('transporte-animais-ordem', s, { formato: 'escolha' });
+      const t = (treino[chave(p)] = treino[chave(p)] || {});
+      t[p.opcoes[p.correta]] = (t[p.opcoes[p.correta]] || 0) + 1;
+    }
+    let certos = 0;
+    const N = 3000;
+    for (let s = 1000001; s <= 1000000 + N; s++) {
+      const p = G.gerar('transporte-animais-ordem', s, { formato: 'escolha' });
+      const t = treino[chave(p)] || {};
+      const palpite = Object.keys(t).sort((x, y) => t[y] - t[x])[0];
+      certos += palpite === undefined ? 1 / p.opcoes.length : palpite === p.opcoes[p.correta] ? 1 : 0;
+    }
+    return certos / N;
+  };
+  const r1500 = taxaCom(1500), r6000 = taxaCom(6000), r30000 = taxaCom(30000);
+  if (process.env.MOSTRAR_ADIVINHOS) console.log('decorar conjuntos (ordem): 1500 → ' + r1500.toFixed(3) + '; 6000 → ' + r6000.toFixed(3) + '; 30000 → ' + r30000.toFixed(3));
+  assert.ok(r30000 <= 0.35, 'com 30000 sementes: ' + r30000.toFixed(3));
+  assert.ok(r1500 <= 0.35 && r6000 <= 0.35, r1500.toFixed(3) + ' / ' + r6000.toFixed(3));
 });
 const parte = (p, idx) => (idx.includes(p.correta) ? 1 / idx.length : 0);
 const extremos = (xs, f) => { const m = f(...xs); return xs.map((x, i) => (Math.abs(x - m) < 1e-9 ? i : -1)).filter((i) => i >= 0); };
