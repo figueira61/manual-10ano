@@ -25,6 +25,7 @@ ag_como_metade → Tomou AG como metade da mediana
 ag_como_terco → Tomou AG como um terço da mediana
 agua_como_composto_ionico → Tomou a água por um composto iónico
 agua_deslocada_sem_somar_o_metal → Calculou a água deslocada sem somar a massa do metal
+agua_e_sais_conduzidos_pelo_floema → Julgou que a água e os sais minerais sobem pelo floema, quando sobem no xilema
 agua_linear → Disse que a molécula de água é linear
 agua_por_transporte_ativo → Julgou que a água entra na raiz por transporte ativo, com gasto de ATP
 agua_torna_a_lava_acida → Julgou que a água do mar torna a lava ácida
@@ -51,6 +52,7 @@ animal_em_meio_hipertonico_turgida → Julgou que a célula animal fica túrgida
 animal_em_meio_hipotonico_enrugada → Julgou que a célula animal em meio hipotónico fica enrugada, quando incha e sofre lise
 animal_em_meio_hipotonico_turgida → Julgou que a célula animal em meio hipotónico fica túrgida, quando, sem parede celular, sofre lise
 animal_em_meio_isotonico_flacida → Julgou que a célula animal em meio isotónico fica flácida, quando se mantém normal
+aorta_com_sangue_venoso → Julgou que a aorta leva sangue venoso
 aplicou_a_carga_aos_neutroes → Aplicou a carga do ião ao número de neutrões
 aplicou_a_fracao_uma_so_vez → Aplicou a fração da energia que se mantém uma só vez, em vez de uma vez por ressalto
 aplicou_b_antes → Somou a constante antes de multiplicar
@@ -100,7 +102,6 @@ azul_violeta_como_banda_menos_eficaz → Tomou o azul-violeta pela banda menos e
 azul_violeta_como_menos_absorvida → Tomou a luz azul-violeta pela menos absorvida, quando havia outra menos absorvida
 bacteria_sem_dna → Julgou que a bactéria não tem DNA
 bacterias_e_fungos_ingerem_o_alimento → Julgou que as bactérias e os fungos ingerem o alimento
-baixo → Baixo
 balao_para_medir_o_volume_a_retirar → Usou o balão volumétrico para medir o volume a retirar
 baricentro → Deu o baricentro em vez do circuncentro
 basalto_como_argilito → Tomou um basalto por argilito
@@ -496,9 +497,10 @@ epicentro_como_local_de_maior_magnitude → Julgou que a magnitude é maior no e
 equilibrio_a_temperatura_do_corpo_frio → Achou que o equilíbrio térmico fica à temperatura do corpo mais frio
 equilibrio_como_energias_internas_iguais → Confundiu equilíbrio térmico com energias internas iguais
 equilibrio_sem_emissao → Julgou que um corpo em equilíbrio térmico deixa de emitir radiação
-er → Er
 eritrocitos_abaixo_do_normal_pelo_maximo → Disse que os eritrócitos estão abaixo do normal por comparar com o máximo do intervalo
 eritrocitos_acima_do_normal_pelo_minimo → Disse que os eritrócitos estão acima do normal por comparar com o mínimo do intervalo
+eritrocitos_com_a_funcao_das_plaquetas → Deu aos eritrócitos a função das plaquetas (coagulação)
+eritrocitos_com_a_funcao_dos_leucocitos → Atribuiu aos eritrócitos a função dos leucócitos (defesa do organismo)
 eritrocitos_com_o_intervalo_do_outro_sexo → Usou o intervalo dos eritrócitos do outro sexo
 erosao_marinha_atribuida_ao_vento → Atribuiu ao vento a erosão feita pelo mar
 errou_a_pressao_radicular_das_duas_plantas → Errou se a pressão radicular é relevante nas duas plantas
@@ -523,6 +525,7 @@ errou_as_duas_luzes → Errou as duas luzes pedidas
 errou_as_duas_plantas → Errou o tipo de planta (mono ou dicotiledónea) nos dois casos
 errou_as_duas_plantas_avasculares_ou_vasculares → Errou se a planta é avascular ou vascular nos dois casos
 errou_as_duas_relacoes_de_idade → Errou as duas relações de idade do corte
+errou_o_componente_nas_duas_analises → Errou o componente do sangue com o valor fora do normal nas duas análises
 errou_o_expoente_na_notacao_cientifica → Errou o expoente ao passar a notação científica
 errou_o_porte_das_duas_plantas → Errou o porte e o meio de vida da planta nos dois casos
 errou_o_sangue_dos_dois_vasos → Errou o tipo de sangue (venoso ou arterial) dos dois vasos
@@ -806,7 +809,6 @@ lava_acida_como_fluida → Julgou que uma lava ácida é fluida
 lava_basica_como_viscosa → Julgou que a lava basáltica é muito viscosa
 lava_rica_em_silica_como_basica → Chamou básica a uma lava rica em sílica
 letra_do_plano → Escolheu a letra errada na equação do plano
-leu → Leu
 leu_a_transicao_ao_contrario → Leu a transição ao contrário
 leu_acumulada → Leu a frequência acumulada em vez da absoluta
 leu_mal_o_corte → Leu mal a abscissa de um ponto de interseção
@@ -814,6 +816,8 @@ leu_minutos_e_segundos_como_decimal → Escreveu minutos e segundos como se foss
 leu_o_angulo_no_desenho → Leu o ângulo no desenho plano da molécula
 leucocitos_abaixo_do_normal_pelo_maximo → Disse que os leucócitos estão abaixo do normal por comparar com o máximo do intervalo
 leucocitos_acima_do_normal_pelo_minimo → Disse que os leucócitos estão acima do normal por comparar com o mínimo do intervalo
+leucocitos_com_a_funcao_das_plaquetas → Deu aos leucócitos a função das plaquetas (coagulação)
+leucocitos_com_a_funcao_dos_eritrocitos → Deu aos leucócitos a função dos eritrócitos (transporte de O₂)
 ligacao_de_hidrogenio_com_h_ligado_a_c → Viu ligações de hidrogénio com H ligado ao carbono
 ligacao_de_hidrogenio_com_h_ligado_a_cl → Viu ligações de hidrogénio com H ligado ao cloro
 ligacao_de_hidrogenio_sem_h → Viu ligações de hidrogénio numa molécula sem hidrogénio
@@ -1021,6 +1025,7 @@ peixe_com_circulacao_dupla → Julgou que o peixe tem circulação dupla, quando
 penultimo_mandato → Deu o penúltimo mandato em vez do último
 percentagem_como_euros → Tomou a percentagem por euros
 percentagem_sem_dividir → Não dividiu a percentagem por 100
+percurso_do_sangue_com_passos_trocados → Trocou a ordem de dois passos do percurso do sangue
 perdeu_eletroes_a_mais → Fez o metal perder eletrões a mais
 perdeu_em_vez_de_ganhar → Fez o não metal perder eletrões em vez de os ganhar
 perdeu_so_um_eletrao → Fez o metal perder só um eletrão
@@ -1038,6 +1043,8 @@ planta_avascular_como_vascular → Tomou uma planta sem xilema nem floema por um
 planta_vascular_como_avascular → Tomou uma planta com xilema e floema por uma planta avascular
 plantas_so_trocam_gases_pelos_estomas → Julgou que as plantas só trocam gases pelos estomas, esquecendo as lentículas e a raiz
 plaquetas_abaixo_do_normal_pelo_maximo → Disse que as plaquetas estão abaixo do normal por comparar com o máximo do intervalo
+plaquetas_com_a_funcao_dos_eritrocitos → Deu às plaquetas a função dos eritrócitos (transporte de O₂)
+plaquetas_com_a_funcao_dos_leucocitos → Deu às plaquetas a função dos leucócitos (defesa do organismo)
 plaquetas_com_o_intervalo_dos_leucocitos → Usou o intervalo dos leucócitos para as plaquetas
 polissacarideos_como_fosfolipidos → Tomou os polissacarídeos pelos fosfolípidos da membrana
 poluicao_como_destruicao_do_habitat → Tomou a poluição pela destruição do habitat
@@ -1072,6 +1079,7 @@ preencheu_3d_antes_de_4s → Preencheu o 3d antes do 4s
 prefixo_errado → Usou o prefixo errado para o número de carbonos
 pregas_diminuem_a_area_de_troca → Julgou que as pregas da superfície respiratória diminuem a área de troca
 presa_direta_como_diminui → Julgou que a população da presa direta diminui ao retirar o predador
+pressao_radicular_com_solo_seco → Julgou que a pressão radicular conta com o solo seco
 pressao_radicular_como_fluxo_de_massa → Tomou o fluxo de massa da seiva floémica pela pressão radicular
 pressao_radicular_como_forca_principal → Julgou que a pressão radicular é a principal força da subida da seiva, mesmo com transpiração alta
 pressao_radicular_como_tensao_da_transpiracao → Tomou um efeito da pressão radicular pelo da tensão criada pela transpiração
@@ -1467,6 +1475,7 @@ vegetal_em_meio_hipotonico_com_lise → Julgou que a célula vegetal em meio hip
 vegetal_em_meio_isotonico_normal → Julgou que a célula vegetal em meio isotónico fica normal, quando fica flácida
 veia_como_arteria → Tomou uma veia (chega ao coração, com válvulas) por uma artéria
 veia_como_capilar → Tomou uma veia por um capilar
+veias_cavas_com_sangue_arterial → Julgou que as veias cavas levam sangue arterial
 veias_pulmonares_com_sangue_venoso → Julgou que as veias pulmonares levam sangue venoso
 velocidade_em_km_h → Usou a velocidade em km/h em vez de m/s
 vermelho_como_banda_mais_absorvida → Escolheu a luz vermelha como a mais absorvida das duas, quando a mais absorvida era a outra

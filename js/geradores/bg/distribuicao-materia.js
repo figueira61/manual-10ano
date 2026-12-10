@@ -91,7 +91,7 @@ globalThis.Manual = globalThis.Manual || {};
 
   // Gerador de duas situações (escolha: grelha 2 × 2) e de uma (V/F) com corpus escrito. o:
   //   situacoes(ctx) → corpus; criterio(ctx) → 1.º passo da resolução; explica(ctx, s) → porquê do valor certo;
-  //   enunciado2(ctx, s1, s2); enunciado1(ctx, s); clausula(ctx, valor) → frase do valor («a célula é um tubo crivoso»), da qual
+  //   enunciado2(ctx, s1, s2); enunciado1(ctx, s) (se acabar em vírgula, continua(ctx) é verdadeiro e a afirmação começa por minúscula); clausula(ctx, valor) → frase do valor («a célula é um tubo crivoso»), da qual
   //   saem as opções («No primeiro caso, …; no segundo, ….») e a afirmação de V/F; codigos: tabela 'certo>errado' → código (e
   //   `codigo` da situação, se tiver um próprio); duplo(ctx) → código do erro nas duas situações; verificar(ctx, s) → valor pelo
   //   método independente; calc(ctx, s) e passoVer(ctx) → verificação; figura(ctx, s[]) → figuraEnunciado.
@@ -118,7 +118,7 @@ globalThis.Manual = globalThis.Manual || {};
             const fg = o.figura && o.figura(ctx, [s]);
             if (fg) ex.figuraEnunciado = fg;
             return vfUma(rng, ex, s, {
-              frase: (x, v) => maiuscula(o.clausula(ctx, v)) + '.',
+              frase: (x, v) => (o.continua && o.continua(ctx) ? o.clausula(ctx, v) : maiuscula(o.clausula(ctx, v))) + '.',
               erroFalsa: (x) => ({ codigo: codigo(ctx, x), explicacao: o.explica(ctx, x) }),
               erroVerdadeira: (x) => ({ codigo: codigo(ctx, x), explicacao: respondeuFalso(o.explica(ctx, x)) }),
               verificar: (x) => o.verificar(ctx, x),
@@ -183,6 +183,18 @@ globalThis.Manual = globalThis.Manual || {};
   // forma estática, porque os códigos acima saem de tabelas): ver o texto de cada um em EXCECOES (js/painel.js). Os códigos já
   // escritos noutros ficheiros (a página do tema e os geradores anteriores) não se repetem aqui.
   const CODIGOS_ESCRITOS = [
+    { codigo: 'plaquetas_abaixo_do_normal_pelo_maximo' },
+    { codigo: 'leucocitos_acima_do_normal_pelo_minimo' },
+    { codigo: 'eritrocitos_acima_do_normal_pelo_minimo' },
+    { codigo: 'eritrocitos_abaixo_do_normal_pelo_maximo' },
+    { codigo: 'plaquetas_com_a_funcao_dos_leucocitos' },
+    { codigo: 'plaquetas_com_a_funcao_dos_eritrocitos' },
+    { codigo: 'leucocitos_com_a_funcao_das_plaquetas' },
+    { codigo: 'leucocitos_com_a_funcao_dos_eritrocitos' },
+    { codigo: 'eritrocitos_com_a_funcao_das_plaquetas' },
+    { codigo: 'eritrocitos_com_a_funcao_dos_leucocitos' },
+    { codigo: 'errou_o_componente_nas_duas_analises' },
+    { codigo: 'percurso_do_sangue_com_passos_trocados' },
     { codigo: 'acucar_conduzido_pelo_xilema' },
     { codigo: 'anfibio_com_circulacao_dupla_completa' },
     { codigo: 'arteria_como_capilar' },
@@ -316,7 +328,7 @@ globalThis.Manual = globalThis.Manual || {};
     lo('orgao-superior', 'um corte com uma nervura em que o xilema fica voltado para a página superior e o floema para a inferior', 'folha', 'caule', { posicao: 'pagina' }),
     lo('orgao-luz', 'um corte em que, numa nervura, o xilema fica por cima, do lado da luz, e o floema por baixo', 'folha', 'caule', { posicao: 'pagina' }),
     lo('orgao-estomas', 'um corte com estomas na epiderme inferior e uma nervura com o xilema virado para cima', 'folha', 'caule', { posicao: 'pagina' }),
-    lo('orgao-paliçada', 'um corte com parênquima em paliçada e, na nervura, o floema voltado para baixo', 'folha', 'caule', { posicao: 'pagina' }),
+    lo('orgao-palicada', 'um corte com parênquima em paliçada e, na nervura, o floema voltado para baixo', 'folha', 'caule', { posicao: 'pagina' }),
   ];
   const NOME_PLANTA = { monocotiledonea: 'uma monocotiledónea', dicotiledonea: 'uma dicotiledónea' };
   const NOME_ORGAO = { raiz: 'a raiz', caule: 'o caule', folha: 'a folha' };
@@ -381,7 +393,7 @@ globalThis.Manual = globalThis.Manual || {};
     av('porte-turfa', 'uma planta que vive encostada à superfície do solo, sem xilema e sem floema', 'pequena', 'grande', { tecidos: 'sem' }),
     av('porte-xilema-floema', 'uma planta que tem xilema e floema', 'grande', 'pequena', { tecidos: 'com' }),
     av('porte-vasos', 'uma planta em que a água sobe do solo à copa pelo xilema', 'grande', 'pequena', { tecidos: 'com' }),
-    av('porte-feto', 'um feto, com tecidos condutores', 'grande', 'pequena', { tecidos: 'com' }),
+    av('porte-pinheiro', 'um pinheiro, com tecidos condutores', 'grande', 'pequena', { tecidos: 'com' }),
     av('porte-gimnospermica', 'uma gimnospérmica, em que os açúcares circulam no floema', 'grande', 'pequena', { tecidos: 'com' }),
     av('porte-angiospermica', 'uma angiospérmica, com xilema e floema a percorrer o caule e as folhas', 'grande', 'pequena', { tecidos: 'com' }),
     av('porte-condutores', 'uma planta com tecidos condutores, como o xilema', 'grande', 'pequena', { tecidos: 'com' }),
@@ -404,6 +416,7 @@ globalThis.Manual = globalThis.Manual || {};
     enunciado2: (ctx, s1, s2) => (ctx === 'tipo'
       ? 'Considera duas plantas. A primeira é ' + s1.texto + '; a segunda é ' + s2.texto + '. Que tipo de planta é cada uma?'
       : 'Considera duas plantas. A primeira é ' + s1.texto + '; a segunda é ' + s2.texto + '. O que se pode dizer do porte e do meio onde vive cada uma?'),
+    continua: (ctx) => ctx === 'porte',
     enunciado1: (ctx, s) => (ctx === 'tipo' ? 'Considera esta planta: ' + s.texto + '. ' : 'Considera esta planta: ' + s.texto + '. Quanto ao porte e ao meio onde vive, '),
     clausula: (ctx, v) => (ctx === 'tipo' ? 'a planta é ' + NOME_TIPO[v] : NOME_PORTE[v]),
     codigos: {
@@ -560,7 +573,7 @@ globalThis.Manual = globalThis.Manual || {};
     }
     SEIVA[ctx] = base.map(({ sobe, relevante, ...resto }) => Object.assign(resto, ctx === 'subida'
       ? { certo: sobe ? 'sobe' : 'para', errado: sobe ? 'para' : 'sobe' }
-      : { certo: relevante ? 'relevante' : 'irrelevante', errado: relevante ? 'irrelevante' : 'relevante' }));
+      : Object.assign({ certo: relevante ? 'relevante' : 'irrelevante', errado: relevante ? 'irrelevante' : 'relevante' }, !relevante && !resto.aguaSolo ? { codigo: 'pressao_radicular_com_solo_seco' } : {})));
     return SEIVA[ctx];
   }
   const REGRA_SEIVA = 'Neste modelo (qualitativo, não são medições), cada fator que favorece a transpiração (muita luz, vento, pouca humidade no ar) soma um ponto: com 0 ou 1 ponto a transpiração é baixa, com 2 é média e com 3 é alta. ';
@@ -570,7 +583,7 @@ globalThis.Manual = globalThis.Manual || {};
   };
   const EXPLICA_SEIVA = {
     sobe: (s) => 'O solo está húmido, por isso a raiz repõe a água que a transpiração tira do xilema e a seiva xilémica (bruta) continua a subir (nível ' + NIVEL_PONTOS[s.pontos].replace('media', 'média') + ' de transpiração).',
-    para: () => 'O solo está seco e deixa de repor a água: a tensão sobe até ao máximo e o fluxo para, mesmo com condições que favorecem a transpiração.',
+    para: (s) => 'O solo está seco e deixa de repor a água: a tensão sobe até ao máximo e o fluxo para' + (s.pontos >= 1 ? ', mesmo com condições que favorecem a transpiração.' : '.'),
     relevante: (s) => 'A transpiração é baixa (' + s.pontos + (s.pontos === 1 ? ' ponto' : ' pontos') + ') e o solo está húmido: é a única situação em que a pressão radicular é relevante.',
     irrelevante: (s) => (s.aguaSolo
       ? 'O solo está húmido, mas a transpiração é ' + NIVEL_PONTOS[s.pontos].replace('media', 'média') + ' (' + s.pontos + ' pontos): o xilema está sob tensão e a pressão radicular não conta.'
@@ -631,9 +644,9 @@ globalThis.Manual = globalThis.Manual || {};
     ['alt-7', 'uma folha adulta a 20 m do solo (fonte) e um gomo apical a 25 m do solo (dreno)', 'folha', 20, 'gomo', 25],
     ['alt-8', 'uma raiz de reserva a 0 m (fonte) e um gomo apical a 3 m do solo (dreno)', 'raiz', 0, 'gomo', 3],
     ['alt-9', 'uma folha adulta a 15 m do solo (fonte) e um fruto pendurado a 7 m do solo (dreno)', 'folha', 15, 'fruto', 7],
-    ['alt-10', 'um fruto maduro a 5 m do solo (fonte de reservas) e um gomo apical a 9 m do solo (dreno)', 'fruto', 5, 'gomo', 9],
+    ['alt-10', 'um tubérculo ao nível do solo, a 0 m, que mobiliza as reservas (fonte), e um gomo apical a 9 m do solo (dreno)', 'tuberculo', 0, 'gomo', 9],
     ['alt-11', 'uma folha adulta a 3 m do solo (fonte) e um tubérculo ao nível do solo, a 0 m (dreno)', 'folha', 3, 'tuberculo', 0],
-    ['alt-12', 'um fruto maduro a 10 m do solo (fonte de reservas) e uma raiz ao nível do solo, a 0 m (dreno)', 'fruto', 10, 'raiz', 0],
+    ['alt-12', 'uma folha adulta a 10 m do solo (fonte) e uma raiz de reserva ao nível do solo, a 0 m (dreno)', 'folha', 10, 'raiz', 0],
   ];
   const sentidoAlturas = (c) => Bio().sentidoFloema({ orgao: c[2], altura: c[3] }, { orgao: c[4], altura: c[5] });
   let cacheFloema = null;
@@ -689,7 +702,7 @@ globalThis.Manual = globalThis.Manual || {};
     ex('r-corante-feixes', 'depois de um tempo, o corante aparece nos feixes de xilema de um talo de aipo e só aí', 'xilema', 'floema', { tecido: 'xilema' }),
     ex('r-corante-ventoinha', 'o corante sobe mais depressa no caule posto em frente da ventoinha do que no caule em ar calmo e húmido', 'xilema', 'floema', { tecido: 'xilema' }),
     ex('r-corante-corte', 'ao cortar o caule em fatias finas, vê-se o corante em pontos coloridos de células de paredes lenhificadas', 'xilema', 'floema', { tecido: 'xilema' }),
-    ex('r-anel-agua', 'num ramo a que se retirou um anel de casca, as folhas continuam a receber água e sais minerais', 'xilema', 'floema', { tecido: 'xilema' }),
+    ex('r-anel-agua', 'num ramo a que se retirou um anel de casca, as folhas continuam a receber água e sais minerais', 'xilema', 'floema', { tecido: 'xilema', codigo: 'agua_e_sais_conduzidos_pelo_floema' }),
     ex('r-corante-folhas', 'o corante chega às folhas de um talo de aipo mergulhado em água corada, sem que nenhum anel de casca tenha sido retirado', 'xilema', 'floema', { tecido: 'xilema' }),
     ex('r-anel-acucar', 'acima do anel de casca retirado a um caule, do lado das folhas, acumula-se açúcar', 'floema', 'xilema', { tecido: 'floema' }),
     ex('r-anel-raizes', 'num ramo com anel de casca, as raízes, que ficam sem receber açúcar, acabam por morrer', 'floema', 'xilema', { tecido: 'floema' }),
@@ -973,6 +986,16 @@ globalThis.Manual = globalThis.Manual || {};
     const g = ['er', 'leu', 'plaq'].find((x) => vs[x] !== 'normal');
     return g ? CONCL_CURTA(g, vs[g]) : CONCL_NORMAL;
   }
+  // Códigos do V/F (tabelas, para o painel ler só códigos inteiros): um só limite comparado e o intervalo trocado
+  const CODIGO_LIMITE_UNICO = {
+    er: ['eritrocitos_abaixo_do_normal_pelo_maximo', 'eritrocitos_acima_do_normal_pelo_minimo'],
+    leu: ['leucocitos_abaixo_do_normal_pelo_maximo', 'leucocitos_acima_do_normal_pelo_minimo'],
+    plaq: ['plaquetas_abaixo_do_normal_pelo_maximo', null], // acima das plaquetas: ver o intervalo dos leucócitos
+  };
+  // olhar só ao máximo dá por normal (sem ver que está abaixo); olhar só ao mínimo dá por normal (sem ver que está acima)
+  const CODIGO_SO_UM_LIMITE = { baixo: 'todos_normais_por_olhar_so_o_maximo', alto: 'todos_normais_por_olhar_so_o_minimo' };
+  const CODIGO_OUTRO_SEXO = 'eritrocitos_com_o_intervalo_do_outro_sexo';
+  const CODIGO_INTERVALO_LEUCOCITOS = 'plaquetas_com_o_intervalo_dos_leucocitos';
   function vfSangue(rng, sexo) {
     const S = DB().sangue;
     const outro = sexo === 'mulher' ? 'homem' : 'mulher';
@@ -991,17 +1014,26 @@ globalThis.Manual = globalThis.Manual || {};
     const certa = texto === real;
     const g2 = ['er', 'leu', 'plaq'].find((x) => ver[x] !== 'normal');
     let erro;
-    if (certa) erro = { codigo: t === null ? 'valores_normais_sem_comparar_com_os_limites' : (t[1] === 'baixo' ? (t[0] === 'er' ? 'eritrocitos_abaixo_do_normal_pelo_maximo' : t[0] === 'leu' ? 'leucocitos_abaixo_do_normal_pelo_maximo' : 'plaquetas_abaixo_do_normal_pelo_maximo') : (t[0] === 'er' ? 'eritrocitos_acima_do_normal_pelo_minimo' : t[0] === 'leu' ? 'leucocitos_acima_do_normal_pelo_minimo' : 'plaquetas_com_o_intervalo_dos_leucocitos')), explicacao: 'Respondeste falso, mas é verdade. ' + real.replace(/^Para o intervalo de referência, /, '').replace(/^./, (c) => c.toUpperCase()) };
-    else if (t === null) erro = { codigo: ver[g2] === 'baixo' ? 'todos_normais_por_olhar_so_o_maximo' : 'todos_normais_por_olhar_so_o_minimo', explicacao: 'Olhaste só ' + (ver[g2] === 'baixo' ? 'ao máximo' : 'ao mínimo') + ' de cada intervalo; ' + comp[g2] + ' estão ' + veredAnti[ver[g2]] + ' do normal (' + valorTxt(g2, v[g2]) + (ver[g2] === 'baixo' ? ' é menor do que o mínimo, ' : ' é maior do que o máximo, ') + valorTxt(g2, ver[g2] === 'baixo' ? lim[g2][0] : lim[g2][1]) + ').' };
-    else {
+    const baixo = (x) => (x === 'baixo' ? 0 : 1);
+    if (certa) {
+      // Respondeste «falso» a uma afirmação verdadeira: o erro que leva a dizer «falso» (não o que leva a dizer «verdadeiro»)
+      if (t === null) {
+        const gg = escolher(rng, ['er', 'leu', 'plaq']);
+        erro = { codigo: CODIGO_LIMITE_UNICO[gg][0], explicacao: respondeuFalso('Comparaste ' + valorTxt(gg, v[gg]) + ' com o máximo do intervalo, ' + valorTxt(gg, lim[gg][1]) + ', e concluíste que estava abaixo do normal. Um valor só está abaixo do normal se ficar abaixo do mínimo, ' + valorTxt(gg, lim[gg][0]) + ': ' + comp[gg] + ' estão normais, tal como os outros dois valores.') };
+      } else {
+        erro = { codigo: CODIGO_SO_UM_LIMITE[t[1]], explicacao: respondeuFalso('Olhaste só ' + (t[1] === 'baixo' ? 'ao máximo' : 'ao mínimo') + ' do intervalo e deste o valor por normal; ' + comp[t[0]] + ' estão ' + veredAnti[t[1]] + ' do normal (' + valorTxt(t[0], v[t[0]]) + (t[1] === 'baixo' ? ' é menor do que o mínimo, ' : ' é maior do que o máximo, ') + valorTxt(t[0], t[1] === 'baixo' ? lim[t[0]][0] : lim[t[0]][1]) + ').') };
+      }
+    } else if (t === null) {
+      erro = { codigo: CODIGO_SO_UM_LIMITE[ver[g2]], explicacao: 'Olhaste só ' + (ver[g2] === 'baixo' ? 'ao máximo' : 'ao mínimo') + ' de cada intervalo; ' + comp[g2] + ' estão ' + veredAnti[ver[g2]] + ' do normal (' + valorTxt(g2, v[g2]) + (ver[g2] === 'baixo' ? ' é menor do que o mínimo, ' : ' é maior do que o máximo, ') + valorTxt(g2, ver[g2] === 'baixo' ? lim[g2][0] : lim[g2][1]) + ').' };
+    } else {
       const [g, dir] = t;
       const outroVer = g === 'er' ? veredito('eritrocitos', v.er, outro) : 'normal';
-      if (g === 'er' && outroVer === dir) erro = { codigo: 'eritrocitos_com_o_intervalo_do_outro_sexo', explicacao: 'Usaste o intervalo dos eritrócitos d' + (outro === 'mulher' ? 'as mulheres' : 'os homens') + ', ' + intervaloTxt('er', outro) + ', e não o d' + (sexo === 'mulher' ? 'as mulheres' : 'os homens') + ', ' + intervaloTxt('er', sexo) + ': ' + um(v.er) + ' está dentro do intervalo deste sexo.' };
-      else if (g === 'plaq' && dir === 'alto') erro = { codigo: 'plaquetas_com_o_intervalo_dos_leucocitos', explicacao: 'Usaste o intervalo dos leucócitos, ' + intervaloTxt('leu', sexo) + ', para as plaquetas: cada componente tem o seu intervalo, ' + intervaloTxt('plaq', sexo) + ' para as plaquetas.' };
+      if (g === 'er' && outroVer === dir) erro = { codigo: CODIGO_OUTRO_SEXO, explicacao: 'Usaste o intervalo dos eritrócitos d' + (outro === 'mulher' ? 'as mulheres' : 'os homens') + ', ' + intervaloTxt('er', outro) + ', e não o d' + (sexo === 'mulher' ? 'as mulheres' : 'os homens') + ', ' + intervaloTxt('er', sexo) + ': ' + um(v.er) + ' está dentro do intervalo deste sexo.' };
+      else if (g === 'plaq' && dir === 'alto') erro = { codigo: CODIGO_INTERVALO_LEUCOCITOS, explicacao: 'Usaste o intervalo dos leucócitos, ' + intervaloTxt('leu', sexo) + ', para as plaquetas: cada componente tem o seu intervalo, ' + intervaloTxt('plaq', sexo) + ' para as plaquetas.' };
       else {
         const dentro = (dir === 'baixo' ? ' com o máximo do intervalo, ' : ' com o mínimo do intervalo, ');
-        erro = { codigo: g + (dir === 'baixo' ? '_baixo' : '_alto'), explicacao: 'Comparaste ' + valorTxt(g, v[g]) + dentro + valorTxt(g, dir === 'baixo' ? lim[g][1] : lim[g][0]) + '. Um valor só está ' + veredAnti[dir] + ' do normal se ficar ' + (dir === 'baixo' ? 'abaixo do mínimo, ' : 'acima do máximo, ') + valorTxt(g, dir === 'baixo' ? lim[g][0] : lim[g][1]) + '.' };
-        erro.codigo = { er_baixo: 'eritrocitos_abaixo_do_normal_pelo_maximo', er_alto: 'eritrocitos_acima_do_normal_pelo_minimo', leu_baixo: 'leucocitos_abaixo_do_normal_pelo_maximo', leu_alto: 'leucocitos_acima_do_normal_pelo_minimo', plaq_baixo: 'plaquetas_abaixo_do_normal_pelo_maximo' }[erro.codigo];
+        const cod = CODIGO_LIMITE_UNICO[g][baixo(dir)];
+        erro = { codigo: cod, explicacao: 'Comparaste ' + valorTxt(g, v[g]) + dentro + valorTxt(g, dir === 'baixo' ? lim[g][1] : lim[g][0]) + '. Um valor só está ' + veredAnti[dir] + ' do normal se ficar ' + (dir === 'baixo' ? 'abaixo do mínimo, ' : 'acima do máximo, ') + valorTxt(g, dir === 'baixo' ? lim[g][0] : lim[g][1]) + '.' };
       }
     }
     const it = { v, sexo, fora: g2 ? [g2] : [], ver, certa: real, lim };
@@ -1080,7 +1112,7 @@ globalThis.Manual = globalThis.Manual || {};
     vs('t-ventriculo', 'um vaso de parede muito elástica que recebe o sangue lançado por um ventrículo', 'arteria', 'veia', { funcao: 'sai' }),
     vs('t-valvulas', 'um vaso de parede mais fina, com válvulas que impedem o refluxo do sangue', 'veia', 'arteria', { funcao: 'chega' }),
     vs('t-regressa', 'um vaso que traz o sangue dos órgãos de volta ao coração, a baixa pressão', 'veia', 'capilar', { funcao: 'chega' }),
-    vs('t-aurícula', 'um vaso que chega a uma aurícula do coração, com válvulas na parede interna', 'veia', 'arteria', { funcao: 'chega' }),
+    vs('t-auricula', 'um vaso que chega a uma aurícula do coração, com válvulas na parede interna', 'veia', 'arteria', { funcao: 'chega' }),
     vs('t-troca', 'uma rede de vasos finíssimos, de parede com uma só camada de células, onde se fazem as trocas de gases', 'capilar', 'veia', { funcao: 'troca' }),
     vs('t-entre', 'os vasos que ligam as artérias às veias, através dos tecidos', 'capilar', 'arteria', { funcao: 'troca' }),
     vs('t-um-a-um', 'tubos tão finos que os eritrócitos passam um a um, onde o sangue troca nutrientes e resíduos com as células', 'capilar', 'veia', { funcao: 'troca' }),
@@ -1094,13 +1126,13 @@ globalThis.Manual = globalThis.Manual || {};
     vs('p-mamifero', 'a artéria que sai do coração de um mamífero em direção aos pulmões', 'venoso', 'arterial', { vaso: 'arteria-pulmonar' }),
     vs('p-ave', 'a artéria pulmonar de uma ave', 'venoso', 'arterial', { vaso: 'arteria-pulmonar' }),
     vs('p-oxigenar', 'os vasos por onde o sangue que ainda não foi oxigenado sai do coração para os pulmões', 'venoso', 'arterial', { vaso: 'arteria-pulmonar' }),
-    vs('p-aorta', 'a aorta, que sai do ventrículo esquerdo e leva o sangue aos órgãos', 'arterial', 'venoso', { vaso: 'aorta' }),
+    vs('p-aorta', 'a aorta, que sai do ventrículo esquerdo e leva o sangue aos órgãos', 'arterial', 'venoso', { vaso: 'aorta', codigo: 'aorta_com_sangue_venoso' }),
     vs('p-veias-pulmonares', 'as veias pulmonares, que levam o sangue dos pulmões à aurícula esquerda', 'arterial', 'venoso', { vaso: 'veias-pulmonares' }),
     vs('p-pulmoes-coracao', 'os vasos que trazem o sangue dos pulmões ao coração de um mamífero', 'arterial', 'venoso', { vaso: 'veias-pulmonares' }),
-    vs('p-aurícula-esquerda', 'os vasos que chegam à aurícula esquerda vindos dos pulmões', 'arterial', 'venoso', { vaso: 'veias-pulmonares' }),
+    vs('p-auricula-esquerda', 'os vasos que chegam à aurícula esquerda vindos dos pulmões', 'arterial', 'venoso', { vaso: 'veias-pulmonares' }),
     vs('p-oxigenado', 'os vasos por onde o sangue acabado de ser oxigenado nos pulmões regressa ao coração', 'arterial', 'venoso', { vaso: 'veias-pulmonares' }),
-    vs('p-veias-cavas', 'as veias cavas, que trazem ao coração o sangue dos órgãos', 'venoso', 'arterial', { vaso: 'veias-cavas' }),
-    vs('p-aorta-ave', 'a aorta de uma ave, que sai do ventrículo esquerdo', 'arterial', 'venoso', { vaso: 'aorta' }),
+    vs('p-veias-cavas', 'as veias cavas, que trazem ao coração o sangue dos órgãos', 'venoso', 'arterial', { vaso: 'veias-cavas', codigo: 'veias_cavas_com_sangue_arterial' }),
+    vs('p-aorta-ave', 'a aorta de uma ave, que sai do ventrículo esquerdo', 'arterial', 'venoso', { vaso: 'aorta', codigo: 'aorta_com_sangue_venoso' }),
   ];
   const NOME_VASO = { arteria: 'o vaso é uma artéria', veia: 'o vaso é uma veia', capilar: 'o vaso é um capilar' };
   const NOME_SANGUE = { venoso: 'o sangue do vaso é venoso', arterial: 'o sangue do vaso é arterial' };
@@ -1136,5 +1168,116 @@ globalThis.Manual = globalThis.Manual || {};
     calc: (ctx, s) => (ctx === 'tipo'
       ? txt({ sai: 'sai do coracao', chega: 'chega ao coracao', troca: 'trocas com as celulas' }[s.funcao]) + ' \\Rightarrow ' + txt({ sai: 'arteria', chega: 'veia', troca: 'capilar' }[s.funcao])
       : txt(s.vaso.replace(/-/g, ' ')) + ' \\Rightarrow ' + txt('sangue ' + SANGUE_DO_VASO(s))),
+  });
+
+  // ---------------------------------------------------------------- ordem dos passos do percurso do sangue (Manual.biologia.percursoSangue)
+  // Cada situação é um par de passos (P, Q) de um animal, dito por esta ordem; o valor é «antes» (P vem antes de Q numa volta que começa
+  // à saída do ventrículo) ou «depois». Cada par aparece nas duas ordens, por isso nenhum passo ou palavra prevê a resposta.
+  // Passos repetidos pelo nome (o «ventrículo» do anfíbio) ficam de fora.
+  const AN = sit(FONTE_ANI);
+  const NOME_ANIMAL_ORDEM = { peixe: 'num peixe', anfibio: 'num anfíbio', ave: 'numa ave', mamifero: 'num mamífero' };
+  let cacheOrdem = null;
+  function corpusOrdem(ctx) {
+    if (!cacheOrdem) {
+      cacheOrdem = { dupla: [], outros: [] };
+      const montar = (lista, animal, passos, k, maxDist) => {
+        const unicos = passos.filter((p) => passos.filter((q) => q === p).length === 1);
+        for (let i = 0; i < unicos.length; i++) for (let j = i + 1; j < unicos.length; j++) {
+          if (maxDist && j - i > maxDist) continue;
+          const par = [unicos[i], unicos[j]];
+          for (const [P, Q] of [par, [par[1], par[0]]]) {
+            const antes = passos.indexOf(P) < passos.indexOf(Q);
+            lista.push(AN('ord-' + animal + '-' + k + '-' + lista.length, NOME_ANIMAL_ORDEM[animal] + ', o primeiro passo é «' + P + '» e o segundo é «' + Q + '»', antes ? 'antes' : 'depois', antes ? 'depois' : 'antes', { animal, primeiro: P, segundo: Q }));
+          }
+        }
+      };
+      // mamífero e ave têm o mesmo percurso: alternam de par em par
+      const rota = Bio().percursoSangue('mamifero');
+      let k = 0;
+      for (let i = 0; i < rota.length; i++) for (let j = i + 1; j < rota.length; j++) {
+        if (j - i > 3) continue;
+        const animal = k % 2 === 0 ? 'mamifero' : 'ave';
+        const par = [rota[i], rota[j]];
+        for (const [P, Q] of [par, [par[1], par[0]]]) {
+          const antes = rota.indexOf(P) < rota.indexOf(Q);
+          cacheOrdem.dupla.push(AN('ord-dupla-' + k + (antes ? 'a' : 'd'), NOME_ANIMAL_ORDEM[animal] + ', o primeiro passo é «' + P + '» e o segundo é «' + Q + '»', antes ? 'antes' : 'depois', antes ? 'depois' : 'antes', { animal, primeiro: P, segundo: Q }));
+        }
+        k++;
+      }
+      montar(cacheOrdem.outros, 'peixe', Bio().percursoSangue('peixe'), 'p', 0);
+      montar(cacheOrdem.outros, 'anfibio', Bio().percursoSangue('anfibio'), 'a', 0);
+    }
+    return cacheOrdem[ctx];
+  }
+  const NOME_ORDEM = { antes: 'o primeiro passo vem antes do segundo', depois: 'o primeiro passo vem depois do segundo' };
+  registarGrelha({
+    subtema: 'transporte-animais', tipo: 'ordem', nome: 'Ordem dos passos do percurso do sangue (antes ou depois)', contextos: ['dupla', 'outros'],
+    situacoes: (ctx) => corpusOrdem(ctx),
+    criterio: (ctx) => (ctx === 'dupla'
+      ? { passo: 'Lembrar o percurso do sangue na circulação dupla', porque: 'Na **circulação dupla**, passa **duas vezes**: percorre a **circulação pulmonar** (coração → pulmões → coração, onde se oxigena) e a **circulação sistémica** (coração → corpo → coração). Por isso a **artéria pulmonar** leva sangue venoso do ventrículo direito para os pulmões, e as veias pulmonares trazem sangue arterial dos pulmões à aurícula esquerda.' }
+      : { passo: 'Lembrar o percurso do sangue no peixe e no anfíbio', porque: 'No **peixe**, o coração tem uma aurícula e um ventrículo e recebe só sangue venoso, que o ventrículo bombeia para as brânquias, onde se oxigena, e daí segue para o corpo. No **anfíbio** (por exemplo, a rã), o coração tem duas aurículas e um ventrículo: o sangue venoso, vindo do corpo, e o arterial, vindo dos pulmões, misturam-se um pouco no ventrículo, e o sangue que vem da pele, já oxigenado, chega à aurícula direita.' }),
+    explica: (ctx, s) => {
+      const r = Bio().percursoSangue(s.animal === 'ave' ? 'mamifero' : s.animal);
+      const i = r.indexOf(s.primeiro), j = r.indexOf(s.segundo);
+      const antes = i < j;
+      return 'No percurso d' + (s.animal === 'peixe' ? 'o peixe' : s.animal === 'anfibio' ? 'o anfíbio' : s.animal === 'ave' ? 'a ave' : 'o mamífero') + ', o sangue passa por «' + s.primeiro + '» ' + (antes ? 'antes' : 'depois') + ' de passar por «' + s.segundo + '».';
+    },
+    enunciado2: (ctx, s1, s2) => 'Considera uma volta completa do sangue, que começa à saída do ventrículo. No primeiro caso, ' + s1.texto + '; no segundo, ' + s2.texto + '. Em cada caso, o primeiro passo vem antes ou depois do segundo?',
+    continua: () => false,
+    enunciado1: (ctx, s) => 'Considera uma volta completa do sangue, que começa à saída do ventrículo: ' + s.texto + '. ',
+    clausula: (ctx, v) => NOME_ORDEM[v],
+    codigos: { 'antes>depois': 'percurso_do_sangue_com_passos_trocados', 'depois>antes': 'percurso_do_sangue_com_passos_trocados' },
+    duplo: () => 'percurso_do_sangue_com_passos_trocados',
+    verificar: (ctx, s) => {
+      const r = Bio().percursoSangue(s.animal === 'ave' ? 'mamifero' : s.animal);
+      return r.slice(r.indexOf(s.primeiro) + 1).includes(s.segundo) ? 'antes' : 'depois';
+    },
+    passoVer: () => 'Ler o percurso do animal em Manual.biologia.percursoSangue',
+    calc: (ctx, s) => txt(s.primeiro) + ' \\Rightarrow ' + txt(Bio().percursoSangue(s.animal === 'ave' ? 'mamifero' : s.animal).indexOf(s.primeiro) < Bio().percursoSangue(s.animal === 'ave' ? 'mamifero' : s.animal).indexOf(s.segundo) ? 'antes de ' + s.segundo : 'depois de ' + s.segundo),
+  });
+
+  // ---------------------------------------------------------------- consequência de um valor fora do normal (componente do sangue)
+  // A função de cada componente é a do quadro da página (eritrócitos: O₂; leucócitos: defesa; plaquetas: coagulação). Cada situação
+  // descreve a consequência (sem nomear o componente) e pergunta que componente tem o valor fora do normal.
+  const FUNCAO_COMP = { o2: 'eritrocitos', defesa: 'leucocitos', coag: 'plaquetas' };
+  const CO = sit(FONTE_ANI);
+  const CONSEQUENCIAS = [
+    CO('cons-o2-1', 'uma pessoa que se cansa depressa ao subir escadas, porque os tecidos recebem pouco O₂', 'eritrocitos', 'leucocitos', { funcao: 'o2' }),
+    CO('cons-o2-2', 'um atleta cujo sangue leva menos O₂ aos músculos, por ter pouca hemoglobina', 'eritrocitos', 'plaquetas', { funcao: 'o2' }),
+    CO('cons-o2-3', 'uma pessoa pálida e sem fôlego, com o organismo mal abastecido de O₂', 'eritrocitos', 'plaquetas', { funcao: 'o2' }),
+    CO('cons-o2-4', 'alguém que perde força nos músculos porque a hemoglobina transporta pouco O₂', 'eritrocitos', 'leucocitos', { funcao: 'o2' }),
+    CO('cons-defesa-1', 'uma pessoa que adoece muitas vezes, porque se defende mal dos microrganismos', 'leucocitos', 'eritrocitos', { funcao: 'defesa' }),
+    CO('cons-defesa-2', 'um doente com uma infeção que o organismo não consegue combater', 'leucocitos', 'plaquetas', { funcao: 'defesa' }),
+    CO('cons-defesa-3', 'uma criança com febre, em que o corpo reage a uma infeção', 'leucocitos', 'eritrocitos', { funcao: 'defesa' }),
+    CO('cons-defesa-4', 'alguém que combate mal as bactérias que o invadem', 'leucocitos', 'plaquetas', { funcao: 'defesa' }),
+    CO('cons-coag-1', 'uma pessoa que, depois de um corte pequeno, demora muito a parar de sangrar', 'plaquetas', 'eritrocitos', { funcao: 'coag' }),
+    CO('cons-coag-2', 'um doente com nódoas negras que surgem sem pancadas, porque o sangue coagula mal', 'plaquetas', 'leucocitos', { funcao: 'coag' }),
+    CO('cons-coag-3', 'alguém cujo sangue forma um coágulo depressa de mais, dentro dos vasos', 'plaquetas', 'eritrocitos', { funcao: 'coag' }),
+    CO('cons-coag-4', 'uma pessoa que sangra muito do nariz porque o sangue custa a coagular', 'plaquetas', 'leucocitos', { funcao: 'coag' }),
+  ];
+  const NOME_COMP = { eritrocitos: 'o componente fora do normal são os eritrócitos', leucocitos: 'o componente fora do normal são os leucócitos', plaquetas: 'o componente fora do normal são as plaquetas' };
+  const EXPLICA_COMP = {
+    eritrocitos: 'Os eritrócitos transportam O₂ ligados à hemoglobina: um valor fora do normal compromete o transporte de O₂.',
+    leucocitos: 'Os leucócitos têm a função de defesa do organismo: um valor fora do normal compromete a defesa.',
+    plaquetas: 'As plaquetas servem a coagulação do sangue: um valor fora do normal compromete a coagulação.',
+  };
+  registarGrelha({
+    subtema: 'transporte-animais', tipo: 'consequencia', nome: 'Consequência de um valor fora do normal no sangue (que componente é)',
+    situacoes: () => CONSEQUENCIAS,
+    criterio: () => ({ passo: 'Lembrar a função de cada componente do sangue', porque: 'Eritrócitos (mulheres): transportam O₂ ligados à hemoglobina. Leucócitos: defesa do organismo. Plaquetas: coagulação do sangue.' }),
+    explica: (ctx, s) => EXPLICA_COMP[s.certo],
+    enunciado2: (ctx, s1, s2) => 'Considera duas análises ao sangue com um valor fora do normal. A primeira é a de ' + s1.texto + '; a segunda é a de ' + s2.texto + '. Em cada caso, que componente do sangue tem o valor fora do normal?',
+    continua: () => false,
+    enunciado1: (ctx, s) => 'Considera a análise ao sangue de ' + s.texto + ', com um valor fora do normal. ',
+    clausula: (ctx, v) => NOME_COMP[v],
+    codigos: {
+      'leucocitos>eritrocitos': 'eritrocitos_com_a_funcao_dos_leucocitos', 'plaquetas>eritrocitos': 'eritrocitos_com_a_funcao_das_plaquetas',
+      'eritrocitos>leucocitos': 'leucocitos_com_a_funcao_dos_eritrocitos', 'plaquetas>leucocitos': 'leucocitos_com_a_funcao_das_plaquetas',
+      'eritrocitos>plaquetas': 'plaquetas_com_a_funcao_dos_eritrocitos', 'leucocitos>plaquetas': 'plaquetas_com_a_funcao_dos_leucocitos',
+    },
+    duplo: () => 'errou_o_componente_nas_duas_analises',
+    verificar: (ctx, s) => FUNCAO_COMP[s.funcao],
+    passoVer: () => 'Ler a função afetada e o componente que a faz',
+    calc: (ctx, s) => txt({ o2: 'transporte de O2', defesa: 'defesa do organismo', coag: 'coagulacao' }[s.funcao]) + ' \\Rightarrow ' + txt(FUNCAO_COMP[s.funcao]),
   });
 })();

@@ -508,7 +508,7 @@ test('distribuição de matéria: um erro de conceção, um código (nenhum cód
     'leucocitos_abaixo_do_normal_pelo_maximo',
     'todos_normais_por_olhar_so_o_maximo',
     'plaquetas_com_o_intervalo_dos_leucocitos',
-  ]); // código da 4B reutilizado de propósito (a água entra por osmose, não por difusão simples)
+  ]); // o primeiro (4B) é reutilizado de propósito: a água entra por osmose, não por difusão simples
   const todos = subtemas().flatMap((s) => s.quiz.flatMap((p) => (p.errosTipicos || []).map((e) => e.codigo)));
   const geradores = [];
   const pasta = path.join(RAIZ, 'js/geradores');

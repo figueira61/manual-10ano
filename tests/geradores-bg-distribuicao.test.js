@@ -18,6 +18,7 @@ const IDS = [
   'tecidos-condutores-celula', 'tecidos-condutores-localizacao', 'tecidos-condutores-avascular', 'tecidos-condutores-figura',
   'transporte-plantas-mecanismo', 'transporte-plantas-transpiracao', 'transporte-plantas-floema', 'transporte-plantas-experiencia',
   'transporte-animais-circulacao', 'transporte-animais-percurso', 'transporte-animais-sangue', 'transporte-animais-vaso',
+  'transporte-animais-ordem', 'transporte-animais-consequencia',
 ];
 const SUBTEMAS = ['tecidos-condutores', 'transporte-plantas', 'transporte-animais'];
 const defs = () => G.todos().filter((d) => d.disciplina === 'bg' && d.tema === 'distribuicao-materia');
@@ -47,7 +48,7 @@ const milhares = (n) => (n >= 10000 ? String(n).replace(/\B(?=(\d{3})+(?!\d))/g,
 
 // ------------------------------------------------------------------------------------------------ registo
 
-test('regista os 12 geradores de Distribuição de matéria, ≥ 3 por subtema, cada um com ≥ 2 formatos ou contextos', () => {
+test('regista os 14 geradores de Distribuição de matéria, ≥ 3 por subtema, cada um com ≥ 2 formatos ou contextos', () => {
   assert.deepEqual(defs().map((d) => d.id), IDS);
   assert.ok(defs().length >= 11);
   for (const s of SUBTEMAS) assert.ok(defs().filter((d) => d.subtema === s).length >= 3, s);
@@ -146,6 +147,8 @@ const DERIVA = {
   'transporte-plantas-experiencia': (e, ctx) => (ctx === 'variaveis' ? ({ varia: 'independente', mede: 'dependente', fixa: 'controlada' })[e.papel] : e.tecido),
   'transporte-animais-circulacao': (e, ctx) => { const t = Bio.tipoCirculacao(e.animal); return ctx === 'sistema' ? t.sistema : t.circulacao; },
   'transporte-animais-vaso': (e, ctx) => (ctx === 'tipo' ? ({ sai: 'arteria', chega: 'veia', troca: 'capilar' })[e.funcao] : Bio.tipoSangueVaso(e.vaso)),
+  'transporte-animais-ordem': (e) => { const r = Bio.percursoSangue(e.animal); return r.findIndex((x) => x === e.primeiro) < r.findIndex((x) => x === e.segundo) ? 'antes' : 'depois'; },
+  'transporte-animais-consequencia': (e) => ({ o2: 'eritrocitos', defesa: 'leucocitos', coag: 'plaquetas' })[e.funcao],
 };
 test('o valor certo de cada situação de corpus é o que as definições das páginas e os cálculos de Manual.biologia dão aos seus atributos', () => {
   assert.deepEqual(Object.keys(DERIVA).sort(), GRELHAS.slice().sort());
@@ -454,6 +457,154 @@ test('escolha: comprimentos de 0,8 a 1,25 da média das outras e nenhum qualific
   }
 });
 
+
+// ------------------------------------------------------------------------------------------------ correções da revisão (Task 8, ronda 1)
+
+test('ordem dos passos: 500 sementes iguais ao percurso de Manual.biologia.percursoSangue, nos dois formatos e contextos; o percurso do anfíbio entra (a pele chega à aurícula direita)', () => {
+  const d = G.obter('transporte-animais-ordem');
+  assert.deepEqual(d.formatos.slice().sort(), ['escolha', 'vf']);
+  assert.deepEqual(G.contextosDe(d), ['dupla', 'outros']);
+  const posicao = (animal, passo) => Bio.percursoSangue(animal).indexOf(passo);
+  const vistos = new Set();
+  for (const p of itens('transporte-animais-ordem', 125)) {
+    const ids = p.dados.ids || [p.dados.id];
+    ids.forEach((id) => {
+      const e = entrada('transporte-animais-ordem', p.contexto, id);
+      const antes = posicao(e.animal, e.primeiro) < posicao(e.animal, e.segundo);
+      assert.equal(e.certo, antes ? 'antes' : 'depois', id);
+      vistos.add(e.animal + ':' + e.primeiro + '>' + e.segundo);
+    });
+    if (p.formato === 'vf') {
+      const e = entrada('transporte-animais-ordem', p.contexto, p.dados.id);
+      const antes = posicao(e.animal, e.primeiro) < posicao(e.animal, e.segundo);
+      assert.equal(p.correta, p.dados.afirma === (antes ? 'antes' : 'depois'));
+    }
+  }
+  assert.ok(vistos.has('anfibio:órgãos e pele>aurícula direita'), 'o percurso do anfíbio (órgãos e pele → aurícula direita) tem de aparecer');
+  const c = corpusDe('transporte-animais-ordem', 'outros');
+  assert.ok(c.some((e) => e.animal === 'anfibio' && e.primeiro === 'órgãos e pele' && e.segundo === 'aurícula direita' && e.certo === 'antes'));
+  assert.ok(!c.some((e) => e.animal === 'anfibio' && (e.primeiro === 'ventrículo' || e.segundo === 'ventrículo')), 'o «ventrículo» do anfíbio repete-se no percurso: fica de fora');
+  for (const ctx of ['dupla', 'outros']) {
+    const cc = corpusDe('transporte-animais-ordem', ctx);
+    assert.equal(cc.filter((e) => e.certo === 'antes').length, cc.filter((e) => e.certo === 'depois').length, ctx);
+  }
+});
+
+test('consequência: cada situação descreve a função e o componente certo é o do quadro da página; nunca nomeia o componente', () => {
+  const FUNCAO = { o2: 'eritrocitos', defesa: 'leucocitos', coag: 'plaquetas' };
+  const c = corpusDe('transporte-animais-consequencia');
+  for (const f of Object.keys(FUNCAO)) assert.ok(c.filter((e) => e.funcao === f).length >= 3, f);
+  for (const e of c) {
+    assert.equal(e.certo, FUNCAO[e.funcao], e.id);
+    assert.ok(!/eritr[óo]cito|leuc[óo]cito|plaqueta/i.test(e.texto), e.id + ' nomeia o componente');
+  }
+  const d = G.obter('transporte-animais-consequencia');
+  assert.deepEqual(d.formatos.slice().sort(), ['escolha', 'vf']);
+  for (const p of itens('transporte-animais-consequencia', 150)) assert.ok(p.errosTipicos.length >= 1);
+});
+
+test('maiúscula a meio da frase: nenhum enunciado gerado tem «, A…» (vírgula e maiúscula) nos geradores de grelha, nos dois formatos', () => {
+  for (const id of IDS) for (const p of itens(id, 40)) {
+    assert.ok(!/, [A-ZÁÉÍÓÚ][a-záéíóúâêôãõç]/.test(p.enunciado), id + ' ' + p.contexto + ': ' + p.enunciado.slice(-120));
+  }
+});
+
+test('vasos: a aorta e as veias cavas têm os seus códigos (um erro, um código); a artéria pulmonar e as veias pulmonares ficam com os delas', () => {
+  const POR_VASO = {
+    'arteria-pulmonar': { venoso: ['arteria_pulmonar_com_sangue_arterial'] },
+    'veias-pulmonares': { arterial: ['veias_pulmonares_com_sangue_venoso'] },
+    aorta: { arterial: ['aorta_com_sangue_venoso'] },
+    'veias-cavas': { venoso: ['veias_cavas_com_sangue_arterial'] },
+  };
+  for (const e of corpusDe('transporte-animais-vaso', 'sangue')) {
+    const esperado = POR_VASO[e.vaso][e.certo];
+    assert.ok(esperado, e.id);
+    const dados = { escolha: null };
+    // o código que um item de V/F desta situação emite quando se responde mal
+    for (let s = 1; s <= 400; s++) {
+      const p = G.gerar('transporte-animais-vaso', s, { formato: 'vf', contexto: 'sangue' });
+      if (p.dados.id !== e.id) continue;
+      assert.deepEqual(p.errosTipicos.map((x) => x.codigo), esperado, e.id + ' semente ' + s);
+    }
+  }
+  const CODIGOS = new Set();
+  for (const p of itens('transporte-animais-vaso', 400)) if (p.contexto === 'sangue') p.errosTipicos.forEach((e) => CODIGOS.add(e.codigo));
+  for (const c of ['aorta_com_sangue_venoso', 'veias_cavas_com_sangue_arterial', 'arteria_pulmonar_com_sangue_arterial', 'veias_pulmonares_com_sangue_venoso']) assert.ok(CODIGOS.has(c), c);
+  // as opções de escolha de duas situações com o mesmo vaso têm um só código
+  for (const p of itens('transporte-animais-vaso', 300, ['escolha'])) {
+    if (p.contexto !== 'sangue') continue;
+    const vasos = p.dados.ids.map((id) => entrada('transporte-animais-vaso', 'sangue', id).vaso);
+    for (const e of p.errosTipicos) {
+      if (/aorta/.test(e.codigo)) assert.ok(vasos.includes('aorta'), e.codigo);
+      if (/veias_cavas/.test(e.codigo)) assert.ok(vasos.includes('veias-cavas'), e.codigo);
+    }
+  }
+});
+
+test('sangue V/F: o código de «Respondeste falso» é o erro que leva a dizer falso (não o que leva a dizer verdadeiro)', () => {
+  const POR_MAX = { eritrocitos: 'eritrocitos_abaixo_do_normal_pelo_maximo', leucocitos: 'leucocitos_abaixo_do_normal_pelo_maximo', plaquetas: 'plaquetas_abaixo_do_normal_pelo_maximo' };
+  let verdadeiras = 0, falsas = 0;
+  const vistos = new Set();
+  for (const p of itens('transporte-animais-sangue', 400, ['vf'])) {
+    const af = p.dados.afirma;
+    const cod = p.errosTipicos[0].codigo;
+    const ver = (g, x) => Bio.foraDoNormal(g, x, p.dados.sexo);
+    const estado = { eritrocitos: ver('eritrocitos', p.dados.er), leucocitos: ver('leucocitos', p.dados.leu), plaquetas: ver('plaquetas', p.dados.plaq) };
+    const fora = Object.entries(estado).find(([, v]) => v !== 'normal');
+    vistos.add((p.correta ? 'V:' : 'F:') + cod);
+    if (p.correta) {
+      verdadeiras++;
+      assert.match(p.errosTipicos[0].explicacao, /^Respondeste falso, mas é verdade/);
+      if (/três valores estão normais/.test(af)) assert.ok(Object.values(POR_MAX).includes(cod), 'tudo normal (verdade) respondido falso: ' + cod);
+      else if (/abaixo do normal/.test(af)) assert.equal(cod, 'todos_normais_por_olhar_so_o_maximo');
+      else if (/acima do normal/.test(af)) assert.equal(cod, 'todos_normais_por_olhar_so_o_minimo');
+      else assert.fail(af);
+    } else {
+      falsas++;
+      assert.ok(!/^Respondeste falso/.test(p.errosTipicos[0].explicacao));
+      if (/três valores estão normais/.test(af)) assert.equal(cod, fora[1] === 'baixo' ? 'todos_normais_por_olhar_so_o_maximo' : 'todos_normais_por_olhar_so_o_minimo');
+      else if (/abaixo do normal/.test(af)) assert.ok(/pelo_maximo$|intervalo_do_outro_sexo/.test(cod), cod);
+      else assert.ok(/pelo_minimo$|intervalo_do_outro_sexo|intervalo_dos_leucocitos/.test(cod), cod);
+    }
+  }
+  assert.ok(verdadeiras > 100 && falsas > 100);
+  // nenhum código é o da mesma direção nos dois sentidos: «V:» e «F:» do mesmo código só podem coexistir se o erro for o mesmo nos dois (um limite só)
+  assert.ok(![...vistos].some((x) => x.startsWith('V:') && x === 'V:valores_normais_sem_comparar_com_os_limites'));
+});
+
+test('floema: um fruto nunca é fonte (é dreno); a fonte de um cenário é uma folha adulta ou um órgão de reserva que mobiliza reservas', () => {
+  for (const e of corpusDe('transporte-plantas-floema', 'alturas')) {
+    assert.notEqual(e.orgaoFonte, 'fruto', e.id);
+    assert.ok(!/fruto[^()]*\(fonte/.test(e.texto), e.id + ': ' + e.texto);
+    assert.ok(!/fruto maduro/.test(e.texto), e.id);
+    assert.ok(['folha', 'tuberculo', 'raiz'].includes(e.orgaoFonte), e.id + ' ' + e.orgaoFonte);
+    if (e.orgaoFonte === 'raiz' || e.orgaoFonte === 'tuberculo') assert.ok(/reserva/.test(e.texto), e.id + ' tem de dizer que mobiliza reservas');
+  }
+  assert.ok(corpusDe('transporte-plantas-floema', 'alturas').some((e) => e.orgaoDreno === 'fruto'));
+});
+
+test('pressão radicular: o solo seco e a transpiração alta têm códigos diferentes; a água e os sais com anel de casca é o erro do floema, não o do corante', () => {
+  const dry = corpusDe('transporte-plantas-transpiracao', 'pressao').filter((e) => e.certo === 'irrelevante' && !e.aguaSolo);
+  assert.ok(dry.length >= 3);
+  for (const e of dry) assert.equal(e.codigo, 'pressao_radicular_com_solo_seco', e.id);
+  const molhado = corpusDe('transporte-plantas-transpiracao', 'pressao').filter((e) => e.certo === 'irrelevante' && e.aguaSolo);
+  for (const e of molhado) assert.equal(e.codigo, undefined, e.id);
+  const anel = corpusDe('transporte-plantas-experiencia', 'resultados').find((e) => e.id === 'r-anel-agua');
+  assert.equal(anel.codigo, 'agua_e_sais_conduzidos_pelo_floema');
+});
+
+test('porte: nenhum feto na lista (os fetos vivem em sítios húmidos); o porte «grande» é de plantas com tecidos condutores que crescem em altura', () => {
+  for (const e of corpusDe('tecidos-condutores-avascular', 'porte')) assert.ok(!/\bfeto\b/i.test(e.texto), e.id);
+});
+
+test('snapshot: não há linhas de códigos falsos e cada código emitido tem linha; não há códigos de pedaços de expressões (baixo, er, leu)', () => {
+  const linhas = fs.readFileSync(path.join(__dirname, 'fixtures', 'erros-humanizados.txt'), 'utf8').split(/\r?\n/).filter(Boolean);
+  const chaves = linhas.map((l) => l.split(' → ')[0]);
+    for (const falso of ['baixo', 'alto', 'er', 'leu', 'plaq']) assert.ok(!chaves.includes(falso), falso);
+  const emitidos = new Set();
+  for (const id of IDS) for (const p of itens(id, 300)) for (const e of p.errosTipicos) emitidos.add(e.codigo);
+  for (const c of emitidos) assert.ok(chaves.includes(c), 'falta no snapshot: ' + c);
+});
 const parte = (p, idx) => (idx.includes(p.correta) ? 1 / idx.length : 0);
 const extremos = (xs, f) => { const m = f(...xs); return xs.map((x, i) => (Math.abs(x - m) < 1e-9 ? i : -1)).filter((i) => i >= 0); };
 const palavras = (t) => new Set(t.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').match(/[a-z0-9]{3,}/g) || []);
@@ -656,6 +807,15 @@ const DEFINICAO = {
     luz: 'a luz é um dos três fatores da regra do modelo (dado que decide)',
     agua: 'ter ou não água no solo é o dado que decide a subida da seiva e a pressão radicular (página)',
   },
+  'transporte-animais-consequencia': {
+    oxige: 'o O₂ transportado é a função dos eritrócitos (quadro da página)', hemog: 'a hemoglobina é onde os eritrócitos levam o O₂ (quadro da página)',
+    infec: 'a defesa contra infeções é a função dos leucócitos (quadro da página)', defen: 'a defesa do organismo é a função dos leucócitos (quadro da página)',
+    coagu: 'a coagulação é a função das plaquetas (quadro da página)', sangr: 'parar a hemorragia é a coagulação, função das plaquetas (quadro da página)',
+  },
+  'transporte-animais-ordem': {
+    auric: 'a aurícula é o último passo da volta (no peixe e no anfíbio): saber isso é saber o percurso (página), não a forma do texto',
+    passo: 'a palavra «passo» só tem peso junto do passo do início ou do fim da volta, que decide sozinho a ordem (conhecimento do percurso)',
+  },
 };
 test('nenhuma palavra do enunciado, sozinha, deixa adivinhar a resposta (escolha ≤ 0,35; V/F ≤ 0,6), fora as da definição', () => {
   const tabela = {};
@@ -834,6 +994,8 @@ const DEFATR = {
   'transporte-plantas-experiencia': { papel: 'o que se faz com a variável (variar, medir ou manter) é a definição de cada tipo (página)', tecido: 'o tecido é a própria resposta: o atributo escrito de cada resultado (fonte de verdade)' },
   'transporte-animais-circulacao': { animal: 'cada animal tem o seu sistema e a sua circulação (página): é a própria matéria' },
   'transporte-animais-vaso': { funcao: 'a função (sai do coração, chega a ele ou troca com as células) é a definição de cada vaso (página)', vaso: 'cada vaso leva o seu sangue (página): é a própria matéria' },
+  'transporte-animais-ordem': { animal: 'o animal decide o percurso (Manual.biologia.percursoSangue) mas não a ordem de dois passos', primeiro: 'o passo e a sua posição no percurso são a própria matéria (o primeiro e o último passos decidem sozinhos a ordem)', segundo: 'o passo e a sua posição no percurso são a própria matéria (o primeiro e o último passos decidem sozinhos a ordem)' },
+  'transporte-animais-consequencia': { funcao: 'a função afetada é a que a página dá a cada componente: é a própria resposta' },
 };
 const atributosDe = (e) => {
   const o = {};
