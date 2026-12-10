@@ -183,6 +183,11 @@ globalThis.Manual = globalThis.Manual || {};
   // forma estática, porque os códigos acima saem de tabelas): ver o texto de cada um em EXCECOES (js/painel.js). Os códigos já
   // escritos noutros ficheiros (a página do tema e os geradores anteriores) não se repetem aqui.
   const CODIGOS_ESCRITOS = [
+    { codigo: 'vizinho_do_percurso_nao_reconhecido' },
+    { codigo: 'passo_longe_do_percurso' },
+    { codigo: 'passo_do_percurso_saltado' },
+    { codigo: 'passo_seguinte_como_anterior' },
+    { codigo: 'passo_anterior_como_seguinte' },
     { codigo: 'plaquetas_abaixo_do_normal_pelo_maximo' },
     { codigo: 'leucocitos_acima_do_normal_pelo_minimo' },
     { codigo: 'eritrocitos_acima_do_normal_pelo_minimo' },
@@ -194,7 +199,6 @@ globalThis.Manual = globalThis.Manual || {};
     { codigo: 'eritrocitos_com_a_funcao_das_plaquetas' },
     { codigo: 'eritrocitos_com_a_funcao_dos_leucocitos' },
     { codigo: 'errou_o_componente_nas_duas_analises' },
-    { codigo: 'percurso_do_sangue_com_passos_trocados' },
     { codigo: 'acucar_conduzido_pelo_xilema' },
     { codigo: 'anfibio_com_circulacao_dupla_completa' },
     { codigo: 'arteria_como_capilar' },
@@ -1170,70 +1174,101 @@ globalThis.Manual = globalThis.Manual || {};
       : txt(s.vaso.replace(/-/g, ' ')) + ' \\Rightarrow ' + txt('sangue ' + SANGUE_DO_VASO(s))),
   });
 
-  // ---------------------------------------------------------------- ordem dos passos do percurso do sangue (Manual.biologia.percursoSangue)
-  // Cada situação é um par de passos (P, Q) de um animal, dito por esta ordem; o valor é «antes» (P vem antes de Q numa volta que começa
-  // à saída do ventrículo) ou «depois». Cada par aparece nas duas ordens, por isso nenhum passo ou palavra prevê a resposta.
-  // Passos repetidos pelo nome (o «ventrículo» do anfíbio) ficam de fora.
-  const AN = sit(FONTE_ANI);
-  const NOME_ANIMAL_ORDEM = { peixe: 'num peixe', anfibio: 'num anfíbio', ave: 'numa ave', mamifero: 'num mamífero' };
-  let cacheOrdem = null;
-  function corpusOrdem(ctx) {
-    if (!cacheOrdem) {
-      cacheOrdem = { dupla: [], outros: [] };
-      const montar = (lista, animal, passos, k, maxDist) => {
-        const unicos = passos.filter((p) => passos.filter((q) => q === p).length === 1);
-        for (let i = 0; i < unicos.length; i++) for (let j = i + 1; j < unicos.length; j++) {
-          if (maxDist && j - i > maxDist) continue;
-          const par = [unicos[i], unicos[j]];
-          for (const [P, Q] of [par, [par[1], par[0]]]) {
-            const antes = passos.indexOf(P) < passos.indexOf(Q);
-            lista.push(AN('ord-' + animal + '-' + k + '-' + lista.length, NOME_ANIMAL_ORDEM[animal] + ', o primeiro passo é «' + P + '» e o segundo é «' + Q + '»', antes ? 'antes' : 'depois', antes ? 'depois' : 'antes', { animal, primeiro: P, segundo: Q }));
-          }
-        }
-      };
-      // mamífero e ave têm o mesmo percurso: alternam de par em par
-      const rota = Bio().percursoSangue('mamifero');
-      let k = 0;
-      for (let i = 0; i < rota.length; i++) for (let j = i + 1; j < rota.length; j++) {
-        if (j - i > 3) continue;
-        const animal = k % 2 === 0 ? 'mamifero' : 'ave';
-        const par = [rota[i], rota[j]];
-        for (const [P, Q] of [par, [par[1], par[0]]]) {
-          const antes = rota.indexOf(P) < rota.indexOf(Q);
-          cacheOrdem.dupla.push(AN('ord-dupla-' + k + (antes ? 'a' : 'd'), NOME_ANIMAL_ORDEM[animal] + ', o primeiro passo é «' + P + '» e o segundo é «' + Q + '»', antes ? 'antes' : 'depois', antes ? 'depois' : 'antes', { animal, primeiro: P, segundo: Q }));
-        }
-        k++;
-      }
-      montar(cacheOrdem.outros, 'peixe', Bio().percursoSangue('peixe'), 'p', 0);
-      montar(cacheOrdem.outros, 'anfibio', Bio().percursoSangue('anfibio'), 'a', 0);
-    }
-    return cacheOrdem[ctx];
+  // ---------------------------------------------------------------- passo vizinho no percurso do sangue (Manual.biologia.percursoSangue)
+  // O percurso lê-se como um ciclo (depois do último passo volta o primeiro). Pergunta-se que passo vem logo a seguir a X, ou logo antes
+  // de X (metade das vezes cada); X nunca é um passo que se repita no percurso do animal (o «ventrículo» do anfíbio), para o vizinho
+  // ser único. Os distratores são passos reais do mesmo animal: o vizinho do outro lado, o que fica depois do certo (saltou um) e outro
+  // qualquer. As opções dizem o mesmo nas duas direções, para o conjunto das opções não denunciar a resposta.
+  const NOME_ANIMAL_SEG = { anfibio: 'um anfíbio', ave: 'uma ave', mamifero: 'um mamífero' };
+  const DO_ANIMAL = { anfibio: 'do anfíbio', ave: 'da ave', mamifero: 'do mamífero' };
+  const ANIMAIS_SEG = { escolha: ['mamifero', 'ave'], vf: ['mamifero', 'ave', 'anfibio'] };
+  const rotaDe = (a) => Bio().percursoSangue(a);
+  const unico = (r, x) => r.filter((y) => y === x).length === 1;
+  const vizinhoDe = (r, x, d) => r[(r.indexOf(x) + d + r.length) % r.length];
+  const CODIGO_SEG = {
+    inverso: { 1: 'passo_anterior_como_seguinte', '-1': 'passo_seguinte_como_anterior' },
+    salto: 'passo_do_percurso_saltado', longe: 'passo_longe_do_percurso', ignorado: 'vizinho_do_percurso_nao_reconhecido',
+  };
+  const codigoSeg = (classe, d) => (classe === 'inverso' ? CODIGO_SEG.inverso[d] : CODIGO_SEG[classe]);
+  const CRITERIO_SEG = {
+    dupla: { passo: 'Lembrar o percurso do sangue na circulação dupla', porque: 'Na **circulação dupla**, passa **duas vezes**: percorre a **circulação pulmonar** (coração → pulmões → coração, onde se oxigena) e a **circulação sistémica** (coração → corpo → coração). Por isso a **artéria pulmonar** leva sangue venoso do ventrículo direito para os pulmões, e as veias pulmonares trazem sangue arterial dos pulmões à aurícula esquerda.' },
+    anfibio: { passo: 'Lembrar o percurso do sangue no anfíbio', porque: 'No **anfíbio** (por exemplo, a rã), o coração tem duas aurículas e um ventrículo: o sangue venoso, vindo do corpo, e o arterial, vindo dos pulmões, misturam-se um pouco no ventrículo, e o sangue que vem da pele, já oxigenado, chega à aurícula direita.' },
+  };
+  const ART_SEG = { anfibio: 'No anfíbio', ave: 'Na ave', mamifero: 'No mamífero' };
+  const palavrasDe = (t) => t.split(' ').filter((w) => w.length > 3).map((w) => w.slice(0, 5));
+  const partilha = (a, b) => palavrasDe(a).some((w) => palavrasDe(b).includes(w));
+  const textoSeg = (y, animal) => ART_SEG[animal] + ', o passo pedido, neste percurso do sangue, é «' + y + '».';
+  const PERGUNTA_SEG = (d, x) => (d === 1 ? 'logo a seguir a «' + x + '»' : 'logo antes de «' + x + '»');
+  function sorteioSeg(rng, formato) {
+    const animal = escolher(rng, ANIMAIS_SEG[formato]);
+    const r = rotaDe(animal);
+    const d = rng() < 0.5 ? 1 : -1;
+    // na escolha, X é um passo cujo vizinho não repete palavras de X (o eco do enunciado não denuncia a certa)
+    const x = escolher(rng, r.filter((p) => unico(r, p) && (formato === 'vf' || !partilha(vizinhoDe(r, p, d), p))));
+    const certo = vizinhoDe(r, x, d);
+    const inverso = vizinhoDe(r, x, -d);
+    const salto = vizinhoDe(r, x, 2 * d);
+    const classe = (y) => (y === inverso ? 'inverso' : y === salto ? 'salto' : 'longe');
+    let candidatos = [...new Set(r)].filter((y) => y !== x && y !== certo);
+    // no anfíbio, só entram como distratores passos que também são vizinhos de algum X (senão seriam sempre falsos)
+    if (animal === 'anfibio') candidatos = candidatos.filter((y) => r.some((p) => unico(r, p) && (vizinhoDe(r, p, 1) === y || vizinhoDe(r, p, -1) === y)));
+    return { animal, r, d, x, certo, candidatos: candidatos.map((y) => ({ y, classe: classe(y) })) };
   }
-  const NOME_ORDEM = { antes: 'o primeiro passo vem antes do segundo', depois: 'o primeiro passo vem depois do segundo' };
-  registarGrelha({
-    subtema: 'transporte-animais', tipo: 'ordem', nome: 'Ordem dos passos do percurso do sangue (antes ou depois)', contextos: ['dupla', 'outros'],
-    situacoes: (ctx) => corpusOrdem(ctx),
-    criterio: (ctx) => (ctx === 'dupla'
-      ? { passo: 'Lembrar o percurso do sangue na circulação dupla', porque: 'Na **circulação dupla**, passa **duas vezes**: percorre a **circulação pulmonar** (coração → pulmões → coração, onde se oxigena) e a **circulação sistémica** (coração → corpo → coração). Por isso a **artéria pulmonar** leva sangue venoso do ventrículo direito para os pulmões, e as veias pulmonares trazem sangue arterial dos pulmões à aurícula esquerda.' }
-      : { passo: 'Lembrar o percurso do sangue no peixe e no anfíbio', porque: 'No **peixe**, o coração tem uma aurícula e um ventrículo e recebe só sangue venoso, que o ventrículo bombeia para as brânquias, onde se oxigena, e daí segue para o corpo. No **anfíbio** (por exemplo, a rã), o coração tem duas aurículas e um ventrículo: o sangue venoso, vindo do corpo, e o arterial, vindo dos pulmões, misturam-se um pouco no ventrículo, e o sangue que vem da pele, já oxigenado, chega à aurícula direita.' }),
-    explica: (ctx, s) => {
-      const r = Bio().percursoSangue(s.animal === 'ave' ? 'mamifero' : s.animal);
-      const i = r.indexOf(s.primeiro), j = r.indexOf(s.segundo);
-      const antes = i < j;
-      return 'No percurso d' + (s.animal === 'peixe' ? 'o peixe' : s.animal === 'anfibio' ? 'o anfíbio' : s.animal === 'ave' ? 'a ave' : 'o mamífero') + ', o sangue passa por «' + s.primeiro + '» ' + (antes ? 'antes' : 'depois') + ' de passar por «' + s.segundo + '».';
+  const EXPLICA_SEG = (S, y, c) => ({
+    inverso: '«' + y + '» fica do outro lado de «' + S.x + '» no percurso: ' + (S.d === 1 ? 'vem antes, e não depois.' : 'vem depois, e não antes.'),
+    salto: '«' + y + '» fica depois do vizinho pedido: saltaste «' + S.certo + '».',
+    longe: '«' + y + '» não é vizinho de «' + S.x + '» no percurso ' + DO_ANIMAL[S.animal] + '.',
+  })[c];
+  const RESOLUCAO_SEG = (ctx, S) => [CRITERIO_SEG[ctx], { passo: 'Ler o passo vizinho', porque: 'No percurso ' + DO_ANIMAL[S.animal] + ', ' + PERGUNTA_SEG(S.d, S.x) + ' o sangue passa por «' + S.certo + '».', calculo: txt(S.x) + ' \\Rightarrow ' + txt(S.certo) }];
+  registar({
+    subtema: 'transporte-animais', tipo: 'ordem', nome: 'Passo que vem logo a seguir ou logo antes no percurso do sangue (ciclo)', formatos: ['escolha', 'vf'],
+    codigos: ['passo_anterior_como_seguinte', 'passo_seguinte_como_anterior', 'passo_do_percurso_saltado', 'passo_longe_do_percurso', 'vizinho_do_percurso_nao_reconhecido'],
+    gerar(semente, { formato, contexto, rng }) {
+      return tentar(() => {
+        const S = sorteioSeg(rng, formato);
+        const base = {
+          enunciado: 'No percurso do sangue ' + DO_ANIMAL[S.animal] + ', que se repete em ciclo (depois do último passo volta o primeiro), ',
+          resolucao: RESOLUCAO_SEG(S.animal === 'anfibio' ? 'anfibio' : 'dupla', S),
+          dados: { animal: S.animal, x: S.x, d: S.d },
+          verificacao: { passo: 'Ler o percurso do animal em Manual.biologia.percursoSangue, em ciclo', calculo: txt(S.x) + ' \\Rightarrow ' + txt(S.certo) },
+        };
+        if (formato === 'vf') {
+          const verdadeira = rng() < 0.5;
+          const dd = escolher(rng, S.candidatos);
+          const afirma = verdadeira ? S.certo : dd.y;
+          const erro = verdadeira
+            ? { codigo: CODIGO_SEG.ignorado, explicacao: 'Respondeste falso, mas é verdade. ' + maiuscula(PERGUNTA_SEG(S.d, S.x)) + ' o sangue passa por «' + S.certo + '».' }
+            : { codigo: codigoSeg(dd.classe, S.d), explicacao: EXPLICA_SEG(S, dd.y, dd.classe) + ' ' + maiuscula(PERGUNTA_SEG(S.d, S.x)) + ' o sangue passa por «' + S.certo + '».' };
+          return Object.assign(base, {
+            enunciado: base.enunciado + PERGUNTA_SEG(S.d, S.x) + ' vem «' + afirma + '». Esta afirmação é verdadeira?',
+            correta: verdadeira,
+            errosTipicos: [erro],
+            dados: Object.assign(base.dados, { afirma }),
+            verificacao: Object.assign(base.verificacao, { valor: verdadeira }),
+          });
+        }
+        const pool = S.candidatos.slice();
+        const dist = [];
+        while (dist.length < 3 && pool.length) dist.push(pool.splice(inteiro(rng, 0, pool.length - 1), 1)[0]);
+        if (dist.length < 3) return null;
+        const ex2 = Object.assign(base, { enunciado: base.enunciado + 'que passo vem ' + PERGUNTA_SEG(S.d, S.x) + '?' });
+        return A.fecharTexto(rng, ex2, textoSeg(S.certo, S.animal), dist.map((e) => ({ codigo: codigoSeg(e.classe, S.d), texto: textoSeg(e.y, S.animal), explicacao: 'Escolheste «' + textoSeg(e.y, S.animal).replace(/\.$/, '') + '». ' + EXPLICA_SEG(S, e.y, e.classe) })), textoSeg(vizinhoDe(rotaDe(S.animal), S.x, S.d), S.animal));
+      });
     },
-    enunciado2: (ctx, s1, s2) => 'Considera uma volta completa do sangue, que começa à saída do ventrículo. No primeiro caso, ' + s1.texto + '; no segundo, ' + s2.texto + '. Em cada caso, o primeiro passo vem antes ou depois do segundo?',
-    continua: () => false,
-    enunciado1: (ctx, s) => 'Considera uma volta completa do sangue, que começa à saída do ventrículo: ' + s.texto + '. ',
-    clausula: (ctx, v) => NOME_ORDEM[v],
-    codigos: { 'antes>depois': 'percurso_do_sangue_com_passos_trocados', 'depois>antes': 'percurso_do_sangue_com_passos_trocados' },
-    duplo: () => 'percurso_do_sangue_com_passos_trocados',
-    verificar: (ctx, s) => {
-      const r = Bio().percursoSangue(s.animal === 'ave' ? 'mamifero' : s.animal);
-      return r.slice(r.indexOf(s.primeiro) + 1).includes(s.segundo) ? 'antes' : 'depois';
+    verificarIndependente(p) {
+      const { animal, x, d } = p.dados;
+      const r = rotaDe(animal);
+      if (!unico(r, x) || (d !== 1 && d !== -1)) return false;
+      const rr = r.concat(r, r);
+      const vizinho = rr[r.length + r.lastIndexOf(x) + d];
+      if (p.formato === 'vf') return p.correta === (p.dados.afirma === vizinho);
+      return p.opcoes[p.correta] === textoSeg(vizinho, animal);
     },
-    passoVer: () => 'Ler o percurso do animal em Manual.biologia.percursoSangue',
-    calc: (ctx, s) => txt(s.primeiro) + ' \\Rightarrow ' + txt(Bio().percursoSangue(s.animal === 'ave' ? 'mamifero' : s.animal).indexOf(s.primeiro) < Bio().percursoSangue(s.animal === 'ave' ? 'mamifero' : s.animal).indexOf(s.segundo) ? 'antes de ' + s.segundo : 'depois de ' + s.segundo),
+    limites(p) {
+      const { animal, x } = p.dados;
+      const r = rotaDe(animal);
+      return ANIMAIS_SEG[p.formato].includes(animal) && unico(r, x) && (p.formato === 'vf' || new Set(p.opcoes).size === p.opcoes.length);
+    },
   });
 
   // ---------------------------------------------------------------- consequência de um valor fora do normal (componente do sangue)
@@ -1264,11 +1299,11 @@ globalThis.Manual = globalThis.Manual || {};
   registarGrelha({
     subtema: 'transporte-animais', tipo: 'consequencia', nome: 'Consequência de um valor fora do normal no sangue (que componente é)',
     situacoes: () => CONSEQUENCIAS,
-    criterio: () => ({ passo: 'Lembrar a função de cada componente do sangue', porque: 'Eritrócitos (mulheres): transportam O₂ ligados à hemoglobina. Leucócitos: defesa do organismo. Plaquetas: coagulação do sangue.' }),
+    criterio: () => ({ passo: 'Lembrar a função de cada componente do sangue', porque: 'Eritrócitos: transportam O₂ ligados à hemoglobina. Leucócitos: defesa do organismo. Plaquetas: coagulação do sangue.' }),
     explica: (ctx, s) => EXPLICA_COMP[s.certo],
-    enunciado2: (ctx, s1, s2) => 'Considera duas análises ao sangue com um valor fora do normal. A primeira é a de ' + s1.texto + '; a segunda é a de ' + s2.texto + '. Em cada caso, que componente do sangue tem o valor fora do normal?',
+    enunciado2: (ctx, s1, s2) => 'Considera duas análises ao sangue, cada uma com um valor fora do normal. A primeira é a de ' + s1.texto + '; a segunda é a de ' + s2.texto + '. Em cada caso, que componente do sangue tem o valor fora do normal?',
     continua: () => false,
-    enunciado1: (ctx, s) => 'Considera a análise ao sangue de ' + s.texto + ', com um valor fora do normal. ',
+    enunciado1: (ctx, s) => 'Considera a análise ao sangue de ' + s.texto + '. Esta análise tem um valor fora do normal. ',
     clausula: (ctx, v) => NOME_COMP[v],
     codigos: {
       'leucocitos>eritrocitos': 'eritrocitos_com_a_funcao_dos_leucocitos', 'plaquetas>eritrocitos': 'eritrocitos_com_a_funcao_das_plaquetas',

@@ -39,7 +39,7 @@ const corpusDe = (id, contexto) => {
 };
 const entrada = (id, contexto, idEntrada) => corpusDe(id, contexto).find((e) => e.id === idEntrada);
 // geradores sem corpus de situações (figura: V/F sobre uma figura; percurso: numérico; sangue: leitura de uma análise)
-const SEM_CORPUS = ['tecidos-condutores-figura', 'transporte-animais-percurso', 'transporte-animais-sangue'];
+const SEM_CORPUS = ['tecidos-condutores-figura', 'transporte-animais-percurso', 'transporte-animais-sangue', 'transporte-animais-ordem'];
 // geradores de duas situações (grelha 2 × 2) com corpus
 const GRELHAS = IDS.filter((id) => !SEM_CORPUS.includes(id));
 const molde = (id, ctx) => (a, b) => G.obter(id).molde(ctx, a, b);
@@ -147,7 +147,6 @@ const DERIVA = {
   'transporte-plantas-experiencia': (e, ctx) => (ctx === 'variaveis' ? ({ varia: 'independente', mede: 'dependente', fixa: 'controlada' })[e.papel] : e.tecido),
   'transporte-animais-circulacao': (e, ctx) => { const t = Bio.tipoCirculacao(e.animal); return ctx === 'sistema' ? t.sistema : t.circulacao; },
   'transporte-animais-vaso': (e, ctx) => (ctx === 'tipo' ? ({ sai: 'arteria', chega: 'veia', troca: 'capilar' })[e.funcao] : Bio.tipoSangueVaso(e.vaso)),
-  'transporte-animais-ordem': (e) => { const r = Bio.percursoSangue(e.animal); return r.findIndex((x) => x === e.primeiro) < r.findIndex((x) => x === e.segundo) ? 'antes' : 'depois'; },
   'transporte-animais-consequencia': (e) => ({ o2: 'eritrocitos', defesa: 'leucocitos', coag: 'plaquetas' })[e.funcao],
 };
 test('o valor certo de cada situação de corpus é o que as definições das páginas e os cálculos de Manual.biologia dão aos seus atributos', () => {
@@ -460,34 +459,64 @@ test('escolha: comprimentos de 0,8 a 1,25 da média das outras e nenhum qualific
 
 // ------------------------------------------------------------------------------------------------ correções da revisão (Task 8, ronda 1)
 
-test('ordem dos passos: 500 sementes iguais ao percurso de Manual.biologia.percursoSangue, nos dois formatos e contextos; o percurso do anfíbio entra (a pele chega à aurícula direita)', () => {
+test('passo vizinho: 500 itens com a resposta igual ao vizinho no ciclo de Manual.biologia.percursoSangue (a seguir e antes); nenhum X ambíguo; distratores são passos do mesmo animal', () => {
   const d = G.obter('transporte-animais-ordem');
   assert.deepEqual(d.formatos.slice().sort(), ['escolha', 'vf']);
-  assert.deepEqual(G.contextosDe(d), ['dupla', 'outros']);
-  const posicao = (animal, passo) => Bio.percursoSangue(animal).indexOf(passo);
-  const vistos = new Set();
-  for (const p of itens('transporte-animais-ordem', 125)) {
-    const ids = p.dados.ids || [p.dados.id];
-    ids.forEach((id) => {
-      const e = entrada('transporte-animais-ordem', p.contexto, id);
-      const antes = posicao(e.animal, e.primeiro) < posicao(e.animal, e.segundo);
-      assert.equal(e.certo, antes ? 'antes' : 'depois', id);
-      vistos.add(e.animal + ':' + e.primeiro + '>' + e.segundo);
-    });
+  const vizinho = (a, x, k) => { const r = Bio.percursoSangue(a); return r[(r.indexOf(x) + k + r.length) % r.length]; };
+  const vistosX = new Set();
+  const direcoes = new Set();
+  let n = 0;
+  for (const p of itens('transporte-animais-ordem', 250)) {
+    n++;
+    const { animal, x, d: k } = p.dados;
+    direcoes.add(k);
+    const r = Bio.percursoSangue(animal);
+    assert.equal(r.filter((y) => y === x).length, 1, 'X ambíguo (repete-se no percurso): ' + animal + ' ' + x);
+    vistosX.add(animal + ':' + x);
+    const prox = vizinho(animal, x, k);
+    assert.ok(p.enunciado.includes(k === 1 ? 'logo a seguir a «' + x + '»' : 'logo antes de «' + x + '»'));
     if (p.formato === 'vf') {
-      const e = entrada('transporte-animais-ordem', p.contexto, p.dados.id);
-      const antes = posicao(e.animal, e.primeiro) < posicao(e.animal, e.segundo);
-      assert.equal(p.correta, p.dados.afirma === (antes ? 'antes' : 'depois'));
+      assert.equal(p.correta, p.dados.afirma === prox, p.semente);
+      assert.ok(r.includes(p.dados.afirma), 'a afirmação tem de ser um passo real do animal');
+    } else {
+      const nome = { anfibio: 'No anfíbio', ave: 'Na ave', mamifero: 'No mamífero' }[animal];
+      assert.equal(p.opcoes[p.correta], nome + ', o passo pedido, neste percurso do sangue, é «' + prox + '».');
+      for (const o of p.opcoes) {
+        const y = o.match(/«([^»]+)»/)[1];
+        assert.ok(r.includes(y), 'distrator que não é um passo do animal: ' + y);
+        assert.notEqual(y, x, 'a opção não pode ser o próprio X');
+      }
+      assert.equal(new Set(p.opcoes).size, 4);
     }
   }
-  assert.ok(vistos.has('anfibio:órgãos e pele>aurícula direita'), 'o percurso do anfíbio (órgãos e pele → aurícula direita) tem de aparecer');
-  const c = corpusDe('transporte-animais-ordem', 'outros');
-  assert.ok(c.some((e) => e.animal === 'anfibio' && e.primeiro === 'órgãos e pele' && e.segundo === 'aurícula direita' && e.certo === 'antes'));
-  assert.ok(!c.some((e) => e.animal === 'anfibio' && (e.primeiro === 'ventrículo' || e.segundo === 'ventrículo')), 'o «ventrículo» do anfíbio repete-se no percurso: fica de fora');
-  for (const ctx of ['dupla', 'outros']) {
-    const cc = corpusDe('transporte-animais-ordem', ctx);
-    assert.equal(cc.filter((e) => e.certo === 'antes').length, cc.filter((e) => e.certo === 'depois').length, ctx);
+  assert.ok(n >= 500);
+  assert.deepEqual([...direcoes].sort(), [-1, 1]);
+  // o «ventrículo» do anfíbio repete-se: nunca é X; o ciclo fecha (a última passa para a primeira)
+  assert.ok(![...vistosX].includes('anfibio:ventrículo'));
+  assert.ok(vistosX.has('anfibio:aurícula direita') && vistosX.has('anfibio:órgãos e pele'), 'o fecho do ciclo e a pele do anfíbio entram');
+  assert.ok(vistosX.has('mamifero:aurícula direita') || vistosX.has('ave:aurícula direita'));
+  assert.equal(vizinho('anfibio', 'órgãos e pele', 1), 'aurícula direita');
+  assert.equal(vizinho('anfibio', 'aurícula direita', 1), 'ventrículo');
+});
+
+test('passo vizinho (escolha): cada passo é a resposta certa em alguns itens e distrator noutros; o código do erro diz que erro é', () => {
+  const vezes = {};
+  const codigos = new Set();
+  for (const p of itens('transporte-animais-ordem', 500, ['escolha'])) {
+    p.opcoes.forEach((o, i) => { (vezes[o] = vezes[o] || new Set()).add(i === p.correta); });
+    const { animal, x, d: k } = p.dados;
+    const r = Bio.percursoSangue(animal);
+    const pos = r.indexOf(x);
+    const em = (m) => r[(pos + m + r.length * 3) % r.length];
+    p.errosTipicos.forEach((e) => {
+      const y = e.explicacao.match(/Escolheste «[^«]*«([^»]+)»/)[1];
+      const esperado = y === em(-k) ? (k === 1 ? 'passo_anterior_como_seguinte' : 'passo_seguinte_como_anterior') : y === em(2 * k) ? 'passo_do_percurso_saltado' : 'passo_longe_do_percurso';
+      assert.equal(e.codigo, esperado, x + ' → ' + y);
+      codigos.add(e.codigo);
+    });
   }
+  for (const [o, v] of Object.entries(vezes)) assert.equal(v.size, 2, o);
+  assert.ok(codigos.size === 4, [...codigos].join());
 });
 
 test('consequência: cada situação descreve a função e o componente certo é o do quadro da página; nunca nomeia o componente', () => {
@@ -497,6 +526,7 @@ test('consequência: cada situação descreve a função e o componente certo é
   for (const e of c) {
     assert.equal(e.certo, FUNCAO[e.funcao], e.id);
     assert.ok(!/eritr[óo]cito|leuc[óo]cito|plaqueta/i.test(e.texto), e.id + ' nomeia o componente');
+    assert.ok(!/com[^.;]*com/.test(e.texto), e.id + ': «com» repetido');
   }
   const d = G.obter('transporte-animais-consequencia');
   assert.deepEqual(d.formatos.slice().sort(), ['escolha', 'vf']);
@@ -812,10 +842,6 @@ const DEFINICAO = {
     infec: 'a defesa contra infeções é a função dos leucócitos (quadro da página)', defen: 'a defesa do organismo é a função dos leucócitos (quadro da página)',
     coagu: 'a coagulação é a função das plaquetas (quadro da página)', sangr: 'parar a hemorragia é a coagulação, função das plaquetas (quadro da página)',
   },
-  'transporte-animais-ordem': {
-    auric: 'a aurícula é o último passo da volta (no peixe e no anfíbio): saber isso é saber o percurso (página), não a forma do texto',
-    passo: 'a palavra «passo» só tem peso junto do passo do início ou do fim da volta, que decide sozinho a ordem (conhecimento do percurso)',
-  },
 };
 test('nenhuma palavra do enunciado, sozinha, deixa adivinhar a resposta (escolha ≤ 0,35; V/F ≤ 0,6), fora as da definição', () => {
   const tabela = {};
@@ -994,7 +1020,6 @@ const DEFATR = {
   'transporte-plantas-experiencia': { papel: 'o que se faz com a variável (variar, medir ou manter) é a definição de cada tipo (página)', tecido: 'o tecido é a própria resposta: o atributo escrito de cada resultado (fonte de verdade)' },
   'transporte-animais-circulacao': { animal: 'cada animal tem o seu sistema e a sua circulação (página): é a própria matéria' },
   'transporte-animais-vaso': { funcao: 'a função (sai do coração, chega a ele ou troca com as células) é a definição de cada vaso (página)', vaso: 'cada vaso leva o seu sangue (página): é a própria matéria' },
-  'transporte-animais-ordem': { animal: 'o animal decide o percurso (Manual.biologia.percursoSangue) mas não a ordem de dois passos', primeiro: 'o passo e a sua posição no percurso são a própria matéria (o primeiro e o último passos decidem sozinhos a ordem)', segundo: 'o passo e a sua posição no percurso são a própria matéria (o primeiro e o último passos decidem sozinhos a ordem)' },
   'transporte-animais-consequencia': { funcao: 'a função afetada é a que a página dá a cada componente: é a própria resposta' },
 };
 const atributosDe = (e) => {

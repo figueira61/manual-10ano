@@ -1019,13 +1019,16 @@ parasitismo_como_predacao → Tomou o parasitismo por predação
 parede_celular_em_todas_as_eucarioticas → Julgou que todas as células eucarióticas têm parede celular
 pares_nao_ligantes_logo_polar → Julgou que pares não ligantes tornam a molécula polar
 parou_um_antes → Parou um quociente antes
+passo_anterior_como_seguinte → Tomou o passo anterior do percurso do sangue pelo seguinte
+passo_do_percurso_saltado → Saltou um passo do percurso do sangue
+passo_longe_do_percurso → Deu como seguinte um passo que não vem logo a seguir no percurso do sangue
+passo_seguinte_como_anterior → Tomou o passo seguinte do percurso do sangue pelo anterior
 passou_ao_subnivel_seguinte_sem_completar → Passou ao subnível seguinte sem completar o anterior
 pe_da_altura → Deu o pé da altura em vez do ortocentro
 peixe_com_circulacao_dupla → Julgou que o peixe tem circulação dupla, quando o sangue passa uma só vez pelo coração
 penultimo_mandato → Deu o penúltimo mandato em vez do último
 percentagem_como_euros → Tomou a percentagem por euros
 percentagem_sem_dividir → Não dividiu a percentagem por 100
-percurso_do_sangue_com_passos_trocados → Trocou a ordem de dois passos do percurso do sangue
 perdeu_eletroes_a_mais → Fez o metal perder eletrões a mais
 perdeu_em_vez_de_ganhar → Fez o não metal perder eletrões em vez de os ganhar
 perdeu_so_um_eletrao → Fez o metal perder só um eletrão
@@ -1490,6 +1493,7 @@ vilosidades_como_produtoras_de_bilis → Julgou que as vilosidades produzem a b�
 violou_o_principio_de_pauli → Violou o princípio da exclusão de Pauli
 viu_so_o_carbonilo → Viu só o C=O e não o grupo carboxilo
 viu_so_o_hidroxilo → Viu só o −OH e não o grupo carboxilo
+vizinho_do_percurso_nao_reconhecido → Não reconheceu o passo vizinho no percurso do sangue
 voltimetro_em_serie → Ligou o voltímetro em série em vez de em paralelo
 volume_em_ml → Usou o volume em mL em vez de dm³
 volume_molar_depende_do_gas → Achou que o volume molar depende do gás
