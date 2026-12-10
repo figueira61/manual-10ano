@@ -831,6 +831,26 @@ test('energia: curiosidades de uma só frase, sem síntese de proteínas, e term
   assert.ok(!/consultad[oa]s? em/.test(todo), 'não se alega uma consulta que não foi feita');
 });
 
+// Códigos das perguntas da página «Transformação e utilização de energia» que os geradores da Task 9 (js/geradores/bg/energia.js) reutilizam
+// de propósito: o mesmo erro, o mesmo nome. Todos os outros códigos da página são só da página.
+const REUTILIZADOS_PELOS_GERADORES_ENERGIA = [
+  'o2_aceitador_na_glicolise', 'o2_aceitador_na_formacao_de_acetil_coa', 'o2_aceitador_no_ciclo_de_krebs',
+  'krebs_continua_porque_nao_usa_o2', 'glicolise_precisa_de_o2', 'reducao_do_acido_piruvico_precisa_de_o2', 'krebs_sem_atp', 'latica_como_alcoolica',
+  'estoma_aberto_so_pela_luz', 'co2_alto_abre_o_estoma', 'co2_nao_afeta_o_estoma',
+  'inseto_com_pulmoes', 'inseto_com_respiracao_cutanea', 'mamifero_com_fluxo_unidirecional',
+];
+
+test('energia: os geradores só reutilizam os códigos da página listados em REUTILIZADOS_PELOS_GERADORES_ENERGIA', () => {
+  const codigosPagina = [...new Set(subtemasEnergia().flatMap((s) => s.quiz.flatMap((p) => (p.errosTipicos || []).map((e) => e.codigo))))];
+  const gerador = fs.readFileSync(path.join(RAIZ, 'js/geradores/bg/energia.js'), 'utf8');
+  for (const c of REUTILIZADOS_PELOS_GERADORES_ENERGIA) {
+    assert.ok(codigosPagina.includes(c), c + ': não é um código da página');
+    assert.ok(gerador.includes(c), c + ': listado mas não usado pelos geradores');
+  }
+  const demais = codigosPagina.filter((c) => !REUTILIZADOS_PELOS_GERADORES_ENERGIA.includes(c) && gerador.includes(c));
+  assert.deepEqual(demais, [], 'os geradores usam códigos da página que não estão na lista');
+});
+
 test('energia: um erro de conceção, um código (reutiliza os de outros temas por constante; nenhum código novo repete outro)', () => {
   const { Manual } = carregarTudo();
   const REUTILIZADOS = ['hemolinfa_do_inseto_com_gases', 'hipertonico_como_hipotonico_na_celula_vegetal'];
