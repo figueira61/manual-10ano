@@ -182,7 +182,7 @@ globalThis.Manual = globalThis.Manual || {};
           },
           {
             tipo: 'texto',
-            texto: '**Balanço energético: fermentação contra respiração aeróbia.** Por glicose, a respiração aeróbia rende ' + ATP_AER + ' ATP (' + REPARTICAO + ': ' + ATP_GLI + ' da glicólise, ' + ATP_KREBS + ' do ciclo de Krebs e ' + ATP_CADEIA + ' da cadeia transportadora e da fosforilação oxidativa) e a fermentação rende só ' + ATP_FERM + ' ATP (os da glicólise). Rende muito menos porque a fermentação pára no ácido pirúvico: só o reduz para regenerar o NAD⁺, e a maior parte da energia da glicose fica nos produtos (etanol ou ácido lático). O total de ' + ATP_AER + ' ATP é o valor usado aqui (a confirmar com o manual, porque há manuais com outros valores).',
+            texto: '**Balanço energético: fermentação contra respiração aeróbia.** Por glicose, a respiração aeróbia rende ' + ATP_AER + ' ATP (' + REPARTICAO + ': ' + ATP_GLI + ' da glicólise, ' + ATP_KREBS + ' do ciclo de Krebs e ' + ATP_CADEIA + ' da cadeia transportadora e da fosforilação oxidativa) e a fermentação rende só ' + ATP_FERM + ' ATP (os da glicólise). Rende muito menos porque a fermentação para no ácido pirúvico: só o reduz para regenerar o NAD⁺, e a maior parte da energia da glicose fica nos produtos (etanol ou ácido lático). O total de ' + ATP_AER + ' ATP é o valor usado aqui (a confirmar com o manual, porque há manuais com outros valores).',
           },
           {
             tipo: 'quadro',
@@ -253,15 +253,15 @@ globalThis.Manual = globalThis.Manual || {};
           ];
           const o4 = [
             'A fermentação não tem glicólise, e rende só o ATP da redução do ácido pirúvico.',
-            'A fermentação usa a cadeia transportadora, mas com menos O₂ rende 2 ATP.',
-            'A redução do ácido pirúvico gasta ATP, por isso o saldo desce para 2 ATP.',
+            'A fermentação usa a cadeia transportadora, mas com menos O₂ rende ' + ATP_FERM + ' ATP.',
+            'A redução do ácido pirúvico gasta ATP, por isso o saldo desce para ' + ATP_FERM + ' ATP.',
             'Só a glicólise dá ATP, e a redução do ácido pirúvico regenera o NAD⁺.',
           ];
           const o5 = [
-            'Etanol e CO₂, como numa levedura.',
-            'Ácido lático, que regenera o NAD⁺.',
-            'CO₂ e H₂O, como na respiração aeróbia.',
-            'Ácido pirúvico, que se acumula na célula.',
+            'Etanol e CO₂, como numa levedura ativa.',
+            'Ácido lático, do ácido pirúvico reduzido.',
+            'CO₂ e H₂O, como na respiração aeróbia da célula.',
+            'Ácido pirúvico, que se acumula nas células.',
           ];
           const o6 = [
             'Só no citoplasma, porque não há mitocôndrias para a cadeia.',
@@ -309,14 +309,14 @@ globalThis.Manual = globalThis.Manual || {};
             {
               id: 'respiracao-fermentacao-q04',
               tipo: 'escolha',
-              enunciado: 'Porque rende a fermentação só 2 ATP por glicose, contra 36 da respiração aeróbia?',
+              enunciado: 'Porque rende a fermentação só ' + ATP_FERM + ' ATP por glicose, contra ' + ATP_AER + ' da respiração aeróbia?',
               opcoes: o4,
               correta: 3,
-              explicacao: 'Na fermentação só a glicólise produz ATP (2 por glicose); a redução do ácido pirúvico apenas regenera o NAD⁺, e não há ciclo de Krebs nem cadeia transportadora sem O₂.',
+              explicacao: 'Na fermentação só a glicólise produz ATP (' + ATP_FERM + ' por glicose); a redução do ácido pirúvico apenas regenera o NAD⁺, e não há ciclo de Krebs nem cadeia transportadora sem O₂.',
               errosTipicos: [
                 erroOpcao({ codigo: 'fermentacao_sem_glicolise' }, o4, 0, 'A fermentação tem glicólise, e é ela que produz o ATP; a redução do ácido pirúvico não produz ATP.'),
                 erroOpcao({ codigo: 'fermentacao_com_cadeia_transportadora' }, o4, 1, 'Sem O₂ a cadeia transportadora para: na fermentação não há cadeia, e só a glicólise produz ATP.'),
-                erroOpcao({ codigo: 'reducao_do_acido_piruvico_gasta_atp' }, o4, 2, 'A redução do ácido pirúvico não gasta ATP: regenera o NAD⁺, e os 2 ATP são o saldo da glicólise.'),
+                erroOpcao({ codigo: 'reducao_do_acido_piruvico_gasta_atp' }, o4, 2, 'A redução do ácido pirúvico não gasta ATP: regenera o NAD⁺, e os ' + ATP_FERM + ' ATP são o saldo da glicólise.'),
               ],
             },
             {
@@ -373,7 +373,7 @@ globalThis.Manual = globalThis.Manual || {};
           },
           {
             tipo: 'texto',
-            texto: '**Trocas gasosas nas plantas.** As plantas não têm sistema respiratório: cada órgão troca gases por difusão. Nas folhas, a troca faz-se pelos **estomas**, aberturas na epiderme (sobretudo na face inferior). Cada estoma tem duas **células-guarda**, em forma de rim, com cloroplastos e com a parede mais espessa do lado do **ostíolo**, a abertura entre elas; ao lado ficam as **células anexas**. Por um estoma aberto entra CO₂ (para a fotossíntese), sai O₂ e sai vapor de água (a transpiração, que também puxa a seiva xilémica (bruta)). Nos caules lenhosos, a troca faz-se pelas **lentículas**, pequenas aberturas na casca, e a raiz absorve o O₂ dissolvido no solo.',
+            texto: '**Trocas gasosas nas plantas.** As plantas não têm sistema respiratório: cada órgão troca gases por difusão. Nas folhas, a troca faz-se pelos **estomas**, aberturas na epiderme (sobretudo na face inferior). Cada estoma tem duas **células-guarda**, em forma de rim, com cloroplastos e com a parede mais espessa do lado do **ostíolo**, a abertura entre elas; ao lado ficam as **células anexas**. Por um estoma aberto entra CO₂ (para a fotossíntese), sai O₂ e sai vapor de água: é a transpiração, que também puxa a seiva xilémica (bruta). Nos caules lenhosos, a troca faz-se pelas **lentículas**, pequenas aberturas na casca, e a raiz absorve o O₂ dissolvido no solo.',
           },
           {
             tipo: 'esquema',
@@ -441,10 +441,10 @@ globalThis.Manual = globalThis.Manual || {};
           const o1 = [
             'Abertos, porque a luz faz entrar K⁺ nas células-guarda.',
             'Meio abertos, porque a luz e a falta de água se compensam.',
-            'Fechados, porque a falta de água sobrepõe-se à luz.',
+            'Fechados, porque a falta de água se sobrepõe à luz.',
           ];
           const o2 = [
-            'Sai K⁺ das células-guarda, perdem água por osmose e ficam túrgidas.',
+            'Sai K⁺ das células-guarda, e é a saída de iões que faz o ostíolo abrir.',
             'As células anexas incham e empurram as células-guarda para os dois lados do ostíolo.',
             'Entra CO₂ nas células-guarda, que ficam túrgidas e abrem o ostíolo.',
             'Entra K⁺ nas células-guarda, entra água por osmose e elas ficam túrgidas.',
@@ -466,7 +466,7 @@ globalThis.Manual = globalThis.Manual || {};
               enunciado: 'Num dia de sol, uma planta tem o solo muito seco. Como estão os estomas?',
               opcoes: o1,
               correta: 2,
-              explicacao: 'Sem água, o estoma fecha, mesmo com luz: a falta de água sobrepõe-se à luz, e a planta poupa água.',
+              explicacao: 'Sem água, o estoma fecha, mesmo com luz: a falta de água se sobrepõe à luz, e a planta poupa água.',
               errosTipicos: [
                 erroOpcao({ codigo: 'estoma_aberto_so_pela_luz' }, o1, 0, 'A luz abre o estoma só se houver água; sem água as células-guarda perdem K⁺ e água, e o estoma fecha.'),
                 erroOpcao({ codigo: 'estoma_meio_aberto_com_luz_e_sem_agua' }, o1, 1, 'A luz e a falta de água não se compensam: a falta de água sobrepõe-se à luz e o estoma fecha.'),

@@ -494,3 +494,24 @@ test('Transformação de energia: português europeu (sem «pára» nem «lactat
     assert.ok(!/pára\b|lactato/i.test(fonte(id)), id);
   }
 });
+
+// As opções que a página de energia passa a bg-respiracao e a bg-estoma são aceites pelos esquemas: monta sem erro e o estado inicial é o pedido.
+test('as opções dos esquemas na página de energia (conteudos/bg/energia.js) são aceites por bg-respiracao e bg-estoma', () => {
+  const M0 = carregar('js/nucleo.js', 'conteudos/indice.js', 'esquemas/bg/calculo-dados-biologia.js', 'esquemas/bg/calculo-biologia.js', 'conteudos/bg/energia.js');
+  const blocos = M0.obterTema('bg', 'energia').subtemas.flatMap((s) => s.essencial).filter((b) => b.tipo === 'esquema' && IDS.includes(b.id));
+  assert.ok(blocos.filter((b) => b.id === 'bg-respiracao').length >= 2);
+  assert.ok(blocos.some((b) => b.id === 'bg-estoma'));
+  for (const b of blocos) {
+    const op = b.opcoes || {};
+    const { el } = montar(b.id, op);
+    if (b.id === 'bg-respiracao') {
+      assert.ok(typeof op.o2 === 'boolean' && ['levedura', 'musculo'].includes(op.organismo), JSON.stringify(op));
+      assert.equal(achar(el, 'com O₂').getAttribute('aria-pressed'), String(op.o2));
+      assert.equal(achar(el, 'sem O₂').getAttribute('aria-pressed'), String(!op.o2));
+      assert.equal(achar(el, op.organismo === 'levedura' ? 'levedura' : 'célula muscular').getAttribute('aria-pressed'), 'true');
+    } else {
+      assert.deepEqual(Object.keys(op), [], 'bg-estoma sem opções na página: arranca no estado por defeito');
+      assert.ok(achar(el, 'luz') || el.querySelectorAll('button').length >= 3);
+    }
+  }
+});
