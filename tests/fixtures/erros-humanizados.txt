@@ -18,6 +18,7 @@ acido_piruvico_acumula_sem_reducao → Julgou que o ácido pirúvico se acumula,
 acido_por_ter_oh → Julgou ácido carboxílico um composto só por ter −OH
 acido_sem_oh → Escolheu ácido carboxílico sem haver −OH no carbono do C=O
 acidos_nucleicos_como_protidos → Tomou os ácidos nucleicos pelos prótidos
+acucar_conduzido_pelo_xilema → Julgou que o açúcar, em vez da água com sais minerais, é conduzido pelo xilema
 adormecido_como_ativo → Tomou um vulcão adormecido por ativo
 adormecido_como_extinto → Tomou um vulcão adormecido por extinto
 ag_como_metade → Tomou AG como metade da mediana
@@ -40,6 +41,7 @@ amostra_como_populacao → Tomou a amostra como se fosse a população
 amostra_como_variavel → Tomou a amostra como se fosse a variável
 amperimetro_em_paralelo → Ligou o amperímetro em paralelo em vez de em série
 amplitude_total → Deu a amplitude em vez da amplitude interquartil
+anfibio_com_circulacao_dupla_completa → Julgou que a circulação do anfíbio é dupla completa, quando o sangue se mistura no ventrículo
 anfibio_com_uma_auricula → Julgou que o coração do anfíbio tem uma só aurícula
 angulo_reto_errado → Errou o ângulo reto
 animal_como_celula_de_fungo → Tomou uma célula animal por uma célula de fungo
@@ -70,6 +72,8 @@ arredondou_a_menos_algarismos → Arredondou a menos algarismos significativos d
 arredondou_as_quotas → Arredondou as quotas proporcionais, e o total não bateu certo
 arredondou_e_somou_um → Arredondou e somou um a mais
 arredondou_p_para_baixo → Arredondou a posição p para baixo
+arteria_como_capilar → Tomou uma artéria por um capilar
+arteria_como_veia → Tomou uma artéria (sai do coração, parede espessa e elástica) por uma veia
 arteria_pulmonar_com_sangue_arterial → Julgou que a artéria pulmonar leva sangue arterial
 arteria_pulmonar_como_veia_pulmonar → Tomou a artéria pulmonar pela veia pulmonar (sangue arterial dos pulmões ao coração)
 as_duas_alternadas_como_continuas → Tomou duas correntes alternadas por contínuas
@@ -88,6 +92,7 @@ atp_nadph_formados_na_fase_quimica_dos_tilacoides → Julgou que o ATP e o NADPH
 atp_nadph_formados_no_estroma → Julgou que o ATP e o NADPH se formam no estroma
 atp_nadph_formados_no_estroma_na_fase_quimica → Julgou que o ATP e o NADPH se formam no estroma, na fase química
 atribuiu_o_escurecimento_ao_ar → Atribuiu o escurecimento do sal de prata ao ar e não à luz
+avascular_com_crescimento_em_altura → Julgou que uma planta sem tecidos condutores pode crescer em altura e viver em sítios secos
 ave_com_alveolos → Julgou que a ave tem alvéolos, como o mamífero
 azul_violeta_como_banda_mais_absorvida → Escolheu a luz azul-violeta como a mais absorvida das duas, quando a mais absorvida era a outra
 azul_violeta_como_banda_mais_eficaz → Tomou o azul-violeta pela banda mais eficaz no espetro de ação
@@ -95,6 +100,7 @@ azul_violeta_como_banda_menos_eficaz → Tomou o azul-violeta pela banda menos e
 azul_violeta_como_menos_absorvida → Tomou a luz azul-violeta pela menos absorvida, quando havia outra menos absorvida
 bacteria_sem_dna → Julgou que a bactéria não tem DNA
 bacterias_e_fungos_ingerem_o_alimento → Julgou que as bactérias e os fungos ingerem o alimento
+baixo → Baixo
 balao_para_medir_o_volume_a_retirar → Usou o balão volumétrico para medir o volume a retirar
 baricentro → Deu o baricentro em vez do circuncentro
 basalto_como_argilito → Tomou um basalto por argilito
@@ -120,16 +126,22 @@ calculou_oh → Calculou todo o segmento OH em vez de GH
 calor_cedido_com_sinal_positivo → Contou o calor cedido como positivo
 calor_contido_num_corpo → Achou que um corpo contém calor (tem energia interna; calor é energia transferida)
 calor_so_inativa_a_enzima → Julgou que o calor só inativa a enzima, quando a desnatura de forma irreversível
+capilar_como_arteria → Tomou um capilar por uma artéria
+capilar_como_veia → Tomou um capilar (onde se fazem as trocas) por uma veia
 capilares_impedem_a_difusao → Julgou que os capilares impedem a difusão dos gases
 capitalizacao_anual → Usou capitalização anual quando os juros se juntam várias vezes por ano
 carne_mais_dificil_de_digerir_que_a_celulose → Julgou que a carne é mais difícil de digerir do que a celulose
 carnivoro_com_tubo_longo → Julgou que um carnívoro tem o tubo digestivo longo, quando o dos carnívoros é mais curto
 catorze_meses → Contou os 14 pagamentos como meses de trabalho
+caule_com_xilema_e_floema_alternados → Julgou que no caule o xilema e o floema são alternados, como na raiz
+caule_como_folha → Tomou o corte de um caule, com feixes em anel ou dispersos, pelo de uma folha
 causalidade → Concluiu que x causa y
 cavidade_gastrovascular_como_sem_sistema → Tomou uma cavidade gastrovascular por ausência de sistema digestivo
 cavidade_gastrovascular_como_tubo_completo → Tomou uma cavidade gastrovascular (como a da hidra ou da planária) por um tubo digestivo completo, com ânus
 cebola_com_cloroplastos → Julgou que a epiderme de cebola tem cloroplastos
 cebola_sem_parede_celular → Julgou que a epiderme de cebola não tem parede celular
+celula_de_companhia_como_elemento_de_vaso → Tomou a célula de companhia (viva, com núcleo) por um elemento de vaso (morto, oco)
+celula_de_companhia_como_tubo_crivoso → Tomou a célula de companhia, com núcleo, pelo tubo crivoso, sem núcleo
 celulas_anexas_controlam_o_estoma → Julgou que são as células anexas, e não as células-guarda, que abrem e fecham o estoma
 celulose_como_reserva_animal → Tomou a celulose por reserva de energia dos animais
 centro_de_massa_so_em_repouso → Achou que o modelo do centro de massa só serve para corpos parados
@@ -233,6 +245,7 @@ contagem_como_categoria → Tomou a contagem por categoria
 contagem_em_vez_de_percentagem → Deu a contagem em vez da percentagem
 continua_como_discreta → Tomou uma variável contínua por discreta
 continua_como_qualitativa → Tomou uma variável contínua por qualitativa
+contou_as_cavidades_em_vez_das_passagens → Contou as cavidades do coração em vez das passagens do sangue por volta
 contou_atomos_em_vez_de_moleculas → Contou os átomos em vez das moléculas
 contou_cada_elemento_uma_vez → Contou cada elemento uma só vez, sem os índices
 contou_duas_ligacoes_por_molecula → Contou duas ligações numa molécula diatómica
@@ -446,6 +459,8 @@ dobrou_em_vez_de_elevar_ao_quadrado → Multiplicou por 2 em vez de elevar ao qu
 dois_tercos → Deu dois terços da mediana em vez de um terço
 dois_tercos_dos_votos → Exigiu dois terços dos votos
 doze_meses → Contou só 12 salários
+dupla_completa_como_circulacao_simples → Tomou a circulação dupla completa pela simples (uma só passagem pelo coração)
+dupla_completa_como_dupla_incompleta → Julgou que na circulação da ave e do mamífero o sangue se mistura no coração
 dupla_incompleta_como_circulacao_simples → Tomou a circulação dupla incompleta pela simples (uma só passagem pelo coração)
 ec_constante_implica_em_constante → Achou que energia cinética constante implica energia mecânica constante
 ecossistema_como_comunidade → Tomou o ecossistema por uma comunidade
@@ -481,7 +496,13 @@ epicentro_como_local_de_maior_magnitude → Julgou que a magnitude é maior no e
 equilibrio_a_temperatura_do_corpo_frio → Achou que o equilíbrio térmico fica à temperatura do corpo mais frio
 equilibrio_como_energias_internas_iguais → Confundiu equilíbrio térmico com energias internas iguais
 equilibrio_sem_emissao → Julgou que um corpo em equilíbrio térmico deixa de emitir radiação
+er → Er
+eritrocitos_abaixo_do_normal_pelo_maximo → Disse que os eritrócitos estão abaixo do normal por comparar com o máximo do intervalo
+eritrocitos_acima_do_normal_pelo_minimo → Disse que os eritrócitos estão acima do normal por comparar com o mínimo do intervalo
+eritrocitos_com_o_intervalo_do_outro_sexo → Usou o intervalo dos eritrócitos do outro sexo
 erosao_marinha_atribuida_ao_vento → Atribuiu ao vento a erosão feita pelo mar
+errou_a_pressao_radicular_das_duas_plantas → Errou se a pressão radicular é relevante nas duas plantas
+errou_a_subida_da_seiva_das_duas_plantas → Errou o efeito do solo na subida da seiva nas duas plantas
 errou_as_duas_adaptacoes_ao_regime → Errou as duas adaptações do tubo digestivo ao regime alimentar
 errou_as_duas_ameacas → Errou as duas ameaças à biodiversidade
 errou_as_duas_amostras → Errou as duas amostras de mão
@@ -490,6 +511,8 @@ errou_as_duas_biomoleculas → Errou as duas biomoléculas
 errou_as_duas_camadas → Errou as duas camadas
 errou_as_duas_caracteristicas → Errou as duas características dos processos autotróficos
 errou_as_duas_categorias → Errou as duas categorias da Lista Vermelha
+errou_as_duas_celulas → Errou o tipo de célula dos tecidos condutores nos dois casos
+errou_as_duas_circulacoes → Errou o tipo de circulação nos dois animais
 errou_as_duas_descontinuidades → Errou as duas descontinuidades
 errou_as_duas_estacoes → Errou a receção das ondas nas duas estações
 errou_as_duas_experiencias → Errou as duas experiências com oxigénio marcado
@@ -497,8 +520,14 @@ errou_as_duas_fases → Errou a fase da fotossíntese dos dois passos
 errou_as_duas_funcoes_do_tubo_digestivo → Errou as funções das duas estruturas do tubo digestivo
 errou_as_duas_interacoes → Errou as duas interações entre seres vivos
 errou_as_duas_luzes → Errou as duas luzes pedidas
+errou_as_duas_plantas → Errou o tipo de planta (mono ou dicotiledónea) nos dois casos
+errou_as_duas_plantas_avasculares_ou_vasculares → Errou se a planta é avascular ou vascular nos dois casos
 errou_as_duas_relacoes_de_idade → Errou as duas relações de idade do corte
 errou_o_expoente_na_notacao_cientifica → Errou o expoente ao passar a notação científica
+errou_o_porte_das_duas_plantas → Errou o porte e o meio de vida da planta nos dois casos
+errou_o_sangue_dos_dois_vasos → Errou o tipo de sangue (venoso ou arterial) dos dois vasos
+errou_o_sentido_do_floema_nos_dois_casos → Errou o sentido da seiva floémica nos dois casos
+errou_o_tecido_das_duas_experiencias → Errou o tecido condutor (xilema ou floema) nas duas experiências
 errou_os_dois_contextos → Errou o contexto tectónico dos dois vulcões
 errou_os_dois_efeitos → Errou os dois efeitos da remoção de um ser na teia
 errou_os_dois_elementos → Errou o subsistema dos dois elementos
@@ -506,16 +535,20 @@ errou_os_dois_estados_da_celula → Errou o estado das duas células
 errou_os_dois_estados_da_enzima → Errou o estado das duas enzimas
 errou_os_dois_fatores_limitantes → Errou o fator limitante das duas folhas
 errou_os_dois_locais → Errou o local da fotossíntese dos dois passos
+errou_os_dois_mecanismos → Errou o mecanismo de transporte nas duas observações
 errou_os_dois_niveis → Errou os dois níveis de organização ecológica
 errou_os_dois_niveis_de_biodiversidade → Errou os dois níveis de biodiversidade
 errou_os_dois_organelos → Errou os dois organelos
+errou_os_dois_orgaos → Errou o órgão (raiz, caule ou folha) nos dois casos
 errou_os_dois_papeis → Errou os dois papéis na teia alimentar
 errou_os_dois_passos_da_secrecao → Errou os dois passos da via de secreção
 errou_os_dois_processos → Errou o processo autotrófico dos dois seres
+errou_os_dois_sistemas_de_transporte → Errou o sistema de transporte (aberto ou fechado) nos dois animais
 errou_os_dois_sistemas_digestivos → Errou o sistema digestivo dos dois seres
 errou_os_dois_tipos_de_celula → Errou os dois tipos de célula
 errou_os_dois_tipos_de_digestao → Errou o tipo de digestão dos dois seres
 errou_os_dois_tipos_de_variavel → Errou o tipo das duas variáveis
+errou_os_dois_tipos_de_vaso → Errou o tipo de vaso sanguíneo nos dois casos
 errou_os_dois_transportes → Errou o tipo dos dois transportes
 errou_os_dois_vulcoes → Errou o estado dos dois vulcões
 escalao_errado → Usou a taxa de outro escalão
@@ -630,13 +663,18 @@ fator_so_na_primeira → Aplicou o fator só à primeira coordenada
 fechado_como_aberto → Chamou aberto a um sistema que só troca energia (é fechado)
 feixes_dispersos_como_dicotiledonea → Julgou que os feixes condutores dispersos são de uma dicotiledónea
 feixes_dispersos_como_planta_avascular → Julgou que uma planta avascular tem feixes condutores
+feixes_em_anel_como_monocotiledonea → Julgou que os feixes condutores em anel são de uma monocotiledónea
 fermentacao_com_cadeia_transportadora → Julgou que a fermentação usa a cadeia transportadora, com menos O₂
 fermentacao_com_produtos_da_respiracao → Deu os produtos da respiração aeróbia (CO₂ e H₂O) como produtos da fermentação lática
 fermentacao_sem_glicolise → Julgou que a fermentação não tem glicólise
+fibra_como_elemento_de_vaso → Tomou a fibra, que só dá sustentação, por um elemento de vaso, que forma o tubo da seiva xilémica
+floema_com_seiva_bruta → Julgou que o floema conduz seiva bruta, quando conduz seiva elaborada
+floema_como_xilema → Tomou o floema, assinalado na figura, pelo xilema
 floema_movido_pela_pressao_radicular → Julgou que a seiva floémica é movida pela pressão radicular
 floema_movido_pela_tensao_da_transpiracao → Julgou que a seiva floémica é movida pela tensão da transpiração, como a xilémica
 floema_sempre_para_a_raiz → Julgou que a seiva floémica vai sempre para a raiz, sem ver a fonte e o dreno
 floema_voltado_para_a_pagina_superior → Julgou que o floema fica voltado para a página superior da folha
+folha_como_caule → Tomou o corte de uma folha, com nervuras, pelo de um caule
 forca_sobrestimada → Exagerou a força da relação
 forca_subestimada → Subestimou a força da relação
 formacao_de_ligacao_absorve_energia → Disse que formar uma ligação absorve energia
@@ -768,12 +806,14 @@ lava_acida_como_fluida → Julgou que uma lava ácida é fluida
 lava_basica_como_viscosa → Julgou que a lava basáltica é muito viscosa
 lava_rica_em_silica_como_basica → Chamou básica a uma lava rica em sílica
 letra_do_plano → Escolheu a letra errada na equação do plano
+leu → Leu
 leu_a_transicao_ao_contrario → Leu a transição ao contrário
 leu_acumulada → Leu a frequência acumulada em vez da absoluta
 leu_mal_o_corte → Leu mal a abscissa de um ponto de interseção
 leu_minutos_e_segundos_como_decimal → Escreveu minutos e segundos como se fossem décimas de minuto
 leu_o_angulo_no_desenho → Leu o ângulo no desenho plano da molécula
 leucocitos_abaixo_do_normal_pelo_maximo → Disse que os leucócitos estão abaixo do normal por comparar com o máximo do intervalo
+leucocitos_acima_do_normal_pelo_minimo → Disse que os leucócitos estão acima do normal por comparar com o mínimo do intervalo
 ligacao_de_hidrogenio_com_h_ligado_a_c → Viu ligações de hidrogénio com H ligado ao carbono
 ligacao_de_hidrogenio_com_h_ligado_a_cl → Viu ligações de hidrogénio com H ligado ao cloro
 ligacao_de_hidrogenio_sem_h → Viu ligações de hidrogénio numa molécula sem hidrogénio
@@ -977,6 +1017,7 @@ pares_nao_ligantes_logo_polar → Julgou que pares não ligantes tornam a moléc
 parou_um_antes → Parou um quociente antes
 passou_ao_subnivel_seguinte_sem_completar → Passou ao subnível seguinte sem completar o anterior
 pe_da_altura → Deu o pé da altura em vez do ortocentro
+peixe_com_circulacao_dupla → Julgou que o peixe tem circulação dupla, quando o sangue passa uma só vez pelo coração
 penultimo_mandato → Deu o penúltimo mandato em vez do último
 percentagem_como_euros → Tomou a percentagem por euros
 percentagem_sem_dividir → Não dividiu a percentagem por 100
@@ -993,7 +1034,10 @@ pilha_como_alternada → Julgou que uma pilha fornece corrente alternada
 piramidal_sem_par_nao_ligante → Deu geometria piramidal sem par não ligante no átomo central
 placa_continental_em_subduccao → Julgou que a placa continental mergulha sob a oceânica
 plano_coordenado → Deu o plano coordenado em vez do plano por P
+planta_avascular_como_vascular → Tomou uma planta sem xilema nem floema por uma planta vascular
+planta_vascular_como_avascular → Tomou uma planta com xilema e floema por uma planta avascular
 plantas_so_trocam_gases_pelos_estomas → Julgou que as plantas só trocam gases pelos estomas, esquecendo as lentículas e a raiz
+plaquetas_abaixo_do_normal_pelo_maximo → Disse que as plaquetas estão abaixo do normal por comparar com o máximo do intervalo
 plaquetas_com_o_intervalo_dos_leucocitos → Usou o intervalo dos leucócitos para as plaquetas
 polissacarideos_como_fosfolipidos → Tomou os polissacarídeos pelos fosfolípidos da membrana
 poluicao_como_destruicao_do_habitat → Tomou a poluição pela destruição do habitat
@@ -1028,7 +1072,10 @@ preencheu_3d_antes_de_4s → Preencheu o 3d antes do 4s
 prefixo_errado → Usou o prefixo errado para o número de carbonos
 pregas_diminuem_a_area_de_troca → Julgou que as pregas da superfície respiratória diminuem a área de troca
 presa_direta_como_diminui → Julgou que a população da presa direta diminui ao retirar o predador
+pressao_radicular_como_fluxo_de_massa → Tomou o fluxo de massa da seiva floémica pela pressão radicular
 pressao_radicular_como_forca_principal → Julgou que a pressão radicular é a principal força da subida da seiva, mesmo com transpiração alta
+pressao_radicular_como_tensao_da_transpiracao → Tomou um efeito da pressão radicular pelo da tensão criada pela transpiração
+pressao_radicular_ignorada_com_transpiracao_baixa → Julgou que a pressão radicular não conta com transpiração baixa e solo húmido
 primario_como_secundario → Tomou vulcanismo primário por secundário
 procarionte_com_mitocondrias → Julgou que os procariontes têm mitocôndrias
 procarionte_sem_respiracao_aerobia → Julgou que os procariontes, sem mitocôndrias, não fazem respiração aeróbia
@@ -1107,6 +1154,7 @@ secundario_como_primario → Tomou vulcanismo secundário por primário
 seguiu_o_desenho_no_plano → Seguiu o desenho no plano em vez da geometria no espaço
 segundo_com_absoluta → Deu maioria absoluta ao segundo mais votado
 segundo_com_simples → Deu maioria simples ao segundo mais votado
+seiva_para_com_solo_humido → Julgou que a seiva deixa de subir com o solo húmido
 sem_ligacao_como_diminui → Julgou que a população de um ser sem nenhuma ligação alimentar ao retirado diminui
 sem_raiz → Esqueceu a raiz quadrada
 sem_sistema_como_cavidade_gastrovascular → Tomou a ausência de sistema digestivo por uma cavidade gastrovascular
@@ -1144,6 +1192,7 @@ sinal_produto → Errou o sinal do produto de dois números negativos
 sinal_trocado → Não trocou o sinal ao passar para o outro membro
 sinal_trocado_formadas_menos_quebradas → Fez ligações formadas menos quebradas em vez do contrário
 sismologia_como_metodo_direto → Tomou a sismologia por um método direto
+sistema_fechado_como_aberto → Tomou um sistema de transporte fechado (minhoca e vertebrados) por aberto
 situou_no_cenozoico → Situou no Cenozoico um acontecimento de outra divisão
 situou_no_mesozoico → Situou no Mesozoico um acontecimento de outra divisão
 situou_no_paleozoico → Situou no Paleozoico um acontecimento de outra divisão
@@ -1166,6 +1215,7 @@ so_um_mes → Deu o desconto de um só mês
 so_uma_coordenada → Alterou só uma coordenada
 so_uma_solucao → Deu só uma das soluções
 sobre_exploracao_como_especies_invasoras → Tomou a sobre-exploração pelas espécies invasoras
+solo_seco_com_subida_da_seiva → Julgou que a seiva continua a subir com o solo seco
 soma_catetos → Somou os catetos em vez de aplicar o teorema de Pitágoras
 soma_componentes → Somou as componentes em vez de usar o teorema de Pitágoras
 soma_das_normas → Somou as normas em vez de calcular a norma da soma
@@ -1179,6 +1229,7 @@ somou_antes_de_multiplicar → Somou antes de multiplicar
 somou_as_alturas → Somou as alturas em vez de medir a partir do nível de referência
 somou_as_energias_dos_niveis → Somou as energias dos dois níveis
 somou_as_velocidades → Somou velocidades em vez de energias cinéticas
+somou_as_voltas_em_vez_de_multiplicar → Somou as voltas às passagens por volta, em vez de as multiplicar
 somou_b → Somou a constante ao desvio padrão depois de o multiplicar
 somou_b_sem_a → Somou a constante ao desvio padrão em vez de só o multiplicar
 somou_coordenadas → Somou as coordenadas em vez de as subtrair ou de usar Pitágoras
@@ -1235,6 +1286,7 @@ tilacoides_como_estroma → Tomou os tilacoides pelo estroma
 tirou_10_por_cento_em_vez_de_passar_10_por_cento → Tirou 10 % em cada nível, em vez de passar só 10 %
 tirou_3d_antes_de_4s → Tirou os eletrões 3d antes dos 4s
 todos_normais_por_olhar_so_o_maximo → Julgou que todos os valores estão normais por olhar só ao máximo e esquecer o mínimo
+todos_normais_por_olhar_so_o_minimo → Julgou que todos os valores estão normais por olhar só ao mínimo e esquecer o máximo
 todos_os_reais → Deu ℝ em vez do contradomínio
 tomada_como_continua → Julgou que a tomada de casa fornece corrente contínua
 tomou_a_como_numero_de_neutroes → Tomou o número de massa como número de neutrões
@@ -1335,7 +1387,9 @@ trocou_substrato_com_produto → Trocou o substrato com o produto
 trocou_variaveis → Trocou as variáveis
 tubo_completo_como_cavidade_gastrovascular → Tomou um tubo digestivo completo por uma cavidade gastrovascular
 tubo_completo_como_sem_sistema → Tomou um tubo digestivo completo por ausência de sistema digestivo
+tubo_crivoso_como_celula_de_companhia → Tomou o tubo crivoso, sem núcleo, pela célula de companhia, que tem núcleo
 tubo_crivoso_como_celula_morta → Julgou que os tubos crivosos são células mortas
+tubo_crivoso_como_elemento_de_vaso → Tomou o tubo crivoso (floema, célula viva sem núcleo) por um elemento de vaso (xilema, célula morta)
 turismo_como_geotermia → Tomou um aproveitamento turístico por geotérmico
 ultimo_menos_primeiro → Subtraiu o último valor ao primeiro
 um_por_partido → Deu primeiro um a cada partido (ou grupo) antes de aplicar o método
@@ -1401,14 +1455,19 @@ usou_uma_unidade_inteira → Usou uma unidade inteira como incerteza
 usou_z_em_vez_da_massa_atomica → Usou o número atómico em vez da massa atómica relativa
 usou_z_em_vez_dos_eletroes_de_valencia → Usou o número atómico em vez dos eletrões de valência
 vacuolo_hidrico_como_lisossoma → Tomou o vacúolo hídrico pelo lisossoma
+valores_normais_sem_comparar_com_os_limites → Deu os valores por normais sem os comparar com os limites do intervalo
 variacao_com_o_sinal_trocado → Trocou o sinal da variação (inicial menos final)
 variavel_como_amostra → Tomou a variável por amostra
 variavel_como_populacao → Tomou a variável por população
+vascular_so_pequena_e_em_sitios_humidos → Julgou que uma planta com tecidos condutores só pode ser pequena e viver em sítios húmidos
 vegetal_como_celula_de_fungo → Tomou uma célula vegetal por uma célula de fungo
 vegetal_como_procariotica → Tomou uma célula vegetal por uma célula procariótica
 vegetal_em_meio_hipertonico_enrugada → Julgou que a célula vegetal em meio hipertónico fica enrugada, quando fica plasmolisada
 vegetal_em_meio_hipotonico_com_lise → Julgou que a célula vegetal em meio hipotónico sofre lise, quando a parede a mantém túrgida
 vegetal_em_meio_isotonico_normal → Julgou que a célula vegetal em meio isotónico fica normal, quando fica flácida
+veia_como_arteria → Tomou uma veia (chega ao coração, com válvulas) por uma artéria
+veia_como_capilar → Tomou uma veia por um capilar
+veias_pulmonares_com_sangue_venoso → Julgou que as veias pulmonares levam sangue venoso
 velocidade_em_km_h → Usou a velocidade em km/h em vez de m/s
 vermelho_como_banda_mais_absorvida → Escolheu a luz vermelha como a mais absorvida das duas, quando a mais absorvida era a outra
 vermelho_como_banda_mais_eficaz → Tomou o vermelho pela banda mais eficaz no espetro de ação
@@ -1429,7 +1488,10 @@ volume_molar_fora_de_ptn → Usou o volume molar de PTN noutras condições
 votos_dos_outros → Contou os votos de todos os adversários
 votos_novos → Contou votos novos que não existem
 vulneravel_como_quase_ameacada → Tomou «vulnerável» por «quase ameaçada»
+xilema_com_seiva_elaborada → Julgou que o xilema conduz seiva elaborada, quando conduz seiva bruta
+xilema_como_floema → Tomou o xilema, assinalado na figura, pelo floema
 xilema_e_floema_misturados_na_nervura → Julgou que o xilema e o floema estão misturados na nervura, sem posição fixa
+xilema_movido_por_fluxo_de_massa → Julgou que a seiva xilémica sobe por fluxo de massa, como a floémica
 xisto_como_argilito → Tomou um xisto por argilito
 zero_com_sinal_trocado → Trocou o sinal do zero
 zeros_com_sinal_trocado → Trocou o sinal dos zeros

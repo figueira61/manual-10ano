@@ -489,7 +489,26 @@ test('distribuição de matéria: todos os valores do sangue no tema são os de 
 
 test('distribuição de matéria: um erro de conceção, um código (nenhum código novo repete um dos geradores ou de EXCECOES com outro nome de erro)', () => {
   const { Manual } = carregarTudo();
-  const REUTILIZADOS = ['osmose_como_difusao_simples']; // código da 4B reutilizado de propósito (a água entra por osmose, não por difusão simples)
+  const REUTILIZADOS = ['osmose_como_difusao_simples'].concat([
+    // códigos das perguntas desta página que os geradores da Task 8 reutilizam de propósito (mesmo erro, mesmo nome)
+    'elemento_de_vaso_como_tubo_crivoso',
+    'elemento_de_vaso_como_fibra',
+    'elemento_de_vaso_como_celula_de_companhia',
+    'feixes_dispersos_como_dicotiledonea',
+    'raiz_com_feixes_como_no_caule',
+    'pressao_radicular_como_forca_principal',
+    'corante_conduzido_pelo_floema',
+    'floema_movido_pela_tensao_da_transpiracao',
+    'floema_movido_pela_pressao_radicular',
+    'floema_sempre_para_a_raiz',
+    'trocou_fonte_com_dreno',
+    'dupla_incompleta_como_circulacao_simples',
+    'arteria_pulmonar_com_sangue_arterial',
+    'inseto_com_sistema_fechado',
+    'leucocitos_abaixo_do_normal_pelo_maximo',
+    'todos_normais_por_olhar_so_o_maximo',
+    'plaquetas_com_o_intervalo_dos_leucocitos',
+  ]); // código da 4B reutilizado de propósito (a água entra por osmose, não por difusão simples)
   const todos = subtemas().flatMap((s) => s.quiz.flatMap((p) => (p.errosTipicos || []).map((e) => e.codigo)));
   const geradores = [];
   const pasta = path.join(RAIZ, 'js/geradores');
