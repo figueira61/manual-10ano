@@ -130,6 +130,7 @@ self.LISTA_CACHE = [
   "esquemas/nucleo/ponto.js",
   "esquemas/nucleo/proj3d.js",
   "esquemas/nucleo/referencial.js",
+  "esquemas/port/calculo-portugues-frases.js",
   "esquemas/port/calculo-portugues.js",
   "icone.svg",
   "index.html",
@@ -203,4 +204,4 @@ self.LISTA_CACHE = [
   "vendor/supabase/LICENSE.txt",
   "vendor/supabase/supabase.js"
 ];
-self.VERSAO_CACHE = 'c71f86ae81';
+self.VERSAO_CACHE = '8e5fc31b3d';

@@ -18,7 +18,8 @@ globalThis.Manual = globalThis.Manual || {};
 //      'pais':    { nome, capital, continente, cplp: <ano de adesão à CPLP>, crioulo: <nome>|null }
 //  - anaforas: `expressao` é a forma que retoma (na elipse, a forma verbal de sujeito nulo); `catafora: true` quando
 //    a expressão vem antes do referente.
-Manual.portugues = (function () {
+// Estende o objeto partilhado: esquemas/port/calculo-portugues-frases.js junta-lhe as frases; a ordem de carga é indiferente.
+Manual.portugues = Object.assign(Manual.portugues || {}, (function () {
   const PROCESSOS = [
     { nome: 'prótese', grupo: 'inserção', definicao: 'Acrescento de um som no início da palavra (schola > escola).' },
     { nome: 'epêntese', grupo: 'inserção', definicao: 'Acrescento de um som no interior da palavra (humile- > humilde).' },
@@ -246,4 +247,4 @@ Manual.portugues = (function () {
   }
 
   return { PROCESSOS, fonologia, pares, semantica, origem, anaforas, processosDe, temProcesso };
-})();
+})());
