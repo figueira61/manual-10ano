@@ -132,6 +132,7 @@ self.LISTA_CACHE = [
   "esquemas/nucleo/referencial.js",
   "esquemas/port/calculo-portugues-frases.js",
   "esquemas/port/calculo-portugues.js",
+  "esquemas/port/pt-funcoes.js",
   "icone.svg",
   "index.html",
   "js/aleatorio.js",
@@ -204,4 +205,4 @@ self.LISTA_CACHE = [
   "vendor/supabase/LICENSE.txt",
   "vendor/supabase/supabase.js"
 ];
-self.VERSAO_CACHE = '27e494e6f9';
+self.VERSAO_CACHE = '3cedf4dbb9';
