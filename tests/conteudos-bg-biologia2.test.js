@@ -7,18 +7,17 @@ const { carregar } = require('./ajuda.js');
 const RAIZ = path.join(__dirname, '..');
 const existeFicheiro = (c) => fs.existsSync(path.join(RAIZ, c));
 
-// Temas «Distribuição de matéria» (Domínio 5 do manual) e «Transformação e utilização de energia pelos seres vivos» (Domínio 6). O
-// índice publicado ainda não os tem (entram na Task 12 da Fase 4C): aqui acrescentam-se a uma cópia da entrada `bg` do índice, pela
-// ordem do índice do manual (spec §9).
+// Temas «Distribuição de matéria» (Domínio 5 do manual) e «Transformação e utilização de energia pelos seres vivos» (Domínio 6), já
+// publicados no índice real; as 15 frases das AE são as últimas de Manual.ae.bg (a partir da posição 38).
 const SUBTEMAS = [
-  { id: 'tecidos-condutores', titulo: 'Plantas e tecidos condutores', palavras: ['plantas avasculares', 'plantas vasculares', 'tecidos condutores', 'xilema', 'floema', 'elementos de vaso', 'traqueídos', 'tubos crivosos', 'células de companhia'] },
+  { id: 'tecidos-condutores', titulo: 'Plantas e tecidos condutores', palavras: ['plantas avasculares', 'plantas vasculares', 'tecidos condutores', 'xilema', 'floema', 'elementos de vaso', 'traqueídos', 'tubos crivosos', 'células de companhia', 'monocotiledóneas', 'dicotiledóneas'] },
   { id: 'transporte-plantas', titulo: 'Transporte nas plantas', palavras: ['pelos radiculares', 'seiva xilémica (bruta)', 'seiva floémica (elaborada)', 'pressão radicular', 'tensão-coesão-adesão', 'fluxo de massa', 'hipótese de Münch', 'fonte e dreno'] },
   { id: 'transporte-animais', titulo: 'Transporte nos animais', palavras: ['sistema aberto', 'sistema fechado', 'circulação simples', 'circulação dupla incompleta', 'circulação dupla completa', 'artérias', 'veias', 'capilares', 'sangue', 'linfa'] },
 ];
 
 const SUBTEMAS_ENERGIA = [
-  { id: 'respiracao-fermentacao', titulo: 'Respiração aeróbia e fermentação', palavras: ['anabolismo', 'catabolismo', 'glicólise', 'ciclo de Krebs', 'cadeia transportadora', 'fermentação alcoólica', 'fermentação lática', 'ATP'] },
-  { id: 'trocas-plantas', titulo: 'Trocas gasosas nas plantas', palavras: ['estomas', 'células-guarda', 'ostíolo', 'lentículas'] },
+  { id: 'respiracao-fermentacao', titulo: 'Respiração aeróbia e fermentação', palavras: ['anabolismo', 'catabolismo', 'glicólise', 'ciclo de Krebs', 'cadeia transportadora', 'fermentação alcoólica', 'fermentação lática', 'respiração aeróbia', 'fosforilação', 'ATP', 'mitocôndria'] },
+  { id: 'trocas-plantas', titulo: 'Trocas gasosas nas plantas', palavras: ['estomas', 'células-guarda', 'células anexas', 'ostíolo', 'lentículas'] },
   { id: 'trocas-animais', titulo: 'Trocas gasosas nos animais', palavras: ['tegumento', 'traqueias', 'brânquias', 'pulmões', 'hematose'] },
 ];
 const TITULO_ENERGIA = 'Transformação e utilização de energia pelos seres vivos';
@@ -75,37 +74,40 @@ function oficialEsquerda() {
   return t.replace(/\s+/g, ' ');
 }
 
-test('distribuição de matéria: Manual.aeBgBiologia2 tem as 15 frases, pela ordem do texto oficial, e Manual.ae.bg não mudou', () => {
+test('distribuição de matéria: Manual.ae.bg.slice(38) tem as 15 frases, pela ordem do texto oficial, e o array à parte foi retirado', () => {
   const { Manual } = carregarTudo();
-  const f = Manual.aeBgBiologia2;
+  const f = Manual.ae.bg.slice(38);
   assert.ok(Array.isArray(f) && f.length === 15, 'frases: ' + (f || []).length);
   assert.equal(new Set(f).size, 15);
   INICIOS.forEach((ini, i) => assert.ok(f[i].startsWith(ini), 'frase ' + (i + 1) + ': ' + f[i]));
   for (const x of f) assert.match(x, /^[A-ZÁÉÍÓÚÂÊÔÃÕÇ].*\.$/, 'maiúscula e ponto final: ' + x);
-  assert.equal(Manual.ae.bg.length, 38, 'o Manual.ae.bg não muda nesta tarefa');
-  for (const x of f) assert.ok(!Manual.ae.bg.includes(x), 'já estava em Manual.ae.bg: ' + x);
+  assert.equal(Manual.ae.bg.length, 38 + 15);
+  assert.equal(Manual.aeBgBiologia2, undefined, 'o array à parte foi retirado');
+  for (const x of f) assert.ok(!Manual.ae.bg.slice(0, 38).includes(x), 'já estava nas 38 primeiras de Manual.ae.bg: ' + x);
 });
 
 test('distribuição de matéria: cada frase aparece no texto oficial (coluna da esquerda, linhas juntas)', () => {
   const { Manual } = carregarTudo();
   const oficial = oficialEsquerda();
-  for (const f of Manual.aeBgBiologia2) {
+  for (const f of Manual.ae.bg.slice(38)) {
     const procurada = f.replace(/\.$/, '').replace(/^./, (c) => c.toLowerCase()).replace(/\s+/g, ' ');
     assert.ok(oficial.includes(procurada), 'não está no texto oficial: ' + f);
   }
 });
 
-test('distribuição de matéria e energia: o validador não dá erros com o índice (cópia) acrescentado dos dois temas e as 15 frases', () => {
+test('distribuição de matéria e energia: o validador não dá erros com o índice real e todas as frases de Manual.ae.bg', () => {
   const { Manual, tema, energia } = carregarTudo();
   assert.ok(tema, 'falta o ficheiro de tema');
   assert.ok(energia, 'falta o ficheiro do tema de energia');
-  const disc0 = Manual.indice.find((d) => d.id === 'bg');
-  assert.ok(!disc0.temas.some((t) => t.id === 'distribuicao-materia' || t.id === 'energia'), 'o índice publicado não muda nesta tarefa');
-  const disc = { ...disc0, temas: [...disc0.temas, { id: 'distribuicao-materia', titulo: 'Distribuição de matéria', subtemas: SUBTEMAS }, { id: 'energia', titulo: TITULO_ENERGIA, subtemas: SUBTEMAS_ENERGIA }] };
+  const disc = Manual.indice.find((d) => d.id === 'bg');
+  assert.deepEqual(disc.temas.map((t) => t.id), ['geologia-metodos', 'geosfera', 'biodiversidade', 'obtencao-materia', 'distribuicao-materia', 'energia']);
+  assert.deepEqual(disc.porFazer, []);
+  assert.deepEqual(disc.temas.slice(4).map((t) => [t.id, t.titulo, t.subtemas.map((s) => [s.id, s.titulo, s.palavras])]),
+    [['distribuicao-materia', 'Distribuição de matéria', SUBTEMAS.map((s) => [s.id, s.titulo, s.palavras])], ['energia', TITULO_ENERGIA, SUBTEMAS_ENERGIA.map((s) => [s.id, s.titulo, s.palavras])]].map(([i, t, ss]) => [i, t, ss]));
   delete require.cache[require.resolve('../tools/validar-conteudos.js')];
   const { validar } = require('../tools/validar-conteudos.js');
   const outros = ['geologia-metodos', 'geosfera', 'biodiversidade', 'obtencao-materia'].map((t) => Manual.obterTema('bg', t));
-  const erros = validar({ indice: [disc], temas: { bg: [...outros, tema, energia] }, ae: { bg: [...Manual.ae.bg, ...Manual.aeBgBiologia2] }, existeFicheiro });
+  const erros = validar({ indice: [disc], temas: { bg: [...outros, tema, energia] }, ae: { bg: Manual.ae.bg }, existeFicheiro });
   assert.deepEqual(erros, []);
   assert.equal(tema.id, 'distribuicao-materia');
   assert.equal(tema.titulo, 'Distribuição de matéria');
@@ -119,7 +121,7 @@ test('distribuição de matéria e energia: o validador não dá erros com o ín
 test('distribuição de matéria: cada frase AE está no subtema certo da spec §4, uma só vez', () => {
   const { Manual } = carregarTudo();
   const s = porId();
-  const f = Manual.aeBgBiologia2;
+  const f = Manual.ae.bg.slice(38);
   assert.deepEqual(s['tecidos-condutores'].ae, [f[0], f[1]]);
   assert.deepEqual(s['transporte-plantas'].ae, [f[2], f[3], f[4]]);
   assert.deepEqual(s['transporte-animais'].ae, [f[5], f[6]]);

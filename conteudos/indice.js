@@ -304,7 +304,7 @@ Manual.registarIndice([
     id: 'bg',
     nome: 'Biologia e Geologia',
     disponivel: true,
-    porFazer: ['Distribuição de matéria', 'Transformação e utilização de energia'],
+    porFazer: [],
     temas: [
       {
         id: 'geologia-metodos',
@@ -397,6 +397,48 @@ Manual.registarIndice([
             id: 'fotossintese',
             titulo: 'Fotossíntese e quimiossíntese',
             palavras: ['fotossíntese', 'biomassa', 'ciclo do carbono', 'cloroplasto', 'tilacoides', 'estroma', 'pigmentos fotossintéticos', 'espetro de absorção', 'espetro de ação', 'Engelmann', 'fase fotoquímica', 'fotólise da água', 'ATP', 'NADPH', 'fosforilação', 'fase química', 'ciclo de Calvin', 'fixação de CO₂', 'glicose', 'reação de Hill', 'O₂', 'fatores limitantes', 'quimiossíntese'],
+          },
+        ],
+      },
+      {
+        id: 'distribuicao-materia',
+        titulo: 'Distribuição de matéria',
+        subtemas: [
+          {
+            id: 'tecidos-condutores',
+            titulo: 'Plantas e tecidos condutores',
+            palavras: ['plantas avasculares', 'plantas vasculares', 'tecidos condutores', 'xilema', 'floema', 'elementos de vaso', 'traqueídos', 'tubos crivosos', 'células de companhia', 'monocotiledóneas', 'dicotiledóneas'],
+          },
+          {
+            id: 'transporte-plantas',
+            titulo: 'Transporte nas plantas',
+            palavras: ['pelos radiculares', 'seiva xilémica (bruta)', 'seiva floémica (elaborada)', 'pressão radicular', 'tensão-coesão-adesão', 'fluxo de massa', 'hipótese de Münch', 'fonte e dreno'],
+          },
+          {
+            id: 'transporte-animais',
+            titulo: 'Transporte nos animais',
+            palavras: ['sistema aberto', 'sistema fechado', 'circulação simples', 'circulação dupla incompleta', 'circulação dupla completa', 'artérias', 'veias', 'capilares', 'sangue', 'linfa'],
+          },
+        ],
+      },
+      {
+        id: 'energia',
+        titulo: 'Transformação e utilização de energia pelos seres vivos',
+        subtemas: [
+          {
+            id: 'respiracao-fermentacao',
+            titulo: 'Respiração aeróbia e fermentação',
+            palavras: ['anabolismo', 'catabolismo', 'glicólise', 'ciclo de Krebs', 'cadeia transportadora', 'fermentação alcoólica', 'fermentação lática', 'respiração aeróbia', 'fosforilação', 'ATP', 'mitocôndria'],
+          },
+          {
+            id: 'trocas-plantas',
+            titulo: 'Trocas gasosas nas plantas',
+            palavras: ['estomas', 'células-guarda', 'células anexas', 'ostíolo', 'lentículas'],
+          },
+          {
+            id: 'trocas-animais',
+            titulo: 'Trocas gasosas nos animais',
+            palavras: ['tegumento', 'traqueias', 'brânquias', 'pulmões', 'hematose'],
           },
         ],
       },

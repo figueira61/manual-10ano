@@ -5,7 +5,7 @@ globalThis.Manual = globalThis.Manual || {};
 // plantas avasculares e vasculares; tecidos vasculares), transporte-plantas (absorção de água e sais minerais pela raiz; transporte
 // da seiva xilémica; transporte da seiva floémica; atividades: subida da seiva e modelo de Münch) e transporte-animais (sistemas de
 // transporte nos animais; sistema aberto e fechado; sistemas nos vertebrados; vasos sanguíneos; fluidos circulantes). Cada frase
-// das AE fica no subtema da spec §4 (as 7 primeiras de Manual.aeBgBiologia2).
+// das AE fica no subtema da spec §4 (as 7 primeiras das 15 frases novas de Manual.ae.bg).
 // Um termo, uma definição: «seiva xilémica (bruta)» e «seiva floémica (elaborada)» (o nome do índice primeiro), «células de
 // companhia»; elementos de vaso e traqueídos são células mortas de parede lenhificada; os tubos crivosos são células vivas sem
 // núcleo, com placas crivosas. Raiz: xilema e floema alternados; caule de dicotiledónea: feixes em anel; de monocotiledónea: feixes

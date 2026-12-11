@@ -192,7 +192,7 @@ test('app: disciplina desconhecida (#/xyz/a/b, #/xyz/a) dá "Página não encont
   }
 });
 
-// Fase 4B, tarefa 9: Biologia e Geologia com os 4 temas (Domínios 1–4); por fazer só os Domínios 5–6 de Biologia.
+// Fase 4C, tarefa 10: Biologia e Geologia com os 6 temas (Domínios 1–6), nada por fazer.
 function juntarBg() {
   const bg = Manual.indice.find((d) => d.id === 'bg');
   assert.equal(bg.disponivel, true);
@@ -207,27 +207,30 @@ function juntarBg() {
   return bg;
 }
 
-test('bg: índice disponível, com 4 temas, 14 subtemas e duas notas por fazer', () => {
+test('bg: índice disponível, com 6 temas, 20 subtemas e nada por fazer', () => {
   const bg = Manual.indice.find((d) => d.id === 'bg');
   assert.equal(bg.disponivel, true);
-  assert.deepEqual(bg.porFazer, ['Distribuição de matéria', 'Transformação e utilização de energia']);
+  assert.deepEqual(bg.porFazer, []);
   assert.deepEqual(bg.temas.map((t) => [t.id, t.subtemas.length]),
-    [['geologia-metodos', 4], ['geosfera', 3], ['biodiversidade', 4], ['obtencao-materia', 3]]);
+    [['geologia-metodos', 4], ['geosfera', 3], ['biodiversidade', 4], ['obtencao-materia', 3], ['distribuicao-materia', 3], ['energia', 3]]);
 });
 
-test('app: a página da disciplina bg mostra os 4 temas e as duas notas "em breve" sem ligação', () => {
+test('bg: as palavras dos subtemas novos encontram xilema, estoma, fermentação e brânquias', () => {
+  const bg = Manual.indice.find((d) => d.id === 'bg');
+  const novos = bg.temas.slice(4).flatMap((t) => t.subtemas);
+  assert.equal(novos.length, 6);
+  const tem = (txt) => novos.some((s) => s.palavras.some((p) => p.toLowerCase().includes(txt)));
+  for (const w of ['xilema', 'estoma', 'fermentação', 'brânquias']) assert.ok(tem(w), w);
+});
+
+test('app: a página da disciplina bg mostra os 6 temas e nenhuma nota "em breve"', () => {
   const principal = abrirApp('#/bg');
   assert.match(principal.textContent, /Biologia e Geologia/);
-  for (const t of ['Geologia e métodos', 'Estrutura e dinâmica da geosfera', 'Biodiversidade', 'Obtenção de matéria']) assert.match(principal.textContent, new RegExp(t));
-  for (const nota of ['Distribuição de matéria — em breve', 'Transformação e utilização de energia — em breve']) {
-    const itens = Array.from(principal.querySelectorAll('li')).filter((li) => li.textContent === nota);
-    assert.equal(itens.length, 1, nota);
-    assert.equal(itens[0].querySelectorAll('a').length, 0);
-  }
-  assert.doesNotMatch(principal.textContent, /Biologia — em breve/);
+  for (const t of ['Geologia e métodos', 'Estrutura e dinâmica da geosfera', 'Biodiversidade', 'Obtenção de matéria', 'Distribuição de matéria', 'Transformação e utilização de energia pelos seres vivos']) assert.match(principal.textContent, new RegExp(t));
+  assert.doesNotMatch(principal.textContent, /em breve/);
 });
 
-test('teste: com a disciplina bg escolhida, aparecem os 4 temas', () => {
+test('teste: com a disciplina bg escolhida, aparecem os 6 temas', () => {
   juntarBg();
   const principal = document.createElement('main');
   const v = Manual.vistasEstudo.teste(principal);
@@ -235,18 +238,18 @@ test('teste: com a disciplina bg escolhida, aparecem os 4 temas', () => {
   assert.ok(radios.some((r) => r.value === 'bg'));
   escolherDisciplina(principal, 'bg');
   const ids = Array.from(principal.querySelectorAll('input')).filter((i) => i.type === 'checkbox' && /teste-tema/.test(i.id)).map((i) => i.id);
-  assert.deepEqual(ids, ['teste-tema-bg-geologia-metodos', 'teste-tema-bg-geosfera', 'teste-tema-bg-biodiversidade', 'teste-tema-bg-obtencao-materia']);
+  assert.deepEqual(ids, ['teste-tema-bg-geologia-metodos', 'teste-tema-bg-geosfera', 'teste-tema-bg-biodiversidade', 'teste-tema-bg-obtencao-materia', 'teste-tema-bg-distribuicao-materia', 'teste-tema-bg-energia']);
   assert.doesNotMatch(principal.textContent, /Biologia — em breve/);
   v.destruir();
 });
 
-test('treino: a escolha livre agrupa bg com os 14 subtemas', () => {
+test('treino: a escolha livre agrupa bg com os 20 subtemas', () => {
   juntarBg();
   const principal = document.createElement('main');
   const v = Manual.vistasEstudo.treino(principal, {});
   const titulos = Array.from(principal.querySelectorAll('h3')).map((h) => h.textContent);
   assert.ok(titulos.includes('Biologia e Geologia'), titulos.join('|'));
   const caixas = Array.from(principal.querySelectorAll('input')).filter((i) => i.type === 'checkbox' && /^treino-bg-/.test(i.id || ''));
-  assert.equal(caixas.length, 14);
+  assert.equal(caixas.length, 20);
   v.destruir();
 });

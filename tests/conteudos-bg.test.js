@@ -42,7 +42,7 @@ test('bg: o validador não dá erros com a disciplina forçada a disponível (te
 test('bg: cada frase AE de Geologia está num subtema, e os subtemas seguem a ordem do índice', () => {
   const { Manual, disc, temas } = carregarBg();
   // todas as frases de Geologia das AE: 4 de «Geologia e métodos» e 18 de «Estrutura e dinâmica da geosfera»
-  assert.ok(Array.isArray(Manual.ae.bg) && Manual.ae.bg.length === 22 + 16, 'frases AE: ' + (Manual.ae.bg || []).length);
+  assert.ok(Array.isArray(Manual.ae.bg) && Manual.ae.bg.length === 22 + 16 + 15, 'frases AE: ' + (Manual.ae.bg || []).length);
   assert.equal(new Set(Manual.ae.bg).size, Manual.ae.bg.length, 'frases AE repetidas');
   const cobertas = new Set(temas.flatMap((t) => t.subtemas.flatMap((s) => s.ae)));
   for (const f of Manual.ae.bg.slice(0, 22)) assert.ok(cobertas.has(f), 'não coberta: ' + f);

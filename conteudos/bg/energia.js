@@ -5,7 +5,7 @@ globalThis.Manual = globalThis.Manual || {};
 // respiração aeróbia; fermentação; atividade com Saccharomyces cerevisiae; experiências clássicas; biotecnologia alimentar),
 // trocas-plantas (trocas gasosas em diferentes meios; trocas gasosas nas plantas; atividade de observação e de abertura e fecho dos
 // estomas) e trocas-animais (trocas gasosas nos animais). Cada frase das AE fica no subtema da spec §4 (as 8 últimas de
-// Manual.aeBgBiologia2: 5 + 2 + 1).
+// as 15 frases novas de Manual.ae.bg: 5 + 2 + 1).
 // Ciência fixa (uma definição por termo, igual à das outras páginas e figuras): a mitocôndria é «onde ocorre a maior parte da
 // respiração aeróbia (as etapas depois da glicólise)»; a glicólise ocorre no hialoplasma e é comum à fermentação e à respiração
 // (glicose → 2 ácido pirúvico, saldo de 2 ATP e 2 NADH); o ciclo de Krebs, na matriz, produz 2 ATP (e CO₂, NADH e FADH₂); a cadeia
