@@ -148,6 +148,7 @@ Todos de corpus: o item sorteia uma entrada e um alvo dentro dela, e as opções
 - os nomes e a lista de processos fonológicos da ficha 4;
 - as datas dos períodos do português;
 - o árabe como superstrato ou adstrato (os manuais divergem);
+- «coordenada» como etiqueta da primeira oração de uma coordenação (as seguintes levam «copulativa», «adversativa», etc.);
 - a contagem de orações não finitas. **[decisão minha]** Os itens de contagem e de divisão usam só frases com verbos finitos (e locuções verbais com auxiliar contadas como um verbo). As orações não finitas aparecem na página, mas nenhum item depende de as contar, porque os manuais e os professores divergem («Ele quer sair»).
 
 **Ficam com o construtor:**

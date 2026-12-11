@@ -14,17 +14,18 @@ globalThis.Manual = globalThis.Manual || {};
 //  - complexas: { id, texto, oracoes: [{ t, tipo, conector, verbo, antecedente? }] }, só com verbos finitos (uma
 //    locução com auxiliar conta como um verbo). `antecedente` só nas adjetivas relativas e vem imediatamente antes.
 //    A primeira oração de uma coordenação é «coordenada» (sem conector); as seguintes levam o tipo e o conector.
-//    As coordenadas explicativas levam `explicativaClara: true` (imperativo ou afirmação seguidos da razão, sem
-//    leitura causal possível); as causais são todas adverbiais e nunca ficam depois de um imperativo.
+//    As coordenadas explicativas vêm depois de um imperativo ou de uma afirmação e nenhum nome pode ser antecedente do
+//    «que» (para não se confundirem com relativas); as causais são todas adverbiais e nunca ficam depois de um
+//    imperativo. As coordenações com conector correlativo («nem … nem», «ou … ou») ficam fora do corpus.
 (function () {
   const FUNCOES = [
     { nome: 'sujeito', nivel: 'frase', definicao: 'Constituinte com que o verbo concorda em pessoa e número.', teste: 'Muda o número do verbo e vê o que também muda: «O aluno estuda» e «Os alunos estudam».' },
     { nome: 'predicado', nivel: 'frase', definicao: 'Constituinte da frase que tem o verbo como núcleo e diz algo sobre o sujeito.', teste: 'Tira o sujeito: o que fica é o predicado, com o verbo e os seus complementos.' },
     { nome: 'vocativo', nivel: 'frase', definicao: 'Expressão que nomeia a pessoa a quem se fala, separada do resto da frase por vírgula.', teste: 'Vem isolado por vírgula e o verbo não concorda com ele: «Maria, escuta com atenção.»' },
-    { nome: 'modificador de frase', nivel: 'frase', definicao: 'Expressão que exprime a atitude de quem fala perante o que diz e se aplica a toda a frase.', teste: 'Pode vir no início, seguido de vírgula: «Felizmente, o Rui chegou cedo.»' },
+    { nome: 'modificador de frase', nivel: 'frase', definicao: 'Expressão que exprime a atitude de quem fala perante o que diz e se aplica a toda a frase.', teste: 'Comenta toda a frase e não responde a «Quando?», «Onde?» nem «Como?»: «Felizmente, o Rui chegou cedo.»' },
     { nome: 'complemento direto', nivel: 'grupo verbal', definicao: 'Complemento do verbo, sem preposição, que se substitui por «o», «a», «os» ou «as».', teste: 'Substitui-se por «o», «a», «os», «as»: «O Pedro lê o jornal» e «O Pedro lê-o».' },
     { nome: 'complemento indireto', nivel: 'grupo verbal', definicao: 'Complemento do verbo, normalmente introduzido por «a», que se substitui por «lhe» ou «lhes».', teste: 'Substitui-se por «lhe»: «Ofereceu um livro à Rita» e «Ofereceu-lhe um livro».' },
-    { nome: 'complemento oblíquo', nivel: 'grupo verbal', definicao: 'Complemento selecionado pelo verbo, introduzido por preposição, que não se substitui por «o» nem por «lhe».', teste: 'O verbo exige a preposição: «gostar de», «morar em», «precisar de», «ir a».' },
+    { nome: 'complemento oblíquo', nivel: 'grupo verbal', definicao: 'Complemento selecionado pelo verbo, normalmente introduzido por preposição, que não se substitui por «o» nem por «lhe».', teste: 'O verbo exige a preposição: «gostar de», «morar em», «precisar de», «ir a».' },
     { nome: 'complemento agente da passiva', nivel: 'grupo verbal', definicao: 'Complemento introduzido por «por» (ou «pelo», «pela») que, numa frase passiva, indica quem pratica a ação.', teste: 'Passa a sujeito na frase ativa: «A porta foi aberta pelo Rui» e «O Rui abriu a porta».' },
     { nome: 'predicativo do sujeito', nivel: 'grupo verbal', definicao: 'Expressão que atribui uma propriedade ao sujeito através de um verbo copulativo (ser, estar, ficar, parecer, permanecer, continuar).', teste: 'Concorda com o sujeito: «A Ana é simpática» e «Os amigos são simpáticos».' },
     { nome: 'predicativo do complemento direto', nivel: 'grupo verbal', definicao: 'Expressão que atribui uma propriedade ao complemento direto, com verbos como considerar, achar, eleger, nomear, tornar e deixar.', teste: 'Concorda com o complemento direto: «Consideram o Pedro inteligente» e «Consideram a Ana inteligente».' },
@@ -40,7 +41,7 @@ globalThis.Manual = globalThis.Manual || {};
   const i = (t, funcao, teste) => ({ t, funcao, teste });
 
   const V = (t) => c(t, null, /\s/.test(sem(t))
-    ? 'Locução verbal: o auxiliar e o verbo principal formam o núcleo do predicado.'
+    ? 'Forma verbal composta: o auxiliar e o verbo principal formam o núcleo do predicado.'
     : 'Forma que varia com o tempo e a pessoa: é o núcleo do predicado.');
   const S = (t, teste) => c(t, 'sujeito', teste || 'Responde a «Quem?» ou «O que é que?» feita ao verbo, e o verbo concorda com ele: «' + sem(t) + '».');
   const CD = (t, pron, ex) => c(t, 'complemento direto', 'Substitui-se por «' + pron + '»: «' + ex + '»');
@@ -50,7 +51,7 @@ globalThis.Manual = globalThis.Manual || {};
   const PCD = (t, cd) => c(t, 'predicativo do complemento direto', 'Atribui uma propriedade ao complemento direto «' + sem(cd) + '» e concorda com ele em género e número.');
   const OBL = (t, sel) => c(t, 'complemento oblíquo', 'É selecionado pelo verbo «' + sel + '», que exige a preposição, e não se substitui por «o».');
   const MGV = (t, ex) => c(t, 'modificador do grupo verbal', 'O verbo não o exige e pode ser eliminado: «' + ex + '»');
-  const MF = (t, ex) => c(t, 'modificador de frase', 'Exprime a atitude de quem fala sobre toda a frase e pode ser eliminado: «' + ex + '»');
+  const MF = (t, ex) => c(t, 'modificador de frase', 'Exprime a atitude de quem fala sobre toda a frase, não responde a «Quando?», «Onde?» nem «Como?» e pode ser eliminado: «' + ex + '»');
   const VOC = (t, ex) => c(t, 'vocativo', 'Nomeia a pessoa a quem se fala, vem isolado por vírgula e pode ser eliminado: «' + ex + '»');
   const CN = (t, nome) => i(t, 'complemento do nome', 'É selecionado pelo nome «' + nome + '», que o exige para completar o sentido.');
   const CA = (t, adj) => i(t, 'complemento do adjetivo', 'É selecionado pelo adjetivo «' + adj + '», que o exige para completar o sentido.');
@@ -103,7 +104,7 @@ globalThis.Manual = globalThis.Manual || {};
     f(2, 'Felizmente, o Rui chegou cedo.', null, COM(MF('Felizmente,', 'O Rui chegou cedo.'), S('o Rui'), V('chegou'), MGV('cedo.', 'Felizmente, o Rui chegou.'))),
     f(2, 'Infelizmente, a loja fechou.', null, COM(MF('Infelizmente,', 'A loja fechou.'), S('a loja'), V('fechou.'))),
     f(2, 'Provavelmente, o jogo começa às nove.', null, COM(MF('Provavelmente,', 'O jogo começa às nove.'), S('o jogo'), V('começa'), MGV('às nove.', 'Provavelmente, o jogo começa.'))),
-    f(2, 'No sábado, a turma visitou o museu.', null, COM(MGV('No sábado,', 'A turma visitou o museu.'), S('a turma'), V('visitou'), CD('o museu.', 'o', 'No sábado, a turma visitou-o.'))),
+    f(2, 'A turma visitou o museu no sábado.', null, COM(S('A turma'), V('visitou'), CD('o museu', 'o', 'A turma visitou-o no sábado.'), MGV('no sábado.', 'A turma visitou o museu.'))),
     f(2, 'Roubaram a minha bicicleta.', 'indeterminado', COM(V('Roubaram'), CD('a minha bicicleta.', 'a', 'Roubaram-na.'))),
     f(2, 'Estragaram o computador.', 'indeterminado', COM(V('Estragaram'), CD('o computador.', 'o', 'Estragaram-no.'))),
     f(2, 'Telefonaram ao Pedro ontem.', 'indeterminado', COM(V('Telefonaram'), CI('ao Pedro', 'Telefonaram-lhe ontem.'), MGV('ontem.', 'Telefonaram ao Pedro.'))),
@@ -137,11 +138,11 @@ globalThis.Manual = globalThis.Manual || {};
     f(3, 'O Rui pode ajudar a mãe.', null, COM(S('O Rui'), V('pode ajudar'), CD('a mãe.', 'a', 'O Rui pode ajudá-la.'))),
     f(3, 'Os alunos viajaram para Paris.', null, COM(S('Os alunos'), V('viajaram'), c('para Paris.', 'complemento oblíquo', AMB_OBL, { ambiguo: true, alternativas: ['modificador do grupo verbal'] }))),
     f(3, 'A Sara vive em Évora.', null, COM(S('A Sara'), V('vive'), c('em Évora.', 'complemento oblíquo', AMB_OBL, { ambiguo: true, alternativas: ['modificador do grupo verbal'] }))),
-    f(3, 'O Pedro e a Rita jogam basquetebol.', null, COM(S('O Pedro e a Rita'), V('jogam'), CD('basquetebol.', 'o', 'O Pedro e a Rita jogam-no.'))),
+    f(3, 'O Pedro e a Rita montaram a tenda.', null, COM(S('O Pedro e a Rita'), V('montaram'), CD('a tenda.', 'a', 'O Pedro e a Rita montaram-na.'))),
     f(3, 'A Ana e o Rui ofereceram uma prenda à professora.', null, COM(S('A Ana e o Rui'), V('ofereceram'), CD('uma prenda', 'a', 'A Ana e o Rui ofereceram-na à professora.'), CI('à professora.', 'A Ana e o Rui ofereceram-lhe uma prenda.'))),
     f(3, 'Maria, entregaste o trabalho à professora?', 'subentendido', COM(VOC('Maria,', 'Entregaste o trabalho à professora?'), V('entregaste'), CD('o trabalho', 'o', 'Maria, entregaste-o à professora?'), CI('à professora?', 'Maria, entregaste-lhe o trabalho?'))),
     f(3, 'Certamente, a Rita aceitou o convite.', null, COM(MF('Certamente,', 'A Rita aceitou o convite.'), S('a Rita'), V('aceitou'), CD('o convite.', 'o', 'Certamente, a Rita aceitou-o.'))),
-    f(3, 'Ontem a Rita ofereceu flores à avó.', null, COM(MGV('Ontem', 'A Rita ofereceu flores à avó.'), S('a Rita'), V('ofereceu'), CD('flores', 'as', 'Ontem a Rita ofereceu-as à avó.'), CI('à avó.', 'Ontem a Rita ofereceu-lhe flores.'))),
+    f(3, 'A Rita ofereceu ontem flores à avó.', null, COM(S('A Rita'), V('ofereceu'), MGV('ontem', 'A Rita ofereceu flores à avó.'), CD('flores', 'as', 'A Rita ofereceu-as ontem à avó.'), CI('à avó.', 'A Rita ofereceu-lhe ontem flores.'))),
   ];
   const frases = brutas.map((x, k) => Object.assign({ id: 'f' + String(k + 1).padStart(2, '0') }, x));
 
@@ -160,29 +161,25 @@ globalThis.Manual = globalThis.Manual || {};
   const adv = (n) => 'subordinada adverbial ' + n;
   const o = (t, tipo, conector, verbo, antecedente) => Object.assign({ t, tipo, conector, verbo }, antecedente ? { antecedente } : {});
   const x = (extra, ...oracoes) => Object.assign({ texto: oracoes.map((q) => q.t).join(' '), oracoes }, extra || {});
-  const clara = { explicativaClara: true };
 
   const brutasC = [
     // coordenadas copulativas
     x(null, o('O Pedro estuda', CO, null, 'estuda'), o('e a Rita trabalha.', COP, 'e', 'trabalha')),
     x(null, o('A Maria canta', CO, null, 'canta'), o('e o irmão toca guitarra.', COP, 'e', 'toca')),
     x(null, o('Chegámos a casa', CO, null, 'Chegámos'), o('e jantámos logo.', COP, 'e', 'jantámos')),
-    x(null, o('Nem o Rui veio', CO, null, 'veio'), o('nem a Ana telefonou.', COP, 'nem', 'telefonou')),
     x(null, o('A Rita abriu o portão', CO, null, 'abriu'), o('e entrou no jardim.', COP, 'e', 'entrou')),
     x(null, o('Ele lê muito', CO, null, 'lê'), o('e escreve bem.', COP, 'e', 'escreve')),
     x(null, o('O sol brilhava', CO, null, 'brilhava'), o('e os pássaros cantavam.', COP, 'e', 'cantavam')),
     // coordenadas adversativas
     x(null, o('O Pedro estudou,', CO, null, 'estudou'), o('mas não passou.', ADV, 'mas', 'passou')),
-    x(null, o('Quis sair,', CO, null, 'Quis'), o('mas chovia muito.', ADV, 'mas', 'chovia')),
+    x(null, o('Saí cedo,', CO, null, 'Saí'), o('mas cheguei tarde.', ADV, 'mas', 'cheguei')),
     x(null, o('A Ana gosta de chocolate,', CO, null, 'gosta'), o('porém o irmão detesta-o.', ADV, 'porém', 'detesta')),
     x(null, o('O jogo era difícil,', CO, null, 'era'), o('contudo a equipa venceu.', ADV, 'contudo', 'venceu')),
     x(null, o('Falámos com ela,', CO, null, 'Falámos'), o('no entanto ela não respondeu.', ADV, 'no entanto', 'respondeu')),
     x(null, o('A casa é pequena,', CO, null, 'é'), o('mas é muito confortável.', ADV, 'mas', 'é')),
     x(null, o('Telefonei-lhe,', CO, null, 'Telefonei'), o('todavia ninguém atendeu.', ADV, 'todavia', 'atendeu')),
     // coordenadas disjuntivas
-    x(null, o('Ou estudas', CO, null, 'estudas'), o('ou reprovas.', DIS, 'ou', 'reprovas')),
     x(null, o('Podes ficar aqui', CO, null, 'Podes ficar'), o('ou vais comigo.', DIS, 'ou', 'vais')),
-    x(null, o('Ou a Rita ganha o jogo', CO, null, 'ganha'), o('ou o Pedro vence.', DIS, 'ou', 'vence')),
     x(null, o('Queres chá', CO, null, 'Queres'), o('ou queres café?', DIS, 'ou', 'queres')),
     // coordenadas conclusivas
     x(null, o('Choveu toda a noite,', CO, null, 'Choveu'), o('por isso a rua está molhada.', CON, 'por isso', 'está')),
@@ -190,14 +187,14 @@ globalThis.Manual = globalThis.Manual || {};
     x(null, o('A Rita estudou muito,', CO, null, 'estudou'), o('portanto passou.', CON, 'portanto', 'passou')),
     x(null, o('O Pedro está doente,', CO, null, 'está'), o('por isso não vem à aula.', CON, 'por isso', 'vem')),
     x(null, o('Perdi o autocarro,', CO, null, 'Perdi'), o('por conseguinte cheguei tarde.', CON, 'por conseguinte', 'cheguei')),
-    x(null, o('Faz muito frio,', CO, null, 'Faz'), o('logo vou vestir o casaco.', CON, 'logo', 'vou vestir')),
+    x(null, o('Faz muito frio,', CO, null, 'Faz'), o('por isso vou vestir o casaco.', CON, 'por isso', 'vou vestir')),
     // coordenadas explicativas (imperativo ou afirmação seguidos da razão)
-    x(clara, o('Anda depressa,', CO, null, 'Anda'), o('que é tarde.', EXP, 'que', 'é')),
-    x(clara, o('Leva o guarda-chuva,', CO, null, 'Leva'), o('pois vai chover.', EXP, 'pois', 'vai chover')),
-    x(clara, o('Não saias,', CO, null, 'saias'), o('que está a chover.', EXP, 'que', 'está a chover')),
-    x(clara, o('Come a sopa,', CO, null, 'Come'), o('que faz bem.', EXP, 'que', 'faz')),
-    x(clara, o('Cala-te,', CO, null, 'Cala'), o('que o bebé dorme.', EXP, 'que', 'dorme')),
-    x(clara, o('Fecha a janela,', CO, null, 'Fecha'), o('que está frio.', EXP, 'que', 'está')),
+    x(null, o('Anda depressa,', CO, null, 'Anda'), o('que é tarde.', EXP, 'que', 'é')),
+    x(null, o('Leva o guarda-chuva,', CO, null, 'Leva'), o('pois vai chover.', EXP, 'pois', 'vai chover')),
+    x(null, o('Não saias,', CO, null, 'saias'), o('que está a chover.', EXP, 'que', 'está a chover')),
+    x(null, o('Despacha-te,', CO, null, 'Despacha'), o('que o comboio parte já.', EXP, 'que', 'parte')),
+    x(null, o('Cala-te,', CO, null, 'Cala'), o('que o bebé dorme.', EXP, 'que', 'dorme')),
+    x(null, o('Fecha a janela,', CO, null, 'Fecha'), o('que está frio.', EXP, 'que', 'está')),
     // subordinadas substantivas completivas
     x(null, o('O Pedro disse', SUB, null, 'disse'), o('que vinha.', COMPL, 'que', 'vinha')),
     x(null, o('A Rita sabe', SUB, null, 'sabe'), o('que o exame é difícil.', COMPL, 'que', 'é')),
@@ -208,7 +205,7 @@ globalThis.Manual = globalThis.Manual || {};
     x(null, o('Não sei', SUB, null, 'sei'), o('se ele vem.', COMPL, 'se', 'vem')),
     x(null, o('A professora disse', SUB, null, 'disse'), o('que o teste é amanhã.', COMPL, 'que', 'é')),
     // subordinadas substantivas relativas (sem antecedente)
-    x(null, o('Quem espera', REL, 'quem', 'espera'), o('sempre alcança.', SUB, null, 'alcança')),
+    x(null, o('Quem espera', REL, 'quem', 'espera'), o('alcança.', SUB, null, 'alcança')),
     x(null, o('Convidei', SUB, null, 'Convidei'), o('quem quis.', REL, 'quem', 'quis')),
     x(null, o('Quem não arrisca', REL, 'quem', 'arrisca'), o('não ganha.', SUB, null, 'ganha')),
     x(null, o('Ajudo', SUB, null, 'Ajudo'), o('quem precisa.', REL, 'quem', 'precisa')),

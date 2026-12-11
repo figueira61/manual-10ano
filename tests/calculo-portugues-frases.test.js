@@ -51,6 +51,14 @@ const CONECTORES = {
   'subordinada substantiva relativa': ['quem'],
 };
 
+// Heurística: palavras em -ar/-er/-ir/-or/-ndo que não sejam parte de uma locução verbal declarada nem exceções.
+const EXCECOES_NAO_FINITO = ['mar', 'ar', 'quando', 'jantar', 'lugar', 'dor', 'amor', 'melhor', 'pior', 'maior', 'menor', 'cor', 'por', 'sempre', 'nem'];
+function naoFinitas(texto, verbo) {
+  const loc = verbo.split(' ');
+  const permitidas = loc.length > 1 ? loc.slice(1) : [];
+  return texto.toLowerCase().split(/[^\p{L}]+/u).filter((p) => p &&
+    /(ndo|ar|er|ir|ôr)$/.test(p) && !EXCECOES_NAO_FINITO.includes(p) && !permitidas.includes(p) && p !== 'for');
+}
 const sem = (t) => t.replace(/[,.;:!?]+$/, '');
 const letra = (c) => c !== undefined && /[\p{L}\p{N}]/u.test(c);
 function ocorrencias(t, x) {
@@ -114,7 +122,7 @@ test('frases: funções válidas, reconstrução do texto, um verbo e sujeito co
 test('frases: testes de substituição e agente da passiva', () => {
   for (const f of P.frases) {
     for (const c of f.constituintes) {
-      if (c.funcao === 'complemento direto') assert.match(c.teste, /(^|[^\p{L}])(o|a|os|as)([^\p{L}]|$)/u, f.id);
+      if (c.funcao === 'complemento direto') assert.match(c.teste, /^Substitui-se por «(o|a|os|as)»: «.*-(l|n)?(o|a|os|as)\b/u, f.id);
       if (c.funcao === 'complemento indireto') assert.match(c.teste, /lhes?/, f.id);
       if (c.funcao === 'complemento agente da passiva') assert.match(c.t, /^(por|pelo|pela|pelos|pelas)\s/, f.id);
     }
@@ -183,6 +191,12 @@ test('complexas: reconstrução, tipos, conectores e um só verbo finito por ora
       }
       // cada oração tem um só verbo: nenhuma outra forma verbal do corpus de verbos aparece duas vezes
       assert.equal(ocorrencias(o.t, pal[0]), 1, c.id + ' verbo repetido');
+      assert.deepEqual(naoFinitas(o.t, o.verbo), [], c.id + ' forma não finita no texto da oração');
+      // uma oração com conector começa por ele (correlativos incluídos); e só os conectores conhecidos aparecem
+      if (o.conector !== null) assert.ok(o.t.toLowerCase().startsWith(o.conector + ' '), c.id + ' começa pelo conector');
+      const conhecidos = [...new Set(Object.values(CONECTORES).flat()), 'quem', 'onde', 'por conseguinte'];
+      const inicio = conhecidos.filter((k) => o.t.toLowerCase().startsWith(k + ' '));
+      if (inicio.length && o.tipo !== 'subordinante') assert.notEqual(o.conector, null, c.id + ' começa por conector sem o registar');
       // antecedente das relativas adjetivas imediatamente antes
       const antes = c.texto.slice(0, pos).replace(/[,\s]+$/, '');
       if (o.tipo.startsWith('subordinada adjetiva')) {
@@ -214,11 +228,19 @@ test('complexas: todos os tipos de oração têm exemplos e o conector das expli
   for (const c of P.complexas) {
     c.oracoes.forEach((o, k) => {
       if (o.tipo === 'coordenada explicativa') {
-        assert.ok(c.explicativaClara === true, c.id + ' explicativa tem de estar marcada como caso de manual');
         assert.equal(k, 1, c.id);
+        assert.ok(c.oracoes[0].t.endsWith(','), c.id + ' a explicativa vem depois de vírgula');
+        assert.ok(c.explicativaClara === undefined, c.id + ' campo removido');
       }
     });
   }
+});
+
+test('naoFinitas apanha o infinitivo que o campo verbo não mostra (regressão do antigo c09)', () => {
+  assert.deepEqual(naoFinitas('mas quis sair.', 'quis'), ['sair']);
+  assert.deepEqual(naoFinitas('Quis sair,', 'Quis'), ['sair']);
+  assert.deepEqual(naoFinitas('pois vai chover.', 'vai chover'), []);
+  assert.deepEqual(naoFinitas('Saí cedo,', 'Saí'), []);
 });
 
 test('contarOracoes e classeDe', () => {
