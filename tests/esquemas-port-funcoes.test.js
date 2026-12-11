@@ -80,7 +80,6 @@ test('constituinte sem marca é dado como errado e mostra a função certa', () 
   const fb = el.querySelectorAll('.pt-fb');
   assert.ok(fb[0].textContent.startsWith('Sem marca'));
   assert.ok(fb[0].textContent.includes('sujeito'));
-  assert.ok(M);
 });
 
 test('constituinte ambíguo: aceita a função preferida e as alternativas e diz que também se aceita', () => {
@@ -176,7 +175,6 @@ test('os internos de um grupo nominal só aparecem depois de abrir o grupo', () 
   bi.click();
   botoes(el, 'pt-verificar')[0].click();
   const fbs = el.querySelectorAll('.pt-fb');
-  assert.ok(fbs.some ? true : fbs.length === antes + k.internos.length);
   assert.equal(fbs.length, antes + k.internos.length);
   assert.ok(Array.from(fbs).some((p) => p.textContent.startsWith('Certo') && p.textContent.includes(n.teste)));
   // fechar volta a esconder
@@ -252,5 +250,31 @@ test('a frase quebra linha: contentor flex-wrap, sem largura fixa em px nem nowr
     });
     assert.ok(el.querySelector('.pt-frase').classes.has('pt-frase'));
     assert.ok(constituintes(el).length >= 1);
+  });
+});
+
+test('ambíguo (f68): o feedback nomeia a outra função aceite e nunca repete a marcada', () => {
+  const caso = (marcada, outra) => {
+    const { el } = montar({ fraseId: 'f68' });
+    paleta(el, marcada).click();
+    constituintes(el)[1].click();
+    botoes(el, 'pt-verificar')[0].click();
+    const t = el.querySelectorAll('.pt-fb')[1].textContent;
+    assert.ok(t.startsWith('Certo'), t);
+    assert.ok(t.includes('«' + outra + '»'), t);
+    assert.equal(t.split(' Teste:')[0].split(marcada).length - 1, 1, 'a marcada aparece duas vezes: ' + t);
+  };
+  caso('modificador do grupo verbal', 'complemento oblíquo');
+  caso('complemento oblíquo', 'modificador do grupo verbal');
+});
+
+test('a paleta não oferece «predicado»; o texto visível é limpo em todas as frases depois de Verificar', () => {
+  const { M, el } = montar({ fraseId: 'f01' });
+  assert.ok(!paleta(el, 'predicado'));
+  M.portugues.frases.forEach((f) => {
+    const r = montar({ fraseId: f.id }).el;
+    botoes(r, 'pt-abrir').forEach((b) => b.click());
+    botoes(r, 'pt-verificar')[0].click();
+    assert.ok(!/Manual[.]|undefined|null|[[]object/.test(r.textContent), f.id);
   });
 });

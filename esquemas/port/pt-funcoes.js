@@ -88,7 +88,7 @@ Manual.esquemas.registar('pt-funcoes', {
     }
     raiz.appendChild(zonaFrase);
     if (!soVer) {
-      P.FUNCOES.forEach((f) => {
+      P.FUNCOES.filter((f) => f.nome !== 'predicado').forEach((f) => { // o verbo não se marca: «predicado» nunca é resposta
         const b = criar('button', 'botao pt-funcao', f.nome);
         b.type = 'button';
         b.setAttribute('aria-pressed', 'false');
@@ -113,6 +113,7 @@ Manual.esquemas.registar('pt-funcoes', {
     function atualizarNivel() {
       botoesNivel.forEach((b, n) => b.setAttribute('aria-pressed', n === nivel ? 'true' : 'false'));
     }
+    const norm = (t) => t.replace(/[,.;:!?]+$/, '');
     const aceites = (k) => [k.funcao].concat(k.ambiguo ? (k.alternativas || []) : []);
 
     function textoMarca(base, chave) {
@@ -150,8 +151,9 @@ Manual.esquemas.registar('pt-funcoes', {
             const ba = criar('button', 'botao pt-abrir', aberto ? 'fechar grupo' : 'abrir grupo');
             ba.type = 'button';
             ba.setAttribute('aria-expanded', aberto ? 'true' : 'false');
+            ba.setAttribute('aria-label', (aberto ? 'fechar' : 'abrir') + ' o grupo «' + norm(k.t) + '»');
             ligar(ba, null, () => {
-              if (abertos.has(i)) abertos.delete(i); else abertos.add(i);
+              if (abertos.has(i)) { abertos.delete(i); if (selChave !== null && String(selChave).startsWith(i + '.')) selChave = null; } else abertos.add(i);
               desenharFrase();
               const novo = zonaFrase.querySelectorAll('.pt-item')[i].querySelector('.pt-abrir');
               if (novo) novo.focus();
@@ -233,8 +235,8 @@ Manual.esquemas.registar('pt-funcoes', {
         if (ok) certas += 1;
         let t = ok ? 'Certo: ' + m + '.' : (m ? 'Errado: marcaste «' + m + '»; a função certa é «' + k.funcao + '».' : 'Sem marca: a função certa é «' + k.funcao + '».');
         if (k.ambiguo) {
-          const outras = (k.alternativas || []).filter((a) => a !== k.funcao);
-          t += ' Aqui também se aceita ' + outras.map((a) => '«' + a + '»').join(' ou ') + '.';
+          const outras = aceites(k).filter((a) => a !== m);
+          if (outras.length) t += ' Aqui também se aceita ' + outras.map((a) => '«' + a + '»').join(' ou ') + '.';
         }
         t += ' Teste: ' + k.teste;
         const p = criar('p', 'pt-fb ' + (ok ? 'pt-certo' : 'pt-errado'), t);
@@ -257,6 +259,7 @@ Manual.esquemas.registar('pt-funcoes', {
     }
     function novaFrase() {
       const pool = P.frases.filter((f) => !nivel || f.nivel === nivel);
+      if (!pool.length) pool.push(...P.frases);
       const outras = pool.length > 1 ? pool.filter((f) => !frase || f.id !== frase.id) : pool;
       fixarFrase(outras[Math.floor(rng() * outras.length)]);
       if (!soVer) (botoesConst[0] || zonaFrase).focus();
@@ -268,6 +271,7 @@ Manual.esquemas.registar('pt-funcoes', {
     if (inicial) fixarFrase(inicial);
     else {
       const pool = P.frases.filter((f) => !nivel || f.nivel === nivel);
+      if (!pool.length) pool.push(...P.frases);
       fixarFrase(pool[Math.floor(rng() * pool.length)]);
     }
 
