@@ -160,7 +160,7 @@ const DERIVA = {
     return ({ agua: abre ? 'aguaEntra' : 'aguaSai', turgor: abre ? 'turgidas' : 'flacidas', ostiolo: abre ? 'abre' : 'fecha' })[e.passo];
   },
   'trocas-animais-estrutura': (e, ctx) => (ctx === 'meio'
-    ? ({ aquatico: 'branquias', terrestreAtivo: 'pulmoes', terrestreArticulado: 'traqueias', terrestreMole: 'tegumento', duplo: 'pulmoesPele' })[e.tipo]
+    ? ({ aquatico: 'branquias', terrestreAtivo: 'pulmoes', mamiferoAquatico: 'pulmoes', terrestreArticulado: 'traqueias', terrestreMole: 'tegumento', duplo: 'pulmoesPele' })[e.tipo]
     : ctx === 'estrutura'
     ? ({ inseto: 'traqueias', minhoca: 'tegumento', peixe: 'branquias', ave: 'pulmoes', mamifero: 'pulmoes' })[e.animal]
     : ({ peixe: 'unidirecional', ave: 'unidirecional', mamifero: 'doisSentidos' })[e.animal]),
@@ -797,6 +797,7 @@ const DEFINICAO = {
   },
   'trocas-animais-estrutura': {
     minho: 'a minhoca é o exemplo de respiração pelo tegumento da página',
+    verte: 'ser vertebrado, com esqueleto interno, é o que separa o animal de pulmões do de traqueias, de esqueleto externo (página: o inseto respira por traqueias)',
     ativo: 'a atividade do animal (pouco ativo ou muito ativo) é a razão da estrutura que a página dá (página: quanto maior a atividade, mais eficiente a estrutura)',
   },
   'trocas-animais-superficie': {
@@ -985,6 +986,7 @@ const DEFATR = {
   'trocas-plantas-sequencia': { cadeia: 'o passo anterior ou seguinte da cadeia (K⁺, água, turgescência, ostíolo) é a própria matéria da página' },
   'trocas-animais-estrutura': {
     animal: 'cada animal tem a sua estrutura respiratória e a sua ventilação (página): o animal é a própria matéria',
+    esqueleto: 'o esqueleto interno (vertebrado, pulmões) ou externo (inseto, traqueias) é o atributo que separa os dois grupos (página)',
     tipo: 'o meio e a atividade do animal decidem a estrutura (página): o tipo de animal é a própria matéria',
   },
   'trocas-animais-superficie': {
@@ -1098,4 +1100,22 @@ test('lática: o código das situações de bactérias e laticínios é outro qu
   const c = corpusDe('respiracao-fermentacao-processo', 'produto');
   for (const e of c) assert.ok(!/cãibra/i.test(e.texto), e.id);
   assert.ok(c.filter((e) => e.certo === 'latica' && e.codigo === 'latica_de_bacterias_como_alcoolica').length >= 3);
+});
+
+test('meio: nenhuma situação de pulmões cabe na descrição de traqueias, e ao contrário (esqueleto interno ou externo); o mamífero aquático tem o seu tipo', () => {
+  const c = corpusDe('trocas-animais-estrutura', 'meio');
+  for (const e of c.filter((x) => x.certo === 'pulmoes' && x.tipo !== 'mamiferoAquatico')) assert.ok(e.esqueleto === 'interno' && /vertebrado/.test(e.texto) && !/exosqueleto|esqueleto externo|seis patas|articulado|invertebrado/.test(e.texto), e.id + ': ' + e.texto);
+  for (const e of c.filter((x) => x.certo === 'traqueias')) assert.ok(e.esqueleto === 'externo' && /invertebrado/.test(e.texto) && !/(?<!in)vertebrado|pelo|penas/.test(e.texto), e.id + ': ' + e.texto);
+  for (const e of c.filter((x) => /mar|oceano/.test(x.texto) && x.certo === 'pulmoes')) assert.equal(e.tipo, 'mamiferoAquatico', e.id);
+  for (const e of c.filter((x) => x.tipo === 'terrestreAtivo')) assert.ok(!/mar|oceano/.test(e.texto), e.id);
+  assert.ok(c.filter((e) => e.tipo === 'terrestreMole' && /pouco ativo/.test(e.texto)).length <= 2, 'variar o «pouco ativo»');
+});
+
+test('nenhum identificador interno (tipo, estrutura ou sentido) aparece no texto nem no LaTeX dos itens de estrutura', () => {
+  const RAW = /terrestreAtivo|terrestreArticulado|terrestreMole|mamiferoAquatico|pulmoesPele|doisSentidos/;
+  for (const p of itens('trocas-animais-estrutura', 200)) {
+    const { dados, ...resto } = p;
+    const s = JSON.stringify(resto);
+    assert.ok(!RAW.test(s), p.contexto + ' ' + p.semente + ': ' + (s.match(RAW) || [])[0]);
+  }
 });

@@ -921,7 +921,11 @@ globalThis.Manual = globalThis.Manual || {};
   const ESTR_TXT = { tegumento: 'o tegumento (a pele)', traqueias: 'traqueias', branquias: 'brânquias', pulmoes: 'pulmões' };
   const VENT_DE = { peixe: 'unidirecional', ave: 'unidirecional', mamifero: 'doisSentidos' };
   // «meio»: o meio e a atividade do animal dão a estrutura (tipo → estrutura, pela página «Trocas gasosas nos animais»)
-  const TIPO_ESTR = { aquatico: 'branquias', terrestreAtivo: 'pulmoes', terrestreArticulado: 'traqueias', terrestreMole: 'tegumento', duplo: 'pulmoesPele' };
+  const TIPO_ESTR = { aquatico: 'branquias', terrestreAtivo: 'pulmoes', mamiferoAquatico: 'pulmoes', terrestreArticulado: 'traqueias', terrestreMole: 'tegumento', duplo: 'pulmoesPele' };
+  // nomes em português dos tipos e dos valores, para o texto e para o LaTeX (nunca os identificadores)
+  const TIPO_TXT = { aquatico: 'animal aquático', terrestreAtivo: 'vertebrado terrestre ativo', mamiferoAquatico: 'mamífero aquático que respira ar', terrestreArticulado: 'invertebrado articulado terrestre', terrestreMole: 'animal terrestre de corpo mole', duplo: 'animal de pele húmida que vive na água e em terra' };
+  const VALOR_TXT = { tegumento: 'tegumento', traqueias: 'traqueias', branquias: 'brânquias', pulmoes: 'pulmões', pulmoesPele: 'pulmões simples e pele', unidirecional: 'um só sentido', doisSentidos: 'dois sentidos' };
+  const ANIMAL_TXT = { inseto: 'inseto', minhoca: 'minhoca', peixe: 'peixe', ave: 'ave', mamifero: 'mamífero' };
   const ESTRUTURA_DE = { minhoca: 'tegumento', inseto: 'traqueias', peixe: 'branquias', ave: 'pulmoes', mamifero: 'pulmoes' };
   const ESTRUTURA = [
     an('es-i-1', 'o gafanhoto', 'traqueias', 'tegumento', { animal: 'inseto', codigo: 'inseto_com_respiracao_cutanea' }),
@@ -948,23 +952,23 @@ globalThis.Manual = globalThis.Manual || {};
     an('me-b-2', 'um animal de água doce, muito ativo, que tira da água o O₂ de que precisa', 'branquias', 'pulmoes', { tipo: 'aquatico', codigo: 'peixe_com_pulmoes' }),
     an('me-b-3', 'um animal que passa a vida debaixo de água e se desloca em grandes cardumes', 'branquias', 'pulmoes', { tipo: 'aquatico', codigo: 'peixe_com_pulmoes' }),
     an('me-b-4', 'um animal aquático, de corpo alongado, que nunca sai da água e nada todo o dia', 'branquias', 'pulmoes', { tipo: 'aquatico', codigo: 'peixe_com_pulmoes' }),
-    an('me-p-1', 'um animal terrestre e muito ativo, que corre ou voa e precisa de muito O₂ do ar', 'pulmoes', 'traqueias', { tipo: 'terrestreAtivo', codigo: 'vertebrado_com_traqueias' }),
-    an('me-p-2', 'um animal terrestre de grande porte, que corre todos os dias e gasta muita energia', 'pulmoes', 'tegumento', { tipo: 'terrestreAtivo', codigo: 'ave_e_mamifero_com_respiracao_cutanea' }),
-    an('me-p-3', 'um animal que voa a grande altitude, com enormes necessidades de O₂', 'pulmoes', 'traqueias', { tipo: 'terrestreAtivo', codigo: 'vertebrado_com_traqueias' }),
-    an('me-p-4', 'um animal que vive no mar, mas sobe à superfície para respirar o ar', 'pulmoes', 'branquias', { tipo: 'terrestreAtivo', codigo: 'mamifero_marinho_com_branquias' }),
-    an('me-p-5', 'um animal que mergulha fundo no oceano, mas sobe à superfície para respirar ar', 'pulmoes', 'branquias', { tipo: 'terrestreAtivo', codigo: 'mamifero_marinho_com_branquias' }),
-    an('me-p-6', 'um animal terrestre muito ativo, de pele seca coberta de pelo ou penas', 'pulmoes', 'pulmoesPele', { tipo: 'terrestreAtivo', codigo: 'ave_e_mamifero_com_respiracao_cutanea' }),
-    an('me-p-7', 'um animal terrestre que corre ou voa durante horas, com a pele seca', 'pulmoes', 'pulmoesPele', { tipo: 'terrestreAtivo', codigo: 'ave_e_mamifero_com_respiracao_cutanea' }),
-    an('me-t-1', 'um animal terrestre pequeno, com exosqueleto, em que o O₂ chega às células sem passar pelo sangue', 'traqueias', 'pulmoes', { tipo: 'terrestreArticulado', codigo: 'inseto_com_pulmoes' }),
-    an('me-t-2', 'um animal terrestre com seis patas, que voa e tem grandes necessidades de O₂', 'traqueias', 'tegumento', { tipo: 'terrestreArticulado', codigo: 'inseto_com_respiracao_cutanea' }),
-    an('me-t-3', 'um animal terrestre de corpo pequeno e cutícula espessa, em que o sangue não transporta O₂', 'traqueias', 'pulmoes', { tipo: 'terrestreArticulado', codigo: 'inseto_com_pulmoes' }),
-    an('me-t-4', 'um animal terrestre articulado, de corpo pequeno, que salta nos prados e gasta muita energia', 'traqueias', 'tegumento', { tipo: 'terrestreArticulado', codigo: 'inseto_com_respiracao_cutanea' }),
-    an('me-g-1', 'um animal terrestre de corpo mole e cilíndrico, pouco ativo, que vive em solo muito húmido', 'tegumento', 'traqueias', { tipo: 'terrestreMole', codigo: 'minhoca_com_traqueias' }),
-    an('me-g-2', 'um animal que escava galerias no solo, pouco ativo, de pele coberta de muco', 'tegumento', 'pulmoes', { tipo: 'terrestreMole', codigo: 'minhoca_com_pulmoes' }),
+    an('me-p-1', 'um vertebrado terrestre e muito ativo, que corre ou voa e precisa de muito O₂ do ar', 'pulmoes', 'traqueias', { esqueleto: 'interno', tipo: 'terrestreAtivo', codigo: 'vertebrado_com_traqueias' }),
+    an('me-p-2', 'um vertebrado terrestre de grande porte, que corre todos os dias e gasta muita energia', 'pulmoes', 'tegumento', { esqueleto: 'interno', tipo: 'terrestreAtivo', codigo: 'ave_e_mamifero_com_respiracao_cutanea' }),
+    an('me-p-3', 'um vertebrado que voa a grande altitude, com enormes necessidades de O₂', 'pulmoes', 'traqueias', { esqueleto: 'interno', tipo: 'terrestreAtivo', codigo: 'vertebrado_com_traqueias' }),
+    an('me-p-4', 'um animal que vive no mar, mas sobe à superfície para respirar o ar', 'pulmoes', 'branquias', { esqueleto: 'interno', tipo: 'mamiferoAquatico', codigo: 'mamifero_marinho_com_branquias' }),
+    an('me-p-5', 'um animal que mergulha fundo no oceano, mas sobe à superfície para respirar ar', 'pulmoes', 'branquias', { esqueleto: 'interno', tipo: 'mamiferoAquatico', codigo: 'mamifero_marinho_com_branquias' }),
+    an('me-p-6', 'um vertebrado terrestre muito ativo, de pele seca coberta de pelo ou penas', 'pulmoes', 'pulmoesPele', { esqueleto: 'interno', tipo: 'terrestreAtivo', codigo: 'ave_e_mamifero_com_respiracao_cutanea' }),
+    an('me-p-7', 'um vertebrado terrestre que corre ou voa durante horas, com a pele seca', 'pulmoes', 'pulmoesPele', { esqueleto: 'interno', tipo: 'terrestreAtivo', codigo: 'ave_e_mamifero_com_respiracao_cutanea' }),
+    an('me-t-1', 'um invertebrado terrestre pequeno, de esqueleto externo, que passa o dia a saltar e a voar', 'traqueias', 'pulmoes', { esqueleto: 'externo', tipo: 'terrestreArticulado', codigo: 'inseto_com_pulmoes' }),
+    an('me-t-2', 'um invertebrado terrestre com seis patas, que voa e tem grandes necessidades de O₂', 'traqueias', 'tegumento', { esqueleto: 'externo', tipo: 'terrestreArticulado', codigo: 'inseto_com_respiracao_cutanea' }),
+    an('me-t-3', 'um invertebrado terrestre de cutícula espessa, com esqueleto externo, que se desloca em enxames', 'traqueias', 'pulmoes', { esqueleto: 'externo', tipo: 'terrestreArticulado', codigo: 'inseto_com_pulmoes' }),
+    an('me-t-4', 'um invertebrado terrestre articulado, de corpo pequeno, que salta nos prados e gasta muita energia', 'traqueias', 'tegumento', { esqueleto: 'externo', tipo: 'terrestreArticulado', codigo: 'inseto_com_respiracao_cutanea' }),
+    an('me-g-1', 'um animal terrestre de corpo mole e cilíndrico, de movimentos lentos, que vive em solo muito húmido', 'tegumento', 'traqueias', { tipo: 'terrestreMole', codigo: 'minhoca_com_traqueias' }),
+    an('me-g-2', 'um animal que escava galerias no solo, com gasto de energia baixo, de pele coberta de muco', 'tegumento', 'pulmoes', { tipo: 'terrestreMole', codigo: 'minhoca_com_pulmoes' }),
     an('me-g-3', 'um animal sem esqueleto, que sai do solo depois da chuva e seca ao sol', 'tegumento', 'traqueias', { tipo: 'terrestreMole', codigo: 'minhoca_com_traqueias' }),
-    an('me-g-4', 'um animal pouco ativo, de corpo fino, que só sobrevive em ambientes húmidos', 'tegumento', 'pulmoes', { tipo: 'terrestreMole', codigo: 'minhoca_com_pulmoes' }),
+    an('me-g-4', 'um animal de corpo fino e vida calma, que só sobrevive em ambientes húmidos', 'tegumento', 'pulmoes', { tipo: 'terrestreMole', codigo: 'minhoca_com_pulmoes' }),
     an('me-g-5', 'um animal de corpo cilíndrico e mole, pouco ativo, que escava o solo húmido', 'tegumento', 'pulmoesPele', { tipo: 'terrestreMole', codigo: 'minhoca_com_pulmoes' }),
-    an('me-g-6', 'um animal pouco ativo, sem esqueleto, que só vive em solos muito húmidos e seca ao sol', 'tegumento', 'pulmoesPele', { tipo: 'terrestreMole', codigo: 'minhoca_com_pulmoes' }),
+    an('me-g-6', 'um animal sem esqueleto e de metabolismo lento, que só vive em solos muito húmidos e seca ao sol', 'tegumento', 'pulmoesPele', { tipo: 'terrestreMole', codigo: 'minhoca_com_pulmoes' }),
     an('me-a-1', 'um animal que vive na água em jovem e em terra em adulto, de pele fina e sempre húmida', 'pulmoesPele', 'pulmoes', { tipo: 'duplo', codigo: 'anfibio_so_com_pulmoes' }),
     an('me-a-2', 'um animal que vive junto de lagoas, salta para a água e tem a pele sempre húmida', 'pulmoesPele', 'tegumento', { tipo: 'duplo', codigo: 'anfibio_so_com_respiracao_cutanea' }),
     an('me-a-3', 'um animal de pele nua e húmida, que vive tanto na água como em terra', 'pulmoesPele', 'pulmoes', { tipo: 'duplo', codigo: 'anfibio_so_com_pulmoes' }),
@@ -978,11 +982,12 @@ globalThis.Manual = globalThis.Manual || {};
     pulmoesPele: 'por pulmões simples e pela pele húmida',
   };
   const EXPLICA_MEIO = {
-    branquias: 'O O₂ difunde-se pior na água do que no ar, por isso um animal aquático ativo tem brânquias, com lamelas muito finas e vascularizadas, e ventila-as muito.',
-    pulmoes: 'No ar, as superfícies respiratórias são internas para perder menos água: um animal terrestre muito ativo tem pulmões, com muita área para trocar muito O₂.',
-    traqueias: 'No inseto, o O₂ chega às células pelas traqueias, e não pelo sangue (a hemolinfa), o que serve um animal pequeno e muito ativo.',
-    tegumento: 'Um animal pouco ativo, de pele fina e húmida, troca os gases pelo tegumento, e por isso tem de viver em sítios húmidos.',
-    pulmoesPele: 'O anfíbio tem pulmões simples e a respiração cutânea completa-os: a pele troca gases se estiver húmida, em terra ou na água.',
+    aquatico: 'O O₂ difunde-se pior na água do que no ar, por isso um animal aquático ativo tem brânquias, com lamelas muito finas e vascularizadas, e ventila-as muito.',
+    terrestreAtivo: 'No ar, as superfícies respiratórias são internas para perder menos água: um vertebrado terrestre muito ativo tem pulmões, com muita área para trocar muito O₂.',
+    mamiferoAquatico: 'Um mamífero aquático vive na água, mas respira ar: tem pulmões, e não brânquias, e sobe à superfície para renovar o ar.',
+    terrestreArticulado: 'No inseto, o O₂ chega às células pelas traqueias, e não pelo sangue (a hemolinfa), o que serve um animal pequeno e muito ativo.',
+    terrestreMole: 'Um animal de corpo mole e de pele fina e húmida troca os gases pelo tegumento, e por isso tem de viver em sítios húmidos.',
+    duplo: 'O anfíbio tem pulmões simples e a respiração cutânea completa-os: a pele troca gases se estiver húmida, em terra ou na água.',
   };
   const VENTILACAO = [
     an('ve-p-1', 'a sardinha', 'unidirecional', 'doisSentidos', { animal: 'peixe', codigo: 'peixe_com_ventilacao_em_dois_sentidos' }),
@@ -1022,7 +1027,7 @@ globalThis.Manual = globalThis.Manual || {};
     criterio: (ctx) => ctx === 'meio' ? ({ passo: 'Lembrar a relação entre a estrutura, a atividade e o meio', porque: 'Em geral, quanto maior a atividade e as necessidades de O₂, mais eficiente é a estrutura. O meio também conta: na água é preciso ventilar muito e ter lamelas com contracorrente; no ar, as superfícies são internas para perder menos água.' }) : ({ passo: ctx === 'estrutura' ? 'Lembrar a estrutura respiratória de cada animal' : 'Lembrar o sentido da ventilação de cada animal', porque: ctx === 'estrutura'
       ? 'Na minhoca, a troca faz-se pelo tegumento, a pele. No inseto (por exemplo, o gafanhoto), o corpo tem aberturas pequenas, os espiráculos, de onde saem tubos ramificados, as traqueias, até às traqueíolas, finíssimas, que chegam a quase todas as células. No peixe, as brânquias têm arcos branquiais com filamentos, e cada filamento tem lamelas, muito finas, vascularizadas e numerosas. Os pulmões são superfícies respiratórias internas, adaptadas ao meio aéreo.'
       : 'A água entra pela boca, passa pelas brânquias e sai pelo opérculo: é uma ventilação unidirecional, num só sentido. Na ave, o pulmão é pequeno e liga-se a sacos aéreos: o ar passa pelos parabrônquios num só sentido (fluxo unidirecional), por isso chega ar novo às superfícies de troca na inspiração e na expiração. No mamífero, o ar passa pela traqueia, pelos brônquios e pelos bronquíolos até aos alvéolos, bolsas minúsculas rodeadas de capilares, onde se faz a hematose; o ar entra e sai pelo mesmo caminho, e por isso a ventilação é em dois sentidos (inspiração e expiração).' }),
-    explica: (ctx, s) => (ctx === 'meio' ? EXPLICA_MEIO[s.certo] : ctx === 'estrutura' ? EXPLICA_ESTRUTURA[s.animal] : EXPLICA_VENTILACAO[s.animal]),
+    explica: (ctx, s) => (ctx === 'meio' ? EXPLICA_MEIO[s.tipo] : ctx === 'estrutura' ? EXPLICA_ESTRUTURA[s.animal] : EXPLICA_VENTILACAO[s.animal]),
     enunciado2: (ctx, s1, s2) => 'Considera dois animais. O primeiro é ' + s1.texto + '; o segundo é ' + s2.texto + '. ' + (ctx === 'meio' ? 'Que estrutura respiratória convém a cada um, pelo meio e pela atividade?' : ctx === 'estrutura' ? 'Por que estrutura respira cada um?' : 'Como é a ventilação das superfícies de troca de cada um?'),
     enunciado1: (ctx, s) => 'Considera ' + s.texto + '. ',
     clausula: (ctx, v) => ctx === 'meio' ? 'o animal descrito respira ' + CLAUSULA_MEIO[v] : (ctx === 'estrutura' ? 'o animal descrito respira ' + ({ tegumento: 'pelo tegumento', traqueias: 'por traqueias', branquias: 'por brânquias', pulmoes: 'por pulmões' })[v] : CLAUSULA_VENTILACAO[v]),
@@ -1030,7 +1035,7 @@ globalThis.Manual = globalThis.Manual || {};
     duplo: (ctx) => (ctx === 'estrutura' || ctx === 'meio' ? 'errou_a_estrutura_respiratoria_dos_dois_animais' : 'errou_a_ventilacao_dos_dois_animais'),
     verificar: (ctx, s) => (ctx === 'meio' ? TIPO_ESTR[s.tipo] : ctx === 'estrutura' ? ESTRUTURA_DE[s.animal] : VENT_DE[s.animal]),
     passoVer: (ctx) => (ctx === 'meio' ? 'Ver o que o meio e a atividade pedem à estrutura' : ctx === 'estrutura' ? 'Ver a estrutura respiratória do animal' : 'Ver o sentido da ventilação do animal'),
-    calc: (ctx, s) => txt(sa(ctx === 'meio' ? s.tipo : s.animal)) + ' \\Rightarrow ' + txt(sa(String(ctx === 'meio' ? TIPO_ESTR[s.tipo] : ctx === 'estrutura' ? ESTRUTURA_DE[s.animal] : VENT_DE[s.animal]))),
+    calc: (ctx, s) => txt(sa(ctx === 'meio' ? TIPO_TXT[s.tipo] : ANIMAL_TXT[s.animal])) + ' \\Rightarrow ' + txt(sa(VALOR_TXT[ctx === 'meio' ? TIPO_ESTR[s.tipo] : ctx === 'estrutura' ? ESTRUTURA_DE[s.animal] : VENT_DE[s.animal]])),
   });
 
   // ---------------------------------------------------------------- características e estruturas da superfície respiratória
