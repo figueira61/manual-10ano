@@ -185,7 +185,6 @@ classificou_como_argumento_morfologico → Classificou como morfológico um argu
 classificou_como_argumento_paleoclimatico → Classificou como paleoclimático um argumento de outro tipo
 classificou_como_argumento_paleontologico → Classificou como paleontológico um argumento de outro tipo
 cloroplasto_como_mitocondria → Tomou o cloroplasto pela mitocôndria
-co2_abre_o_estoma → Julgou que o CO₂ abre o estoma
 co2_alto_abre_o_estoma → Julgou que o CO₂ alto abre mais os estomas
 co2_como_limitante_com_pouca_luz → Tomou o CO₂ pelo fator limitante, quando a luz ainda é insuficiente
 co2_como_limitante_com_temperatura_longe_da_otima → Tomou o CO₂ pelo fator limitante, quando a temperatura está longe da ótima

@@ -1369,7 +1369,6 @@ globalThis.Manual = globalThis.Manual || {};
     estoma_meio_aberto_com_luz_e_sem_agua: 'Julgou que a luz e a falta de água se compensam e deixam o estoma meio aberto',
     k_sai_na_abertura_do_estoma: 'Julgou que o estoma abre quando o K⁺ sai das células-guarda',
     celulas_anexas_controlam_o_estoma: 'Julgou que são as células anexas, e não as células-guarda, que abrem e fecham o estoma',
-    co2_abre_o_estoma: 'Julgou que o CO₂ abre o estoma',
     estomas_abertos_sem_perda_de_agua: 'Julgou que com os estomas abertos a planta não perde água',
     co2_alto_abre_o_estoma: 'Julgou que o CO₂ alto abre mais os estomas',
     co2_nao_afeta_o_estoma: 'Julgou que o CO₂ não afeta a abertura do estoma',

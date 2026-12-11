@@ -466,7 +466,7 @@ globalThis.Manual = globalThis.Manual || {};
               enunciado: 'Num dia de sol, uma planta tem o solo muito seco. Como estão os estomas?',
               opcoes: o1,
               correta: 2,
-              explicacao: 'Sem água, o estoma fecha, mesmo com luz: a falta de água se sobrepõe à luz, e a planta poupa água.',
+              explicacao: 'Sem água, o estoma fecha, mesmo com luz: a falta de água sobrepõe-se à luz, e a planta poupa água.',
               errosTipicos: [
                 erroOpcao({ codigo: 'estoma_aberto_so_pela_luz' }, o1, 0, 'A luz abre o estoma só se houver água; sem água as células-guarda perdem K⁺ e água, e o estoma fecha.'),
                 erroOpcao({ codigo: 'estoma_meio_aberto_com_luz_e_sem_agua' }, o1, 1, 'A luz e a falta de água não se compensam: a falta de água sobrepõe-se à luz e o estoma fecha.'),
@@ -482,7 +482,7 @@ globalThis.Manual = globalThis.Manual || {};
               errosTipicos: [
                 erroOpcao({ codigo: 'k_sai_na_abertura_do_estoma' }, o2, 0, 'Quando sai K⁺ sai também água, e as células-guarda ficam flácidas e o ostíolo fecha; para abrir, o K⁺ tem de entrar.'),
                 erroOpcao({ codigo: 'celulas_anexas_controlam_o_estoma' }, o2, 1, 'Quem abre e fecha o ostíolo são as células-guarda, ao ficarem túrgidas ou flácidas, e não as células anexas.'),
-                erroOpcao({ codigo: 'co2_abre_o_estoma' }, o2, 2, 'Muito CO₂ fecha o estoma; o que faz abrir é a entrada de K⁺ e de água, com luz e água disponíveis.'),
+                erroOpcao({ codigo: 'co2_alto_abre_o_estoma' }, o2, 2, 'Muito CO₂ fecha o estoma; o que faz abrir é a entrada de K⁺ e de água, com luz e água disponíveis.'),
               ],
             },
             {

@@ -859,9 +859,11 @@ test('energia: um erro de conceção, um código (reutiliza os de outros temas p
   const todos = subtemasEnergia().flatMap((s) => s.quiz.flatMap((p) => (p.errosTipicos || []).map((e) => e.codigo)));
   assert.ok(todos.length >= 30);
   assert.ok(todos.every((c) => /^[a-z0-9_]+$/.test(c)));
-  // o mesmo erro (as células anexas é que abrem e fecham o estoma) aparece em duas perguntas e tem um só código; os reutilizados aparecem uma vez
+  // o mesmo erro (as células anexas é que abrem e fecham o estoma; o CO₂ alto abre o estoma) aparece em duas perguntas e tem um só código; os reutilizados aparecem uma vez
   const repetidos = todos.filter((c, i) => todos.indexOf(c) !== i);
-  assert.deepEqual([...new Set(repetidos)], ['celulas_anexas_controlam_o_estoma']);
+  assert.deepEqual([...new Set(repetidos)], ['celulas_anexas_controlam_o_estoma', 'co2_alto_abre_o_estoma']);
+  assert.equal(todos.filter((c) => c === 'co2_alto_abre_o_estoma').length, 2);
+  assert.ok(!todos.includes('co2_abre_o_estoma'), 'o mesmo equívoco tem um só código');
   assert.equal(todos.filter((c) => c === 'celulas_anexas_controlam_o_estoma').length, 2);
   for (const c of REUTILIZADOS) assert.ok(todos.includes(c), 'não usa o código reutilizado ' + c);
   // os códigos reutilizados existem noutros ficheiros (conteúdos ou geradores) e entram por constante, não na forma literal

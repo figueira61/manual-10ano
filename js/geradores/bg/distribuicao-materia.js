@@ -32,7 +32,16 @@ globalThis.Manual = globalThis.Manual || {};
   const tentar = (construir) => A.tentar(construir, 'distribuicao-materia');
   const maiuscula = (t) => t.charAt(0).toUpperCase() + t.slice(1);
   // '%' e outros caracteres especiais de LaTeX não podem aparecer crus dentro de \text{…}
-  const txt = (s) => '\\text{' + String(s).replace(/%/g, '\\%') + '}';
+  const txt = (s) => '\\text{' + String(s).replace(/%/g, '\\%').replace(/₂/g, '}_2\\text{').replace(/₃/g, '}_3\\text{').replace(/⁺/g, '}^+\\text{') + '}';
+  // rótulos em português dos identificadores internos que aparecem na caixa de verificação
+  const ROT = {
+    monocotiledonea: 'monocotiledónea', dicotiledonea: 'dicotiledónea',
+    anfibio: 'anfíbio', mamifero: 'mamífero', peixe: 'peixe', ave: 'ave', inseto: 'inseto', minhoca: 'minhoca',
+    arteria: 'artéria', veia: 'veia', capilar: 'capilar',
+    'arteria-pulmonar': 'artéria pulmonar', aorta: 'aorta', 'veias-pulmonares': 'veias pulmonares', 'veias-cavas': 'veias cavas',
+    eritrocitos: 'eritrócitos', leucocitos: 'leucócitos', plaquetas: 'plaquetas',
+  };
+  const rot = (x) => (Object.prototype.hasOwnProperty.call(ROT, x) ? ROT[x] : String(x));
   const dec = (x) => String(x).replace('.', ',');
   const ORD = ['primeiro', 'segundo'];
   // milhares como na página: espaço só a partir de 10 000
@@ -299,7 +308,7 @@ globalThis.Manual = globalThis.Manual || {};
     duplo: 'errou_as_duas_celulas',
     verificar: (ctx, s) => CEL_DE[s.papel],
     passoVer: () => 'Ver se a célula é viva ou morta e se forma o tubo da seiva',
-    calc: (ctx, s) => txt({ 'tubo-morto': 'morta e forma o tubo da seiva xilemica', 'tubo-vivo': 'viva, sem nucleo, em tubo', ajuda: 'viva, com nucleo, ao lado de um tubo', sustenta: 'so da sustentacao' }[s.papel]) + ' \\Rightarrow ' + txt(NOME_CEL[CEL_DE[s.papel]].replace(/^(um|uma) /, '')),
+    calc: (ctx, s) => txt({ 'tubo-morto': 'morta e forma o tubo da seiva xilémica', 'tubo-vivo': 'viva, sem núcleo, em tubo', ajuda: 'viva, com núcleo, ao lado de um tubo', sustenta: 'só de sustentação' }[s.papel]) + ' \\Rightarrow ' + txt(NOME_CEL[CEL_DE[s.papel]].replace(/^(um|uma) /, '')),
   });
 
   // ---------------------------------------------------------------- localização dos tecidos: planta (mono ou dicotiledónea) e órgão
@@ -366,8 +375,8 @@ globalThis.Manual = globalThis.Manual || {};
     verificar: (ctx, s) => (ctx === 'planta' ? PLANTA_DE[s.feixes] : ORGAO_DE[s.posicao]),
     passoVer: (ctx) => (ctx === 'planta' ? 'Ver se os feixes estão dispersos ou em anel' : 'Ver como estão dispostos o xilema e o floema'),
     calc: (ctx, s) => (ctx === 'planta'
-      ? txt(s.feixes === 'anel' ? 'feixes em anel' : 'feixes dispersos') + ' \\Rightarrow ' + txt(s.feixes === 'anel' ? 'dicotiledonea' : 'monocotiledonea')
-      : txt({ alternados: 'xilema e floema alternados', feixes: 'xilema e floema em feixes', pagina: 'xilema para a pagina superior' }[s.posicao]) + ' \\Rightarrow ' + txt(ORGAO_DE[s.posicao])),
+      ? txt(s.feixes === 'anel' ? 'feixes em anel' : 'feixes dispersos') + ' \\Rightarrow ' + txt(s.feixes === 'anel' ? 'dicotiledónea' : 'monocotiledónea')
+      : txt({ alternados: 'xilema e floema alternados', feixes: 'xilema e floema em feixes', pagina: 'xilema para a página superior' }[s.posicao]) + ' \\Rightarrow ' + txt(ORGAO_DE[s.posicao])),
   });
 
   // ---------------------------------------------------------------- plantas avasculares e vasculares
@@ -430,7 +439,7 @@ globalThis.Manual = globalThis.Manual || {};
     duplo: (ctx) => (ctx === 'tipo' ? 'errou_as_duas_plantas_avasculares_ou_vasculares' : 'errou_o_porte_das_duas_plantas'),
     verificar: (ctx, s) => (ctx === 'tipo' ? (s.tecidos === 'sem' ? 'avascular' : 'vascular') : (s.tecidos === 'sem' ? 'pequena' : 'grande')),
     passoVer: () => 'Ver se a planta tem xilema e floema',
-    calc: (ctx, s) => txt(s.tecidos === 'sem' ? 'sem tecidos condutores' : 'com xilema e floema') + ' \\Rightarrow ' + txt(ctx === 'tipo' ? (s.tecidos === 'sem' ? 'avascular' : 'vascular') : (s.tecidos === 'sem' ? 'pequena, em sitios humidos' : 'cresce em altura, em sitios mais secos')),
+    calc: (ctx, s) => txt(s.tecidos === 'sem' ? 'sem tecidos condutores' : 'com xilema e floema') + ' \\Rightarrow ' + txt(ctx === 'tipo' ? (s.tecidos === 'sem' ? 'avascular' : 'vascular') : (s.tecidos === 'sem' ? 'pequena, em sítios húmidos' : 'cresce em altura, em sítios mais secos')),
   });
 
   // ---------------------------------------------------------------- figura: tecido assinalado numa figura explodida (V/F)
@@ -480,7 +489,7 @@ globalThis.Manual = globalThis.Manual || {};
           dados: { contexto, forma, afirma: forma },
           correta: verdadeira,
           errosTipicos: [{ codigo: c, explicacao: (verdadeira ? 'Respondeste falso, mas é verdade. ' : '') + EXPLICA_TECIDO[destacar] }],
-          verificacao: { passo: 'Ver que tecido é a parte assinalada e que seiva conduz', calculo: txt(destacar) + ' \\Rightarrow ' + txt(destacar === 'xilema' ? 'seiva xilemica (bruta)' : 'seiva floemica (elaborada)'), valor: verdadeira },
+          verificacao: { passo: 'Ver que tecido é a parte assinalada e que seiva conduz', calculo: txt(destacar) + ' \\Rightarrow ' + txt(destacar === 'xilema' ? 'seiva xilémica (bruta)' : 'seiva floémica (elaborada)'), valor: verdadeira },
         };
       });
     },
@@ -525,7 +534,7 @@ globalThis.Manual = globalThis.Manual || {};
   registarGrelha({
     subtema: 'transporte-plantas', tipo: 'mecanismo', nome: 'Mecanismo que explica uma observação (pressão radicular, tensão-coesão-adesão ou fluxo de massa)',
     situacoes: () => MECANISMOS,
-    criterio: () => ({ passo: 'Lembrar os três modelos', porque: 'Os iões que a raiz absorve por transporte ativo e deposita no xilema fazem entrar água por osmose, e a água acumulada empurra a seiva xilémica (bruta) para cima. A pressão radicular tem limites: só é relevante com **transpiração baixa** (de noite ou com ar húmido) e **solo húmido**; é pequena e **não explica** a subida da seiva nas plantas altas; e de dia, com transpiração alta, o xilema está sob tensão e não sob pressão. Quanto maior a transpiração (luz, vento, ar seco), maior a tensão e mais rápida a subida. Segundo a hipótese do **fluxo de massa**, ou de Münch, a seiva floémica (elaborada) desloca-se de uma **fonte** (onde se produz ou se liberta açúcar, como uma folha adulta ou um órgão de reserva que mobiliza reservas) para um **dreno** (onde o açúcar se consome ou se guarda, como uma raiz em crescimento, um fruto ou um tubérculo que armazena reservas), por diferença de pressão.' }),
+    criterio: () => ({ passo: 'Lembrar os três modelos', porque: '**Pressão radicular.** Os iões que a raiz absorve por transporte ativo e deposita no xilema fazem entrar água por osmose, e a água acumulada empurra a seiva xilémica (bruta) para cima. A pressão radicular tem limites: só é relevante com **transpiração baixa** (de noite ou com ar húmido) e **solo húmido**; é pequena e **não explica** a subida da seiva nas plantas altas; e de dia, com transpiração alta, o xilema está sob tensão e não sob pressão. **Tensão-coesão-adesão.** Explica a subida da seiva xilémica (bruta) nas plantas altas sem gasto de energia das células do xilema, que estão **mortas**. 1) A **transpiração** (evaporação da água pelos estomas das folhas) faz perder água às células da folha e cria uma **tensão**, uma sucção, na coluna de água do xilema. 2) A **coesão**, atração entre as próprias moléculas de água, mantém a coluna contínua, por isso a tensão puxa a coluna inteira. 3) A **adesão**, atração entre a água e as paredes dos vasos, ajuda a coluna a não descer nem partir. Quanto maior a transpiração (luz, vento, ar seco), maior a tensão e mais rápida a subida. Quando o **solo seco** deixa de repor a água, a tensão sobe até ao máximo e o fluxo para. **Seiva floémica (elaborada): fluxo de massa.** Segundo a hipótese do **fluxo de massa**, ou de Münch, a seiva floémica (elaborada) desloca-se de uma **fonte** (onde se produz ou se liberta açúcar, como uma folha adulta ou um órgão de reserva que mobiliza reservas) para um **dreno** (onde o açúcar se consome ou se guarda, como uma raiz em crescimento, um fruto ou um tubérculo que armazena reservas), por diferença de pressão.' }),
     explica: (ctx, s) => EXPLICA_MEC[s.certo],
     enunciado2: (ctx, s1, s2) => 'Considera duas observações. A primeira é ' + s1.texto + '; a segunda é ' + s2.texto + '. Que mecanismo explica cada uma?',
     enunciado1: (ctx, s) => 'Considera esta observação: ' + s.texto + '. ',
@@ -538,7 +547,7 @@ globalThis.Manual = globalThis.Manual || {};
     duplo: 'errou_os_dois_mecanismos',
     verificar: (ctx, s) => s.mecanismo,
     passoVer: () => 'Ver que seiva se move e em que condições',
-    calc: (ctx, s) => txt({ pressao: 'seiva xilemica empurrada, solo humido e pouca transpiracao', tensao: 'seiva xilemica puxada pela transpiracao', massa: 'seiva floemica da fonte para o dreno' }[s.mecanismo]) + ' \\Rightarrow ' + txt({ pressao: 'pressao radicular', tensao: 'tensao-coesao-adesao', massa: 'fluxo de massa' }[s.mecanismo]),
+    calc: (ctx, s) => txt({ pressao: 'seiva xilémica empurrada, solo húmido e pouca transpiração', tensao: 'seiva xilémica puxada pela transpiração', massa: 'seiva floémica da fonte para o dreno' }[s.mecanismo]) + ' \\Rightarrow ' + txt({ pressao: 'pressão radicular', tensao: 'tensão-coesão-adesão', massa: 'fluxo de massa' }[s.mecanismo]),
   });
 
   // ---------------------------------------------------------------- efeito de uma condição na subida da seiva (modelo)
@@ -616,7 +625,7 @@ globalThis.Manual = globalThis.Manual || {};
       return solo && nivel === 'baixa' ? 'relevante' : 'irrelevante';
     },
     passoVer: (ctx) => (ctx === 'subida' ? 'Ver se o solo repõe a água' : 'Contar os pontos de transpiração e ver a água do solo'),
-    calc: (ctx, s) => txt(s.solo + ', ' + s.pontos + (s.pontos === 1 ? ' ponto' : ' pontos')) + ' \\Rightarrow ' + txt(CLAUSULA_SEIVA[ctx === 'subida' ? (s.aguaSolo ? 'sobe' : 'para') : (s.aguaSolo && s.pontos <= 1 ? 'relevante' : 'irrelevante')].replace('xilémica (bruta) ', 'xilemica ').replace(/á/g, 'a').replace(/ã/g, 'a')),
+    calc: (ctx, s) => txt(s.solo + ', ' + s.pontos + (s.pontos === 1 ? ' ponto' : ' pontos')) + ' \\Rightarrow ' + txt(CLAUSULA_SEIVA[ctx === 'subida' ? (s.aguaSolo ? 'sobe' : 'para') : (s.aguaSolo && s.pontos <= 1 ? 'relevante' : 'irrelevante')].replace('xilémica (bruta) ', 'xilémica ')),
   });
 
   // ---------------------------------------------------------------- sentido do fluxo no floema
@@ -703,7 +712,7 @@ globalThis.Manual = globalThis.Manual || {};
     ex('v-tubo', 'o comprimento e o diâmetro do tubo de ligação, iguais em todas as montagens do modelo de Münch', 'controlada', 'independente', { papel: 'fixa' }),
   ];
   const TECIDO_RES = [
-    ex('r-corante-feixes', 'depois de um tempo, o corante aparece nos feixes de xilema de um talo de aipo e só aí', 'xilema', 'floema', { tecido: 'xilema' }),
+    ex('r-corante-feixes', 'depois de um tempo, o corante aparece só na parte interna de cada feixe condutor de um talo de aipo', 'xilema', 'floema', { tecido: 'xilema' }),
     ex('r-corante-ventoinha', 'o corante sobe mais depressa no caule posto em frente da ventoinha do que no caule em ar calmo e húmido', 'xilema', 'floema', { tecido: 'xilema' }),
     ex('r-corante-corte', 'ao cortar o caule em fatias finas, vê-se o corante em pontos coloridos de células de paredes lenhificadas', 'xilema', 'floema', { tecido: 'xilema' }),
     ex('r-anel-agua', 'num ramo a que se retirou um anel de casca, as folhas continuam a receber água e sais minerais', 'xilema', 'floema', { tecido: 'xilema', codigo: 'agua_e_sais_conduzidos_pelo_floema' }),
@@ -750,8 +759,8 @@ globalThis.Manual = globalThis.Manual || {};
     verificar: (ctx, s) => (ctx === 'variaveis' ? PAPEL_VAR[s.papel] : s.tecido),
     passoVer: (ctx) => (ctx === 'variaveis' ? 'Ver o que o investigador faz com a variável' : 'Ver que substância se segue e por onde passa'),
     calc: (ctx, s) => (ctx === 'variaveis'
-      ? txt({ varia: 'o investigador faz variar', mede: 'mede-se', fixa: 'mantem-se igual' }[s.papel]) + ' \\Rightarrow ' + txt(PAPEL_VAR[s.papel])
-      : txt(s.tecido === 'xilema' ? 'corante e agua com sais' : 'acucar e sacarose') + ' \\Rightarrow ' + txt(s.tecido)),
+      ? txt({ varia: 'o investigador faz variar', mede: 'mede-se', fixa: 'mantém-se igual' }[s.papel]) + ' \\Rightarrow ' + txt(PAPEL_VAR[s.papel])
+      : txt(s.tecido === 'xilema' ? 'corante e água com sais' : 'açúcar e sacarose') + ' \\Rightarrow ' + txt(s.tecido)),
   });
 
   // ================================================================ transporte-animais
@@ -822,8 +831,8 @@ globalThis.Manual = globalThis.Manual || {};
       const t = Bio().tipoCirculacao(s.animal);
       return ctx === 'sistema' ? t.sistema : t.circulacao;
     },
-    passoVer: (ctx) => (ctx === 'sistema' ? 'Ler o sistema do animal em Manual.biologia.tipoCirculacao' : 'Ler a circulação do animal em Manual.biologia.tipoCirculacao'),
-    calc: (ctx, s) => txt(s.animal) + ' \\Rightarrow ' + txt(ctx === 'sistema' ? 'sistema ' + Bio().tipoCirculacao(s.animal).sistema : 'circulacao ' + Bio().tipoCirculacao(s.animal).circulacao),
+    passoVer: (ctx) => (ctx === 'sistema' ? 'Ler o sistema de transporte do animal' : 'Ler o tipo de circulação do animal'),
+    calc: (ctx, s) => txt(rot(s.animal)) + ' \\Rightarrow ' + txt(ctx === 'sistema' ? 'sistema ' + Bio().tipoCirculacao(s.animal).sistema : 'circulação ' + Bio().tipoCirculacao(s.animal).circulacao),
   });
 
   // ---------------------------------------------------------------- passagens do sangue pelo coração em n voltas (numérico)
@@ -847,7 +856,7 @@ globalThis.Manual = globalThis.Manual || {};
         if (por === 1) erros.push({ codigo: 'peixe_com_circulacao_dupla', valor: 2 * n, explicacao: 'Respondeste ' + 2 * n + ': contaste duas passagens por volta, como na circulação dupla. No peixe a circulação é simples, e o sangue passa uma só vez pelo coração em cada volta: ' + n + ' × 1 = ' + resposta + '.' });
         else erros.push({ codigo: CODIGO_UMA_PASSAGEM[a], valor: n, explicacao: 'Respondeste ' + n + ': contaste uma só passagem por volta, como na circulação simples. ' + (a === 'anfibio' ? 'Na circulação dupla incompleta do anfíbio' : 'Na circulação dupla completa d' + (a === 'ave' ? 'a ave' : 'o mamífero')) + ', o sangue passa duas vezes pelo coração em cada volta: ' + n + ' × 2 = ' + resposta + '.' });
         erros.push({ codigo: 'contou_as_cavidades_em_vez_das_passagens', valor: cav * n, explicacao: 'Respondeste ' + cav * n + ': contaste as ' + cav + ' cavidades do coração (aurículas e ventrículos) em cada volta, em vez das passagens do sangue. Em cada volta o sangue passa ' + por + (por === 1 ? ' vez' : ' vezes') + ' pelo coração: ' + n + ' × ' + por + ' = ' + resposta + '.' });
-        erros.push({ codigo: 'somou_as_voltas_em_vez_de_multiplicar', valor: n + por, explicacao: 'Respondeste ' + (n + por) + ': somaste as ' + n + ' voltas às ' + por + (por === 1 ? ' passagem' : ' passagens') + ' de uma volta, em vez de multiplicares. Em cada volta o sangue passa ' + por + (por === 1 ? ' vez' : ' vezes') + ' pelo coração: ' + n + ' × ' + por + ' = ' + resposta + '.' });
+        erros.push({ codigo: 'somou_as_voltas_em_vez_de_multiplicar', valor: n + por, explicacao: 'Respondeste ' + (n + por) + ': somaste as ' + n + ' voltas ' + (por === 1 ? 'à única passagem' : 'às ' + por + ' passagens') + ' de uma volta, em vez de multiplicares. Em cada volta o sangue passa ' + por + (por === 1 ? ' vez' : ' vezes') + ' pelo coração: ' + n + ' × ' + por + ' = ' + resposta + '.' });
         const ex2 = {
           enunciado: 'Considera ' + NOME_GRUPO[a] + '. Numa volta completa, o sangue percorre todo o seu trajeto e regressa ao ponto de partida. Quantas vezes passa pelo coração um eritrócito que dá ' + n + ' voltas completas?',
           resolucao: [
@@ -858,7 +867,7 @@ globalThis.Manual = globalThis.Manual || {};
         };
         return A.fechar(rng, formato, ex2, {
           resposta, tolerancia: 0, unidade: 'passagens', erros,
-          verificacao: { passo: 'Calcular com Manual.biologia.passagensCoracao', calculo: txt('passagens') + '(' + txt(a) + ') \\times ' + n + ' = ' + Bio().passagensCoracao(a) * n, valor: Bio().passagensCoracao(a) * n },
+          verificacao: { passo: 'Multiplicar as passagens do sangue pelo coração em cada volta pelo número de voltas', calculo: txt(rot(a) + ': ') + Bio().passagensCoracao(a) + ' \\times ' + n + ' = ' + Bio().passagensCoracao(a) * n, valor: Bio().passagensCoracao(a) * n },
         });
       });
     },
@@ -1047,7 +1056,7 @@ globalThis.Manual = globalThis.Manual || {};
       dados: { contexto: sexo, sexo, er: v.er, leu: v.leu, plaq: v.plaq, afirma: texto },
       correta: certa,
       errosTipicos: [erro],
-      verificacao: { passo: 'Comparar com Manual.biologia.foraDoNormal', calculo: txt('eritrocitos') + ' ' + txt(veredito('eritrocitos', v.er, sexo)) + ',\\ ' + txt('leucocitos') + ' ' + txt(veredito('leucocitos', v.leu)) + ',\\ ' + txt('plaquetas') + ' ' + txt(veredito('plaquetas', v.plaq)), valor: certa },
+      verificacao: { passo: 'Comparar cada valor com o intervalo normal', calculo: txt('eritrócitos') + ' ' + txt(veredito('eritrocitos', v.er, sexo)) + ',\\ ' + txt('leucócitos') + ' ' + txt(veredito('leucocitos', v.leu)) + ',\\ ' + txt('plaquetas') + ' ' + txt(veredito('plaquetas', v.plaq)), valor: certa },
     };
   }
   function enunciadoSangue(it) {
@@ -1058,7 +1067,7 @@ globalThis.Manual = globalThis.Manual || {};
   function resolucaoSangue(it) {
     const S = DB().sangue;
     const passos = [{ passo: 'Comparar cada valor com o seu intervalo', porque: 'Ao ler uma análise, compara sempre com o valor do mesmo sexo: o intervalo dos eritrócitos das mulheres não é o dos homens. Cada valor compara-se com o intervalo do seu componente (' + (it.sexo === 'mulher' ? 'neste caso, o dos eritrócitos das mulheres' : 'neste caso, o dos eritrócitos dos homens') + '): fora do normal é abaixo do mínimo ou acima do máximo.',
-      calculo: txt('eritrocitos') + ' ' + A.tex(it.v.er) + ' \\in [' + A.tex(S.eritrocitos[it.sexo][0]) + ';\\ ' + A.tex(S.eritrocitos[it.sexo][1]) + '],\\ ' + txt('leucocitos') + ' ' + A.tex(it.v.leu) + ',\\ ' + txt('plaquetas') + ' ' + A.tex(it.v.plaq) }];
+      calculo: txt('eritrócitos') + ' ' + A.tex(it.v.er) + ' \\in [' + A.tex(S.eritrocitos[it.sexo][0]) + ';\\ ' + A.tex(S.eritrocitos[it.sexo][1]) + '],\\ ' + txt('leucócitos') + ' ' + A.tex(it.v.leu) + ',\\ ' + txt('plaquetas') + ' ' + A.tex(it.v.plaq) }];
     if (it.fora.length) {
       const g = it.fora[0];
       passos.push({ passo: 'Dizer qual está fora do normal', porque: it.certa.replace(/^Para o intervalo de referência, /, '').replace(/^./, (c) => c.toUpperCase()) });
@@ -1076,7 +1085,7 @@ globalThis.Manual = globalThis.Manual || {};
         const base = {
           resolucao: resolucaoSangue(it),
           dados: { contexto, sexo: contexto, er: it.v.er, leu: it.v.leu, plaq: it.v.plaq },
-          verificacao: { passo: 'Comparar com Manual.biologia.foraDoNormal', calculo: txt('eritrocitos') + ' ' + txt(veredito('eritrocitos', it.v.er, contexto)) + ',\\ ' + txt('leucocitos') + ' ' + txt(veredito('leucocitos', it.v.leu)) + ',\\ ' + txt('plaquetas') + ' ' + txt(veredito('plaquetas', it.v.plaq)), valor: null },
+          verificacao: { passo: 'Comparar cada valor com o intervalo normal', calculo: txt('eritrócitos') + ' ' + txt(veredito('eritrocitos', it.v.er, contexto)) + ',\\ ' + txt('leucócitos') + ' ' + txt(veredito('leucocitos', it.v.leu)) + ',\\ ' + txt('plaquetas') + ' ' + txt(veredito('plaquetas', it.v.plaq)), valor: null },
         };
         const ex2 = Object.assign(base, { enunciado: enunciadoSangue(it) + ' Que conclusão é válida?' });
         return A.fecharTexto(rng, ex2, it.certa, it.erros.map((e) => ({ codigo: e.codigo, texto: e.texto, explicacao: 'Escolheste «' + e.texto.replace(/\.$/, '') + '». ' + e.explicacao })), conclusaoDe(contexto, it.v));
@@ -1138,16 +1147,16 @@ globalThis.Manual = globalThis.Manual || {};
     vs('p-veias-cavas', 'as veias cavas, que trazem ao coração o sangue dos órgãos', 'venoso', 'arterial', { vaso: 'veias-cavas', codigo: 'veias_cavas_com_sangue_arterial' }),
     vs('p-aorta-ave', 'a aorta de uma ave, que sai do ventrículo esquerdo', 'arterial', 'venoso', { vaso: 'aorta', codigo: 'aorta_com_sangue_venoso' }),
   ];
-  const NOME_VASO = { arteria: 'o vaso é uma artéria', veia: 'o vaso é uma veia', capilar: 'o vaso é um capilar' };
-  const NOME_SANGUE = { venoso: 'o sangue do vaso é venoso', arterial: 'o sangue do vaso é arterial' };
+  const NOME_VASO = { arteria: 'o tipo de vaso descrito é a artéria', veia: 'o tipo de vaso descrito é a veia', capilar: 'o tipo de vaso descrito é o capilar' };
+  const NOME_SANGUE = { venoso: 'o sangue do caso descrito é venoso', arterial: 'o sangue do caso descrito é arterial' };
   const EXPLICA_VASO = {
     arteria: 'As artérias saem do coração, têm parede espessa e elástica, que aguenta a pressão alta, e levam o sangue do coração aos órgãos.',
     veia: 'As veias trazem o sangue dos órgãos de volta ao coração, a baixa pressão, e têm a parede mais fina, com válvulas que impedem o refluxo do sangue.',
     capilar: 'Os capilares são vasos finíssimos, de parede com uma só camada de células, entre as artérias e as veias: é neles que se fazem as trocas entre o sangue e as células.',
   };
   const EXPLICA_SANGUE = {
-    venoso: 'Venoso quer dizer pobre em O₂: este vaso leva sangue venoso. Arterial e venoso dizem o teor em O₂ e não o tipo de vaso.',
-    arterial: 'Arterial quer dizer rico em O₂: este vaso leva sangue arterial. Arterial e venoso dizem o teor em O₂ e não o tipo de vaso.',
+    venoso: 'Venoso quer dizer pobre em O₂: aqui o sangue é venoso. Arterial e venoso dizem o teor em O₂ e não o tipo de vaso.',
+    arterial: 'Arterial quer dizer rico em O₂: aqui o sangue é arterial. Arterial e venoso dizem o teor em O₂ e não o tipo de vaso.',
   };
   const SANGUE_DO_VASO = (s) => Bio().tipoSangueVaso(s.vaso);
   registarGrelha({
@@ -1157,8 +1166,8 @@ globalThis.Manual = globalThis.Manual || {};
       ? { passo: 'Lembrar os três tipos de vasos', porque: '**Artérias**: do coração para os órgãos; parede espessa e elástica, que aguenta a pressão alta; levam o sangue do coração aos órgãos e ramificam-se em vasos cada vez mais finos. **Capilares**: das artérias para as veias, através dos tecidos; rede de vasos finíssimos, de parede com uma só camada de células; é aqui que se fazem as **trocas** entre o sangue e as células (gases, nutrientes e resíduos). **Veias**: dos órgãos para o coração; parede mais fina, com **válvulas** que impedem o refluxo do sangue; trazem o sangue de volta ao coração, a baixa pressão.' }
       : { passo: 'Lembrar o que quer dizer arterial e venoso', porque: '**Arterial** e **venoso** dizem se o sangue é rico ou pobre em O₂, não o tipo de vaso: as artérias saem do coração e as veias chegam a ele. Por isso a **artéria pulmonar** leva sangue venoso do ventrículo direito para os pulmões, e as veias pulmonares trazem sangue arterial dos pulmões à aurícula esquerda.' }),
     explica: (ctx, s) => (ctx === 'tipo' ? EXPLICA_VASO[s.certo] : EXPLICA_SANGUE[s.certo]),
-    enunciado2: (ctx, s1, s2) => 'Considera dois vasos sanguíneos. O primeiro é ' + s1.texto + '; o segundo é ' + s2.texto + '. ' + (ctx === 'tipo' ? 'Que tipo de vaso é cada um?' : 'Que sangue leva cada um?'),
-    enunciado1: (ctx, s) => 'Considera este vaso sanguíneo: ' + s.texto + '. ',
+    enunciado2: (ctx, s1, s2) => 'Considera dois casos sobre vasos sanguíneos. Primeiro caso: ' + s1.texto + '. Segundo caso: ' + s2.texto + '. ' + (ctx === 'tipo' ? 'Que tipo de vaso é descrito em cada caso?' : 'Que sangue circula nos vasos de cada caso?'),
+    enunciado1: (ctx, s) => 'Considera este caso sobre vasos sanguíneos: ' + s.texto + '. ',
     clausula: (ctx, v) => (ctx === 'tipo' ? NOME_VASO[v] : NOME_SANGUE[v]),
     codigos: {
       'arteria>veia': 'arteria_como_veia', 'veia>arteria': 'veia_como_arteria',
@@ -1168,10 +1177,10 @@ globalThis.Manual = globalThis.Manual || {};
     },
     duplo: (ctx) => (ctx === 'tipo' ? 'errou_os_dois_tipos_de_vaso' : 'errou_o_sangue_dos_dois_vasos'),
     verificar: (ctx, s) => (ctx === 'tipo' ? { sai: 'arteria', chega: 'veia', troca: 'capilar' }[s.funcao] : SANGUE_DO_VASO(s)),
-    passoVer: (ctx) => (ctx === 'tipo' ? 'Ver se o sangue sai do coração, chega a ele ou troca com as células' : 'Ler o sangue do vaso em Manual.biologia.tipoSangueVaso'),
+    passoVer: (ctx) => (ctx === 'tipo' ? 'Ver se o sangue sai do coração, chega a ele ou troca com as células' : 'Ver que sangue leva o vaso'),
     calc: (ctx, s) => (ctx === 'tipo'
-      ? txt({ sai: 'sai do coracao', chega: 'chega ao coracao', troca: 'trocas com as celulas' }[s.funcao]) + ' \\Rightarrow ' + txt({ sai: 'arteria', chega: 'veia', troca: 'capilar' }[s.funcao])
-      : txt(s.vaso.replace(/-/g, ' ')) + ' \\Rightarrow ' + txt('sangue ' + SANGUE_DO_VASO(s))),
+      ? txt({ sai: 'sai do coração', chega: 'chega ao coração', troca: 'trocas com as células' }[s.funcao]) + ' \\Rightarrow ' + txt(rot({ sai: 'arteria', chega: 'veia', troca: 'capilar' }[s.funcao]))
+      : txt(rot(s.vaso)) + ' \\Rightarrow ' + txt('sangue ' + SANGUE_DO_VASO(s))),
   });
 
   // ---------------------------------------------------------------- passo vizinho no percurso do sangue (Manual.biologia.percursoSangue)
@@ -1260,7 +1269,7 @@ globalThis.Manual = globalThis.Manual || {};
           enunciado: 'No percurso do sangue ' + DO_ANIMAL[S.animal] + ', que se repete em ciclo (depois do último passo volta o primeiro), ',
           resolucao: RESOLUCAO_SEG(S.animal === 'anfibio' ? 'anfibio' : 'dupla', S),
           dados: { animal: S.animal, x: S.x, d: S.d },
-          verificacao: { passo: 'Ler o percurso do animal em Manual.biologia.percursoSangue, em ciclo', calculo: txt(S.x) + ' \\Rightarrow ' + txt(S.certo) },
+          verificacao: { passo: 'Ler o percurso do sangue do animal, em ciclo', calculo: txt(S.x) + ' \\Rightarrow ' + txt(S.certo) },
         };
         if (formato === 'vf') {
           const verdadeira = rng() < 0.5;
@@ -1341,6 +1350,6 @@ globalThis.Manual = globalThis.Manual || {};
     duplo: () => 'errou_o_componente_nas_duas_analises',
     verificar: (ctx, s) => FUNCAO_COMP[s.funcao],
     passoVer: () => 'Ler a função afetada e o componente que a faz',
-    calc: (ctx, s) => txt({ o2: 'transporte de O2', defesa: 'defesa do organismo', coag: 'coagulacao' }[s.funcao]) + ' \\Rightarrow ' + txt(FUNCAO_COMP[s.funcao]),
+    calc: (ctx, s) => txt({ o2: 'transporte de O₂', defesa: 'defesa do organismo', coag: 'coagulação' }[s.funcao]) + ' \\Rightarrow ' + txt(rot(FUNCAO_COMP[s.funcao])),
   });
 })();

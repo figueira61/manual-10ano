@@ -36,7 +36,8 @@ globalThis.Manual = globalThis.Manual || {};
   const tentar = (construir) => A.tentar(construir, 'energia');
   const maiuscula = (t) => t.charAt(0).toUpperCase() + t.slice(1);
   // '%' e outros caracteres especiais de LaTeX não podem aparecer crus dentro de \text{…}
-  const txt = (s) => '\\text{' + String(s).replace(/%/g, '\\%') + '}';
+  // (₂, ₃ e ⁺ passam a índice ou expoente fora do \text, porque o texto de LaTeX não os desenha)
+  const txt = (s) => '\\text{' + String(s).replace(/%/g, '\\%').replace(/₂/g, '}_2\\text{').replace(/₃/g, '}_3\\text{').replace(/⁺/g, '}^+\\text{') + '}';
   const dec = (x) => String(x).replace('.', ',');
   const ORD = ['primeiro', 'segundo'];
   const um = (x) => dec(x.toFixed(1));
@@ -185,7 +186,23 @@ globalThis.Manual = globalThis.Manual || {};
   const sit = (fonte) => (id, texto, certo, errado, atributos) => Object.assign({ id, texto, certo, errado, fonte }, atributos);
 
   // «CODIGOS_ESCRITOS»: ver o fim do ficheiro (os códigos que saem de tabelas, escritos por extenso).
-  const sa = (s) => String(s).normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/₂/g, '2').replace(/₃/g, '3').replace(/⁺/g, '+').replace(/→/g, '->');
+  // rótulos em português dos identificadores internos que aparecem na caixa de verificação
+  const ROT = {
+    glicolise: 'glicólise', acetilCoA: 'formação de acetil-CoA', krebs: 'ciclo de Krebs', cadeia: 'cadeia transportadora', reducaoPiruvato: 'redução do ácido pirúvico',
+    camadas: 'camadas de células', distancia: 'distância curta', muco: 'muco', pelicula: 'película de água', numero: 'grande número', dobras: 'dobras', capilares: 'capilares', sangue: 'sangue',
+    fina: 'fina', humida: 'húmida', grande: 'grande', vascularizada: 'vascularizada',
+    alveolos: 'alvéolos', lamelas: 'lamelas', filamentos: 'filamentos', contracorrente: 'contracorrente', ventilacao: 'ventilação', fluxoAr: 'fluxo de ar',
+    area: 'aumenta a área', gradiente: 'mantém o gradiente',
+    ave: 'ave', mamifero: 'mamífero', anfibio: 'anfíbio', peixe: 'peixe', inseto: 'inseto', minhoca: 'minhoca',
+    oposto: 'sentido oposto', mesmo: 'mesmo sentido',
+    aberto: 'aberto', fechado: 'fechado', turgidas: 'túrgidas', flacidas: 'flácidas', abre: 'abre', fecha: 'fecha',
+    aguaEntra: 'a água entra', aguaSai: 'a água sai',
+    consome: 'consome O₂', liberta: 'liberta CO₂', nao: 'não',
+    hialoplasma: 'no hialoplasma', matriz: 'na matriz da mitocôndria', cristas: 'nas cristas da mitocôndria',
+    aerobia: 'respiração aeróbia', fermentacao: 'fermentação', para: 'para', continua: 'continua',
+  };
+  const rot = (x) => (Object.prototype.hasOwnProperty.call(ROT, x) ? ROT[x] : String(x));
+  const lista = (l) => (l.length > 1 ? l.slice(0, -1).join(', ') + ' e ' + l[l.length - 1] : l.join(''));
 
   // ================================================================ respiracao-fermentacao
   // ---------------------------------------------------------------- etapa da respiração aeróbia: local, ATP, O₂ e CO₂
@@ -311,7 +328,7 @@ globalThis.Manual = globalThis.Manual || {};
     duplo: (ctx) => ({ local: 'errou_o_local_das_duas_etapas', atp: 'errou_o_atp_das_duas_etapas', o2: 'errou_o_consumo_de_o2_nas_duas_etapas', co2: 'errou_a_libertacao_de_co2_nas_duas_etapas' })[ctx],
     verificar: (ctx, s) => VER_ETAPA[ctx](s),
     passoVer: (ctx) => ({ local: 'Ver onde ocorre a etapa', atp: 'Ver quantos ATP produz a etapa', o2: 'Ver se o O₂ entra na etapa', co2: 'Ver se o CO₂ sai da etapa' })[ctx],
-    calc: (ctx, s) => txt(sa(NOME_ETAPA[s.etapa].replace(/^(a|o) /, ''))) + ' \\Rightarrow ' + txt(sa(String(VER_ETAPA[ctx](s)))) + (ctx === 'atp' ? '\\ ' + txt('ATP') : ''),
+    calc: (ctx, s) => txt(NOME_ETAPA[s.etapa].replace(/^(a|o) /, '')) + ' \\Rightarrow ' + txt(rot(VER_ETAPA[ctx](s))) + (ctx === 'atp' ? '\\ ' + txt('ATP') : ''),
   });
 
   // ---------------------------------------------------------------- balanço de ATP (e de CO₂) para n glicoses (numérico)
@@ -344,7 +361,7 @@ globalThis.Manual = globalThis.Manual || {};
           ex = {
             enunciado: base + 'Numa célula, ' + NOME_PROC.aerobia + ' degrada ' + GLIC(n) + '. Quantos ATP se formam, no total?',
             resolucao: [
-              { passo: 'Ver o balanço por glicose', porque: 'Por glicose, a respiração aeróbia rende ' + g.glicolise.atp + ' ATP na glicólise, ' + g.krebs.atp + ' no ciclo de Krebs e ' + g.cadeia.atp + ' na cadeia transportadora. O total de ' + aero + ' ATP é o valor usado neste manual (a confirmar com o manual).', calculo: g.glicolise.atp + ' + ' + g.krebs.atp + ' + ' + g.cadeia.atp + ' = ' + aero },
+              { passo: 'Ver o balanço por glicose', porque: 'Por glicose, a respiração aeróbia rende ' + g.glicolise.atp + ' ATP na glicólise, ' + g.krebs.atp + ' no ciclo de Krebs e ' + g.cadeia.atp + ' na cadeia transportadora. O total de ' + aero + ' ATP (a confirmar com o manual).', calculo: g.glicolise.atp + ' + ' + g.krebs.atp + ' + ' + g.cadeia.atp + ' = ' + aero },
               { passo: 'Multiplicar pelo número de glicoses', porque: 'Com ' + n + (n === 1 ? ' glicose' : ' glicoses') + ', multiplica-se o balanço por glicose por ' + n + '.', calculo: n + ' \\times ' + aero + ' = ' + resposta },
             ],
           };
@@ -359,10 +376,10 @@ globalThis.Manual = globalThis.Manual || {};
             erroBal('balanco_de_uma_so_glicose', aero - ferm, 'deste a diferença de uma só glicose (' + aero + ' − ' + ferm + ' = ' + (aero - ferm) + '), sem multiplicar pelas ' + n + ' glicoses: ' + n + ' × ' + (aero - ferm) + ' = ' + resposta + '.'),
           ];
           ex = {
-            enunciado: base + 'Uma célula degrada ' + GLIC(n) + ' por ' + NOME_PROC.aerobia + ' e outra célula degrada ' + GLIC(n) + ' por ' + NOME_PROC[proc] + '. Quantos ATP a mais forma a primeira?',
+            enunciado: base + 'Uma célula degrada ' + GLIC(n) + ' pela ' + NOME_PROC.aerobia.replace(/^a /, '') + ' e outra célula degrada ' + GLIC(n) + ' pela ' + NOME_PROC[proc].replace(/^a /, '') + '. Quantos ATP a mais forma a primeira?',
             resolucao: [
               { passo: 'Calcular o ATP de cada processo', porque: 'Com ' + n + ' glicoses, a respiração aeróbia rende ' + n + ' × ' + aero + ' ATP e a fermentação rende ' + n + ' × ' + ferm + ' ATP.', calculo: n + ' \\times ' + aero + ' = ' + aero * n + ';\\ ' + n + ' \\times ' + ferm + ' = ' + ferm * n },
-              { passo: 'Subtrair', porque: 'A diferença é o ATP da respiração aeróbia menos o da fermentação. O total de ' + aero + ' ATP é o valor usado neste manual (a confirmar com o manual).', calculo: aero * n + ' - ' + ferm * n + ' = ' + resposta },
+              { passo: 'Subtrair', porque: 'A diferença é o ATP da respiração aeróbia menos o da fermentação. O total de ' + aero + ' ATP (a confirmar com o manual).', calculo: aero * n + ' - ' + ferm * n + ' = ' + resposta },
             ],
           };
         } else {
@@ -424,7 +441,7 @@ globalThis.Manual = globalThis.Manual || {};
             : n + ' \\times ' + (contexto === 'alcoolica' ? P.alcoolica.co2 : P.latica.acidoLatico) + ' = ' + ver;
         return A.fechar(rng, 'numerica', ex, {
           resposta, tolerancia: 0, unidade, erros,
-          verificacao: { passo: porEtapas ? 'Somar o ATP das etapas de Manual.biologia.etapasRespiracao' : 'Multiplicar pelas moléculas por glicose dos dados', calculo, valor: ver },
+          verificacao: { passo: porEtapas ? 'Somar o ATP das etapas de cada processo' : 'Multiplicar pelas moléculas por glicose dos dados', calculo, valor: ver },
         });
       });
     },
@@ -454,7 +471,7 @@ globalThis.Manual = globalThis.Manual || {};
     pr('t-aer-6', 'uma célula de levedura numa suspensão agitada, que dissolve o O₂ do ar', 'aerobia', 'fermentacao', { o2: true }),
     pr('t-fer-1', 'uma célula de levedura na massa de pão fechada num recipiente, onde o O₂ se esgotou', 'fermentacao', 'aerobia', { o2: false }),
     pr('t-fer-2', 'uma célula do músculo de um velocista em esforço intenso, a que o sangue já não leva O₂ suficiente', 'fermentacao', 'aerobia', { o2: false }),
-    pr('t-fer-3', 'uma bactéria láctica no leite de um iogurte, num meio sem O₂', 'fermentacao', 'aerobia', { o2: false }),
+    pr('t-fer-3', 'uma bactéria lática no leite de um iogurte, num meio sem O₂', 'fermentacao', 'aerobia', { o2: false }),
     pr('t-fer-4', 'uma célula de levedura no mosto fechado num tonel, sem O₂', 'fermentacao', 'aerobia', { o2: false }),
     pr('t-fer-5', 'uma bactéria no fundo de um lago, num sedimento sem O₂', 'fermentacao', 'aerobia', { o2: false }),
     pr('t-fer-6', 'uma célula de levedura num frasco fechado, com glicose e sem O₂', 'fermentacao', 'aerobia', { o2: false }),
@@ -505,8 +522,8 @@ globalThis.Manual = globalThis.Manual || {};
       : ['alcoolica', 'latica'].find((p) => Bio().etapasRespiracao(p).some((e) => e.saidas.includes(s.produto)))),
     passoVer: (ctx) => (ctx === 'tipo' ? 'Ver se há O₂ na célula' : 'Ver que produto se forma'),
     calc: (ctx, s) => (ctx === 'tipo'
-      ? txt(s.o2 ? 'com O2' : 'sem O2 ou com pouco') + ' \\Rightarrow ' + txt(s.o2 ? 'respiracao aerobia' : 'fermentacao')
-      : txt(sa(s.produto)) + ' \\Rightarrow ' + txt('fermentacao ' + sa(FERM_TXT[['alcoolica', 'latica'].find((p) => Bio().etapasRespiracao(p).some((e) => e.saidas.includes(s.produto)))]))),
+      ? txt(s.o2 ? 'com O₂' : 'sem O₂ ou com pouco') + ' \\Rightarrow ' + txt(s.o2 ? 'respiração aeróbia' : 'fermentação')
+      : txt(s.produto) + ' \\Rightarrow ' + txt('fermentação ' + (FERM_TXT[['alcoolica', 'latica'].find((p) => Bio().etapasRespiracao(p).some((e) => e.saidas.includes(s.produto)))]))),
   });
 
   // ---------------------------------------------------------------- o que acontece a cada etapa quando falta O₂ (Manual.biologia.semO2)
@@ -538,7 +555,7 @@ globalThis.Manual = globalThis.Manual || {};
   registarGrelha({
     subtema: 'respiracao-fermentacao', tipo: 'semo2', nome: 'O que acontece a cada etapa quando falta O₂ (a cadeia, o ciclo de Krebs e a glicólise)',
     situacoes: () => SEMO2,
-    criterio: () => ({ passo: 'Lembrar o que o O₂ faz', porque: 'Mas sem O₂ a cadeia para, o NAD⁺ e o FAD não se regeneram e o ciclo de Krebs também para (a formação de acetil-CoA também). Por isso, sem O₂, só a glicólise continua, com a fermentação a regenerar o NAD⁺.' }),
+    criterio: () => ({ passo: 'Lembrar o que o O₂ faz', porque: 'O O₂ não entra no ciclo de Krebs: é o aceitador final de eletrões da cadeia transportadora (nas cristas), onde se junta aos eletrões e ao H⁺ e forma H₂O. Mas sem O₂ a cadeia para, o NAD⁺ e o FAD não se regeneram e o ciclo de Krebs também para (a formação de acetil-CoA também). Por isso, sem O₂, só a glicólise continua, com a fermentação a regenerar o NAD⁺.' }),
     explica: (ctx, s) => EXPLICA_SEMO2[s.etapa],
     enunciado2: (ctx, s1, s2) => 'Em duas células a que falta O₂, considera duas etapas. A primeira é ' + s1.texto + '; a segunda é ' + s2.texto + '. O que acontece a cada uma delas?',
     enunciado1: (ctx, s) => 'Considera uma célula ' + ORG_TXT[s.org] + ' a que falta O₂ e esta etapa: ' + s.texto + '. ',
@@ -546,8 +563,8 @@ globalThis.Manual = globalThis.Manual || {};
     codigos: {},
     duplo: 'errou_o_que_acontece_a_cada_etapa_sem_o2',
     verificar: (ctx, s) => Bio().semO2(s.etapa),
-    passoVer: () => 'Ver o que Manual.biologia.semO2 diz da etapa',
-    calc: (ctx, s) => txt(sa(s.etapa)) + ' \\Rightarrow ' + txt(Bio().semO2(s.etapa)),
+    passoVer: () => 'Ver o que acontece à etapa quando falta O₂',
+    calc: (ctx, s) => txt(rot(s.etapa)) + ' \\Rightarrow ' + txt(rot(Bio().semO2(s.etapa))),
     figura: (ctx, ss) => (ss.length === 1 ? { id: 'bg-respiracao', opcoes: { o2: false, organismo: ss[0].org, modo: 'so-ver' } } : undefined),
   });
 
@@ -590,7 +607,7 @@ globalThis.Manual = globalThis.Manual || {};
     duplo: 'errou_os_dois_tipos_de_variavel',
     verificar: (ctx, s) => PAPEL_LEV[s.papel],
     passoVer: () => 'Ver o que o investigador faz com a variável',
-    calc: (ctx, s) => txt({ varia: 'o investigador faz variar', mede: 'mede-se', fixa: 'mantem-se igual' }[s.papel]) + ' \\Rightarrow ' + txt(PAPEL_LEV[s.papel]),
+    calc: (ctx, s) => txt({ varia: 'o investigador faz variar', mede: 'mede-se', fixa: 'mantém-se igual' }[s.papel]) + ' \\Rightarrow ' + txt(PAPEL_LEV[s.papel]),
   });
 
   // ---------------------------------------------------------------- dados da atividade com leveduras: os quatro tubos (Manual.biologia.co2Leveduras)
@@ -646,7 +663,7 @@ globalThis.Manual = globalThis.Manual || {};
         if (!outros.every((x) => otimo.v - x.v >= 0.4)) return null;
         const ver = maisCO2(tubos);
         const dados = { tubos, mais: ver };
-        const verificacao = { passo: 'Ver que tubo tem mais CO₂ com Manual.biologia.co2Leveduras', calculo: txt('mais CO2') + ' \\Rightarrow ' + txt('tubo ' + ver), valor: null };
+        const verificacao = { passo: 'Ver que tubo tem mais CO₂ nos dados dos tubos', calculo: txt('mais CO₂') + ' \\Rightarrow ' + txt('tubo ' + ver), valor: null };
         if (formato === 'escolha') {
           const erros = ['baixo', 'alto', 'controlo'].map((papel) => {
             const tb = tuboDe(tubos, papel);
@@ -752,7 +769,7 @@ globalThis.Manual = globalThis.Manual || {};
     duplo: (ctx) => (ctx === 'estado' ? 'errou_o_estado_do_estoma_nas_duas_folhas' : 'errou_a_turgescencia_nas_duas_folhas'),
     verificar: (ctx, s) => { const ab = regraAbre(s.luz, s.agua, s.co2); return ctx === 'estado' ? (ab ? 'aberto' : 'fechado') : (ab ? 'turgidas' : 'flacidas'); },
     passoVer: () => 'Aplicar a regra da luz, da água e do CO₂',
-    calc: (ctx, s) => txt('luz ' + (s.luz ? 'sim' : 'nao') + ', agua ' + (s.agua ? 'sim' : 'nao') + ', CO2 alto ' + (s.co2 ? 'sim' : 'nao')) + ' \\Rightarrow ' + txt(regraAbre(s.luz, s.agua, s.co2) ? (ctx === 'estado' ? 'aberto' : 'turgidas') : (ctx === 'estado' ? 'fechado' : 'flacidas')),
+    calc: (ctx, s) => txt('luz ' + (s.luz ? 'sim' : 'não') + ', água ' + (s.agua ? 'sim' : 'não') + ', CO₂ alto ' + (s.co2 ? 'sim' : 'não')) + ' \\Rightarrow ' + txt(regraAbre(s.luz, s.agua, s.co2) ? (ctx === 'estado' ? 'aberto' : 'túrgidas') : (ctx === 'estado' ? 'fechado' : 'flácidas')),
     figura: (ctx, ss) => (ss.length === 1 ? { id: 'bg-estoma', opcoes: { luz: ss[0].luz, aguaSolo: ss[0].agua, co2Alto: ss[0].co2, modo: 'so-ver' } } : undefined),
   });
 
@@ -804,8 +821,8 @@ globalThis.Manual = globalThis.Manual || {};
     codigos: {},
     duplo: 'errou_o_passo_seguinte_nos_dois_estomas',
     verificar: (ctx, s) => verSeq(s),
-    passoVer: () => 'Ver o passo seguinte com Manual.biologia.estadoEstoma',
-    calc: (ctx, s) => txt(s.cadeia === 'abre' ? 'abre' : 'fecha') + ' \\Rightarrow ' + txt(verSeq(s)),
+    passoVer: () => 'Ver o passo seguinte da abertura ou do fecho do estoma',
+    calc: (ctx, s) => txt(s.cadeia === 'abre' ? 'o estoma abre' : 'o estoma fecha') + ' \\Rightarrow ' + txt(rot(verSeq(s))),
   });
 
   // ---------------------------------------------------------------- estomas abertos ao longo do dia (dados de seis momentos)
@@ -838,11 +855,11 @@ globalThis.Manual = globalThis.Manual || {};
           if (hs.some((x) => x.luz && !x.agua)) erros.push({ codigo: 'estoma_aberto_so_pela_luz', valor: nLuz, explicacao: 'Respondeste ' + nLuz + ': contaste os momentos com luz, mas a luz só abre o estoma se houver água; sem água o estoma fecha, mesmo com luz.' });
           if (hs.some((x) => x.agua && !x.luz)) erros.push({ codigo: 'estoma_aberto_sem_luz', valor: nAgua, explicacao: 'Respondeste ' + nAgua + ': contaste os momentos com água no solo, mas sem luz o estoma não abre, mesmo com água.' });
           if (hs.some((x) => x.luz && x.agua && x.co2)) erros.push({ codigo: 'co2_nao_afeta_o_estoma', valor: nLuzAgua, explicacao: 'Respondeste ' + nLuzAgua + ': contaste os momentos com luz e com água, mas o CO₂ alto também fecha o estoma.' });
-          erros.push({ codigo: 'contou_as_horas_com_o_estoma_fechado', valor: 6 - resposta, explicacao: 'Respondeste ' + (6 - resposta) + ': contaste os momentos com o estoma fechado, e não os com o estoma aberto (' + resposta + ').' });
+          erros.push({ codigo: 'contou_as_horas_com_o_estoma_fechado', valor: 6 - resposta, explicacao: 'Respondeste ' + (6 - resposta) + ': contaste os momentos com o estoma fechado, em vez dos que têm o estoma aberto (' + resposta + ').' });
           enunciado = ENUNCIADO_DIA(hs) + 'Em quantos destes seis momentos o estoma está aberto?';
           unidade = 'momentos';
           calculo = txt('abertos') + ' = ' + resposta;
-          passoRes2 = { passo: 'Contar os momentos com o estoma aberto', porque: 'Os momentos com o estoma aberto são os de ' + abertos.map((x) => x.h + ' h').join(', ') + ': ' + resposta + ' momentos.' };
+          passoRes2 = { passo: 'Contar os momentos com o estoma aberto', porque: 'Os momentos com o estoma aberto são os de ' + lista(abertos.map((x) => x.h + ' h')) + ': ' + resposta + ' momentos.' };
         } else {
           resposta = primeiraHora(hs, abertoEm);
           if (resposta === null) return null;
@@ -862,7 +879,7 @@ globalThis.Manual = globalThis.Manual || {};
         }
         if (new Set(erros.filter((e) => e.valor !== resposta && e.valor !== 0).map((e) => e.valor)).size < 2) return null;
         const ex = { enunciado, resolucao: [PASSO_REGRA(hs), passoRes2], dados: { contexto, horas: hs } };
-        return A.fechar(rng, 'numerica', ex, { resposta, tolerancia: 0, unidade, erros, verificacao: { passo: 'Aplicar Manual.biologia.estadoEstoma a cada momento', calculo, valor: resposta } });
+        return A.fechar(rng, 'numerica', ex, { resposta, tolerancia: 0, unidade, erros, verificacao: { passo: 'Aplicar a regra do estoma a cada momento', calculo, valor: resposta } });
       });
     },
     verificarIndependente(p) {
@@ -900,7 +917,7 @@ globalThis.Manual = globalThis.Manual || {};
           dados: { horas: hs, h: x.h, afirmaAberto },
           correta: verdadeira,
           errosTipicos: [{ codigo, explicacao: (verdadeira ? 'Respondeste falso, mas é verdade. ' : '') + 'Às ' + x.h + ' h, ' + razao + ', por isso o estoma está ' + (querAberto ? 'aberto' : 'fechado') + '.' }],
-          verificacao: { passo: 'Aplicar Manual.biologia.estadoEstoma ao momento da afirmação', calculo: txt(x.h + ' h') + ' \\Rightarrow ' + txt(querAberto ? 'aberto' : 'fechado'), valor: abertoEm(x) === afirmaAberto },
+          verificacao: { passo: 'Aplicar a regra do estoma ao momento da afirmação', calculo: txt(x.h + ' h') + ' \\Rightarrow ' + txt(querAberto ? 'aberto' : 'fechado'), valor: abertoEm(x) === afirmaAberto },
         };
       });
     },
@@ -1035,7 +1052,7 @@ globalThis.Manual = globalThis.Manual || {};
     duplo: (ctx) => (ctx === 'estrutura' || ctx === 'meio' ? 'errou_a_estrutura_respiratoria_dos_dois_animais' : 'errou_a_ventilacao_dos_dois_animais'),
     verificar: (ctx, s) => (ctx === 'meio' ? TIPO_ESTR[s.tipo] : ctx === 'estrutura' ? ESTRUTURA_DE[s.animal] : VENT_DE[s.animal]),
     passoVer: (ctx) => (ctx === 'meio' ? 'Ver o que o meio e a atividade pedem à estrutura' : ctx === 'estrutura' ? 'Ver a estrutura respiratória do animal' : 'Ver o sentido da ventilação do animal'),
-    calc: (ctx, s) => txt(sa(ctx === 'meio' ? TIPO_TXT[s.tipo] : ANIMAL_TXT[s.animal])) + ' \\Rightarrow ' + txt(sa(VALOR_TXT[ctx === 'meio' ? TIPO_ESTR[s.tipo] : ctx === 'estrutura' ? ESTRUTURA_DE[s.animal] : VENT_DE[s.animal]])),
+    calc: (ctx, s) => txt(ctx === 'meio' ? TIPO_TXT[s.tipo] : ANIMAL_TXT[s.animal]) + ' \\Rightarrow ' + txt(VALOR_TXT[ctx === 'meio' ? TIPO_ESTR[s.tipo] : ctx === 'estrutura' ? ESTRUTURA_DE[s.animal] : VENT_DE[s.animal]]),
   });
 
   // ---------------------------------------------------------------- características e estruturas da superfície respiratória
@@ -1091,7 +1108,7 @@ globalThis.Manual = globalThis.Manual || {};
     situacoes: (ctx) => (ctx === 'caracteristica' ? SUPERFICIE : SUPERFICIE_ESTR),
     criterio: (ctx) => ({ passo: 'Lembrar o que faz uma superfície respiratória eficiente', porque: ctx === 'caracteristica'
       ? 'Uma superfície respiratória eficiente é fina, húmida, grande e vascularizada: o caminho de difusão é curto, por isso os gases atravessam depressa; os gases dissolvem-se na película de água da superfície para atravessarem as membranas; há mais área para a difusão, e as dobras (lamelas, alvéolos) aumentam-na; o sangue leva o O₂ e traz o CO₂, e mantém o gradiente de concentração.'
-      : 'Superfície grande: há mais área para a difusão, e as dobras (lamelas, alvéolos) aumentam-na. Vascularizada: o sangue leva o O₂ e traz o CO₂, e mantém o gradiente de concentração. Por isso os animais aquáticos têm de renovar a água junto da superfície respiratória (a ventilação).' }),
+      : 'Superfície grande: há mais área para a difusão, e as dobras (lamelas, alvéolos) aumentam-na. Vascularizada: o sangue leva o O₂ e traz o CO₂, e mantém o gradiente de concentração.' }),
     explica: (ctx, s) => (ctx === 'caracteristica' ? EXPLICA_CARAC[s.certo]
       : s.certo === 'area' ? 'Aumenta a área da superfície respiratória: há mais área para a difusão, e as dobras (lamelas, alvéolos) aumentam-na.'
         : 'Mantém o gradiente de concentração: renova a água ou o ar (na ave, o fluxo unidirecional com os sacos aéreos faz chegar ar novo na inspiração e na expiração) e leva o sangue embora, e assim há sempre mais O₂ de um lado do que do outro.'),
@@ -1104,7 +1121,7 @@ globalThis.Manual = globalThis.Manual || {};
     duplo: (ctx) => (ctx === 'caracteristica' ? 'errou_a_caracteristica_nas_duas_superficies' : 'errou_a_funcao_das_duas_estruturas'),
     verificar: (ctx, s) => (ctx === 'caracteristica' ? INDICIO_CARAC[s.indicio] : EFEITO_DE[s.estrutura]),
     passoVer: (ctx) => (ctx === 'caracteristica' ? 'Ver que característica a situação ilustra' : 'Ver o que a estrutura faz'),
-    calc: (ctx, s) => txt(sa(ctx === 'caracteristica' ? s.indicio : s.estrutura)) + ' \\Rightarrow ' + txt(sa(ctx === 'caracteristica' ? INDICIO_CARAC[s.indicio] : EFEITO_DE[s.estrutura])),
+    calc: (ctx, s) => txt(rot(ctx === 'caracteristica' ? s.indicio : s.estrutura)) + ' \\Rightarrow ' + txt(rot(ctx === 'caracteristica' ? INDICIO_CARAC[s.indicio] : EFEITO_DE[s.estrutura])),
   });
 
   // ---------------------------------------------------------------- vantagem da circulação dupla completa e da contracorrente (só V/F)
@@ -1158,7 +1175,7 @@ globalThis.Manual = globalThis.Manual || {};
     codigos: Object.assign({}, CODIGO_CIRC, CODIGO_CONTRA),
     verificar: (ctx, s) => (ctx === 'circulacao' ? (s.animal === 'anfibio' ? 'mistura' : 'bem') : (s.sentido === 'oposto' ? 'mantem' : 'cai')),
     passoVer: (ctx) => (ctx === 'circulacao' ? 'Ver se o sangue se mistura no coração do animal' : 'Ver o sentido do sangue e da água'),
-    calc: (ctx, s) => txt(ctx === 'circulacao' ? sa(s.animal) : 'sentido ' + s.sentido) + ' \\Rightarrow ' + txt(ctx === 'circulacao' ? (s.animal === 'anfibio' ? 'mistura' : 'sem mistura') : (s.sentido === 'oposto' ? 'gradiente mantido' : 'gradiente a cair')),
+    calc: (ctx, s) => txt(ctx === 'circulacao' ? rot(s.animal) : rot(s.sentido)) + ' \\Rightarrow ' + txt(ctx === 'circulacao' ? (s.animal === 'anfibio' ? 'mistura' : 'sem mistura') : (s.sentido === 'oposto' ? 'gradiente mantido' : 'gradiente a cair')),
   });
 
   // Códigos de erro emitidos a partir de tabelas e de argumentos (que o painel.test.js não apanha escritos como «codigo: '…'»), escritos
