@@ -74,6 +74,8 @@ test('processosDe e temProcesso', () => {
   assert.ok(P.temProcesso('lua', 'nasalização'));
   assert.ok(!P.temProcesso('lua', 'prótese'));
   assert.deepEqual(P.processosDe('estar'), ['prótese', 'apócope']);
+  assert.deepEqual(P.processosDe('cheio').slice(-2), ['desnasalização', 'epêntese']);
+  for (const id of ['leite', 'feito', 'primeiro']) assert.ok(P.temProcesso(id, 'assimilação'), id);
   assert.deepEqual(P.processosDe('uso-ta'), ['aférese']);
   assert.deepEqual(P.processosDe('inexistente'), []);
   assert.equal(P.temProcesso('inexistente', 'síncope'), false);
@@ -88,6 +90,16 @@ test('fontes: «Modelo baseado em …» ou «a confirmar», nunca «consultado e
     }
   }
   for (const e of P.origem.filter((o) => o.tipo === 'periodo')) assert.equal(e.datasAConfirmar, true);
+});
+
+test('toda a entrada de todos os corpora tem fonte', () => {
+  for (const k of ['fonologia', 'pares', 'semantica', 'origem', 'anaforas']) {
+    for (const e of P[k]) {
+      assert.ok(typeof e.fonte === 'string' && e.fonte.length > 0, k + ' ' + e.id);
+      assert.ok(!/consultado em/i.test(e.fonte), e.id);
+    }
+  }
+  for (const e of P.anaforas) assert.equal(e.fonte, 'Texto escrito para o manual interativo');
 });
 
 test('pares: tipos, vias e étimos coerentes', () => {
