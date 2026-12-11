@@ -51,6 +51,8 @@ amperimetro_em_paralelo → Ligou o amperímetro em paralelo em vez de em série
 amplitude_total → Deu a amplitude em vez da amplitude interquartil
 anfibio_com_circulacao_dupla_completa → Julgou que a circulação do anfíbio é dupla completa, quando o sangue se mistura no ventrículo
 anfibio_com_uma_auricula → Julgou que o coração do anfíbio tem uma só aurícula
+anfibio_so_com_pulmoes → Julgou que o anfíbio respira só por pulmões, sem a pele
+anfibio_so_com_respiracao_cutanea → Julgou que o anfíbio respira só pela pele, sem pulmões
 angulo_reto_errado → Errou o ângulo reto
 animal_como_celula_de_fungo → Tomou uma célula animal por uma célula de fungo
 animal_em_meio_hipertonico_com_lise → Julgou que a célula animal sofre lise em meio hipertónico
@@ -682,7 +684,6 @@ esqueceu_uma_solucao → Esqueceu uma das soluções de f(x) = k
 esqueceu_valor_base → Esqueceu o valor base
 estatuto_igual_em_todas_as_escalas → Julgou que o estatuto de uma espécie é igual em todas as escalas
 estoma_aberto_sem_luz → Julgou que o estoma abre sem luz
-estoma_aberto_so_pela_agua → Julgou que o estoma abre só por haver água, mesmo sem luz
 estoma_aberto_so_pela_luz → Julgou que a luz abre o estoma mesmo sem água
 estoma_fechado_com_luz_e_agua → Julgou que o estoma fecha quando há luz e água
 estoma_meio_aberto_com_luz_e_sem_agua → Julgou que a luz e a falta de água se compensam e deixam o estoma meio aberto
@@ -873,6 +874,7 @@ kwh_como_3600_joules → Usou 1 kWh = 3600 J
 lado_trocado → Escolheu o lado errado do zero
 lambda_no_ponto → Multiplicou λ pelo ponto em vez de pelo vetor
 latica_como_alcoolica → Tomou a fermentação lática por alcoólica (etanol e CO₂ nas células musculares)
+latica_de_bacterias_como_alcoolica → Tomou a fermentação lática das bactérias (iogurte, queijo) por alcoólica
 lava_acida_como_fluida → Julgou que uma lava ácida é fluida
 lava_basica_como_viscosa → Julgou que a lava basáltica é muito viscosa
 lava_rica_em_silica_como_basica → Chamou básica a uma lava rica em sílica

@@ -836,7 +836,7 @@ test('energia: curiosidades de uma só frase, sem síntese de proteínas, e term
 const REUTILIZADOS_PELOS_GERADORES_ENERGIA = [
   'o2_aceitador_na_glicolise', 'o2_aceitador_na_formacao_de_acetil_coa', 'o2_aceitador_no_ciclo_de_krebs',
   'krebs_continua_porque_nao_usa_o2', 'glicolise_precisa_de_o2', 'reducao_do_acido_piruvico_precisa_de_o2', 'krebs_sem_atp', 'latica_como_alcoolica',
-  'estoma_aberto_so_pela_luz', 'co2_alto_abre_o_estoma', 'co2_nao_afeta_o_estoma',
+  'estoma_aberto_so_pela_luz', 'co2_nao_afeta_o_estoma',
   'inseto_com_pulmoes', 'inseto_com_respiracao_cutanea', 'mamifero_com_fluxo_unidirecional',
 ];
 

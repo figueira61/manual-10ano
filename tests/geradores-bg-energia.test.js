@@ -159,7 +159,9 @@ const DERIVA = {
     const abre = e.cadeia === 'abre';
     return ({ agua: abre ? 'aguaEntra' : 'aguaSai', turgor: abre ? 'turgidas' : 'flacidas', ostiolo: abre ? 'abre' : 'fecha' })[e.passo];
   },
-  'trocas-animais-estrutura': (e, ctx) => (ctx === 'estrutura'
+  'trocas-animais-estrutura': (e, ctx) => (ctx === 'meio'
+    ? ({ aquatico: 'branquias', terrestreAtivo: 'pulmoes', terrestreArticulado: 'traqueias', terrestreMole: 'tegumento', duplo: 'pulmoesPele' })[e.tipo]
+    : ctx === 'estrutura'
     ? ({ inseto: 'traqueias', minhoca: 'tegumento', peixe: 'branquias', ave: 'pulmoes', mamifero: 'pulmoes' })[e.animal]
     : ({ peixe: 'unidirecional', ave: 'unidirecional', mamifero: 'doisSentidos' })[e.animal]),
   // o prefixo do id diz de que característica ou de que estrutura é a situação (sc-f fina, sc-h húmida, sc-g grande, sc-v vascularizada; se-a área, se-g gradiente)
@@ -196,7 +198,7 @@ const DUPLOS = {
   'respiracao-fermentacao-variaveis': { '': 'errou_os_dois_tipos_de_variavel' },
   'trocas-plantas-estoma': { estado: 'errou_o_estado_do_estoma_nas_duas_folhas', celulas: 'errou_a_turgescencia_nas_duas_folhas' },
   'trocas-plantas-sequencia': { '': 'errou_o_passo_seguinte_nos_dois_estomas' },
-  'trocas-animais-estrutura': { estrutura: 'errou_a_estrutura_respiratoria_dos_dois_animais', ventilacao: 'errou_a_ventilacao_dos_dois_animais' },
+  'trocas-animais-estrutura': { estrutura: 'errou_a_estrutura_respiratoria_dos_dois_animais', ventilacao: 'errou_a_ventilacao_dos_dois_animais', meio: 'errou_a_estrutura_respiratoria_dos_dois_animais' },
   'trocas-animais-superficie': { caracteristica: 'errou_a_caracteristica_nas_duas_superficies', estrutura: 'errou_a_funcao_das_duas_estruturas' },
 };
 const codigoDe = (id, ctx, e) => e.codigo || TABELA_CODIGOS[id][ctx || ''][e.certo + '>' + e.errado];
@@ -382,7 +384,7 @@ test('estoma: o estado vem de Manual.biologia.estadoEstoma; com luz mas sem águ
 });
 
 test('estoma: o código de cada erro é a causa em que o aluno falhou (sem luz, sem água, CO₂ alto, ou fechado com luz e água) e as células-guarda têm os seus', () => {
-  const POR_CAUSA = { luz: 'estoma_aberto_sem_luz', agua: 'estoma_aberto_so_pela_luz', co2: 'co2_alto_abre_o_estoma', nenhuma: 'estoma_fechado_com_luz_e_agua' };
+  const POR_CAUSA = { luz: 'estoma_aberto_sem_luz', agua: 'estoma_aberto_so_pela_luz', co2: 'co2_nao_afeta_o_estoma', nenhuma: 'estoma_fechado_com_luz_e_agua' };
   for (const e of corpusDe('trocas-plantas-estoma', 'estado')) assert.equal(e.codigo, POR_CAUSA[e.causa], e.id);
   for (const e of corpusDe('trocas-plantas-estoma', 'celulas')) assert.equal(e.codigo, e.certo === 'turgidas' ? 'celulas_guarda_flacidas_com_o_estoma_aberto' : 'celulas_guarda_turgidas_com_o_estoma_fechado', e.id);
 });
@@ -418,7 +420,7 @@ test('dia: os seis momentos aplicam a regra de Manual.biologia.estadoEstoma; luz
   for (const k of ['luz', 'agua', 'co2']) assert.ok(horas.some((x) => x[k]) && horas.some((x) => !x[k]), k);
   const cod = new Set();
   for (const p of itens('trocas-plantas-dia', 300)) p.errosTipicos.forEach((e) => cod.add(e.codigo));
-  for (const c of ['estoma_aberto_so_pela_luz', 'estoma_aberto_so_pela_agua', 'co2_nao_afeta_o_estoma', 'contou_as_horas_com_o_estoma_fechado']) assert.ok(cod.has(c), c);
+  for (const c of ['estoma_aberto_so_pela_luz', 'estoma_aberto_sem_luz', 'co2_nao_afeta_o_estoma', 'contou_as_horas_com_o_estoma_fechado']) assert.ok(cod.has(c), c);
 });
 
 test('hora: só V/F; o código segue o erro do aluno (quem pensa «aberto» num momento fechado cai na causa: sem luz, sem água ou CO₂ alto; quem pensa «fechado» num aberto, em «fechado com luz e água»); metade verdadeiras e metade de momentos abertos', () => {
@@ -430,7 +432,7 @@ test('hora: só V/F; o código segue o erro do aluno (quem pensa «aberto» num 
     const x = horas.find((y) => y.h === h);
     const est = Bio.estadoEstoma({ luz: x.luz, aguaSolo: x.agua, co2Alto: x.co2 }).ostiolo === 'aberto';
     assert.equal(p.correta, est === afirmaAberto, p.semente);
-    const esperado = est ? 'estoma_fechado_com_luz_e_agua' : !x.luz ? 'estoma_aberto_sem_luz' : !x.agua ? 'estoma_aberto_so_pela_luz' : 'co2_alto_abre_o_estoma';
+    const esperado = est ? 'estoma_fechado_com_luz_e_agua' : !x.luz ? 'estoma_aberto_sem_luz' : !x.agua ? 'estoma_aberto_so_pela_luz' : 'co2_nao_afeta_o_estoma';
     assert.equal(p.errosTipicos[0].codigo, esperado, p.semente);
     if (p.correta) assert.match(p.errosTipicos[0].explicacao, /^Respondeste falso, mas é verdade/);
     verd += p.correta ? 1 : 0;
@@ -795,6 +797,10 @@ const DEFINICAO = {
   },
   'trocas-animais-estrutura': {
     minho: 'a minhoca é o exemplo de respiração pelo tegumento da página',
+    ativo: 'a atividade do animal (pouco ativo ou muito ativo) é a razão da estrutura que a página dá (página: quanto maior a atividade, mais eficiente a estrutura)',
+  },
+  'trocas-animais-superficie': {
+    sangu: 'o sangue que leva o O₂ e traz o CO₂ é o que mantém o gradiente (página)',
   },
   'trocas-animais-vantagem': {
     opost: 'o sentido oposto do sangue e da água é a definição de contracorrente (página)',
@@ -977,7 +983,14 @@ const DEFATR = {
     causa: 'a causa de o estoma fechar (sem luz, sem água ou CO₂ alto) é o dado que decide, pela regra da página',
   },
   'trocas-plantas-sequencia': { cadeia: 'o passo anterior ou seguinte da cadeia (K⁺, água, turgescência, ostíolo) é a própria matéria da página' },
-  'trocas-animais-estrutura': { animal: 'cada animal tem a sua estrutura respiratória e a sua ventilação (página): o animal é a própria matéria' },
+  'trocas-animais-estrutura': {
+    animal: 'cada animal tem a sua estrutura respiratória e a sua ventilação (página): o animal é a própria matéria',
+    tipo: 'o meio e a atividade do animal decidem a estrutura (página): o tipo de animal é a própria matéria',
+  },
+  'trocas-animais-superficie': {
+    indicio: 'cada indício (camadas, muco, dobras, capilares…) é o facto que a página associa a uma característica: é a própria matéria',
+    estrutura: 'cada estrutura (alvéolos, lamelas, contracorrente, sacos aéreos…) tem o efeito que a página lhe dá: é a própria matéria',
+  },
   'trocas-animais-vantagem': {
     animal: 'o coração de cada animal (ave, mamífero ou anfíbio) decide se o sangue se mistura (página)',
     sentido: 'o sentido do sangue em relação ao da água decide se o gradiente se mantém (página)',
@@ -1024,4 +1037,65 @@ test('um adivinho aprendido por cada atributo da situação (treino num lote de 
   if (process.env.MOSTRAR_ADIVINHOS) console.log('por atributo: ' + JSON.stringify(tab, null, 1));
   assert.deepEqual(falhas, []);
   for (const [id, m] of Object.entries(DEFATR)) for (const [a, r] of Object.entries(m)) assert.ok(r.length > 20, id + ' ' + a + ': razão em falta');
+});
+
+// ------------------------------------------------------------------------------------------------ correções da ronda 1 da revisão
+
+test('dia: o código de cada erro típico tem uma explicação verdadeira para os dados do item (3000 sementes por contexto)', () => {
+  const ab = (x) => x.luz && x.agua && !x.co2;
+  const d = G.obter('trocas-plantas-dia');
+  const vistos = new Set();
+  for (const contexto of ['quantas', 'primeira']) for (let s = 1; s <= 3000; s++) {
+    const p = G.gerar('trocas-plantas-dia', s, { formato: 'numerica', contexto });
+    const hs = p.dados.horas;
+    const valor = (f) => (contexto === 'quantas' ? hs.filter(f).length : (hs.find(f) || {}).h);
+    for (const e of p.errosTipicos) {
+      vistos.add(e.codigo);
+      assert.notEqual(e.valor, p.resposta, s + ' ' + contexto);
+      if (e.codigo === 'estoma_aberto_so_pela_luz') {
+        assert.equal(e.valor, valor((x) => x.luz), s + ' ' + contexto);
+        assert.ok(contexto === 'quantas' ? hs.some((x) => x.luz && !x.agua) : !hs.find((x) => x.luz).agua, 'luz sem água em falta: ' + s + ' ' + contexto);
+      } else if (e.codigo === 'estoma_aberto_sem_luz') {
+        assert.equal(e.valor, valor((x) => x.agua), s + ' ' + contexto);
+        assert.ok(contexto === 'quantas' ? hs.some((x) => x.agua && !x.luz) : !hs.find((x) => x.agua).luz, 'água sem luz em falta: ' + s + ' ' + contexto);
+      } else if (e.codigo === 'co2_nao_afeta_o_estoma') {
+        assert.equal(e.valor, valor((x) => x.luz && x.agua), s + ' ' + contexto);
+        assert.ok(contexto === 'quantas' ? hs.some((x) => x.luz && x.agua && x.co2) : hs.find((x) => x.luz && x.agua).co2, 'CO₂ alto em falta: ' + s + ' ' + contexto);
+      } else {
+        assert.equal(e.codigo, 'contou_as_horas_com_o_estoma_fechado');
+        assert.equal(e.valor, valor((x) => !ab(x)) === undefined ? undefined : (contexto === 'quantas' ? 6 - p.resposta : valor((x) => !ab(x))), s + ' ' + contexto);
+      }
+    }
+  }
+  assert.ok(vistos.has('co2_nao_afeta_o_estoma') && vistos.has('estoma_aberto_sem_luz') && vistos.has('estoma_aberto_so_pela_luz'));
+  assert.ok(!d.codigos.includes('estoma_aberto_so_pela_agua'));
+});
+
+test('estoma: «aberto com CO₂ alto» é sempre co2_nao_afeta_o_estoma (estoma, hora e dia); co2_alto_abre_o_estoma não sai dos geradores', () => {
+  const fonte = fs.readFileSync(FICHEIRO, 'utf8');
+  assert.ok(!fonte.includes('co2_alto_abre_o_estoma') && !fonte.includes('estoma_aberto_so_pela_agua'));
+  for (const id of ['trocas-plantas-estoma', 'trocas-plantas-hora']) for (const p of itens(id, 400)) {
+    for (const e of p.errosTipicos) assert.ok(e.codigo !== 'co2_alto_abre_o_estoma', id);
+  }
+});
+
+test('estrutura, contexto «meio»: o meio e a atividade dão a estrutura; inclui o anfíbio (pulmões simples e pele); cada valor ≥ 4 situações', () => {
+  const c = corpusDe('trocas-animais-estrutura', 'meio');
+  for (const v of ['branquias', 'pulmoes', 'traqueias', 'tegumento', 'pulmoesPele']) assert.ok(c.filter((e) => e.certo === v).length >= 4, v);
+  for (const e of c) assert.ok(!/brânquias|pulmões|traqueias|tegumento/i.test(e.texto), e.id + ' dá o nome da estrutura: ' + e.texto);
+  for (const p of itens('trocas-animais-estrutura', 40, ['escolha'])) if (p.contexto === 'meio') assert.ok(/convém a cada um, pelo meio e pela atividade/.test(p.enunciado));
+});
+
+test('superfície, contexto «estrutura»: sacos aéreos (ar novo, fluxo unidirecional) mantêm o gradiente; a verificação não repete a chave', () => {
+  const c = corpusDe('trocas-animais-superficie', 'estrutura');
+  assert.ok(c.filter((e) => e.estrutura === 'fluxoAr' && e.certo === 'gradiente').length >= 2);
+  for (const e of c.filter((x) => x.certo === 'area')) assert.ok(!/sangue|água|ventila|renova/i.test(e.texto), e.id + ': a área descreve-se só por número, dobras e tamanho: ' + e.texto);
+  const d = G.obter('trocas-animais-superficie');
+  for (const ctx of ['caracteristica', 'estrutura']) for (const p of itens('trocas-animais-superficie', 30, ['escolha', 'vf'])) if (p.contexto === ctx) assert.ok(d.verificarIndependente(p));
+});
+
+test('lática: o código das situações de bactérias e laticínios é outro que o do músculo; a «cãibra» não aparece (não está na página)', () => {
+  const c = corpusDe('respiracao-fermentacao-processo', 'produto');
+  for (const e of c) assert.ok(!/cãibra/i.test(e.texto), e.id);
+  assert.ok(c.filter((e) => e.certo === 'latica' && e.codigo === 'latica_de_bacterias_como_alcoolica').length >= 3);
 });

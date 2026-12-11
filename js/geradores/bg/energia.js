@@ -466,12 +466,12 @@ globalThis.Manual = globalThis.Manual || {};
     pr('p-alc-4', 'uma suspensão de levedura de padeiro com glicose, de onde sai um gás que turva a água de cal', 'alcoolica', 'latica', { produto: 'CO₂' }),
     pr('p-alc-5', 'leveduras num tubo com glicose, de onde sai um gás que enche um balão', 'alcoolica', 'latica', { produto: 'CO₂' }),
     pr('p-alc-6', 'o sumo de uva a fermentar nos primeiros dias, com muitas bolhas de gás', 'alcoolica', 'latica', { produto: 'CO₂' }),
-    pr('p-lat-1', 'o leite que coagula e se transforma em iogurte, por ação de bactérias', 'latica', 'alcoolica', { produto: 'ácido lático' }),
-    pr('p-lat-2', 'as células musculares de um atleta, que ficam com cãibras depois de um esforço intenso', 'latica', 'alcoolica', { produto: 'ácido lático' }),
-    pr('p-lat-3', 'o queijo que se forma a partir do leite, por ação de bactérias', 'latica', 'alcoolica', { produto: 'ácido lático' }),
+    pr('p-lat-1', 'o leite que coagula e se transforma em iogurte, por ação de bactérias', 'latica', 'alcoolica', { produto: 'ácido lático', codigo: 'latica_de_bacterias_como_alcoolica' }),
+    pr('p-lat-2', 'as células musculares de um atleta numa corrida muito intensa, em que o O₂ chega em quantidade insuficiente', 'latica', 'alcoolica', { produto: 'ácido lático' }),
+    pr('p-lat-3', 'o queijo que se forma a partir do leite, por ação de bactérias', 'latica', 'alcoolica', { produto: 'ácido lático', codigo: 'latica_de_bacterias_como_alcoolica' }),
     pr('p-lat-4', 'um músculo que, com pouco O₂, acumula uma substância que baixa o pH das células', 'latica', 'alcoolica', { produto: 'ácido lático' }),
-    pr('p-lat-5', 'o leite que azeda e fica com o pH mais baixo, por ação de bactérias', 'latica', 'alcoolica', { produto: 'ácido lático' }),
-    pr('p-lat-6', 'uma cultura de bactérias em que não se liberta gás nenhum e o pH baixa', 'latica', 'alcoolica', { produto: 'ácido lático' }),
+    pr('p-lat-5', 'o leite que azeda e fica com o pH mais baixo, por ação de bactérias', 'latica', 'alcoolica', { produto: 'ácido lático', codigo: 'latica_de_bacterias_como_alcoolica' }),
+    pr('p-lat-6', 'uma cultura de bactérias em que não se liberta gás nenhum e o pH baixa', 'latica', 'alcoolica', { produto: 'ácido lático', codigo: 'latica_de_bacterias_como_alcoolica' }),
   ];
   const PROC_TXT = { aerobia: 'a respiração aeróbia', fermentacao: 'a fermentação' };
   const FERM_TXT = { alcoolica: 'alcoólica', latica: 'lática' };
@@ -596,7 +596,7 @@ globalThis.Manual = globalThis.Manual || {};
   // ---------------------------------------------------------------- dados da atividade com leveduras: os quatro tubos (Manual.biologia.co2Leveduras)
   // Quatro tubos com a mesma massa de levedura, 10 minutos (o tempo da atividade da página): ótimo (com glicose), abaixo do ótimo, acima do
   // ótimo (ainda sem desnaturar) e controlo sem glicose (0 mL). Os volumes vêm de co2Leveduras mais um ruído de ± 0,2 mL (arredondado a
-  // 0,1), que não troca a ordem das condições (a diferença mínima entre o ótimo e os outros é de 0,8 mL). A letra de cada tubo é sorteada
+  // 0,1), que não troca a ordem das condições (a diferença mínima entre o ótimo e os outros, sem ruído, é bem maior do que o ruído; `limites` exige 0,4 mL). A letra de cada tubo é sorteada
   // independentemente do papel do tubo, por isso o conjunto das opções («o tubo A»…«o tubo D») não revela a resposta.
   const MIN_LEV = 10;
   const ROLES = ['otimo', 'baixo', 'alto', 'controlo'];
@@ -718,7 +718,7 @@ globalThis.Manual = globalThis.Manual || {};
     ['e-fe-9', 'uma folha de uma planta ao sol, com água no solo, numa atmosfera com muito CO₂', true, true, true, 'co2'],
   ];
   const CODIGO_ESTOMA_ABERTO_COMO_FECHADO = { nenhuma: 'estoma_fechado_com_luz_e_agua' };
-  const CODIGO_ESTOMA_FECHADO_COMO_ABERTO = { luz: 'estoma_aberto_sem_luz', agua: 'estoma_aberto_so_pela_luz', co2: 'co2_alto_abre_o_estoma' };
+  const CODIGO_ESTOMA_FECHADO_COMO_ABERTO = { luz: 'estoma_aberto_sem_luz', agua: 'estoma_aberto_so_pela_luz', co2: 'co2_nao_afeta_o_estoma' };
   const CODIGO_CELULAS = { 'turgidas>flacidas': 'celulas_guarda_flacidas_com_o_estoma_aberto', 'flacidas>turgidas': 'celulas_guarda_turgidas_com_o_estoma_fechado' };
   const regraAbre = (luz, agua, co2) => luz && agua && !co2;
   const estomaSits = (ctx) => FOLHAS.map(([id, texto, luz, agua, co2, causa]) => {
@@ -810,7 +810,7 @@ globalThis.Manual = globalThis.Manual || {};
 
   // ---------------------------------------------------------------- estomas abertos ao longo do dia (dados de seis momentos)
   // Cada momento tem luz, água no solo e CO₂ (alto ou normal) sorteados com probabilidades que dão metade de momentos abertos
-  // (cada uma das condições que abre, com p = ∛0,5; o CO₂ alto, com 1 − p). A resposta aplica Manual.biologia.estadoEstoma a cada momento.
+  // (cada uma das condições que abre, com p = ∛0,56, para que cerca de metade dos momentos tenha o estoma aberto depois de se rejeitarem os dias sem dois erros distintos; o CO₂ alto, com 1 − p). A resposta aplica Manual.biologia.estadoEstoma a cada momento.
   const HORAS = [8, 10, 12, 14, 16, 18];
   const P_COND = Math.cbrt(0.56);
   const abertoEm = (x) => Bio().estadoEstoma({ luz: x.luz, aguaSolo: x.agua, co2Alto: x.co2 }).ostiolo === 'aberto';
@@ -823,7 +823,7 @@ globalThis.Manual = globalThis.Manual || {};
   const primeiraHora = (hs, f) => { const x = hs.find(f); return x ? x.h : null; };
   registar({
     subtema: 'trocas-plantas', tipo: 'dia', nome: 'Estomas ao longo do dia: quantos momentos abertos e quando abriu pela primeira vez', formatos: ['numerica'], contextos: ['quantas', 'primeira'],
-    codigos: ['estoma_aberto_so_pela_luz', 'estoma_aberto_so_pela_agua', 'co2_nao_afeta_o_estoma', 'contou_as_horas_com_o_estoma_fechado'],
+    codigos: ['estoma_aberto_so_pela_luz', 'estoma_aberto_sem_luz', 'co2_nao_afeta_o_estoma', 'contou_as_horas_com_o_estoma_fechado'],
     gerar(semente, { contexto, rng }) {
       return tentar(() => {
         const hs = sortearHoras(rng);
@@ -832,12 +832,13 @@ globalThis.Manual = globalThis.Manual || {};
         if (contexto === 'quantas') {
           resposta = abertos.length;
           if (resposta < 2 || resposta > 5) return null;
-          erros = [
-            { codigo: 'estoma_aberto_so_pela_luz', valor: hs.filter((x) => x.luz).length, explicacao: 'Respondeste ' + hs.filter((x) => x.luz).length + ': contaste os momentos com luz, mas a luz só abre o estoma se houver água; sem água o estoma fecha, mesmo com luz.' },
-            { codigo: 'estoma_aberto_so_pela_agua', valor: hs.filter((x) => x.agua).length, explicacao: 'Respondeste ' + hs.filter((x) => x.agua).length + ': contaste os momentos com água no solo, mas sem luz o estoma não abre, mesmo com água.' },
-            { codigo: 'co2_nao_afeta_o_estoma', valor: hs.filter((x) => x.luz && x.agua).length, explicacao: 'Respondeste ' + hs.filter((x) => x.luz && x.agua).length + ': contaste os momentos com luz e com água, mas o CO₂ alto também fecha o estoma.' },
-            { codigo: 'contou_as_horas_com_o_estoma_fechado', valor: 6 - resposta, explicacao: 'Respondeste ' + (6 - resposta) + ': contaste os momentos com o estoma fechado, e não os com o estoma aberto (' + resposta + ').' },
-          ];
+          const nLuz = hs.filter((x) => x.luz).length, nAgua = hs.filter((x) => x.agua).length, nLuzAgua = hs.filter((x) => x.luz && x.agua).length;
+          // cada erro só se emite se a sua premissa for verdadeira nestes dados (a explicação tem de ser verdadeira para eles)
+          erros = [];
+          if (hs.some((x) => x.luz && !x.agua)) erros.push({ codigo: 'estoma_aberto_so_pela_luz', valor: nLuz, explicacao: 'Respondeste ' + nLuz + ': contaste os momentos com luz, mas a luz só abre o estoma se houver água; sem água o estoma fecha, mesmo com luz.' });
+          if (hs.some((x) => x.agua && !x.luz)) erros.push({ codigo: 'estoma_aberto_sem_luz', valor: nAgua, explicacao: 'Respondeste ' + nAgua + ': contaste os momentos com água no solo, mas sem luz o estoma não abre, mesmo com água.' });
+          if (hs.some((x) => x.luz && x.agua && x.co2)) erros.push({ codigo: 'co2_nao_afeta_o_estoma', valor: nLuzAgua, explicacao: 'Respondeste ' + nLuzAgua + ': contaste os momentos com luz e com água, mas o CO₂ alto também fecha o estoma.' });
+          erros.push({ codigo: 'contou_as_horas_com_o_estoma_fechado', valor: 6 - resposta, explicacao: 'Respondeste ' + (6 - resposta) + ': contaste os momentos com o estoma fechado, e não os com o estoma aberto (' + resposta + ').' });
           enunciado = ENUNCIADO_DIA(hs) + 'Em quantos destes seis momentos o estoma está aberto?';
           unidade = 'momentos';
           calculo = txt('abertos') + ' = ' + resposta;
@@ -845,10 +846,12 @@ globalThis.Manual = globalThis.Manual || {};
         } else {
           resposta = primeiraHora(hs, abertoEm);
           if (resposta === null) return null;
+          const pLuz = hs.find((x) => x.luz), pAgua = hs.find((x) => x.agua), pLuzAgua = hs.find((x) => x.luz && x.agua);
+          // cada valor só entra se a explicação for verdadeira nestes dados
           const valores = [
-            ['estoma_aberto_so_pela_luz', primeiraHora(hs, (x) => x.luz), 'o primeiro momento com luz', 'a luz só abre o estoma se houver água; sem água o estoma fecha, mesmo com luz'],
-            ['estoma_aberto_so_pela_agua', primeiraHora(hs, (x) => x.agua), 'o primeiro momento com água no solo', 'sem luz o estoma não abre, mesmo com água'],
-            ['co2_nao_afeta_o_estoma', primeiraHora(hs, (x) => x.luz && x.agua), 'o primeiro momento com luz e com água', 'o CO₂ alto também fecha o estoma'],
+            ['estoma_aberto_so_pela_luz', pLuz && !pLuz.agua ? pLuz.h : null, 'o primeiro momento com luz', 'a luz só abre o estoma se houver água; sem água o estoma fecha, mesmo com luz'],
+            ['estoma_aberto_sem_luz', pAgua && !pAgua.luz ? pAgua.h : null, 'o primeiro momento com água no solo', 'sem luz o estoma não abre, mesmo com água'],
+            ['co2_nao_afeta_o_estoma', pLuzAgua && pLuzAgua.co2 ? pLuzAgua.h : null, 'o primeiro momento com luz e com água', 'o CO₂ alto também fecha o estoma'],
             ['contou_as_horas_com_o_estoma_fechado', primeiraHora(hs, (x) => !abertoEm(x)), 'o primeiro momento com o estoma fechado', 'o que se pergunta é o primeiro momento com o estoma aberto'],
           ];
           erros = valores.filter((v) => v[1] !== null).map((v) => ({ codigo: v[0], valor: v[1], explicacao: 'Respondeste ' + v[1] + ' h: foi ' + v[2] + ', mas ' + v[3] + '.' }));
@@ -879,7 +882,7 @@ globalThis.Manual = globalThis.Manual || {};
   // (e o aluno responda falso) quer seja falsa (e responda verdadeiro), porque o erro de ideia é o mesmo.
   registar({
     subtema: 'trocas-plantas', tipo: 'hora', nome: 'Estomas ao longo do dia: o estado do estoma num momento', formatos: ['vf'],
-    codigos: ['estoma_fechado_com_luz_e_agua', 'estoma_aberto_sem_luz', 'estoma_aberto_so_pela_luz', 'co2_alto_abre_o_estoma'],
+    codigos: ['estoma_fechado_com_luz_e_agua', 'estoma_aberto_sem_luz', 'estoma_aberto_so_pela_luz', 'co2_nao_afeta_o_estoma'],
     gerar(semente, { rng }) {
       return tentar(() => {
         const hs = sortearHoras(rng);
@@ -889,7 +892,7 @@ globalThis.Manual = globalThis.Manual || {};
         const x = escolher(rng, candidatos);
         const verdadeira = rng() < 0.5;
         const afirmaAberto = verdadeira ? querAberto : !querAberto;
-        const codigo = querAberto ? 'estoma_fechado_com_luz_e_agua' : !x.luz ? 'estoma_aberto_sem_luz' : !x.agua ? 'estoma_aberto_so_pela_luz' : 'co2_alto_abre_o_estoma';
+        const codigo = querAberto ? 'estoma_fechado_com_luz_e_agua' : !x.luz ? 'estoma_aberto_sem_luz' : !x.agua ? 'estoma_aberto_so_pela_luz' : 'co2_nao_afeta_o_estoma';
         const razao = razaoHora(x);
         return {
           enunciado: ENUNCIADO_DIA(hs) + 'Às ' + x.h + ' h, o estoma está ' + (afirmaAberto ? 'aberto' : 'fechado') + '.',
@@ -916,6 +919,9 @@ globalThis.Manual = globalThis.Manual || {};
   // ---------------------------------------------------------------- estrutura respiratória e ventilação
   const an = sit(FONTE_TAN);
   const ESTR_TXT = { tegumento: 'o tegumento (a pele)', traqueias: 'traqueias', branquias: 'brânquias', pulmoes: 'pulmões' };
+  const VENT_DE = { peixe: 'unidirecional', ave: 'unidirecional', mamifero: 'doisSentidos' };
+  // «meio»: o meio e a atividade do animal dão a estrutura (tipo → estrutura, pela página «Trocas gasosas nos animais»)
+  const TIPO_ESTR = { aquatico: 'branquias', terrestreAtivo: 'pulmoes', terrestreArticulado: 'traqueias', terrestreMole: 'tegumento', duplo: 'pulmoesPele' };
   const ESTRUTURA_DE = { minhoca: 'tegumento', inseto: 'traqueias', peixe: 'branquias', ave: 'pulmoes', mamifero: 'pulmoes' };
   const ESTRUTURA = [
     an('es-i-1', 'o gafanhoto', 'traqueias', 'tegumento', { animal: 'inseto', codigo: 'inseto_com_respiracao_cutanea' }),
@@ -937,6 +943,47 @@ globalThis.Manual = globalThis.Manual || {};
     an('es-g-1', 'o golfinho', 'pulmoes', 'branquias', { animal: 'mamifero', codigo: 'mamifero_marinho_com_branquias' }),
     an('es-g-2', 'a baleia-azul', 'pulmoes', 'branquias', { animal: 'mamifero', codigo: 'mamifero_marinho_com_branquias' }),
   ];
+  const MEIO = [
+    an('me-b-1', 'um animal que vive no mar, nada depressa e precisa de muito O₂, que apanha dissolvido na água', 'branquias', 'pulmoes', { tipo: 'aquatico', codigo: 'peixe_com_pulmoes' }),
+    an('me-b-2', 'um animal de água doce, muito ativo, que tira da água o O₂ de que precisa', 'branquias', 'pulmoes', { tipo: 'aquatico', codigo: 'peixe_com_pulmoes' }),
+    an('me-b-3', 'um animal que passa a vida debaixo de água e se desloca em grandes cardumes', 'branquias', 'pulmoes', { tipo: 'aquatico', codigo: 'peixe_com_pulmoes' }),
+    an('me-b-4', 'um animal aquático, de corpo alongado, que nunca sai da água e nada todo o dia', 'branquias', 'pulmoes', { tipo: 'aquatico', codigo: 'peixe_com_pulmoes' }),
+    an('me-p-1', 'um animal terrestre e muito ativo, que corre ou voa e precisa de muito O₂ do ar', 'pulmoes', 'traqueias', { tipo: 'terrestreAtivo', codigo: 'vertebrado_com_traqueias' }),
+    an('me-p-2', 'um animal terrestre de grande porte, que corre todos os dias e gasta muita energia', 'pulmoes', 'tegumento', { tipo: 'terrestreAtivo', codigo: 'ave_e_mamifero_com_respiracao_cutanea' }),
+    an('me-p-3', 'um animal que voa a grande altitude, com enormes necessidades de O₂', 'pulmoes', 'traqueias', { tipo: 'terrestreAtivo', codigo: 'vertebrado_com_traqueias' }),
+    an('me-p-4', 'um animal que vive no mar, mas sobe à superfície para respirar o ar', 'pulmoes', 'branquias', { tipo: 'terrestreAtivo', codigo: 'mamifero_marinho_com_branquias' }),
+    an('me-p-5', 'um animal que mergulha fundo no oceano, mas sobe à superfície para respirar ar', 'pulmoes', 'branquias', { tipo: 'terrestreAtivo', codigo: 'mamifero_marinho_com_branquias' }),
+    an('me-p-6', 'um animal terrestre muito ativo, de pele seca coberta de pelo ou penas', 'pulmoes', 'pulmoesPele', { tipo: 'terrestreAtivo', codigo: 'ave_e_mamifero_com_respiracao_cutanea' }),
+    an('me-p-7', 'um animal terrestre que corre ou voa durante horas, com a pele seca', 'pulmoes', 'pulmoesPele', { tipo: 'terrestreAtivo', codigo: 'ave_e_mamifero_com_respiracao_cutanea' }),
+    an('me-t-1', 'um animal terrestre pequeno, com exosqueleto, em que o O₂ chega às células sem passar pelo sangue', 'traqueias', 'pulmoes', { tipo: 'terrestreArticulado', codigo: 'inseto_com_pulmoes' }),
+    an('me-t-2', 'um animal terrestre com seis patas, que voa e tem grandes necessidades de O₂', 'traqueias', 'tegumento', { tipo: 'terrestreArticulado', codigo: 'inseto_com_respiracao_cutanea' }),
+    an('me-t-3', 'um animal terrestre de corpo pequeno e cutícula espessa, em que o sangue não transporta O₂', 'traqueias', 'pulmoes', { tipo: 'terrestreArticulado', codigo: 'inseto_com_pulmoes' }),
+    an('me-t-4', 'um animal terrestre articulado, de corpo pequeno, que salta nos prados e gasta muita energia', 'traqueias', 'tegumento', { tipo: 'terrestreArticulado', codigo: 'inseto_com_respiracao_cutanea' }),
+    an('me-g-1', 'um animal terrestre de corpo mole e cilíndrico, pouco ativo, que vive em solo muito húmido', 'tegumento', 'traqueias', { tipo: 'terrestreMole', codigo: 'minhoca_com_traqueias' }),
+    an('me-g-2', 'um animal que escava galerias no solo, pouco ativo, de pele coberta de muco', 'tegumento', 'pulmoes', { tipo: 'terrestreMole', codigo: 'minhoca_com_pulmoes' }),
+    an('me-g-3', 'um animal sem esqueleto, que sai do solo depois da chuva e seca ao sol', 'tegumento', 'traqueias', { tipo: 'terrestreMole', codigo: 'minhoca_com_traqueias' }),
+    an('me-g-4', 'um animal pouco ativo, de corpo fino, que só sobrevive em ambientes húmidos', 'tegumento', 'pulmoes', { tipo: 'terrestreMole', codigo: 'minhoca_com_pulmoes' }),
+    an('me-g-5', 'um animal de corpo cilíndrico e mole, pouco ativo, que escava o solo húmido', 'tegumento', 'pulmoesPele', { tipo: 'terrestreMole', codigo: 'minhoca_com_pulmoes' }),
+    an('me-g-6', 'um animal pouco ativo, sem esqueleto, que só vive em solos muito húmidos e seca ao sol', 'tegumento', 'pulmoesPele', { tipo: 'terrestreMole', codigo: 'minhoca_com_pulmoes' }),
+    an('me-a-1', 'um animal que vive na água em jovem e em terra em adulto, de pele fina e sempre húmida', 'pulmoesPele', 'pulmoes', { tipo: 'duplo', codigo: 'anfibio_so_com_pulmoes' }),
+    an('me-a-2', 'um animal que vive junto de lagoas, salta para a água e tem a pele sempre húmida', 'pulmoesPele', 'tegumento', { tipo: 'duplo', codigo: 'anfibio_so_com_respiracao_cutanea' }),
+    an('me-a-3', 'um animal de pele nua e húmida, que vive tanto na água como em terra', 'pulmoesPele', 'pulmoes', { tipo: 'duplo', codigo: 'anfibio_so_com_pulmoes' }),
+    an('me-a-4', 'um animal com metamorfose, que em adulto vive em terra, mas tem de manter a pele húmida', 'pulmoesPele', 'tegumento', { tipo: 'duplo', codigo: 'anfibio_so_com_respiracao_cutanea' }),
+  ];
+  const CLAUSULA_MEIO = {
+    tegumento: 'pelo tegumento, a pele fina e húmida do animal',
+    traqueias: 'por traqueias, tubos que levam o ar às células',
+    branquias: 'por brânquias, com filamentos e lamelas finas',
+    pulmoes: 'por pulmões, uma superfície respiratória interna',
+    pulmoesPele: 'por pulmões simples e pela pele húmida',
+  };
+  const EXPLICA_MEIO = {
+    branquias: 'O O₂ difunde-se pior na água do que no ar, por isso um animal aquático ativo tem brânquias, com lamelas muito finas e vascularizadas, e ventila-as muito.',
+    pulmoes: 'No ar, as superfícies respiratórias são internas para perder menos água: um animal terrestre muito ativo tem pulmões, com muita área para trocar muito O₂.',
+    traqueias: 'No inseto, o O₂ chega às células pelas traqueias, e não pelo sangue (a hemolinfa), o que serve um animal pequeno e muito ativo.',
+    tegumento: 'Um animal pouco ativo, de pele fina e húmida, troca os gases pelo tegumento, e por isso tem de viver em sítios húmidos.',
+    pulmoesPele: 'O anfíbio tem pulmões simples e a respiração cutânea completa-os: a pele troca gases se estiver húmida, em terra ou na água.',
+  };
   const VENTILACAO = [
     an('ve-p-1', 'a sardinha', 'unidirecional', 'doisSentidos', { animal: 'peixe', codigo: 'peixe_com_ventilacao_em_dois_sentidos' }),
     an('ve-p-2', 'a truta', 'unidirecional', 'doisSentidos', { animal: 'peixe', codigo: 'peixe_com_ventilacao_em_dois_sentidos' }),
@@ -967,59 +1014,66 @@ globalThis.Manual = globalThis.Manual || {};
   };
   const CLAUSULA_VENTILACAO = {
     unidirecional: 'a água ou o ar atravessa as superfícies de troca do animal descrito num único sentido (fluxo unidirecional)',
-    doisSentidos: 'o ar entra e sai pelo mesmo caminho no animal descrito (ventilação em dois sentidos)',
+    doisSentidos: 'a água ou o ar entra e sai pelo mesmo caminho no animal descrito (ventilação em dois sentidos)',
   };
   registarGrelha({
-    subtema: 'trocas-animais', tipo: 'estrutura', nome: 'Estrutura respiratória e ventilação de cada animal', contextos: ['estrutura', 'ventilacao'],
-    situacoes: (ctx) => (ctx === 'estrutura' ? ESTRUTURA : VENTILACAO),
-    criterio: (ctx) => ({ passo: 'Lembrar a estrutura respiratória de cada animal', porque: ctx === 'estrutura'
+    subtema: 'trocas-animais', tipo: 'estrutura', nome: 'Estrutura respiratória e ventilação de cada animal', contextos: ['estrutura', 'ventilacao', 'meio'],
+    situacoes: (ctx) => (ctx === 'estrutura' ? ESTRUTURA : ctx === 'meio' ? MEIO : VENTILACAO),
+    criterio: (ctx) => ctx === 'meio' ? ({ passo: 'Lembrar a relação entre a estrutura, a atividade e o meio', porque: 'Em geral, quanto maior a atividade e as necessidades de O₂, mais eficiente é a estrutura. O meio também conta: na água é preciso ventilar muito e ter lamelas com contracorrente; no ar, as superfícies são internas para perder menos água.' }) : ({ passo: ctx === 'estrutura' ? 'Lembrar a estrutura respiratória de cada animal' : 'Lembrar o sentido da ventilação de cada animal', porque: ctx === 'estrutura'
       ? 'Na minhoca, a troca faz-se pelo tegumento, a pele. No inseto (por exemplo, o gafanhoto), o corpo tem aberturas pequenas, os espiráculos, de onde saem tubos ramificados, as traqueias, até às traqueíolas, finíssimas, que chegam a quase todas as células. No peixe, as brânquias têm arcos branquiais com filamentos, e cada filamento tem lamelas, muito finas, vascularizadas e numerosas. Os pulmões são superfícies respiratórias internas, adaptadas ao meio aéreo.'
       : 'A água entra pela boca, passa pelas brânquias e sai pelo opérculo: é uma ventilação unidirecional, num só sentido. Na ave, o pulmão é pequeno e liga-se a sacos aéreos: o ar passa pelos parabrônquios num só sentido (fluxo unidirecional), por isso chega ar novo às superfícies de troca na inspiração e na expiração. No mamífero, o ar passa pela traqueia, pelos brônquios e pelos bronquíolos até aos alvéolos, bolsas minúsculas rodeadas de capilares, onde se faz a hematose; o ar entra e sai pelo mesmo caminho, e por isso a ventilação é em dois sentidos (inspiração e expiração).' }),
-    explica: (ctx, s) => (ctx === 'estrutura' ? EXPLICA_ESTRUTURA[s.animal] : EXPLICA_VENTILACAO[s.animal]),
-    enunciado2: (ctx, s1, s2) => 'Considera dois animais. O primeiro é ' + s1.texto + '; o segundo é ' + s2.texto + '. ' + (ctx === 'estrutura' ? 'Por que estrutura respira cada um?' : 'Como é a ventilação das superfícies de troca de cada um?'),
+    explica: (ctx, s) => (ctx === 'meio' ? EXPLICA_MEIO[s.certo] : ctx === 'estrutura' ? EXPLICA_ESTRUTURA[s.animal] : EXPLICA_VENTILACAO[s.animal]),
+    enunciado2: (ctx, s1, s2) => 'Considera dois animais. O primeiro é ' + s1.texto + '; o segundo é ' + s2.texto + '. ' + (ctx === 'meio' ? 'Que estrutura respiratória convém a cada um, pelo meio e pela atividade?' : ctx === 'estrutura' ? 'Por que estrutura respira cada um?' : 'Como é a ventilação das superfícies de troca de cada um?'),
     enunciado1: (ctx, s) => 'Considera ' + s.texto + '. ',
-    clausula: (ctx, v) => (ctx === 'estrutura' ? 'o animal descrito respira ' + ({ tegumento: 'pelo tegumento', traqueias: 'por traqueias', branquias: 'por brânquias', pulmoes: 'por pulmões' })[v] : CLAUSULA_VENTILACAO[v]),
+    clausula: (ctx, v) => ctx === 'meio' ? 'o animal descrito respira ' + CLAUSULA_MEIO[v] : (ctx === 'estrutura' ? 'o animal descrito respira ' + ({ tegumento: 'pelo tegumento', traqueias: 'por traqueias', branquias: 'por brânquias', pulmoes: 'por pulmões' })[v] : CLAUSULA_VENTILACAO[v]),
     codigos: {},
-    duplo: (ctx) => (ctx === 'estrutura' ? 'errou_a_estrutura_respiratoria_dos_dois_animais' : 'errou_a_ventilacao_dos_dois_animais'),
-    verificar: (ctx, s) => (ctx === 'estrutura' ? ESTRUTURA_DE[s.animal] : ({ peixe: 'unidirecional', ave: 'unidirecional', mamifero: 'doisSentidos' })[s.animal]),
-    passoVer: (ctx) => (ctx === 'estrutura' ? 'Ver a estrutura respiratória do animal' : 'Ver o sentido da ventilação do animal'),
-    calc: (ctx, s) => txt(sa(s.animal)) + ' \\Rightarrow ' + txt(sa(String(ctx === 'estrutura' ? ESTRUTURA_DE[s.animal] : s.certo))),
+    duplo: (ctx) => (ctx === 'estrutura' || ctx === 'meio' ? 'errou_a_estrutura_respiratoria_dos_dois_animais' : 'errou_a_ventilacao_dos_dois_animais'),
+    verificar: (ctx, s) => (ctx === 'meio' ? TIPO_ESTR[s.tipo] : ctx === 'estrutura' ? ESTRUTURA_DE[s.animal] : VENT_DE[s.animal]),
+    passoVer: (ctx) => (ctx === 'meio' ? 'Ver o que o meio e a atividade pedem à estrutura' : ctx === 'estrutura' ? 'Ver a estrutura respiratória do animal' : 'Ver o sentido da ventilação do animal'),
+    calc: (ctx, s) => txt(sa(ctx === 'meio' ? s.tipo : s.animal)) + ' \\Rightarrow ' + txt(sa(String(ctx === 'meio' ? TIPO_ESTR[s.tipo] : ctx === 'estrutura' ? ESTRUTURA_DE[s.animal] : VENT_DE[s.animal]))),
   });
 
   // ---------------------------------------------------------------- características e estruturas da superfície respiratória
   const su = sit(FONTE_TAN);
   const CARAC_TXT = { fina: 'ser fina', humida: 'ser húmida', grande: 'ser grande', vascularizada: 'ser vascularizada' };
+  const INDICIO_CARAC = { camadas: 'fina', distancia: 'fina', muco: 'humida', pelicula: 'humida', numero: 'grande', dobras: 'grande', capilares: 'vascularizada', sangue: 'vascularizada' };
+  // o que cada estrutura faz pela troca gasosa (página «Trocas gasosas nos animais»): aumenta a área ou mantém o gradiente
+  const EFEITO_DE = { alveolos: 'area', lamelas: 'area', dobras: 'area', filamentos: 'area', contracorrente: 'gradiente', ventilacao: 'gradiente', sangue: 'gradiente', fluxoAr: 'gradiente' };
   const SUPERFICIE = [
-    su('sc-f-1', 'a parede de um alvéolo tem uma só camada de células achatadas', 'fina', 'humida', { codigo: 'espessura_como_humidade' }),
-    su('sc-f-2', 'entre a água e o sangue das lamelas das brânquias há apenas uma ou duas camadas de células', 'fina', 'humida', { codigo: 'espessura_como_humidade' }),
-    su('sc-f-3', 'o O₂ percorre uma distância muito curta entre o alvéolo e o capilar', 'fina', 'vascularizada', { codigo: 'espessura_como_vascularizacao' }),
-    su('sc-f-4', 'a barreira entre o meio e o sangue é estreita', 'fina', 'vascularizada', { codigo: 'espessura_como_vascularizacao' }),
-    su('sc-h-1', 'a pele da minhoca está coberta de muco', 'humida', 'fina', { codigo: 'humidade_como_espessura' }),
-    su('sc-h-2', 'a superfície interna dos alvéolos está coberta por uma película de água', 'humida', 'fina', { codigo: 'humidade_como_espessura' }),
-    su('sc-h-3', 'a pele de uma rã mantém-se sempre molhada, mesmo fora da água', 'humida', 'grande', { codigo: 'humidade_como_area' }),
-    su('sc-h-4', 'a minhoca sai dos solos secos e procura solos encharcados quando a pele começa a secar', 'humida', 'grande', { codigo: 'humidade_como_area' }),
-    su('sc-g-1', 'os pulmões de um mamífero têm milhões de alvéolos', 'grande', 'humida', { codigo: 'area_como_humidade' }),
-    su('sc-g-2', 'cada filamento das brânquias tem muitas lamelas, que multiplicam o contacto com a água', 'grande', 'humida', { codigo: 'area_como_humidade' }),
-    su('sc-g-3', 'as dobras dos pulmões aumentam a superfície em contacto com o ar', 'grande', 'vascularizada', { codigo: 'area_como_vascularizacao' }),
-    su('sc-g-4', 'um pulmão com muitos alvéolos pequenos tem mais superfície do que um saco liso do mesmo volume', 'grande', 'vascularizada', { codigo: 'area_como_vascularizacao' }),
-    su('sc-v-1', 'por baixo da pele da minhoca há uma rede de capilares', 'vascularizada', 'grande', { codigo: 'vascularizacao_como_area' }),
-    su('sc-v-2', 'cada alvéolo está rodeado por uma rede de capilares', 'vascularizada', 'grande', { codigo: 'vascularizacao_como_area' }),
-    su('sc-v-3', 'as lamelas das brânquias estão cheias de capilares, por onde passa o sangue', 'vascularizada', 'fina', { codigo: 'vascularizacao_como_espessura' }),
-    su('sc-v-4', 'o sangue que passa junto à superfície respiratória leva o O₂ e traz o CO₂, mantendo o gradiente', 'vascularizada', 'fina', { codigo: 'vascularizacao_como_espessura' }),
+    su('sc-f-1', 'a parede de um alvéolo tem uma só camada de células achatadas', 'fina', 'humida', { indicio: 'camadas', codigo: 'espessura_como_humidade' }),
+    su('sc-f-2', 'entre a água e o sangue das lamelas das brânquias há apenas uma ou duas camadas de células', 'fina', 'humida', { indicio: 'camadas', codigo: 'espessura_como_humidade' }),
+    su('sc-f-3', 'o O₂ percorre uma distância muito curta entre o alvéolo e o capilar', 'fina', 'vascularizada', { indicio: 'distancia', codigo: 'espessura_como_vascularizacao' }),
+    su('sc-f-4', 'a barreira entre o meio e o sangue é estreita', 'fina', 'vascularizada', { indicio: 'distancia', codigo: 'espessura_como_vascularizacao' }),
+    su('sc-h-1', 'a pele da minhoca está coberta de muco', 'humida', 'fina', { indicio: 'muco', codigo: 'humidade_como_espessura' }),
+    su('sc-h-2', 'a superfície interna dos alvéolos está coberta por uma película de água', 'humida', 'fina', { indicio: 'pelicula', codigo: 'humidade_como_espessura' }),
+    su('sc-h-3', 'a pele de uma rã mantém-se sempre molhada, mesmo fora da água', 'humida', 'grande', { indicio: 'pelicula', codigo: 'humidade_como_area' }),
+    su('sc-h-4', 'a minhoca sai dos solos secos e procura solos húmidos quando a pele começa a secar ao sol', 'humida', 'grande', { indicio: 'muco', codigo: 'humidade_como_area' }),
+    su('sc-g-1', 'os pulmões de um mamífero têm milhões de alvéolos', 'grande', 'humida', { indicio: 'numero', codigo: 'area_como_humidade' }),
+    su('sc-g-2', 'cada filamento das brânquias tem lamelas que multiplicam o contacto com a água', 'grande', 'humida', { indicio: 'numero', codigo: 'area_como_humidade' }),
+    su('sc-g-3', 'as dobras dos pulmões aumentam a superfície em contacto com o ar', 'grande', 'vascularizada', { indicio: 'dobras', codigo: 'area_como_vascularizacao' }),
+    su('sc-g-4', 'um pulmão com muitos alvéolos pequenos tem mais superfície do que um saco liso do mesmo volume', 'grande', 'vascularizada', { indicio: 'dobras', codigo: 'area_como_vascularizacao' }),
+    su('sc-v-1', 'por baixo da pele da minhoca há uma rede de capilares', 'vascularizada', 'grande', { indicio: 'capilares', codigo: 'vascularizacao_como_area' }),
+    su('sc-v-2', 'cada alvéolo está rodeado por uma rede de capilares', 'vascularizada', 'grande', { indicio: 'capilares', codigo: 'vascularizacao_como_area' }),
+    su('sc-v-3', 'as lamelas das brânquias estão cheias de capilares, por onde passa o sangue', 'vascularizada', 'fina', { indicio: 'capilares', codigo: 'vascularizacao_como_espessura' }),
+    su('sc-v-4', 'o sangue que passa junto à superfície respiratória leva o O₂ e traz o CO₂, mantendo o gradiente', 'vascularizada', 'fina', { indicio: 'sangue', codigo: 'vascularizacao_como_espessura' }),
   ];
   const SUPERFICIE_ESTR = [
-    su('se-a-1', 'os milhões de alvéolos de um pulmão, rodeados de capilares com sangue', 'area', 'gradiente', { codigo: 'aumento_da_area_como_manutencao_do_gradiente' }),
-    su('se-a-2', 'as lamelas das brânquias, que multiplicam a superfície em contacto com a água', 'area', 'gradiente', { codigo: 'aumento_da_area_como_manutencao_do_gradiente' }),
-    su('se-a-3', 'os filamentos das brânquias, cada um com muitas lamelas cheias de sangue', 'area', 'gradiente', { codigo: 'aumento_da_area_como_manutencao_do_gradiente' }),
-    su('se-a-4', 'as dobras da superfície respiratória, que põem muita área num espaço pequeno', 'area', 'gradiente', { codigo: 'aumento_da_area_como_manutencao_do_gradiente' }),
-    su('se-a-5', 'os alvéolos, bolsas minúsculas no fim dos bronquíolos', 'area', 'gradiente', { codigo: 'aumento_da_area_como_manutencao_do_gradiente' }),
-    su('se-a-6', 'as lamelas finas e numerosas de cada filamento branquial, onde passa a água', 'area', 'gradiente', { codigo: 'aumento_da_area_como_manutencao_do_gradiente' }),
-    su('se-g-1', 'a circulação do sangue em sentido oposto ao da água nas lamelas (contracorrente)', 'gradiente', 'area', { codigo: 'manutencao_do_gradiente_como_aumento_da_area' }),
-    su('se-g-2', 'a renovação da água junto das brânquias pela ventilação', 'gradiente', 'area', { codigo: 'manutencao_do_gradiente_como_aumento_da_area' }),
-    su('se-g-3', 'o sangue dos capilares, que leva o O₂ e traz o CO₂ da superfície respiratória', 'gradiente', 'area', { codigo: 'manutencao_do_gradiente_como_aumento_da_area' }),
-    su('se-g-4', 'a inspiração e a expiração, que renovam o ar dos alvéolos', 'gradiente', 'area', { codigo: 'manutencao_do_gradiente_como_aumento_da_area' }),
-    su('se-g-5', 'a água que entra pela boca, passa pelas brânquias e sai pelo opérculo', 'gradiente', 'area', { codigo: 'manutencao_do_gradiente_como_aumento_da_area' }),
-    su('se-g-6', 'o fluxo contínuo de sangue nos capilares, que retira o O₂ assim que chega', 'gradiente', 'area', { codigo: 'manutencao_do_gradiente_como_aumento_da_area' }),
+    su('se-a-1', 'os milhões de alvéolos de um pulmão de mamífero, bolsas minúsculas', 'area', 'gradiente', { estrutura: 'alveolos', codigo: 'aumento_da_area_como_manutencao_do_gradiente' }),
+    su('se-a-2', 'as lamelas das brânquias, que são muito numerosas', 'area', 'gradiente', { estrutura: 'lamelas', codigo: 'aumento_da_area_como_manutencao_do_gradiente' }),
+    su('se-a-3', 'os filamentos das brânquias, cada um com muitas lamelas', 'area', 'gradiente', { estrutura: 'filamentos', codigo: 'aumento_da_area_como_manutencao_do_gradiente' }),
+    su('se-a-4', 'as dobras da superfície respiratória, que põem muita área num espaço pequeno', 'area', 'gradiente', { estrutura: 'dobras', codigo: 'aumento_da_area_como_manutencao_do_gradiente' }),
+    su('se-a-5', 'os alvéolos, no fim dos bronquíolos', 'area', 'gradiente', { estrutura: 'alveolos', codigo: 'aumento_da_area_como_manutencao_do_gradiente' }),
+    su('se-a-6', 'as lamelas finas e numerosas de cada filamento do peixe', 'area', 'gradiente', { estrutura: 'lamelas', codigo: 'aumento_da_area_como_manutencao_do_gradiente' }),
+    su('se-a-7', 'os alvéolos, que dividem o pulmão em milhões de bolsas minúsculas', 'area', 'gradiente', { estrutura: 'alveolos', codigo: 'aumento_da_area_como_manutencao_do_gradiente' }),
+    su('se-a-8', 'as dobras da superfície de troca de um peixe, que multiplicam o contacto', 'area', 'gradiente', { estrutura: 'dobras', codigo: 'aumento_da_area_como_manutencao_do_gradiente' }),
+    su('se-g-1', 'a circulação do sangue em sentido oposto ao da água nas lamelas, a contracorrente', 'gradiente', 'area', { estrutura: 'contracorrente', codigo: 'manutencao_do_gradiente_como_aumento_da_area' }),
+    su('se-g-2', 'a renovação da água junto das brânquias', 'gradiente', 'area', { estrutura: 'ventilacao', codigo: 'manutencao_do_gradiente_como_aumento_da_area' }),
+    su('se-g-3', 'o sangue dos capilares, que leva o O₂ e traz o CO₂ da superfície respiratória', 'gradiente', 'area', { estrutura: 'sangue', codigo: 'manutencao_do_gradiente_como_aumento_da_area' }),
+    su('se-g-4', 'a inspiração e a expiração, que renovam o ar dos alvéolos', 'gradiente', 'area', { estrutura: 'ventilacao', codigo: 'manutencao_do_gradiente_como_aumento_da_area' }),
+    su('se-g-5', 'a água que entra pela boca e sai pelo opérculo', 'gradiente', 'area', { estrutura: 'ventilacao', codigo: 'manutencao_do_gradiente_como_aumento_da_area' }),
+    su('se-g-6', 'o fluxo contínuo de sangue nos capilares', 'gradiente', 'area', { estrutura: 'sangue', codigo: 'manutencao_do_gradiente_como_aumento_da_area' }),
+    su('se-g-7', 'o fluxo unidirecional do ar pelos parabrônquios, com os sacos aéreos, que traz ar novo', 'gradiente', 'area', { estrutura: 'fluxoAr', codigo: 'manutencao_do_gradiente_como_aumento_da_area' }),
+    su('se-g-8', 'os sacos aéreos de uma ave, que ajudam o ar a passar sempre no mesmo sentido', 'gradiente', 'area', { estrutura: 'fluxoAr', codigo: 'manutencao_do_gradiente_como_aumento_da_area' }),
   ];
   const EXPLICA_CARAC = {
     fina: 'É a característica de ser fina: o caminho de difusão é curto, por isso os gases atravessam depressa.',
@@ -1035,17 +1089,17 @@ globalThis.Manual = globalThis.Manual || {};
       : 'Superfície grande: há mais área para a difusão, e as dobras (lamelas, alvéolos) aumentam-na. Vascularizada: o sangue leva o O₂ e traz o CO₂, e mantém o gradiente de concentração. Por isso os animais aquáticos têm de renovar a água junto da superfície respiratória (a ventilação).' }),
     explica: (ctx, s) => (ctx === 'caracteristica' ? EXPLICA_CARAC[s.certo]
       : s.certo === 'area' ? 'Aumenta a área da superfície respiratória: há mais área para a difusão, e as dobras (lamelas, alvéolos) aumentam-na.'
-        : 'Mantém o gradiente de concentração: renova a água ou o ar e leva o sangue embora, e assim há sempre mais O₂ de um lado do que do outro.'),
+        : 'Mantém o gradiente de concentração: renova a água ou o ar (na ave, o fluxo unidirecional com os sacos aéreos faz chegar ar novo na inspiração e na expiração) e leva o sangue embora, e assim há sempre mais O₂ de um lado do que do outro.'),
     enunciado2: (ctx, s1, s2) => (ctx === 'caracteristica'
       ? 'Em duas superfícies respiratórias, observa-se o seguinte. Na primeira, ' + s1.texto + '; na segunda, ' + s2.texto + '. Que característica de uma superfície respiratória eficiente ilustra cada uma?'
-      : 'Considera duas estruturas de animais. A primeira é ' + s1.texto + '; a segunda é ' + s2.texto + '. O que faz cada uma pela troca gasosa: aumenta a área ou mantém o gradiente?'),
-    enunciado1: (ctx, s) => (ctx === 'caracteristica' ? 'Numa superfície respiratória, ' + s.texto + '. ' : 'Considera esta estrutura: ' + s.texto + '. '),
+      : 'Considera duas estruturas de animais. Primeira estrutura: ' + s1.texto + '. Segunda estrutura: ' + s2.texto + '. O que faz cada uma pela troca gasosa: aumenta a área ou mantém o gradiente?'),
+    enunciado1: (ctx, s) => (ctx === 'caracteristica' ? 'Numa superfície respiratória, ' + s.texto + '. ' : 'Considera esta estrutura de um animal: ' + s.texto + '. '),
     clausula: (ctx, v) => (ctx === 'caracteristica' ? 'a característica que a situação descrita ilustra é ' + CARAC_TXT[v] : v === 'area' ? 'a estrutura descrita aumenta a área da superfície respiratória' : 'a estrutura descrita mantém o gradiente de concentração'),
     codigos: {},
     duplo: (ctx) => (ctx === 'caracteristica' ? 'errou_a_caracteristica_nas_duas_superficies' : 'errou_a_funcao_das_duas_estruturas'),
-    verificar: (ctx, s) => s.certo,
+    verificar: (ctx, s) => (ctx === 'caracteristica' ? INDICIO_CARAC[s.indicio] : EFEITO_DE[s.estrutura]),
     passoVer: (ctx) => (ctx === 'caracteristica' ? 'Ver que característica a situação ilustra' : 'Ver o que a estrutura faz'),
-    calc: (ctx, s) => txt('situacao') + ' \\Rightarrow ' + txt(sa(s.certo)),
+    calc: (ctx, s) => txt(sa(ctx === 'caracteristica' ? s.indicio : s.estrutura)) + ' \\Rightarrow ' + txt(sa(ctx === 'caracteristica' ? INDICIO_CARAC[s.indicio] : EFEITO_DE[s.estrutura])),
   });
 
   // ---------------------------------------------------------------- vantagem da circulação dupla completa e da contracorrente (só V/F)
@@ -1067,18 +1121,18 @@ globalThis.Manual = globalThis.Manual || {};
   ];
   const co = sit(FONTE_TAN);
   const CONTRA = [
-    co('co-r-1', 'um modelo de brânquia em que o sangue circula nas lamelas em sentido oposto ao da água', 'mantem', 'cai', { sentido: 'oposto' }),
-    co('co-r-2', 'um peixe hipotético, em que a água e o sangue circulam nas lamelas em sentidos opostos', 'mantem', 'cai', { sentido: 'oposto' }),
+    co('co-r-1', 'um modelo de lamela em que o sangue circula em sentido oposto ao da água', 'mantem', 'cai', { sentido: 'oposto' }),
+    co('co-r-2', 'um modelo de lamela em que a água e o sangue circulam em sentidos opostos', 'mantem', 'cai', { sentido: 'oposto' }),
     co('co-r-3', 'um modelo de lamela em que o sangue circula em contracorrente com a água', 'mantem', 'cai', { sentido: 'oposto' }),
-    co('co-r-4', 'um peixe hipotético, em que a água entra por uma ponta da lamela e o sangue pela ponta contrária', 'mantem', 'cai', { sentido: 'oposto' }),
-    co('co-r-5', 'um modelo de peixe em que o sangue circula nas lamelas em sentido oposto ao da água', 'mantem', 'cai', { sentido: 'oposto' }),
-    co('co-r-6', 'um peixe hipotético, em que o sangue circula em contracorrente com a água ao longo da lamela', 'mantem', 'cai', { sentido: 'oposto' }),
-    co('co-h-1', 'um modelo de brânquia em que o sangue circula nas lamelas no mesmo sentido da água', 'cai', 'mantem', { sentido: 'mesmo' }),
-    co('co-h-2', 'um peixe hipotético, em que a água e o sangue circulam nas lamelas no mesmo sentido', 'cai', 'mantem', { sentido: 'mesmo' }),
-    co('co-h-3', 'um modelo de lamela em que o sangue acompanha a água, no mesmo sentido, ao longo da lamela', 'cai', 'mantem', { sentido: 'mesmo' }),
-    co('co-h-4', 'um peixe hipotético, em que a água e o sangue entram juntos numa ponta da lamela e saem juntos na outra', 'cai', 'mantem', { sentido: 'mesmo' }),
-    co('co-h-5', 'um modelo de peixe em que o sangue e a água correm lado a lado e no mesmo sentido', 'cai', 'mantem', { sentido: 'mesmo' }),
-    co('co-h-6', 'um peixe hipotético, em que o sangue circula nas lamelas acompanhando a água, no mesmo sentido', 'cai', 'mantem', { sentido: 'mesmo' }),
+    co('co-r-4', 'um modelo de lamela em que a água entra por uma ponta e o sangue entra pela ponta contrária', 'mantem', 'cai', { sentido: 'oposto' }),
+    co('co-r-5', 'um modelo de lamela em que o sangue vai da saída da água para a entrada da água', 'mantem', 'cai', { sentido: 'oposto' }),
+    co('co-r-6', 'um modelo de lamela em que o sangue corre, a cada ponto, ao encontro da água', 'mantem', 'cai', { sentido: 'oposto' }),
+    co('co-h-1', 'um modelo de lamela em que o sangue circula no mesmo sentido da água', 'cai', 'mantem', { sentido: 'mesmo' }),
+    co('co-h-2', 'um modelo de lamela em que a água e o sangue circulam no mesmo sentido', 'cai', 'mantem', { sentido: 'mesmo' }),
+    co('co-h-3', 'um modelo de lamela em que o sangue acompanha a água ao longo de toda a lamela', 'cai', 'mantem', { sentido: 'mesmo' }),
+    co('co-h-4', 'um modelo de lamela em que a água e o sangue entram juntos numa ponta e saem juntos na outra', 'cai', 'mantem', { sentido: 'mesmo' }),
+    co('co-h-5', 'um modelo de lamela em que o sangue e a água correm lado a lado e no mesmo sentido', 'cai', 'mantem', { sentido: 'mesmo' }),
+    co('co-h-6', 'um modelo de lamela em que o sangue corre, a cada ponto, para onde a água corre', 'cai', 'mantem', { sentido: 'mesmo' }),
   ];
   const CODIGO_CIRC = { 'bem>mistura': 'dupla_completa_como_dupla_incompleta', 'mistura>bem': 'anfibio_com_circulacao_dupla_completa' };
   const CODIGO_CONTRA = { 'mantem>cai': 'contracorrente_sem_gradiente_mantido', 'cai>mantem': 'fluxo_paralelo_com_gradiente_mantido' };
@@ -1090,7 +1144,7 @@ globalThis.Manual = globalThis.Manual || {};
       : 'Nas lamelas o sangue circula em sentido oposto ao da água (contracorrente), por isso o sangue encontra sempre água com mais O₂ do que ele, ao longo de toda a lamela, e o peixe retira muito O₂ da água.' }),
     explica: (ctx, s) => (ctx === 'circulacao'
       ? (s.certo === 'bem' ? 'Na ave e no mamífero o lado direito do coração tem sangue venoso e o esquerdo sangue arterial, sem mistura: o sangue que vai para o corpo é só arterial, bem oxigenado.' : 'No anfíbio o sangue venoso e o arterial misturam-se um pouco no ventrículo: o sangue que vai para o corpo não é só arterial.')
-      : (s.certo === 'mantem' ? 'Com o sangue em sentido oposto ao da água, o sangue encontra sempre água com mais O₂ do que ele, ao longo de toda a lamela: o gradiente mantém-se e o peixe retira muito O₂ da água.' : 'Se o sangue e a água fossem no mesmo sentido, o sangue ganharia O₂ e a água perderia, e os dois ficariam com o mesmo O₂ a meio da lamela: o gradiente iria diminuindo e a troca pararia (é por isso que os peixes têm contracorrente).')),
+      : (s.certo === 'mantem' ? 'Com o sangue em sentido oposto ao da água, o sangue encontra sempre água com mais O₂ do que ele, ao longo de toda a lamela: o gradiente mantém-se e o peixe retira muito O₂ da água.' : 'Se o sangue e a água fossem no mesmo sentido, o sangue ganharia O₂ e a água perderia, e os dois ficariam com o mesmo O₂ a certa altura da lamela: o gradiente iria diminuindo e a troca pararia (é por isso que os peixes têm contracorrente).')),
     enunciado2: () => '',
     enunciado1: (ctx, s) => 'Considera ' + s.texto + '. ',
     clausula: (ctx, v) => (ctx === 'circulacao'
@@ -1134,7 +1188,6 @@ globalThis.Manual = globalThis.Manual || {};
     { codigo: 'errou_o_processo_das_duas_celulas' },
     { codigo: 'errou_o_que_acontece_a_cada_etapa_sem_o2' },
     { codigo: 'errou_o_tipo_de_fermentacao_dos_dois_casos' },
-    { codigo: 'estoma_aberto_sem_luz' },
     { codigo: 'estoma_fechado_com_luz_e_agua' },
     { codigo: 'fermentacao_com_o_atp_da_respiracao' },
     { codigo: 'fermentacao_com_o_atp_do_ciclo_de_krebs' },
