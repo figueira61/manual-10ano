@@ -432,7 +432,7 @@ function cadeias(s) {
   visita([s.essencial, s.resumo, s.quiz]);
   return out;
 }
-const PERMITIDOS = ['O Pedro ofereceu-o à Rita', 'O Pedro ofereceu-lhe um livro', 'Ele quer sair', 'para eles estudarem', 'o qual', 'a qual', 'o quê', 'falta de sujeito'];
+const PERMITIDOS = ['O Pedro ofereceu-o à Rita', 'O Pedro ofereceu-lhe um livro', 'Ele quer sair', 'para eles estudarem', 'o qual', 'a qual', 'o quê', 'falta de sujeito', 'A Ana é-o', 'O Pedro ofereceu à Rita'];
 
 test('Task 5: todo texto entre «» das 3 páginas novas é uma frase do corpus (com pontuação final) ou um fragmento do corpus', () => {
   const { P } = carregarTudo();
@@ -716,6 +716,47 @@ test('anáfora: o exemplo resolvido e os itens batem com o corpus', () => {
   const an5 = info(q.q05);
   assert.equal(an5.catafora, true);
   assert.equal(q.q05.correta, true);
-  // os tipos pedidos nos itens: sinonímia, hiperonímia, elipse
+  // os tipos pedidos nos itens: sinonímia, hiponímia, elipse
   assert.deepEqual(['q02', 'q03', 'q04'].map((k) => info(q[k]).tipo), ['sinonímia', 'hiponímia', 'elipse']);
+});
+
+// A ordem e o comprimento das opções dos itens da Task 5 estão calibrados: os adivinhos de forma e de posição valem ≤ 0,35 também só
+// nestes itens (e não apenas no conjunto do tema). Mexer nas opções obriga a reverificar.
+test('Task 5: os adivinhos de forma e de posição, só nos itens das 3 páginas novas, ≤ 0,35', () => {
+  const ps = subtemas().filter((s) => ['funcoes-sintaticas', 'oracoes', 'coesao-anafora'].includes(s.id)).flatMap((s) => s.quiz).filter((p) => p.tipo === 'escolha');
+  assert.equal(ps.length, 16);
+  const argmax = (xs) => xs.indexOf(Math.max(...xs));
+  const por = (p) => p.opcoes.map((o, i) => i).sort((a, b) => p.opcoes[a].length - p.opcoes[b].length || a - b);
+  const desvio = (p) => {
+    const L = p.opcoes.map((o) => o.length);
+    return argmax(L.map((x, i) => { const r = L.filter((y, j) => j !== i); return Math.abs(x - r.reduce((a, b) => a + b, 0) / r.length); }));
+  };
+  const adivinhos = {
+    'mais longa': (p) => argmax(p.opcoes.map((o) => o.length)),
+    'mais curta': (p) => p.opcoes.map((o) => o.length).indexOf(Math.min(...p.opcoes.map((o) => o.length))),
+    '2.ª por comprimento': (p) => por(p)[1],
+    '3.ª por comprimento': (p) => por(p)[2],
+    'afastada da média': desvio,
+    'sem a fora do padrão, a mais curta': (p) => por(p).filter((i) => i !== desvio(p))[0],
+    'sem a fora do padrão, a mais longa': (p) => por(p).filter((i) => i !== desvio(p)).pop(),
+    primeira: () => 0,
+    segunda: () => 1,
+    terceira: () => 2,
+    'última': (p) => p.opcoes.length - 1,
+  };
+  for (const [nome, f] of Object.entries(adivinhos)) {
+    const taxa = ps.filter((p) => f(p) === p.correta).length / ps.length;
+    assert.ok(taxa <= 0.35, nome + ': ' + taxa.toFixed(3));
+  }
+});
+
+test('Task 5: as opções dos itens de funções têm glosas paralelas (todas com glosa entre parênteses) e a explicação do predicativo diz «o» invariável', () => {
+  const qs = porId()['funcoes-sintaticas'].quiz;
+  for (const q of qs) for (const o of q.opcoes) assert.match(o, /^[A-ZÁ][^()]+ \([^()]+\)$/, q.id + ': ' + o);
+  const q2 = qs[1];
+  assert.ok(/«o» invariável/.test(q2.explicacao) && /A Ana é-o/.test(q2.explicacao));
+  assert.ok(!/não se substitui por «o» nem por «a»/.test(tudo(porId()['funcoes-sintaticas'])));
+  // a elipse não é definida no enunciado
+  const e = porId()['coesao-anafora'].quiz.find((q) => q.id === 'coesao-anafora-q04').enunciado;
+  assert.ok(!/não está escrito|sujeito/.test(e));
 });

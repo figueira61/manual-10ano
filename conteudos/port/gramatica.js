@@ -547,10 +547,10 @@ globalThis.Manual = globalThis.Manual || {};
             tipo: 'quadro',
             cabecalho: ['Teste', 'Como se faz', 'Serve para'],
             linhas: [
-              ['**Substituição pronominal**', 'Troca o constituinte por «o», «a», «os», «as» ou por «lhe», «lhes»', 'complemento direto («o», «a», «os», «as») e complemento indireto («lhe», «lhes»)'],
+              ['**Substituição pronominal**', 'Troca o constituinte por «o», «a», «os», «as», por «lhe», «lhes» ou pelo «o» invariável', 'complemento direto («o», «a», «os», «as»), complemento indireto («lhe», «lhes») e predicativo do sujeito (o «o» invariável: «A Ana é-o»)'],
               ['**Passiva**', 'Passa a frase para a passiva: o complemento direto passa a sujeito e o sujeito passa a complemento agente da passiva', 'complemento direto e complemento agente da passiva'],
               ['**Pergunta**', 'Pergunta ao verbo «Quem?» ou «O quê?» e vê o que responde', 'sujeito e complemento direto; «Quando?», «Onde?» e «Como?» dão modificadores do grupo verbal'],
-              ['**Deslocação**', 'Muda o constituinte de lugar na frase', 'os modificadores mudam de lugar com facilidade; os complementos ficam junto do verbo'],
+              ['**Deslocação**', 'Muda o constituinte de lugar na frase', 'os modificadores mudam de lugar com facilidade; os complementos mudam menos de lugar'],
               ['**Eliminação**', 'Tira o constituinte e vê se a frase continua boa', 'um complemento é exigido pelo verbo; um modificador pode ser eliminado'],
             ],
           },
@@ -605,31 +605,36 @@ globalThis.Manual = globalThis.Manual || {};
           'Testes: substituição pronominal, passiva, pergunta, deslocação e eliminação.',
         ],
         quiz: (() => {
-          const o1 = ['complemento direto', 'complemento indireto', 'complemento oblíquo'];
+          const o1 = [
+            'Complemento indireto (substitui-se por «lhe» ou «lhes»)',
+            'Complemento oblíquo (não se substitui por «o» nem por «lhe»)',
+            'Modificador do grupo verbal (pode ser eliminado sem estragar a frase)',
+            'Complemento direto (substitui-se por «o», «a», «os» ou «as» no seu lugar)',
+          ];
           const o2 = [
-            'Modificador do grupo verbal (dá uma circunstância ao verbo)',
-            'Predicativo do sujeito (atribui uma propriedade ao sujeito)',
-            'Complemento direto (completa o verbo sem preposição)',
+            'Predicativo do sujeito (liga-se a um verbo copulativo e concorda com ele)',
+            'Complemento direto (substitui-se por «o», «a», «os» ou «as»)',
+            'Modificador do grupo verbal (responde a «Quando?», «Onde?» ou «Como?»)',
           ];
           const o3 = [
-            'Complemento direto (completa o verbo sem preposição)',
-            'Complemento oblíquo (o verbo exige a preposição «de»)',
-            'Modificador do grupo verbal (acrescenta uma circunstância)',
+            'Complemento direto (selecionado pelo verbo, substitui-se por «o» ou «a»)',
+            'Complemento oblíquo (selecionado pelo verbo, não se substitui por «o»)',
+            'Modificador do grupo verbal (não selecionado pelo verbo, pode sair)',
           ];
           const o4 = [
-            'Modificador do nome apositivo (vem entre duas vírgulas)',
-            'Complemento do nome (o nome pede-o para completar o sentido)',
-            'Modificador do nome restritivo (restringe a referência do nome)',
+            'Complemento do nome (selecionado pelo nome, completa o seu sentido)',
+            'Modificador do nome apositivo (acrescenta informação, pode sair)',
+            'Modificador do nome restritivo (acrescenta informação, restringe a referência)',
           ];
           const o5 = [
-            'Vocativo (nomeia a pessoa a quem alguém se dirige)',
-            'Modificador de frase (comenta tudo o que a frase diz)',
-            'Modificador do grupo verbal (responde a «Como?»)',
+            'Modificador de frase (não responde a «Quando?», «Onde?», «Como?»)',
+            'Vocativo (nomeia a pessoa a quem se dirige a frase, quando se fala)',
+            'Modificador do grupo verbal (responde a «Quando?», «Onde?» ou «Como?»)',
           ];
           const o6 = [
-            'Complemento do nome (completa o sentido de um nome)',
-            'Complemento oblíquo (o verbo exige uma preposição)',
-            'Complemento do adjetivo (completa o sentido do adjetivo)',
+            'Complemento oblíquo (selecionado por um verbo, completa o seu sentido)',
+            'Complemento do nome (selecionado por um nome, completa o seu sentido)',
+            'Complemento do adjetivo (selecionado por um adjetivo, completa o seu sentido)',
           ];
           return [
             {
@@ -637,11 +642,12 @@ globalThis.Manual = globalThis.Manual || {};
               tipo: 'escolha',
               enunciado: 'Na frase «O Pedro ofereceu **um livro** à Rita.», qual é a função sintática da expressão destacada?',
               opcoes: o1,
-              correta: 0,
+              correta: 3,
               explicacao: 'A expressão «um livro» substitui-se por «o» («O Pedro ofereceu-o à Rita»): é complemento direto. O complemento indireto é «à Rita» (substitui-se por «lhe»).',
               errosTipicos: [
-                erroOpcao({ codigo: 'complemento_direto_como_complemento_indireto' }, o1, 1, 'O complemento indireto substitui-se por «lhe» e vem normalmente com «a»; esta expressão não tem preposição e substitui-se por «o».'),
-                erroOpcao({ codigo: 'complemento_direto_como_complemento_obliquo' }, o1, 2, 'O complemento oblíquo é exigido pelo verbo com uma preposição e não se substitui por «o»; esta expressão substitui-se por «o».'),
+                erroOpcao({ codigo: 'complemento_direto_como_complemento_indireto' }, o1, 0, 'O complemento indireto substitui-se por «lhe» e vem normalmente com «a»; esta expressão não tem preposição e substitui-se por «o».'),
+                erroOpcao({ codigo: 'complemento_direto_como_complemento_obliquo' }, o1, 1, 'O complemento oblíquo é exigido pelo verbo com uma preposição e não se substitui por «o»; esta expressão substitui-se por «o».'),
+                erroOpcao({ codigo: 'complemento_direto_como_modificador_do_grupo_verbal' }, o1, 2, 'O modificador pode ser eliminado sem estragar a frase; sem «um livro», «O Pedro ofereceu à Rita» fica incompleto.'),
               ],
             },
             {
@@ -649,11 +655,11 @@ globalThis.Manual = globalThis.Manual || {};
               tipo: 'escolha',
               enunciado: 'Na frase «A Ana é **simpática**.», qual é a função sintática da expressão destacada?',
               opcoes: o2,
-              correta: 1,
-              explicacao: 'O verbo «ser» é copulativo e «simpática» atribui uma propriedade ao sujeito e concorda com ele em género e número: é predicativo do sujeito. Não se substitui por «o» nem por «a».',
+              correta: 0,
+              explicacao: 'O verbo «ser» é copulativo e «simpática» atribui uma propriedade ao sujeito, concordando com ele em género e número: é predicativo do sujeito. Pronominaliza-se com o «o» invariável («A Ana é-o»), mesmo com sujeito feminino.',
               errosTipicos: [
-                erroOpcao({ codigo: 'predicativo_do_sujeito_como_complemento_direto' }, o2, 2, 'O complemento direto substitui-se por «o», «a», «os», «as»; «simpática» não se substitui e atribui uma propriedade ao sujeito.'),
-                erroOpcao({ codigo: 'predicativo_do_sujeito_como_modificador_do_grupo_verbal' }, o2, 0, 'O modificador do grupo verbal acrescenta uma circunstância ao verbo; «simpática» atribui uma propriedade ao sujeito e concorda com ele.'),
+                erroOpcao({ codigo: 'predicativo_do_sujeito_como_complemento_direto' }, o2, 1, 'O complemento direto liga-se a um verbo transitivo e o pronome concorda com ele («a», «os», «as»); aqui o verbo é copulativo e o pronome é o «o» invariável («A Ana é-o»).'),
+                erroOpcao({ codigo: 'predicativo_do_sujeito_como_modificador_do_grupo_verbal' }, o2, 2, 'O modificador do grupo verbal acrescenta uma circunstância e pode ser eliminado; «simpática» atribui uma propriedade ao sujeito, concorda com ele e pronominaliza-se com o «o» invariável («A Ana é-o»).'),
               ],
             },
             {
@@ -673,11 +679,11 @@ globalThis.Manual = globalThis.Manual || {};
               tipo: 'escolha',
               enunciado: 'Na frase «A minha tia, **professora de Matemática**, chegou tarde.», qual é a função sintática da expressão destacada?',
               opcoes: o4,
-              correta: 0,
+              correta: 1,
               explicacao: 'A expressão vem entre vírgulas e acrescenta uma informação sobre «a minha tia», que se pode retirar sem mudar a referência: é modificador do nome apositivo.',
               errosTipicos: [
                 erroOpcao({ codigo: 'modificador_apositivo_como_restritivo' }, o4, 2, 'O modificador restritivo não tem vírgulas; esta expressão vem entre vírgulas e só acrescenta uma informação.'),
-                erroOpcao({ codigo: 'modificador_apositivo_como_complemento_do_nome' }, o4, 1, 'O complemento do nome é exigido pelo nome; «a minha tia» não precisa desta expressão para ter sentido.'),
+                erroOpcao({ codigo: 'modificador_apositivo_como_complemento_do_nome' }, o4, 0, 'O complemento do nome é exigido pelo nome; «a minha tia» não precisa desta expressão para ter sentido.'),
               ],
             },
             {
@@ -685,11 +691,11 @@ globalThis.Manual = globalThis.Manual || {};
               tipo: 'escolha',
               enunciado: 'Em «**Felizmente**, o Rui chegou cedo.», qual é a função sintática da expressão destacada?',
               opcoes: o5,
-              correta: 1,
+              correta: 0,
               explicacao: 'A palavra «felizmente» não responde a «Quando?», «Onde?» nem «Como?» e comenta a frase toda: é modificador de frase.',
               errosTipicos: [
                 erroOpcao({ codigo: 'modificador_de_frase_como_modificador_do_grupo_verbal' }, o5, 2, 'O modificador do grupo verbal acrescenta uma circunstância ao verbo; «felizmente» não responde a «Como?» e comenta a frase toda.'),
-                erroOpcao({ codigo: 'modificador_de_frase_como_vocativo' }, o5, 0, 'O vocativo nomeia a pessoa a quem se fala; «felizmente» não nomeia ninguém.'),
+                erroOpcao({ codigo: 'modificador_de_frase_como_vocativo' }, o5, 1, 'O vocativo nomeia a pessoa a quem se fala; «felizmente» não nomeia ninguém.'),
               ],
             },
             {
@@ -700,8 +706,8 @@ globalThis.Manual = globalThis.Manual || {};
               correta: 2,
               explicacao: 'O adjetivo «orgulhosa» exige «dos filhos» para completar o sentido, dentro do grupo adjetival «orgulhosa dos filhos»: é complemento do adjetivo.',
               errosTipicos: [
-                erroOpcao({ codigo: 'complemento_do_adjetivo_como_complemento_do_nome' }, o6, 0, 'O complemento do nome é pedido por um nome; aqui quem o pede é o adjetivo «orgulhosa».'),
-                erroOpcao({ codigo: 'complemento_do_adjetivo_como_complemento_obliquo' }, o6, 1, 'O complemento oblíquo é exigido pelo verbo; aqui o constituinte completa o adjetivo, dentro do grupo adjetival.'),
+                erroOpcao({ codigo: 'complemento_do_adjetivo_como_complemento_do_nome' }, o6, 1, 'O complemento do nome é pedido por um nome; aqui quem o pede é o adjetivo «orgulhosa».'),
+                erroOpcao({ codigo: 'complemento_do_adjetivo_como_complemento_obliquo' }, o6, 0, 'O complemento oblíquo é exigido pelo verbo; aqui o constituinte completa o adjetivo, dentro do grupo adjetival.'),
               ],
             },
           ];
@@ -716,7 +722,7 @@ globalThis.Manual = globalThis.Manual || {};
         essencial: [
           {
             tipo: 'texto',
-            texto: '**Frase simples e frase complexa.** Uma **frase simples** tem uma só oração; uma **frase complexa** tem duas ou mais. Para dividir uma frase em orações, procura os **verbos**: cada oração tem um verbo principal, com tempo e pessoa. Uma **locução verbal** (um auxiliar mais o verbo principal) conta como **um só verbo**. Em «O Pedro tem estudado muito.» há uma só oração, porque «tem estudado» é uma locução verbal. Em «Quando chegou, jantou.» há duas, porque há dois verbos (chegou e jantou).',
+            texto: '**Frase simples e frase complexa.** Uma **frase simples** tem uma só oração; uma **frase complexa** tem duas ou mais. Para dividir uma frase em orações, procura os **verbos**: cada oração tem um verbo principal (nas frases dos exercícios, um verbo com tempo e pessoa). Uma **locução verbal** (um auxiliar mais o verbo principal) conta como **um só verbo**. Em «O Pedro tem estudado muito.» há uma só oração, porque «tem estudado» é uma locução verbal. Em «Quando chegou, jantou.» há duas, porque há dois verbos (chegou e jantou).',
           },
           {
             tipo: 'definicao',
@@ -730,7 +736,7 @@ globalThis.Manual = globalThis.Manual || {};
             tipo: 'quadro',
             cabecalho: ['Tipo', 'Conectores', 'Exemplo (oração destacada)'],
             linhas: [
-              ['**copulativa**', 'e', '«O Pedro estuda **e a Rita trabalha**.»'],
+              ['**copulativa**', 'e, nem', '«O Pedro estuda **e a Rita trabalha**.»'],
               ['**adversativa**', 'mas, porém, contudo, no entanto, todavia', '«O Pedro estudou, **mas não passou**.»'],
               ['**disjuntiva**', 'ou', '«Queres chá **ou queres café**?»'],
               ['**conclusiva**', 'por isso, logo, portanto, por conseguinte', '«Choveu toda a noite, **por isso a rua está molhada**.»'],
@@ -739,7 +745,7 @@ globalThis.Manual = globalThis.Manual || {};
           },
           {
             tipo: 'texto',
-            texto: '**Orações subordinadas substantivas.** Fazem o papel de um nome (por exemplo, de complemento direto ou de sujeito). A **completiva** é introduzida por «que» ou «se», conjunções que ligam a oração ao verbo da subordinante. A **relativa** (a «subordinada substantiva relativa») é introduzida por «quem» e **não tem antecedente**.',
+            texto: '**Orações subordinadas substantivas.** Fazem o papel de um nome (por exemplo, de complemento direto ou de sujeito). A **completiva** é introduzida por «que» ou «se», conjunções que ligam a oração ao verbo da subordinante. A **relativa** (a «subordinada substantiva relativa») é introduzida por um pronome relativo, como «quem», e **não tem antecedente**.',
           },
           {
             tipo: 'quadro',
@@ -780,7 +786,7 @@ globalThis.Manual = globalThis.Manual || {};
           },
           {
             tipo: 'texto',
-            texto: '**Orações não finitas.** Há orações cujo verbo está no **infinitivo** («sair»), no **gerúndio** («cantando») ou no **particípio** («terminado»); estas formas não têm tempo e modo próprios, por isso as orações dizem-se **não finitas**. O **infinitivo flexionado** («para eles estudarem») é também um infinitivo, embora tenha pessoa. Os manuais e os professores divergem na maneira de contar e classificar estas orações (numa frase como «Ele quer sair», há quem conte uma oração e quem conte duas). Por isso, aqui estudam-se, mas **nenhum exercício de contar ou de dividir orações depende delas**: só usamos frases com verbos finitos.',
+            texto: '**Orações não finitas.** Há orações cujo verbo está no **infinitivo** («sair»), no **gerúndio** («cantando») ou no **particípio** («terminado»); estas formas não têm tempo e modo próprios, por isso as orações dizem-se **não finitas**. O **infinitivo flexionado** («estudarem», em «para eles estudarem») é também um infinitivo, embora tenha pessoa. Os manuais e os professores divergem na maneira de contar e classificar estas orações (numa frase como «Ele quer sair», há quem conte uma oração e quem conte duas). Por isso, aqui estudam-se, mas **nenhum exercício de contar ou de dividir orações depende delas**: só usamos frases com verbos finitos.',
           },
           {
             tipo: 'quadro',
@@ -821,29 +827,32 @@ globalThis.Manual = globalThis.Manual || {};
         ],
         quiz: (() => {
           const o1 = [
+            'Uma oração: «tem estudado» é uma locução verbal e vale um verbo.',
             'Duas orações: a frase tem dois verbos, «tem» (auxiliar) e «estudado».',
             'Duas orações: «O Pedro» e «tem estudado muito» são orações à parte.',
-            'Uma oração: «tem estudado» é uma locução verbal e conta como um verbo.',
           ];
           const o2 = [
-            'Subordinada adjetiva relativa restritiva',
-            'Subordinada substantiva completiva',
+            'Subordinada substantiva relativa',
             'Subordinada adjetiva relativa explicativa',
+            'Subordinada substantiva completiva',
+            'Subordinada adjetiva relativa restritiva',
           ];
           const o3 = [
             'Subordinada adverbial causal',
-            'Subordinada adverbial comparativa',
+            'Subordinada adverbial final',
             'Subordinada adverbial consecutiva',
+            'Subordinada adverbial comparativa',
           ];
           const o4 = [
-            'Coordenada explicativa',
             'Coordenada conclusiva',
+            'Coordenada adversativa',
+            'Coordenada explicativa',
             'Coordenada copulativa',
           ];
           const o6 = [
-            'Subordinada adjetiva relativa restritiva',
             'Subordinada substantiva relativa',
             'Subordinada substantiva completiva',
+            'Subordinada adjetiva relativa restritiva',
           ];
           return [
             {
@@ -851,11 +860,11 @@ globalThis.Manual = globalThis.Manual || {};
               tipo: 'escolha',
               enunciado: 'Quantas orações tem a frase «O Pedro tem estudado muito.»?',
               opcoes: o1,
-              correta: 2,
+              correta: 0,
               explicacao: 'Há um só verbo principal: «tem estudado» é uma locução verbal (auxiliar e verbo principal) e conta como um verbo. A frase é simples, com uma oração.',
               errosTipicos: [
-                erroOpcao({ codigo: 'locucao_verbal_como_duas_oracoes' }, o1, 0, 'Uma locução verbal conta como um só verbo, por isso o auxiliar «tem» não forma outra oração.'),
-                erroOpcao({ codigo: 'sujeito_e_predicado_como_oracoes' }, o1, 1, 'Uma oração tem um verbo; o sujeito e o predicado fazem parte da mesma oração e não são orações diferentes.'),
+                erroOpcao({ codigo: 'locucao_verbal_como_duas_oracoes' }, o1, 1, 'Uma locução verbal conta como um só verbo, por isso o auxiliar «tem» não forma outra oração.'),
+                erroOpcao({ codigo: 'sujeito_e_predicado_como_oracoes' }, o1, 2, 'Uma oração tem um verbo; o sujeito e o predicado fazem parte da mesma oração e não são orações diferentes.'),
               ],
             },
             {
@@ -863,11 +872,12 @@ globalThis.Manual = globalThis.Manual || {};
               tipo: 'escolha',
               enunciado: 'Em «Comprei o livro **que a Ana recomendou**.», como se classifica a oração destacada?',
               opcoes: o2,
-              correta: 0,
+              correta: 3,
               explicacao: 'A oração modifica o nome «o livro» (o antecedente) e não tem vírgula: restringe o antecedente. É subordinada adjetiva relativa restritiva.',
               errosTipicos: [
-                erroOpcao({ codigo: 'restritiva_como_explicativa' }, o2, 2, 'A explicativa vem entre vírgulas e só acrescenta uma informação; aqui não há vírgula e a oração restringe «o livro».'),
-                erroOpcao({ codigo: 'adjetiva_relativa_como_completiva' }, o2, 1, 'Na completiva, «que» é uma conjunção e liga a oração ao verbo; aqui «que» é um pronome relativo que retoma «o livro».'),
+                erroOpcao({ codigo: 'restritiva_como_explicativa' }, o2, 1, 'A explicativa vem entre vírgulas e só acrescenta uma informação; aqui não há vírgula e a oração restringe «o livro».'),
+                erroOpcao({ codigo: 'restritiva_como_substantiva_relativa' }, o2, 0, 'A relativa substantiva não tem antecedente; aqui «que» retoma «o livro», por isso a relativa é adjetiva.'),
+                erroOpcao({ codigo: 'adjetiva_relativa_como_completiva' }, o2, 2, 'Na completiva, «que» é uma conjunção e liga a oração ao verbo; aqui «que» é um pronome relativo que retoma «o livro».'),
               ],
             },
             {
@@ -879,7 +889,8 @@ globalThis.Manual = globalThis.Manual || {};
               explicacao: 'A oração exprime a consequência do cansaço e vem com «tão … que». É subordinada adverbial consecutiva.',
               errosTipicos: [
                 erroOpcao({ codigo: 'consecutiva_como_causal' }, o3, 0, 'A causal exprime a causa; aqui «adormeceu» é a consequência de estar cansada, e «tão … que» marca a consecutiva.'),
-                erroOpcao({ codigo: 'consecutiva_como_comparativa' }, o3, 1, 'A comparativa compara duas coisas («do que», «como»); aqui «tão … que» liga o cansaço à sua consequência e não compara nada.'),
+                erroOpcao({ codigo: 'consecutiva_como_final' }, o3, 1, 'A final exprime o objetivo, com «para que»; aqui «adormeceu» é uma consequência e não um objetivo.'),
+                erroOpcao({ codigo: 'consecutiva_como_comparativa' }, o3, 3, 'A comparativa compara duas coisas («do que», «como»); aqui «tão … que» liga o cansaço à sua consequência e não compara nada.'),
               ],
             },
             {
@@ -887,11 +898,12 @@ globalThis.Manual = globalThis.Manual || {};
               tipo: 'escolha',
               enunciado: 'Em «Choveu toda a noite, **por isso a rua está molhada**.», como se classifica a oração destacada?',
               opcoes: o4,
-              correta: 1,
+              correta: 0,
               explicacao: 'A oração exprime a conclusão do que se disse antes e está ligada pelo conector «por isso». É coordenada conclusiva.',
               errosTipicos: [
-                erroOpcao({ codigo: 'conclusiva_como_explicativa' }, o4, 0, 'A explicativa justifica o que se disse antes, com «que» ou «pois»; aqui a oração tira uma conclusão, com «por isso».'),
-                erroOpcao({ codigo: 'conclusiva_como_copulativa' }, o4, 2, 'A copulativa limita-se a juntar ideias, com «e»; aqui a segunda oração é a conclusão da primeira, marcada por «por isso».'),
+                erroOpcao({ codigo: 'conclusiva_como_explicativa' }, o4, 2, 'A explicativa justifica o que se disse antes, com «que» ou «pois»; aqui a oração tira uma conclusão, com «por isso».'),
+                erroOpcao({ codigo: 'conclusiva_como_adversativa' }, o4, 1, 'A adversativa exprime oposição, com «mas» ou «porém»; aqui não há oposição, há uma conclusão.'),
+                erroOpcao({ codigo: 'conclusiva_como_copulativa' }, o4, 3, 'A copulativa limita-se a juntar ideias, com «e»; aqui a segunda oração é a conclusão da primeira, marcada por «por isso».'),
               ],
             },
             {
@@ -909,11 +921,11 @@ globalThis.Manual = globalThis.Manual || {};
               tipo: 'escolha',
               enunciado: 'Em «A Rita sabe **que o exame é difícil**.», como se classifica a oração destacada?',
               opcoes: o6,
-              correta: 2,
+              correta: 1,
               explicacao: 'A oração completa o verbo «sabe» e «que» é uma conjunção (não se substitui por «o qual»). É subordinada substantiva completiva.',
               errosTipicos: [
-                erroOpcao({ codigo: 'completiva_como_relativa_restritiva' }, o6, 0, 'Na adjetiva relativa, «que» é um pronome e retoma um antecedente; aqui «que» é uma conjunção e não há nome que ele retome.'),
-                erroOpcao({ codigo: 'completiva_como_relativa_substantiva' }, o6, 1, 'A relativa substantiva é introduzida por «quem», que é um pronome; aqui «que» é uma conjunção que liga a oração ao verbo.'),
+                erroOpcao({ codigo: 'completiva_como_relativa_restritiva' }, o6, 2, 'Na adjetiva relativa, «que» é um pronome e retoma um antecedente; aqui «que» é uma conjunção e não há nome que ele retome.'),
+                erroOpcao({ codigo: 'completiva_como_relativa_substantiva' }, o6, 0, 'A relativa substantiva é introduzida por «quem», que é um pronome; aqui «que» é uma conjunção que liga a oração ao verbo.'),
               ],
             },
           ];
@@ -944,7 +956,7 @@ globalThis.Manual = globalThis.Manual || {};
               ['**hiperonímia**', 'usa-se uma palavra de sentido mais geral (hiperónimo)', '«A avó plantou rosas no jardim. **As flores** perfumam a casa.»', 'rosas'],
               ['**hiponímia**', 'usa-se uma palavra de sentido mais específico (hipónimo)', '«O avô tinha uma ave na gaiola. **O canário** cantava de manhã.»', 'uma ave'],
               ['**expressão nominal**', 'um grupo nominal resume uma frase ou uma oração inteira', '«O governo aumentou os impostos. **A medida** provocou protestos.»', 'O governo aumentou os impostos'],
-              ['**elipse**', 'o sujeito não se escreve (sujeito nulo) e percebe-se pelo verbo', '«O Miguel abriu a janela. **Olhou** para a rua.»', 'O Miguel'],
+              ['**elipse**', 'o sujeito não se escreve (sujeito nulo): é ele que retoma o antecedente, e a forma verbal destacada mostra-o', '«O Miguel abriu a janela. **Olhou** para a rua.»', 'O Miguel'],
             ],
           },
           {
@@ -983,17 +995,18 @@ globalThis.Manual = globalThis.Manual || {};
         ],
         quiz: (() => {
           const o1 = [
-            'uma velha amiga (o complemento direto da primeira frase)',
+            'a velha amiga e o Rui (os dois nomes da primeira frase)',
             'a estação (o lugar onde se passa a primeira frase)',
-            'o Rui (o sujeito da primeira frase, o que encontrou)',
+            'uma velha amiga (o complemento direto da primeira frase)',
+            'o Rui (o sujeito da primeira frase, quem encontrou a amiga)',
           ];
-          const o2 = ['Anáfora por hiperonímia', 'Anáfora por sinonímia', 'Anáfora por repetição'];
-          const o3 = ['Anáfora por hiponímia', 'Anáfora por hiperonímia', 'Anáfora por sinonímia'];
+          const o2 = ['Anáfora por hiponímia', 'Anáfora por hiperonímia', 'Anáfora por sinonímia', 'Anáfora por repetição'];
+          const o3 = ['Anáfora por repetição', 'Anáfora por hiperonímia', 'Anáfora por hiponímia', 'Anáfora por sinonímia'];
           const o4 = ['Anáfora por elipse', 'Anáfora por repetição', 'Anáfora pronominal'];
           const o6 = [
-            'toda a primeira frase (o facto de os impostos terem subido)',
             'os impostos (o complemento direto da primeira frase)',
-            'o governo (o sujeito da primeira frase, o que decidiu)',
+            'toda a primeira frase (o facto de os impostos terem subido)',
+            'o governo (o sujeito da primeira frase, o que decidiu a medida)',
           ];
           return [
             {
@@ -1001,10 +1014,11 @@ globalThis.Manual = globalThis.Manual || {};
               tipo: 'escolha',
               enunciado: 'Em «O Rui encontrou uma velha amiga na estação. **Ele** não a via há dez anos.», qual é o antecedente da expressão destacada?',
               opcoes: o1,
-              correta: 2,
+              correta: 3,
               explicacao: 'O pronome «ele» está no masculino singular e retoma quem encontrou a amiga, o sujeito da primeira frase: o antecedente é «o Rui». O pronome «a» é que retoma «uma velha amiga».',
               errosTipicos: [
-                erroOpcao({ codigo: 'antecedente_o_complemento_direto' }, o1, 0, 'O pronome «ele» está no masculino e retoma o sujeito da primeira frase; «uma velha amiga» é feminino e é retomada pelo pronome «a».'),
+                erroOpcao({ codigo: 'antecedente_o_complemento_direto' }, o1, 2, 'O pronome «ele» está no masculino e retoma o sujeito da primeira frase; «uma velha amiga» é feminino e é retomada pelo pronome «a».'),
+                erroOpcao({ codigo: 'antecedente_os_dois_nomes' }, o1, 0, 'O pronome «ele» está no masculino singular e retoma uma só pessoa, o Rui; «uma velha amiga» é feminino e é retomada pelo pronome «a».'),
                 erroOpcao({ codigo: 'antecedente_o_lugar' }, o1, 1, '«A estação» é o lugar do encontro; o pronome «ele» retoma uma pessoa, o sujeito da primeira frase.'),
               ],
             },
@@ -1013,11 +1027,12 @@ globalThis.Manual = globalThis.Manual || {};
               tipo: 'escolha',
               enunciado: 'Em «O ladrão fugiu pela janela. **O gatuno** foi apanhado na rua.», que tipo de anáfora é a expressão destacada?',
               opcoes: o2,
-              correta: 1,
+              correta: 2,
               explicacao: '«Gatuno» e «ladrão» têm o mesmo sentido: a expressão retoma o antecedente com uma palavra diferente de sentido igual. É anáfora por sinonímia.',
               errosTipicos: [
-                erroOpcao({ codigo: 'sinonimia_como_repeticao' }, o2, 2, 'Na repetição a palavra é a mesma; aqui a palavra é outra («gatuno» em vez de «ladrão»).'),
-                erroOpcao({ codigo: 'sinonimia_como_hiperonimia' }, o2, 0, 'Na hiperonímia a palavra é mais geral que o antecedente; «gatuno» não é mais geral do que «ladrão», tem o mesmo sentido.'),
+                erroOpcao({ codigo: 'sinonimia_como_hiponimia' }, o2, 0, 'Na hiponímia a expressão é mais específica do que o antecedente; «gatuno» não é mais específico do que «ladrão», tem o mesmo sentido.'),
+                erroOpcao({ codigo: 'sinonimia_como_repeticao' }, o2, 3, 'Na repetição a palavra é a mesma; aqui a palavra é outra («gatuno» em vez de «ladrão»).'),
+                erroOpcao({ codigo: 'sinonimia_como_hiperonimia' }, o2, 1, 'Na hiperonímia a palavra é mais geral que o antecedente; «gatuno» não é mais geral do que «ladrão», tem o mesmo sentido.'),
               ],
             },
             {
@@ -1025,17 +1040,18 @@ globalThis.Manual = globalThis.Manual || {};
               tipo: 'escolha',
               enunciado: 'Em «O avô tinha uma ave na gaiola. **O canário** cantava de manhã.», que tipo de anáfora é a expressão destacada?',
               opcoes: o3,
-              correta: 0,
+              correta: 2,
               explicacao: '«Canário» é uma palavra mais específica do que «ave» e retoma-a: é anáfora por hiponímia (o hipónimo é o termo mais específico).',
               errosTipicos: [
                 erroOpcao({ codigo: 'hiponimia_como_hiperonimia' }, o3, 1, 'Na hiperonímia a expressão é mais geral do que o antecedente; aqui «canário» é mais específico do que «ave».'),
-                erroOpcao({ codigo: 'hiponimia_como_sinonimia' }, o3, 2, 'Na sinonímia as palavras têm o mesmo sentido; «canário» é mais específico do que «ave» e não tem o mesmo sentido.'),
+                erroOpcao({ codigo: 'hiponimia_como_repeticao' }, o3, 0, 'Na repetição a palavra é a mesma; aqui a palavra é outra («canário» em vez de «ave»).'),
+                erroOpcao({ codigo: 'hiponimia_como_sinonimia' }, o3, 3, 'Na sinonímia as palavras têm o mesmo sentido; «canário» é mais específico do que «ave» e não tem o mesmo sentido.'),
               ],
             },
             {
               id: 'coesao-anafora-q04',
               tipo: 'escolha',
-              enunciado: 'Em «A Inês chegou cedo. **Preparou** o jantar.», o sujeito do verbo destacado não está escrito e retoma «A Inês». Que tipo de anáfora é?',
+              enunciado: 'Em «A Inês chegou cedo. **Preparou** o jantar.», que tipo de anáfora liga a expressão destacada a «A Inês»?',
               opcoes: o4,
               correta: 0,
               explicacao: 'O sujeito está subentendido e percebe-se pela forma do verbo, sem pronome nem repetição: é anáfora por elipse (sujeito nulo).',
@@ -1059,11 +1075,11 @@ globalThis.Manual = globalThis.Manual || {};
               tipo: 'escolha',
               enunciado: 'Em «O governo aumentou os impostos. **A medida** provocou protestos.», o que retoma a expressão destacada?',
               opcoes: o6,
-              correta: 0,
+              correta: 1,
               explicacao: 'A expressão nominal «a medida» resume o facto inteiro, a frase toda, e não só um nome dela.',
               errosTipicos: [
                 erroOpcao({ codigo: 'expressao_nominal_como_retoma_do_sujeito' }, o6, 2, '«A medida» não é o governo; é o que o governo fez, ou seja, a frase toda.'),
-                erroOpcao({ codigo: 'expressao_nominal_como_retoma_do_complemento' }, o6, 1, '«A medida» não é só «os impostos»; é o facto de os impostos terem aumentado, ou seja, a frase toda.'),
+                erroOpcao({ codigo: 'expressao_nominal_como_retoma_do_complemento' }, o6, 0, '«A medida» não é só «os impostos»; é o facto de os impostos terem aumentado, ou seja, a frase toda.'),
               ],
             },
           ];

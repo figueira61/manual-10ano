@@ -69,6 +69,7 @@ animal_em_meio_hipotonico_turgida → Julgou que a célula animal em meio hipot�
 animal_em_meio_isotonico_flacida → Julgou que a célula animal em meio isotónico fica flácida, quando se mantém normal
 antecedente_o_complemento_direto → Tomou o complemento direto da frase anterior pelo antecedente do pronome
 antecedente_o_lugar → Tomou o lugar da frase anterior pelo antecedente do pronome
+antecedente_os_dois_nomes → Tomou os dois nomes da frase anterior pelo antecedente do pronome, quando o pronome retoma só uma pessoa
 aorta_com_sangue_venoso → Julgou que a aorta leva sangue venoso
 aplicou_a_carga_aos_neutroes → Aplicou a carga do ião ao número de neutrões
 aplicou_a_fracao_uma_so_vez → Aplicou a fração da energia que se mantém uma só vez, em vez de uma vez por ressalto
@@ -218,6 +219,7 @@ comparou_distancia_com_r2 → Comparou a distância com r² em vez de r
 competicao_como_predacao → Tomou a competição por predação
 complemento_direto_como_complemento_indireto → Tomou o complemento direto pelo complemento indireto
 complemento_direto_como_complemento_obliquo → Tomou o complemento direto pelo complemento oblíquo
+complemento_direto_como_modificador_do_grupo_verbal → Tomou o complemento direto pelo modificador do grupo verbal
 complemento_do_adjetivo_como_complemento_do_nome → Tomou o complemento do adjetivo pelo complemento do nome
 complemento_do_adjetivo_como_complemento_obliquo → Tomou o complemento do adjetivo pelo complemento oblíquo
 complemento_obliquo_como_complemento_direto → Tomou o complemento oblíquo pelo complemento direto
@@ -234,6 +236,7 @@ comunidade_como_populacao → Tomou a comunidade por uma população
 concavidade_trocada → Trocou o sentido da concavidade
 concentracao_de_menor_variacao_como_isotonica → Tomou a concentração de menor variação de massa pelo ponto isotónico
 concentracao_do_primeiro_valor_negativo_como_isotonica → Tomou a primeira concentração com variação negativa pelo ponto isotónico
+conclusiva_como_adversativa → Tomou a oração coordenada conclusiva pela adversativa
 conclusiva_como_copulativa → Tomou a oração coordenada conclusiva pela copulativa
 conclusiva_como_explicativa → Tomou a oração coordenada conclusiva pela explicativa
 conducao_em_vez_de_conveccao → Confundiu convecção com condução
@@ -289,6 +292,7 @@ conglomerado_como_arenito → Tomou um conglomerado por arenito
 conjunto_de_chegada → Deu o conjunto de chegada em vez do pedido
 consecutiva_como_causal → Tomou a oração consecutiva pela causal
 consecutiva_como_comparativa → Tomou a oração consecutiva pela comparativa
+consecutiva_como_final → Tomou a oração consecutiva pela final
 consumidor_de_1_ordem_como_de_2 → Tomou um consumidor de 1.ª ordem por um de 2.ª ordem
 consumidor_de_1_ordem_como_de_3 → Tomou um consumidor de 1.ª ordem por um de 3.ª ordem
 consumidor_de_2_ordem_como_de_1 → Tomou um consumidor de 2.ª ordem por um de 1.ª ordem
@@ -833,6 +837,7 @@ hidrosfera_como_biosfera → Pôs na biosfera a água onde vivem seres vivos (é
 hidrosfera_como_geosfera → Pôs na geosfera água líquida ou gelo (é da hidrosfera)
 hipertonico_como_hipotonico_na_celula_vegetal → Julgou que a célula vegetal fica túrgida em meio hipertónico (a água sai, não entra)
 hiponimia_como_hiperonimia → Tomou a anáfora por hiponímia pela anáfora por hiperonímia
+hiponimia_como_repeticao → Tomou a anáfora por hiponímia pela anáfora por repetição
 hiponimia_como_sinonimia → Tomou a anáfora por hiponímia pela anáfora por sinonímia
 hipotenusa_como_raio → Tomou a hipotenusa por raio
 hipotonico_como_hipertonico_na_celula_vegetal → Julgou que a célula vegetal fica plasmolisada em meio hipotónico (a água entra, não sai)
@@ -1282,7 +1287,7 @@ refletiu_em_oy → Refletiu no eixo Oy
 regiao_trocada → Trocou a região do conjunto-solução
 rejeitou_uma_relacao_de_idade_correta → Rejeitou uma relação de idade correta num corte geológico
 relativa_acumulada → Deu a frequência relativa acumulada
-relativa_substantiva_como_adjetiva → Tomou a relativa sem antecedente («quem») por uma relativa adjetiva
+relativa_substantiva_como_adjetiva → Tomou a relativa sem antecedente («quem») por uma adjetiva relativa
 rendimento_maior_do_que_1 → Obteve um rendimento superior a 100 %
 reserva_natural_como_ex_situ → Tomou uma reserva natural por conservação ex situ
 resolveu_para_x → Resolveu para x em vez de y
@@ -1294,6 +1299,7 @@ respondeu_em_joules → Respondeu em joules quando se pedia em quilojoules
 respondeu_em_joules_em_vez_de_kwh → Respondeu em joules quando se pedia em kWh
 resposta_voluntaria → Julgou aleatória uma amostra de resposta voluntária
 restritiva_como_explicativa → Tomou a oração relativa restritiva (sem vírgula) pela explicativa
+restritiva_como_substantiva_relativa → Tomou a relativa adjetiva restritiva (com antecedente) pela substantiva relativa
 reta_ab → Deu a reta AB em vez da mediatriz
 reta_duas_condicoes → Deu uma reta em vez de um plano
 reta_paralela_ao_eixo → Deu a reta paralela ao eixo em vez do plano
@@ -1346,6 +1352,7 @@ sinal_produto → Errou o sinal do produto de dois números negativos
 sinal_trocado → Não trocou o sinal ao passar para o outro membro
 sinal_trocado_formadas_menos_quebradas → Fez ligações formadas menos quebradas em vez do contrário
 sinonimia_como_hiperonimia → Tomou a anáfora por sinonímia pela anáfora por hiperonímia
+sinonimia_como_hiponimia → Tomou a anáfora por sinonímia pela anáfora por hiponímia
 sinonimia_como_repeticao → Tomou a anáfora por sinonímia pela anáfora por repetição
 sismologia_como_metodo_direto → Tomou a sismologia por um método direto
 sistema_fechado_como_aberto → Tomou um sistema de transporte fechado (minhoca e vertebrados) por aberto
