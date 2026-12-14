@@ -25,6 +25,9 @@ acidos_nucleicos_como_protidos → Tomou os ácidos nucleicos pelos prótidos
 acucar_conduzido_pelo_xilema → Julgou que o açúcar, em vez da água com sais minerais, é conduzido pelo xilema
 adormecido_como_ativo → Tomou um vulcão adormecido por ativo
 adormecido_como_extinto → Tomou um vulcão adormecido por extinto
+aferese_como_apocope → Tomou a aférese pela apócope
+aferese_como_protese → Tomou a aférese pela prótese
+aferese_como_sincope → Tomou a aférese pela síncope
 ag_como_metade → Tomou AG como metade da mediana
 ag_como_terco → Tomou AG como um terço da mediana
 agua_como_composto_ionico → Tomou a água por um composto iónico
@@ -36,6 +39,8 @@ agua_por_transporte_ativo → Julgou que a água entra na raiz por transporte at
 agua_sai_quando_entra_k → Julgou que a água sai das células-guarda quando entra K⁺
 agua_torna_a_lava_acida → Julgou que a água do mar torna a lava ácida
 alargada_como_amostra → Tomou a população alargada como se fosse a amostra
+alargamento_como_mudanca → Tomou o alargamento do sentido pela mudança de sentido
+alargamento_como_restricao → Tomou o alargamento do sentido pela restrição
 alcool_por_ter_oxigenio → Julgou álcool um composto só por ter oxigénio
 alcoolica_como_latica → Julgou que a fermentação alcoólica é a fermentação lática
 aleatoria_vista_como_enviesada → Julgou enviesada uma amostra aleatória
@@ -68,6 +73,7 @@ aplicou_b_antes → Somou a constante antes de multiplicar
 aplicou_dois_tercos → Multiplicou AG por 2/3 em vez de dividir por 2/3
 aplicou_na_abcissa → Aplicou o fator à abcissa
 aplicou_na_ordenada → Aplicou o fator à ordenada
+apocope_como_sincope → Tomou a apócope pela síncope
 apolares_com_o_mesmo_ponto_de_ebulicao → Julgou que moléculas apolares têm o mesmo ponto de ebulição
 area_como_humidade → Julgou que ter muita área é ter a superfície húmida
 area_como_perimetro → Usou a fórmula do perímetro em vez da da área
@@ -128,12 +134,14 @@ biosfera_como_geosfera → Pôs na geosfera um ser vivo (é da biosfera)
 biosfera_como_hidrosfera → Pôs na hidrosfera um ser vivo que vive na água (é da biosfera)
 bomba_de_na_k_como_transporte_passivo → Tomou um transporte ativo (como a bomba de Na⁺/K⁺) por transporte passivo
 branquias_funcionam_fora_da_agua → Julgou que as brânquias retiram o O₂ do ar, fora da água
+cabo_verde_como_adesao_de_2002 → Julgou que Cabo Verde aderiu à CPLP em 2002, quando foi um dos países que a criaram
 cadeia_com_libertacao_de_co2 → Julgou que a cadeia transportadora liberta CO₂
 cadeia_com_o_atp_da_glicolise → Julgou que a cadeia transportadora rende tanto ATP como a glicólise
 cadeia_continua_sem_o2 → Julgou que a cadeia transportadora continua quando falta O₂
 cadeia_sem_atp → Julgou que a cadeia transportadora não produz ATP
 cadeia_transportadora_na_matriz → Julgou que a cadeia transportadora ocorre na matriz da mitocôndria
 cadeia_transportadora_no_hialoplasma → Julgou que a cadeia transportadora ocorre no hialoplasma
+cadeira_como_via_erudita → Tomou «cadeira», de via popular, por uma palavra de via erudita
 calcario_como_marmore → Tomou um calcário por mármore
 calcario_metamorfizado_como_ardosia → Julgou que o calcário metamorfizado dá ardósia
 calcario_metamorfizado_como_quartzito → Julgou que o calcário metamorfizado dá quartzito
@@ -322,6 +330,7 @@ conveccao_em_vez_de_conducao → Indicou convecção onde a energia passa por co
 conveccao_em_vez_de_radiacao → Indicou convecção onde a energia passa por radiação
 conveccao_no_vazio → Achou que há convecção no vazio
 conveniencia → Julgou aleatória uma amostra por conveniência
+convergentes_como_divergentes → Tomou palavras convergentes por divergentes
 converteu_a_massa_para_quilogramas → Passou a massa para quilogramas com a massa molar em g/mol
 converteu_m_em_nm_ao_contrario → Converteu de metros para nanómetros no sentido errado
 converteu_minutos_em_segundos_com_3600 → Converteu minutos em segundos multiplicando por 3600
@@ -452,7 +461,12 @@ direcao_trocada → Aplicou o efeito na direção errada
 direto_como_indireto → Tomou um método direto por indireto
 discreta_como_continua → Tomou uma variável discreta por contínua
 discreta_como_qualitativa → Tomou uma variável discreta por qualitativa
+dissimilacao_como_assimilacao → Tomou a dissimilação pela assimilação
+dissimilacao_como_palatalizacao → Tomou a dissimilação pela palatalização
+dissimilacao_como_sonorizacao → Tomou a dissimilação pela sonorização
 distancia_do_baricentro → Deu a distância do baricentro ao lado
+divergentes_como_convergentes → Tomou palavras divergentes por convergentes
+divergentes_como_palavras_iguais → Tomou palavras divergentes pela mesma palavra
 dividiu_a_fem_pela_corrente → Dividiu a força eletromotriz pela corrente para obter r
 dividiu_a_massa_molar_por_n → Dividiu a massa molar pela quantidade de matéria
 dividiu_a_meia_vida_pelo_numero_de_meias_vidas → Dividiu a meia-vida pelo número de meias-vidas em vez de multiplicar
@@ -687,6 +701,7 @@ estoma_aberto_so_pela_luz → Julgou que a luz abre o estoma mesmo sem água
 estoma_fechado_com_luz_e_agua → Julgou que o estoma fecha quando há luz e água
 estoma_meio_aberto_com_luz_e_sem_agua → Julgou que a luz e a falta de água se compensam e deixam o estoma meio aberto
 estomas_abertos_sem_perda_de_agua → Julgou que com os estomas abertos a planta não perde água
+estreito_como_via_erudita → Tomou «estreito», de via popular, por uma palavra de via erudita
 estroma_como_tilacoides → Tomou o estroma pelos tilacoides
 etapa_da_matriz_no_hialoplasma → Julgou que uma etapa da matriz da mitocôndria ocorre no hialoplasma
 etapas_procariontes_so_no_citoplasma → Julgou que nos procariontes as etapas depois da glicólise ocorrem só no citoplasma
@@ -789,6 +804,7 @@ grupo_pelos_eletroes_de_valencia → Deu o grupo pelos eletrões de valência no
 grupo_pelos_eletroes_p → Deu o grupo só pelos eletrões p
 grupo_sem_somar_10 → Esqueceu de somar 10 ao grupo no bloco p
 grupo_so_pelos_eletroes_3d → Deu o grupo só pelos eletrões 3d
+guine_bissau_como_adesao_de_2002 → Julgou que a Guiné-Bissau aderiu à CPLP em 2002, quando foi um dos países que a criaram
 h_igual_3g → Usou H = 3G fora da origem
 hemolinfa_do_inseto_com_gases → Julgou que a hemolinfa do inseto leva o O₂ e o CO₂ às células e aos órgãos respiratórios
 herbivoro_com_tubo_curto → Julgou que um herbívoro tem o tubo digestivo curto, quando o dos herbívoros é mais longo
@@ -830,6 +846,7 @@ infravermelho_com_lambda_menor → Julgou o comprimento de onda do infravermelho
 inseto_com_pulmoes → Julgou que o inseto respira por pulmões
 inseto_com_respiracao_cutanea → Julgou que o inseto respira pela pele, como a minhoca
 inseto_com_sistema_fechado → Tomou o sistema de transporte aberto do inseto por fechado
+inteiro_como_via_erudita → Tomou «inteiro», de via popular, por uma palavra de via erudita
 intensidade_como_magnitude → Tomou uma característica da intensidade pela da magnitude
 interacao_com_um_so_subsistema → Julgou que a interação envolve um só subsistema
 interpolou_com_os_pesos_trocados → Interpolou com os pesos trocados, e o resultado afastou-se do ponto isotónico
@@ -969,9 +986,12 @@ misturou_ml_e_dm3 → Misturou mL e dm³ no mesmo cálculo
 mitocondria_como_cloroplasto → Tomou a mitocôndria pelo cloroplasto
 mitocondrias_como_exclusivas_das_vegetais → Julgou que as mitocôndrias são exclusivas das células vegetais
 mitocondrias_como_organelo_sem_membrana → Julgou que as mitocôndrias não têm membrana
+mocambique_como_adesao_de_2002 → Julgou que Moçambique aderiu à CPLP em 2002, quando foi um dos países que a criaram
 molecula_apolar_com_dipolo_dipolo → Viu interações dipolo–dipolo entre moléculas apolares
 molecula_de_atomos_radicais → Disse que os átomos de uma molécula de cloro são radicais
 monotonia_pelo_b → Deduziu a monotonia a partir de b
+mudanca_como_alargamento → Tomou a mudança de sentido pelo alargamento
+mudanca_como_restricao → Tomou a mudança de sentido pela restrição
 mudou_as_duas → Trocou o sinal das duas coordenadas
 mudou_os_protoes_com_a_carga → Mudou o número de protões com a carga do ião
 multiplicou → Multiplicou em vez de dividir
@@ -1085,6 +1105,13 @@ outro_metodo → Usou o outro método de conversão de votos em mandatos
 p_com_mais_de_seis_eletroes → Pôs mais de seis eletrões num subnível p
 p_inteiro_sem_media → Esqueceu a média quando p é inteiro
 painel_como_alternada → Julgou que um painel fotovoltaico fornece corrente alternada
+palatalizacao_como_assimilacao → Tomou a palatalização pela assimilação
+palatalizacao_como_sonorizacao → Tomou a palatalização pela sonorização
+palatalizacao_como_vocalizacao → Tomou a palatalização pela vocalização
+palavra_com_um_so_processo → Julgou que uma palavra só pode ter um processo fonológico
+palavra_germanica_como_arabe → Tomou uma palavra de origem germânica por uma palavra de origem árabe
+palavra_latina_como_arabe → Tomou uma palavra de origem latina por uma palavra de origem árabe
+palavra_pre_romana_como_arabe → Tomou uma palavra de origem pré-romana por uma palavra de origem árabe
 papa_como_gases_do_magma → Na simulação, tomou a papa pelos gases do magma
 papa_espessa_como_lava_basica → Na simulação, tomou a papa espessa por uma lava básica
 par_so_um_valor → Usou só um valor quando há dois ao meio
@@ -1144,6 +1171,10 @@ populacao_como_amostra → Tomou a população por amostra
 populacao_como_comunidade → Tomou uma população por uma comunidade
 populacao_como_organismo → Tomou uma população por um organismo
 populacao_como_variavel → Tomou a população por variável
+portugues_como_filho_do_arabe → Julgou que o português descende do árabe, quando descende do latim vulgar
+portugues_medio_como_antigo → Tomou o português médio pelo português antigo
+portugues_medio_como_classico → Tomou o português médio pelo português clássico
+portugues_medio_como_moderno → Tomou o português médio pelo português moderno
 pos_pares_nao_ligantes_no_carbono → Pôs pares não ligantes no carbono
 pos_um_par_nao_ligante_no_boro → Pôs um par não ligante no boro
 posicao_como_valor → Deu a posição em vez do valor
@@ -1344,6 +1375,8 @@ ss_depois_irs → Aplicou a Segurança Social depois do IRS
 subduccao_atribuida_a_espessura → Atribuiu a subducção à espessura da placa, e não à densidade
 subduccao_como_ponto_quente → Pôs num ponto quente um vulcão de zona de subducção
 subsistema_como_sistema_fechado → Julgou que os subsistemas terrestres são sistemas fechados
+substrato_como_crioulo → Tomou o substrato por um crioulo
+substrato_como_superstrato → Tomou o substrato pelo superstrato
 subtracao_trocada → Fez a subtração pela ordem trocada
 subtraiu_a_carga_ao_numero_de_massa → Contou os eletrões a partir do número de massa
 subtraiu_a_variacao → Subtraiu a variação de temperatura a um corpo que aquece
@@ -1581,6 +1614,9 @@ violou_o_principio_de_pauli → Violou o princípio da exclusão de Pauli
 viu_so_o_carbonilo → Viu só o C=O e não o grupo carboxilo
 viu_so_o_hidroxilo → Viu só o −OH e não o grupo carboxilo
 vizinho_do_percurso_nao_reconhecido → Não reconheceu o passo vizinho no percurso do sangue
+vocalizacao_como_assimilacao → Tomou a vocalização pela assimilação
+vocalizacao_como_palatalizacao → Tomou a vocalização pela palatalização
+vocalizacao_como_sonorizacao → Tomou a vocalização pela sonorização
 voltimetro_em_serie → Ligou o voltímetro em série em vez de em paralelo
 volume_em_ml → Usou o volume em mL em vez de dm³
 volume_molar_depende_do_gas → Achou que o volume molar depende do gás
