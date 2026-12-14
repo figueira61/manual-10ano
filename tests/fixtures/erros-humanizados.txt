@@ -27,8 +27,12 @@ adjetiva_relativa_como_completiva → Tomou uma oração adjetiva relativa por c
 adormecido_como_ativo → Tomou um vulcão adormecido por ativo
 adormecido_como_extinto → Tomou um vulcão adormecido por extinto
 aferese_como_apocope → Tomou a aférese pela apócope
+aferese_como_epentese → Tomou a aférese pela epêntese
+aferese_como_monotongacao → Tomou a aférese pela monotongação
 aferese_como_protese → Tomou a aférese pela prótese
 aferese_como_sincope → Tomou a aférese pela síncope
+aferese_como_sinerese → Tomou a aférese pela sinérese
+afirmacao_sobre_palavras_dada_como_falsa → Julgou falsa uma afirmação verdadeira sobre os étimos ou os sentidos das palavras
 ag_como_metade → Tomou AG como metade da mediana
 ag_como_terco → Tomou AG como um terço da mediana
 agua_como_composto_ionico → Tomou a água por um composto iónico
@@ -77,7 +81,12 @@ aplicou_b_antes → Somou a constante antes de multiplicar
 aplicou_dois_tercos → Multiplicou AG por 2/3 em vez de dividir por 2/3
 aplicou_na_abcissa → Aplicou o fator à abcissa
 aplicou_na_ordenada → Aplicou o fator à ordenada
+apocope_como_aferese → Tomou a apócope pela aférese
+apocope_como_epentese → Tomou a apócope pela epêntese
+apocope_como_monotongacao → Tomou a apócope pela monotongação
+apocope_como_protese → Tomou a apócope pela prótese
 apocope_como_sincope → Tomou a apócope pela síncope
+apocope_como_sinerese → Tomou a apócope pela sinérese
 apolares_com_o_mesmo_ponto_de_ebulicao → Julgou que moléculas apolares têm o mesmo ponto de ebulição
 area_como_humidade → Julgou que ter muita área é ter a superfície húmida
 area_como_perimetro → Usou a fórmula do perímetro em vez da da área
@@ -101,6 +110,14 @@ arteria_pulmonar_com_sangue_arterial → Julgou que a artéria pulmonar leva san
 arteria_pulmonar_como_veia_pulmonar → Tomou a artéria pulmonar pela veia pulmonar (sangue arterial dos pulmões ao coração)
 as_duas_alternadas_como_continuas → Tomou duas correntes alternadas por contínuas
 as_duas_continuas_como_alternadas → Tomou duas correntes contínuas por alternadas
+assimilacao_como_crase → Tomou a assimilação pela crase
+assimilacao_como_desnasalizacao → Tomou a assimilação pela desnasalização
+assimilacao_como_dissimilacao → Tomou a assimilação pela dissimilação
+assimilacao_como_metatese → Tomou a assimilação pela metátese
+assimilacao_como_nasalizacao → Tomou a assimilação pela nasalização
+assimilacao_como_palatalizacao → Tomou a assimilação pela palatalização
+assimilacao_como_sonorizacao → Tomou a assimilação pela sonorização
+assimilacao_como_vocalizacao → Tomou a assimilação pela vocalização
 associou_a_zona_errada → Associou a série de riscas à zona errada do espectro
 assumiu_coincidencia → Assumiu que os dois métodos dão o mesmo vencedor
 assumiu_divergencia → Assumiu que os dois métodos dão vencedores diferentes
@@ -163,6 +180,8 @@ calor_so_inativa_a_enzima → Julgou que o calor só inativa a enzima, quando a 
 capilar_como_arteria → Tomou um capilar por uma artéria
 capilar_como_veia → Tomou um capilar (onde se fazem as trocas) por uma veia
 capilares_impedem_a_difusao → Julgou que os capilares impedem a difusão dos gases
+capital → Capital
+capital_de_outro_pais → Tomou a capital de outro país pela capital do país pedido
 capitalizacao_anual → Usou capitalização anual quando os juros se juntam várias vezes por ano
 carne_mais_dificil_de_digerir_que_a_celulose → Julgou que a carne é mais difícil de digerir do que a celulose
 carnivoro_com_tubo_longo → Julgou que um carnívoro tem o tubo digestivo longo, quando o dos carnívoros é mais curto
@@ -365,12 +384,21 @@ corrente_em_miliamperes → Usou a corrente em miliamperes em vez de amperes
 covalente_entre_atomos_iguais → Julgou covalente a ligação entre átomos de um metal
 covalente_entre_metal_e_nao_metal → Julgou covalente a ligação entre um metal e um não metal
 covalente_polar_entre_metal_e_nao_metal → Julgou covalente polar a ligação entre um metal e um não metal
+crase_como_assimilacao → Tomou a crase pela assimilação
+crase_como_desnasalizacao → Tomou a crase pela desnasalização
+crase_como_dissimilacao → Tomou a crase pela dissimilação
+crase_como_metatese → Tomou a crase pela metátese
+crase_como_nasalizacao → Tomou a crase pela nasalização
+crase_como_palatalizacao → Tomou a crase pela palatalização
+crase_como_sonorizacao → Tomou a crase pela sonorização
+crase_como_vocalizacao → Tomou a crase pela vocalização
 criticamente_em_perigo_como_em_perigo → Tomou «criticamente em perigo» por «em perigo»
 criticamente_em_perigo_como_extinta → Tomou «criticamente em perigo» por extinta
 criticamente_em_perigo_como_extinta_na_natureza → Tomou «criticamente em perigo» por extinta na natureza
 criticamente_em_perigo_como_vulneravel → Tomou «criticamente em perigo» por uma categoria menos grave
 crosta_fina_como_continental → Tomou uma crosta fina por continental
 cruzou_mal → Multiplicou em cruz os termos errados
+dado_do_pais_verdadeiro_dado_como_falso → Julgou falso um dado verdadeiro sobre a capital ou o continente de um país
 datacao_numerica_como_relativa → Tomou uma pergunta de datação numérica por datação relativa
 datacao_relativa_como_numerica → Tomou um método de datação relativa por datação numérica
 de_ecossistemas_como_especifica → Tomou a biodiversidade de ecossistemas pela específica
@@ -385,6 +413,13 @@ delta_sem_sinal → Esqueceu o sinal de menos em Δ/4a
 densidade_trocada_na_conveccao → Trocou o fluido quente com o frio na convecção
 dependente_como_controlada → Tomou uma variável dependente por uma variável controlada
 dependente_como_independente → Tomou uma variável dependente por uma variável independente
+desnasalizacao_como_assimilacao → Tomou a desnasalização pela assimilação
+desnasalizacao_como_crase → Tomou a desnasalização pela crase
+desnasalizacao_como_dissimilacao → Tomou a desnasalização pela dissimilação
+desnasalizacao_como_metatese → Tomou a desnasalização pela metátese
+desnasalizacao_como_palatalizacao → Tomou a desnasalização pela palatalização
+desnasalizacao_como_sonorizacao → Tomou a desnasalização pela sonorização
+desnasalizacao_como_vocalizacao → Tomou a desnasalização pela vocalização
 destruicao_do_habitat_como_alteracoes_climaticas → Tomou a destruição do habitat pelas alterações climáticas
 desvio_medio → Calculou o desvio médio em vez do desvio padrão
 deu_a_abundancia_do_outro_isotopo → Deu a abundância do outro isótopo
@@ -482,6 +517,11 @@ direto_como_indireto → Tomou um método direto por indireto
 discreta_como_continua → Tomou uma variável discreta por contínua
 discreta_como_qualitativa → Tomou uma variável discreta por qualitativa
 dissimilacao_como_assimilacao → Tomou a dissimilação pela assimilação
+dissimilacao_como_crase → Tomou a dissimilação pela crase
+dissimilacao_como_desnasalizacao → Tomou a dissimilação pela desnasalização
+dissimilacao_como_metatese → Tomou a dissimilação pela metátese
+dissimilacao_como_nasalizacao → Tomou a dissimilação pela nasalização
+dissimilacao_como_palatalizacao → Tomou a dissimilação pela palatalização
 dissimilacao_como_sonorizacao → Tomou a dissimilação pela sonorização
 dissimilacao_como_vocalizacao → Tomou a dissimilação pela vocalização
 distancia_do_baricentro → Deu a distância do baricentro ao lado
@@ -559,6 +599,12 @@ enzima_gasta_na_reacao → Julgou que a enzima se gasta na reação
 enzima_inativa_como_ativa → Julgou ativa uma enzima que está inativa
 enzima_muda_os_produtos → Julgou que a enzima muda os produtos da reação
 enzima_nao_especifica → Julgou que a enzima não é específica do substrato
+epentese_como_aferese → Tomou a epêntese pela aférese
+epentese_como_apocope → Tomou a epêntese pela apócope
+epentese_como_monotongacao → Tomou a epêntese pela monotongação
+epentese_como_protese → Tomou a epêntese pela prótese
+epentese_como_sincope → Tomou a epêntese pela síncope
+epentese_como_sinerese → Tomou a epêntese pela sinérese
 epg_sem_nivel_de_referencia → Esqueceu que a energia potencial gravítica depende do nível de referência
 epicentro_como_local_de_maior_magnitude → Julgou que a magnitude é maior no epicentro
 equilibrio_a_temperatura_do_corpo_frio → Achou que o equilíbrio térmico fica à temperatura do corpo mais frio
@@ -726,6 +772,7 @@ estreito_como_via_erudita → Tomou «estreito», de via popular, por uma palavr
 estroma_como_tilacoides → Tomou o estroma pelos tilacoides
 etapa_da_matriz_no_hialoplasma → Julgou que uma etapa da matriz da mitocôndria ocorre no hialoplasma
 etapas_procariontes_so_no_citoplasma → Julgou que nos procariontes as etapas depois da glicólise ocorrem só no citoplasma
+etimo_de_outro_par → Atribuiu a uma palavra o étimo de outro par de palavras
 excitacao_como_ionizacao → Tomou um estado excitado pela ionização
 excitado_como_fundamental → Tomou um estado excitado pelo estado fundamental
 excitado_como_impossivel → Julgou impossível uma configuração de um estado excitado
@@ -1005,6 +1052,13 @@ metade_nao_chega → Julgou que metade dos votos dá maioria absoluta
 metal_a_temperatura_mais_baixa → Achou que o metal está a uma temperatura mais baixa
 metalica_por_ter_um_metal → Julgou metálica a ligação por haver um metal
 metamorfismo_com_fusao → Julgou que no metamorfismo a rocha funde
+metatese_como_crase → Tomou a metátese pela crase
+metatese_como_desnasalizacao → Tomou a metátese pela desnasalização
+metatese_como_dissimilacao → Tomou a metátese pela dissimilação
+metatese_como_nasalizacao → Tomou a metátese pela nasalização
+metatese_como_palatalizacao → Tomou a metátese pela palatalização
+metatese_como_sonorizacao → Tomou a metátese pela sonorização
+metatese_como_vocalizacao → Tomou a metátese pela vocalização
 meteorizacao_em_vez_de_diagenese → Indicou a meteorização em vez da diagénese
 metodo_das_metades → Calculou o quartil pelo método das metades
 minhoca_com_pulmoes → Julgou que a minhoca respira por pulmões
@@ -1020,6 +1074,12 @@ modificador_de_frase_como_modificador_do_grupo_verbal → Tomou o modificador de
 modificador_de_frase_como_vocativo → Tomou o modificador de frase pelo vocativo
 molecula_apolar_com_dipolo_dipolo → Viu interações dipolo–dipolo entre moléculas apolares
 molecula_de_atomos_radicais → Disse que os átomos de uma molécula de cloro são radicais
+monotongacao_como_aferese → Tomou a monotongação pela aférese
+monotongacao_como_apocope → Tomou a monotongação pela apócope
+monotongacao_como_epentese → Tomou a monotongação pela epêntese
+monotongacao_como_protese → Tomou a monotongação pela prótese
+monotongacao_como_sincope → Tomou a monotongação pela síncope
+monotongacao_como_sinerese → Tomou a monotongação pela sinérese
 monotonia_pelo_b → Deduziu a monotonia a partir de b
 mudanca_como_alargamento → Tomou a mudança de sentido pelo alargamento
 mudanca_como_restricao → Tomou a mudança de sentido pela restrição
@@ -1096,6 +1156,14 @@ nao_viu_absoluta → Disse maioria simples quando havia maioria absoluta
 nao_viu_conveniencia → Não viu que a amostra era por conveniência
 nao_viu_o_limite_de_eletroes → Não viu que um subnível tem eletrões a mais
 nao_viu_resposta_voluntaria → Não viu que a amostra era de resposta voluntária
+nasalizacao_como_assimilacao → Tomou a nasalização pela assimilação
+nasalizacao_como_crase → Tomou a nasalização pela crase
+nasalizacao_como_desnasalizacao → Tomou a nasalização pela desnasalização
+nasalizacao_como_dissimilacao → Tomou a nasalização pela dissimilação
+nasalizacao_como_metatese → Tomou a nasalização pela metátese
+nasalizacao_como_palatalizacao → Tomou a nasalização pela palatalização
+nasalizacao_como_sonorizacao → Tomou a nasalização pela sonorização
+nasalizacao_como_vocalizacao → Tomou a nasalização pela vocalização
 negou_as_ondas_s_antes_da_sombra → Julgou que as ondas S não chegam antes do início da zona de sombra
 nucleo_como_exclusivo_das_vegetais → Julgou que o núcleo é exclusivo das células vegetais
 nucleotido_com_aminoacido → Tomou o nucleótido por aminoácido
@@ -1125,6 +1193,7 @@ ordenada_igual_a_c → Tomou c por ordenada do vértice
 ordenada_na_origem → Deu a ordenada na origem em vez do zero da função
 ordenou_por_comprimento_de_onda → Ordenou pela energia como se fosse o comprimento de onda
 organismo_como_populacao → Tomou um organismo por uma população
+origem_verdadeira_dada_como_falsa → Julgou falsa a origem verdadeira de uma palavra
 osmose_como_difusao_simples → Tomou a osmose pela difusão simples
 ostiolo_abre_com_celulas_flacidas → Julgou que o ostíolo abre quando as células-guarda ficam flácidas
 ostiolo_fecha_com_celulas_turgidas → Julgou que o ostíolo fecha quando as células-guarda ficam túrgidas
@@ -1136,15 +1205,27 @@ outro_metodo → Usou o outro método de conversão de votos em mandatos
 p_com_mais_de_seis_eletroes → Pôs mais de seis eletrões num subnível p
 p_inteiro_sem_media → Esqueceu a média quando p é inteiro
 painel_como_alternada → Julgou que um painel fotovoltaico fornece corrente alternada
+pais_em_continente_errado → Situou um país de língua oficial portuguesa no continente errado
 palatalizacao_como_assimilacao → Tomou a palatalização pela assimilação
+palatalizacao_como_crase → Tomou a palatalização pela crase
+palatalizacao_como_desnasalizacao → Tomou a palatalização pela desnasalização
+palatalizacao_como_dissimilacao → Tomou a palatalização pela dissimilação
+palatalizacao_como_metatese → Tomou a palatalização pela metátese
+palatalizacao_como_nasalizacao → Tomou a palatalização pela nasalização
 palatalizacao_como_sonorizacao → Tomou a palatalização pela sonorização
 palatalizacao_como_vocalizacao → Tomou a palatalização pela vocalização
+palavra_arabe_como_germanica → Tomou uma palavra de origem árabe por uma palavra de origem germânica
+palavra_arabe_como_latina → Tomou uma palavra de origem árabe por uma palavra de origem latina
 palavra_com_um_so_processo → Julgou que uma palavra só pode ter um processo fonológico
+palavra_de_outro_etimo → Tomou por forma do mesmo étimo uma palavra que vem de outro étimo
 palavra_germanica_como_arabe → Tomou uma palavra de origem germânica por uma palavra de origem árabe
+palavra_germanica_como_latina → Tomou uma palavra de origem germânica por uma palavra de origem latina
 palavra_latina_como_arabe → Tomou uma palavra de origem latina por uma palavra de origem árabe
+palavra_latina_como_germanica → Tomou uma palavra de origem latina por uma palavra de origem germânica
 palavra_pre_romana_como_arabe → Tomou uma palavra de origem pré-romana por uma palavra de origem árabe
 papa_como_gases_do_magma → Na simulação, tomou a papa pelos gases do magma
 papa_espessa_como_lava_basica → Na simulação, tomou a papa espessa por uma lava básica
+par_de_vias_dado_como_falso → Julgou falso o par de palavras de via popular e de via erudita do mesmo étimo
 par_so_um_valor → Usou só um valor quando há dois ao meio
 paralelo_aumenta_resistencia_equivalente → Achou que mais um ramo em paralelo aumenta a resistência equivalente
 parasitismo_como_comensalismo → Tomou o parasitismo por comensalismo
@@ -1172,6 +1253,7 @@ perdeu_zero_nulo → Perdeu a solução x = 0
 periodo_a_menos → Contou um período a menos
 periodo_pelo_cerne → Deu o período do gás nobre do cerne
 periodo_pelo_subnivel_3d → Deu o período pelo subnível 3d
+periodo_verdadeiro_dado_como_falso → Julgou falso o período a que pertence um marco, quando é esse
 peso_com_trabalho_por_haver_deslocamento → Achou que o peso realiza trabalho só por haver deslocamento
 ph_extremo_inativa_a_enzima → Julgou que o pH extremo só inativa a enzima, quando a desnatura de forma irreversível
 pilha_como_alternada → Julgou que uma pilha fornece corrente alternada
@@ -1202,10 +1284,19 @@ populacao_como_amostra → Tomou a população por amostra
 populacao_como_comunidade → Tomou uma população por uma comunidade
 populacao_como_organismo → Tomou uma população por um organismo
 populacao_como_variavel → Tomou a população por variável
+portugues_antigo_como_classico → Tomou o português antigo pelo português clássico
+portugues_antigo_como_medio → Tomou o português antigo pelo português médio
+portugues_antigo_como_moderno → Tomou o português antigo pelo português moderno
+portugues_classico_como_antigo → Tomou o português clássico pelo português antigo
+portugues_classico_como_medio → Tomou o português clássico pelo português médio
+portugues_classico_como_moderno → Tomou o português clássico pelo português moderno
 portugues_como_filho_do_arabe → Julgou que o português descende do árabe, quando descende do latim vulgar
 portugues_medio_como_antigo → Tomou o português médio pelo português antigo
 portugues_medio_como_classico → Tomou o português médio pelo português clássico
 portugues_medio_como_moderno → Tomou o português médio pelo português moderno
+portugues_moderno_como_antigo → Tomou o português moderno pelo português antigo
+portugues_moderno_como_classico → Tomou o português moderno pelo português clássico
+portugues_moderno_como_medio → Tomou o português moderno pelo português médio
 pos_pares_nao_ligantes_no_carbono → Pôs pares não ligantes no carbono
 pos_um_par_nao_ligante_no_boro → Pôs um par não ligante no boro
 posicao_como_valor → Deu a posição em vez do valor
@@ -1234,12 +1325,20 @@ procarionte_com_mitocondrias → Julgou que os procariontes têm mitocôndrias
 procarionte_sem_respiracao_aerobia → Julgou que os procariontes, sem mitocôndrias, não fazem respiração aeróbia
 procariotica_como_vegetal → Tomou uma célula procariótica por uma célula vegetal
 processo_espontaneo_reversivel → Achou que um processo espontâneo se inverte sozinho
+processo_na_fala_verdadeiro_dado_como_falso → Julgou falso o processo fonológico de uma mudança da fala corrente, quando é esse
+processo_verdadeiro_dado_como_falso → Julgou falso um processo que ocorre mesmo na passagem do étimo à palavra
 produto_dos_seres_vivos_como_biosfera → Pôs na biosfera um produto dos seres vivos (o oxigénio é da atmosfera)
 produto_sobre_soma_com_tres → Usou o produto sobre a soma com três resistências
 produtor_como_consumidor → Tomou um produtor por um consumidor
 proporcional_restos_maiores → Usou o método dos restos maiores
 propria_da_fotossintese_como_comum → Julgou que uma característica própria da fotossíntese é comum aos dois processos
 propria_da_quimiossintese_como_comum → Julgou que uma característica própria da quimiossíntese é comum aos dois processos
+protese_como_aferese → Tomou a prótese pela aférese
+protese_como_apocope → Tomou a prótese pela apócope
+protese_como_epentese → Tomou a prótese pela epêntese
+protese_como_monotongacao → Tomou a prótese pela monotongação
+protese_como_sincope → Tomou a prótese pela síncope
+protese_como_sinerese → Tomou a prótese pela sinérese
 protidos_como_acidos_nucleicos → Tomou os prótidos pelos ácidos nucleicos
 protidos_como_lipidos → Tomou os prótidos pelos lípidos
 prova_da_deriva_como_da_expansao → Tomou um argumento da Deriva Continental por prova da Expansão dos Fundos Oceânicos
@@ -1321,8 +1420,10 @@ sem_sistema_como_cavidade_gastrovascular → Tomou a ausência de sistema digest
 sem_sistema_como_tubo_completo → Tomou a ausência de sistema digestivo por um tubo digestivo completo
 sem_subtrair_minimo → Esqueceu de subtrair o mínimo
 sentido_da_arteria_pulmonar_invertido → Inverteu o sentido da artéria pulmonar: o sangue venoso vai do coração para os pulmões
+sentido_de_outra_palavra → Tomou o sentido atual de outra palavra pelo da palavra pedida
 sentido_do_calor_trocado → Trocou o sentido do calor (do corpo frio para o quente)
 sentido_horizontal_trocado → Deslocou o gráfico para o lado errado
+sentido_verdadeiro_dado_como_falso → Julgou falso o sentido atual de uma palavra, quando é o que ela tem hoje
 separou_o_carboxilo_em_dois_grupos → Separou o grupo carboxilo em álcool e cetona
 serie_pelo_nivel_inicial → Deu a série pelo nível inicial da transição
 seta_da_teia_ao_contrario → Pôs a seta da teia do predador para a presa
@@ -1351,6 +1452,18 @@ sinal_no_zero_do_2_ramo → Errou o sinal do zero do 2.º ramo
 sinal_produto → Errou o sinal do produto de dois números negativos
 sinal_trocado → Não trocou o sinal ao passar para o outro membro
 sinal_trocado_formadas_menos_quebradas → Fez ligações formadas menos quebradas em vez do contrário
+sincope_como_aferese → Tomou a síncope pela aférese
+sincope_como_apocope → Tomou a síncope pela apócope
+sincope_como_epentese → Tomou a síncope pela epêntese
+sincope_como_monotongacao → Tomou a síncope pela monotongação
+sincope_como_protese → Tomou a síncope pela prótese
+sincope_como_sinerese → Tomou a síncope pela sinérese
+sinerese_como_aferese → Tomou a sinérese pela aférese
+sinerese_como_apocope → Tomou a sinérese pela apócope
+sinerese_como_epentese → Tomou a sinérese pela epêntese
+sinerese_como_monotongacao → Tomou a sinérese pela monotongação
+sinerese_como_protese → Tomou a sinérese pela prótese
+sinerese_como_sincope → Tomou a sinérese pela síncope
 sinonimia_como_hiperonimia → Tomou a anáfora por sinonímia pela anáfora por hiperonímia
 sinonimia_como_hiponimia → Tomou a anáfora por sinonímia pela anáfora por hiponímia
 sinonimia_como_repeticao → Tomou a anáfora por sinonímia pela anáfora por repetição
@@ -1410,6 +1523,14 @@ somou_queda_de_tensao_interna → Usou U = ε + rI em vez de U = ε − rI
 somou_resistencias_em_paralelo → Somou as resistências em paralelo
 somou_sem_multiplicar → Somou os valores sem os multiplicar pelas frequências
 somou_termo_quadratico → Somou o termo −5t² em vez de o subtrair
+sonorizacao_como_assimilacao → Tomou a sonorização pela assimilação
+sonorizacao_como_crase → Tomou a sonorização pela crase
+sonorizacao_como_desnasalizacao → Tomou a sonorização pela desnasalização
+sonorizacao_como_dissimilacao → Tomou a sonorização pela dissimilação
+sonorizacao_como_metatese → Tomou a sonorização pela metátese
+sonorizacao_como_nasalizacao → Tomou a sonorização pela nasalização
+sonorizacao_como_palatalizacao → Tomou a sonorização pela palatalização
+sonorizacao_como_vocalizacao → Tomou a sonorização pela vocalização
 ss_depois_irs → Aplicou a Segurança Social depois do IRS
 subduccao_atribuida_a_espessura → Atribuiu a subducção à espessura da placa, e não à densidade
 subduccao_como_ponto_quente → Pôs num ponto quente um vulcão de zona de subducção
@@ -1655,6 +1776,11 @@ viu_so_o_carbonilo → Viu só o C=O e não o grupo carboxilo
 viu_so_o_hidroxilo → Viu só o −OH e não o grupo carboxilo
 vizinho_do_percurso_nao_reconhecido → Não reconheceu o passo vizinho no percurso do sangue
 vocalizacao_como_assimilacao → Tomou a vocalização pela assimilação
+vocalizacao_como_crase → Tomou a vocalização pela crase
+vocalizacao_como_desnasalizacao → Tomou a vocalização pela desnasalização
+vocalizacao_como_dissimilacao → Tomou a vocalização pela dissimilação
+vocalizacao_como_metatese → Tomou a vocalização pela metátese
+vocalizacao_como_nasalizacao → Tomou a vocalização pela nasalização
 vocalizacao_como_palatalizacao → Tomou a vocalização pela palatalização
 vocalizacao_como_sonorizacao → Tomou a vocalização pela sonorização
 voltimetro_em_serie → Ligou o voltímetro em série em vez de em paralelo

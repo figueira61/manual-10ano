@@ -161,6 +161,7 @@ self.LISTA_CACHE = [
   "js/geradores/mat-a/funcoes.js",
   "js/geradores/mat-a/geometria-analitica.js",
   "js/geradores/mat-a/geometria-sintetica.js",
+  "js/geradores/port/gramatica-palavras.js",
   "js/geradores/registo.js",
   "js/icones.js",
   "js/miniquiz.js",
@@ -207,4 +208,4 @@ self.LISTA_CACHE = [
   "vendor/supabase/LICENSE.txt",
   "vendor/supabase/supabase.js"
 ];
-self.VERSAO_CACHE = 'd74dc80a69';
+self.VERSAO_CACHE = '0d7b1a62e4';
