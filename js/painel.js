@@ -1783,8 +1783,6 @@ globalThis.Manual = globalThis.Manual || {};
     nasalizacao_como_palatalizacao: 'Tomou a nasalização pela palatalização',
     nasalizacao_como_sonorizacao: 'Tomou a nasalização pela sonorização',
     nasalizacao_como_vocalizacao: 'Tomou a nasalização pela vocalização',
-    numero_de_processos_errado: 'Contou mal os processos que ocorrem na passagem do étimo à palavra',
-    numero_de_processos_verdadeiro_dado_como_falso: 'Julgou falso o número certo de processos de uma palavra',
     origem_verdadeira_dada_como_falsa: 'Julgou falsa a origem verdadeira de uma palavra',
     pais_em_continente_errado: 'Situou um país de língua oficial portuguesa no continente errado',
     palatalizacao_como_crase: 'Tomou a palatalização pela crase',
@@ -1843,6 +1841,8 @@ globalThis.Manual = globalThis.Manual || {};
     vocalizacao_como_dissimilacao: 'Tomou a vocalização pela dissimilação',
     vocalizacao_como_metatese: 'Tomou a vocalização pela metátese',
     vocalizacao_como_nasalizacao: 'Tomou a vocalização pela nasalização',
+    // Português (Gramática: geradores de origem, processos fonológicos e étimo)
+
   };
 
   function humanizarErro(codigo) {

@@ -382,8 +382,6 @@ covalente_entre_metal_e_nao_metal → Julgou covalente a ligação entre um meta
 covalente_polar_entre_metal_e_nao_metal → Julgou covalente polar a ligação entre um metal e um não metal
 crase_como_assimilacao → Tomou a crase pela assimilação
 crase_como_desnasalizacao → Tomou a crase pela desnasalização
-crase_como_dissimilacao → Tomou a crase pela dissimilação
-crase_como_metatese → Tomou a crase pela metátese
 crase_como_nasalizacao → Tomou a crase pela nasalização
 crase_como_palatalizacao → Tomou a crase pela palatalização
 crase_como_sonorizacao → Tomou a crase pela sonorização
@@ -411,8 +409,6 @@ dependente_como_controlada → Tomou uma variável dependente por uma variável 
 dependente_como_independente → Tomou uma variável dependente por uma variável independente
 desnasalizacao_como_assimilacao → Tomou a desnasalização pela assimilação
 desnasalizacao_como_crase → Tomou a desnasalização pela crase
-desnasalizacao_como_dissimilacao → Tomou a desnasalização pela dissimilação
-desnasalizacao_como_metatese → Tomou a desnasalização pela metátese
 desnasalizacao_como_palatalizacao → Tomou a desnasalização pela palatalização
 desnasalizacao_como_sonorizacao → Tomou a desnasalização pela sonorização
 desnasalizacao_como_vocalizacao → Tomou a desnasalização pela vocalização
@@ -513,8 +509,6 @@ direto_como_indireto → Tomou um método direto por indireto
 discreta_como_continua → Tomou uma variável discreta por contínua
 discreta_como_qualitativa → Tomou uma variável discreta por qualitativa
 dissimilacao_como_assimilacao → Tomou a dissimilação pela assimilação
-dissimilacao_como_crase → Tomou a dissimilação pela crase
-dissimilacao_como_desnasalizacao → Tomou a dissimilação pela desnasalização
 dissimilacao_como_metatese → Tomou a dissimilação pela metátese
 dissimilacao_como_nasalizacao → Tomou a dissimilação pela nasalização
 dissimilacao_como_palatalizacao → Tomou a dissimilação pela palatalização
@@ -1048,8 +1042,6 @@ metade_nao_chega → Julgou que metade dos votos dá maioria absoluta
 metal_a_temperatura_mais_baixa → Achou que o metal está a uma temperatura mais baixa
 metalica_por_ter_um_metal → Julgou metálica a ligação por haver um metal
 metamorfismo_com_fusao → Julgou que no metamorfismo a rocha funde
-metatese_como_crase → Tomou a metátese pela crase
-metatese_como_desnasalizacao → Tomou a metátese pela desnasalização
 metatese_como_dissimilacao → Tomou a metátese pela dissimilação
 metatese_como_nasalizacao → Tomou a metátese pela nasalização
 metatese_como_palatalizacao → Tomou a metátese pela palatalização
@@ -1152,7 +1144,6 @@ nao_viu_conveniencia → Não viu que a amostra era por conveniência
 nao_viu_o_limite_de_eletroes → Não viu que um subnível tem eletrões a mais
 nao_viu_resposta_voluntaria → Não viu que a amostra era de resposta voluntária
 nasalizacao_como_crase → Tomou a nasalização pela crase
-nasalizacao_como_desnasalizacao → Tomou a nasalização pela desnasalização
 nasalizacao_como_dissimilacao → Tomou a nasalização pela dissimilação
 nasalizacao_como_metatese → Tomou a nasalização pela metátese
 nasalizacao_como_palatalizacao → Tomou a nasalização pela palatalização
@@ -1161,8 +1152,6 @@ nasalizacao_como_vocalizacao → Tomou a nasalização pela vocalização
 negou_as_ondas_s_antes_da_sombra → Julgou que as ondas S não chegam antes do início da zona de sombra
 nucleo_como_exclusivo_das_vegetais → Julgou que o núcleo é exclusivo das células vegetais
 nucleotido_com_aminoacido → Tomou o nucleótido por aminoácido
-numero_de_processos_errado → Contou mal os processos que ocorrem na passagem do étimo à palavra
-numero_de_processos_verdadeiro_dado_como_falso → Julgou falso o número certo de processos de uma palavra
 o2_aceitador_na_formacao_de_acetil_coa → Julgou que o O₂ se junta aos eletrões na formação de acetil-CoA
 o2_aceitador_na_glicolise → Julgou que o O₂ se junta aos eletrões na glicólise
 o2_aceitador_no_ciclo_de_krebs → Julgou que o O₂ se junta aos eletrões no ciclo de Krebs

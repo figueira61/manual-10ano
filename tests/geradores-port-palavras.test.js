@@ -83,7 +83,7 @@ const DERIVA = {
   'processos-fonologicos-evolucao': (p) => P.fonologia.find((x) => x.id === p.dados.id).cadeia[p.dados.passo].processo,
   'processos-fonologicos-conjunto': (p) => {
     const c = P.fonologia.find((x) => x.id === p.dados.id).cadeia.map((s) => s.processo);
-    return p.contexto === 'conjunto' ? c[p.dados.k] : c.length;
+    return c[p.dados.k];
   },
   'processos-fonologicos-uso': (p) => P.fonologia.find((x) => x.id === p.dados.id).cadeia[0].processo,
   'etimo-semantica-classe': (p) => {
@@ -158,8 +158,8 @@ test('processos: nenhum distrator de processo está na cadeia da palavra (nem na
       assert.ok(!NUNCA_CERTA.includes(p.dados.afirma) || !p.correta);
       if (p.correta) certos[p.dados.afirma] = (certos[p.dados.afirma] || 0) + 1;
       // no contexto «ordem» a afirmação falsa troca dois processos da própria cadeia; nos outros, o processo falso não está nela
-      if (!p.correta && p.contexto !== 'numero') assert.ok(!cadeia.includes(p.dados.afirma), id + ' ' + p.semente + ': afirmação falsa com um processo da cadeia');
-      if (p.correta && p.contexto !== 'numero') assert.ok(cadeia.includes(p.dados.afirma));
+      if (!p.correta) assert.ok(!cadeia.includes(p.dados.afirma), id + ' ' + p.semente + ': afirmação falsa com um processo da cadeia');
+      if (p.correta) assert.ok(cadeia.includes(p.dados.afirma));
     }
   }
   // os 13 processos com exemplo na evolução e os 7 do uso aparecem como resposta certa
@@ -705,7 +705,7 @@ test('I5: o mapa de exclusões (assimilação, síncope em ouro/roupa, nasaliza�
   for (const id of PROC_IDS) for (const p of itens(id, 800)) {
     const ex = id === 'processos-fonologicos-evolucao' ? excluidosEtapa(p.dados.id, p.dados.passo) : excluidosDe(p.dados.id);
     if (p.formato === 'escolha') p.opcoes.forEach((o, i) => { if (i !== p.correta) assert.ok(!ex.has(nomeProc(o)), id + ' ' + p.dados.id + ': ' + o); });
-    else if (!p.correta && p.contexto !== 'numero') assert.ok(!ex.has(p.dados.afirma), id + ' ' + p.dados.id + ': ' + p.enunciado);
+    else if (!p.correta) assert.ok(!ex.has(p.dados.afirma), id + ' ' + p.dados.id + ': ' + p.enunciado);
   }
   // os itens concretos que a revisão apontou
   for (const alvo of ['uso-oro', 'uso-ropa']) for (const p of itens('processos-fonologicos-uso', 1500)) {
@@ -719,20 +719,31 @@ test('I5: o mapa de exclusões (assimilação, síncope em ouro/roupa, nasaliza�
   }
 });
 
-test('N2: o contexto «ordem» já não existe; «numero» e «conjunto» testam a cadeia (quantos processos, e quais)', () => {
-  assert.deepEqual(G.contextosDe(G.obter('processos-fonologicos-conjunto')), ['conjunto', 'numero']);
-  assert.ok(!('ordem_dos_processos_trocada' in M.painel.EXCECOES) && !('ordem_verdadeira_dada_como_falsa' in M.painel.EXCECOES));
-  assert.ok(!/ordem_dos_processos_trocada/.test(fs.readFileSync(path.join(__dirname, 'fixtures', 'erros-humanizados.txt'), 'utf8')));
+test('N4: o contexto «numero» já não existe; «processo» afirma a presença de um processo na palavra, sem dizer que a lista é completa', () => {
+  assert.deepEqual(G.contextosDe(G.obter('processos-fonologicos-conjunto')), ['conjunto', 'processo']);
+  const ex = fs.readFileSync(path.join(__dirname, '..', 'js', 'painel.js'), 'utf8') + fs.readFileSync(path.join(__dirname, 'fixtures', 'erros-humanizados.txt'), 'utf8');
+  assert.ok(!/numero_de_processos|ordem_dos_processos_trocada|ordem_verdadeira_dada_como_falsa/.test(ex));
   let falsas = 0, verdadeiras = 0;
-  for (const p of itens('processos-fonologicos-conjunto', 1500, ['vf']).filter((q) => q.contexto === 'numero')) {
-    const n = P.processosDe(p.dados.id).length;
-    assert.equal(p.correta, p.dados.afirma === n, p.enunciado);
-    if (p.correta) { verdadeiras++; assert.equal(p.errosTipicos[0].codigo, 'numero_de_processos_verdadeiro_dado_como_falso'); } else { falsas++; assert.equal(p.errosTipicos[0].codigo, 'numero_de_processos_errado'); }
+  for (const p of itens('processos-fonologicos-conjunto', 1500, ['vf']).filter((q) => q.contexto === 'processo')) {
+    const cadeia = P.processosDe(p.dados.id);
+    assert.match(p.enunciado, /^Na passagem de «\*\*[^*]+ > [^*]+\*\*» ocorre a [^ ]+\.$/);
+    assert.ok(!/(^| )(um só|apenas|únic[oa]s?|todos|completa|quantos)( |[.,:]|$)/.test(p.enunciado + ' ' + p.explicacao), p.enunciado);
+    assert.equal(p.correta, cadeia.includes(p.dados.afirma), p.enunciado);
+    if (p.correta) { verdadeiras++; assert.equal(p.errosTipicos[0].codigo, 'processo_verdadeiro_dado_como_falso'); }
+    else { falsas++; assert.equal(p.errosTipicos[0].codigo, 'processo_fora_da_cadeia_dado_como_verdadeiro'); }
   }
   assert.ok(falsas > 300 && verdadeiras > 300, falsas + '/' + verdadeiras);
-  for (const p of itens('processos-fonologicos-conjunto', 600, ['vf']).filter((q) => q.contexto === 'conjunto' && !q.correta)) {
-    assert.equal(p.errosTipicos[0].codigo, 'processo_fora_da_cadeia_dado_como_verdadeiro');
+});
+
+test('N3: na escolha da evolução só se pergunta por etapas que partem do étimo (com hífen); as outras ficam em V/F', () => {
+  let esc = 0;
+  for (const p of itens('processos-fonologicos-evolucao', 1500, ['escolha'])) {
+    esc++;
+    const e = P.fonologia.find((x) => x.id === p.dados.id);
+    assert.ok(e.cadeia[p.dados.passo].de.endsWith('-'), p.enunciado);
   }
+  assert.ok(esc > 500);
+  assert.ok(itens('processos-fonologicos-evolucao', 1500, ['vf']).some((p) => !P.fonologia.find((x) => x.id === p.dados.id).cadeia[p.dados.passo].de.endsWith('-')));
 });
 
 test('N1: o enunciado da evolução tem um só modelo, que não diz nem deixa adivinhar quantas etapas a palavra tem', () => {
@@ -835,5 +846,51 @@ test('regra 18: um adivinho por semelhança de letras (opção ou afirmação ma
     if (t > 0.6) falhas.push(id + ' V/F ' + t.toFixed(3));
   }
   if (process.env.MOSTRAR_ADIVINHOS) console.log('semelhança de letras: ' + JSON.stringify(tab, null, 1));
+  assert.deepEqual(falhas, []);
+});
+
+// Adivinho pela forma do passo (revisão da Task 6, N3). Só vê o passo «de > para» do enunciado: hífen à esquerda, diferença de comprimento, letras
+// mudadas (cada característica à parte, e as três juntas) e, em V/F, o processo afirmado. Aprende em 3000 itens e é medido em 3000 itens novos.
+// O hífen é um artefacto de apresentação (marca o étimo) e tem de ficar dentro dos limites da regra 18. A diferença de comprimento e as letras
+// mudadas são a própria matéria (encurtar a palavra sugere apócope ou síncope) e, com 71 etapas no corpus, quase identificam a etapa: medem-se e
+// mostram-se com MOSTRAR_ADIVINHOS, mas não se limitam aqui (ver o relatório da Task 6, ronda 3).
+test('regra 18: o hífen à esquerda do passo não deixa adivinhar o processo (escolha ≤ 0,35, V/F ≤ 0,6)', () => {
+  const feats = (p) => {
+    const m = p.enunciado.match(/«\*\*([^*]+) > ([^*]+)\*\*»/);
+    const de = m[1].replace(/-$/, ''), para = m[2];
+    return ['h:' + m[1].endsWith('-'), 'dl:' + Math.max(-3, Math.min(3, para.length - de.length)), 'ch:' + Math.min(4, lev(limpa(de).replace(/ /g, ''), limpa(para).replace(/ /g, '')))];
+  };
+  const falhas = [];
+  const tab = {};
+  for (const [id, ctx] of [['processos-fonologicos-evolucao', null], ['processos-fonologicos-conjunto', 'processo']]) {
+    const sel = (n, formato, sem) => lista(id, n, [formato], sem).filter((p) => (ctx ? p.contexto === ctx : true));
+    for (const [nome, sub] of [['hífen', [0]], ['comprimento', [1]], ['letras mudadas', [2]], ['as três', [0, 1, 2]]]) {
+      const F = (p) => sub.map((i) => feats(p)[i]);
+      if (!id.includes('conjunto')) {
+        const tr = sel(3000, 'escolha'), te = sel(3000, 'escolha', 70001);
+        const cnt = {}, tot = {};
+        for (const p of tr) for (const k of F(p)) { const kk = k + '>' + p.opcoes[p.correta]; cnt[kk] = (cnt[kk] || 0) + 1; tot[k] = (tot[k] || 0) + 1; }
+        let c = 0;
+        for (const p of te) {
+          const sc = p.opcoes.map((o) => F(p).reduce((s, k) => s + Math.log(((cnt[k + '>' + o] || 0) + 0.5) / ((tot[k] || 0) + 5)), 0));
+          const mx = Math.max(...sc), idx = sc.map((x, i) => (Math.abs(x - mx) < 1e-9 ? i : -1)).filter((i) => i >= 0);
+          c += idx.includes(p.correta) ? 1 / idx.length : 0;
+        }
+        tab[id + ' [escolha] ' + nome] = (c / te.length).toFixed(3);
+        if (nome === 'hífen' && c / te.length > 0.35) falhas.push(id + ' escolha ' + (c / te.length).toFixed(3));
+      }
+      const tr = sel(3000, 'vf'), te = sel(3000, 'vf', 70001);
+      const cv = {};
+      for (const p of tr) for (const k of F(p)) { const kk = k + '|' + p.dados.afirma; (cv[kk] = cv[kk] || [0, 0])[p.correta ? 1 : 0]++; }
+      let c = 0;
+      for (const p of te) {
+        const s = F(p).reduce((a, k) => { const m = cv[k + '|' + p.dados.afirma] || [0, 0]; return a + Math.log((m[1] + 1) / (m[0] + 1)); }, 0);
+        c += s === 0 ? 0.5 : ((s > 0) === p.correta ? 1 : 0);
+      }
+      tab[id + ' [vf] ' + nome] = (c / te.length).toFixed(3);
+      if (nome === 'hífen' && c / te.length > 0.6) falhas.push(id + ' V/F ' + (c / te.length).toFixed(3));
+    }
+  }
+  if (process.env.MOSTRAR_ADIVINHOS) console.log('forma do passo: ' + JSON.stringify(tab, null, 1));
   assert.deepEqual(falhas, []);
 });
