@@ -83,7 +83,7 @@ const DERIVA = {
   'processos-fonologicos-evolucao': (p) => P.fonologia.find((x) => x.id === p.dados.id).cadeia[p.dados.passo].processo,
   'processos-fonologicos-conjunto': (p) => {
     const c = P.fonologia.find((x) => x.id === p.dados.id).cadeia.map((s) => s.processo);
-    return p.contexto === 'conjunto' ? c[p.dados.k] : (c.indexOf(p.dados.p) < c.indexOf(p.dados.q) ? p.dados.p : p.dados.q);
+    return p.contexto === 'conjunto' ? c[p.dados.k] : c.length;
   },
   'processos-fonologicos-uso': (p) => P.fonologia.find((x) => x.id === p.dados.id).cadeia[0].processo,
   'etimo-semantica-classe': (p) => {
@@ -158,8 +158,8 @@ test('processos: nenhum distrator de processo está na cadeia da palavra (nem na
       assert.ok(!NUNCA_CERTA.includes(p.dados.afirma) || !p.correta);
       if (p.correta) certos[p.dados.afirma] = (certos[p.dados.afirma] || 0) + 1;
       // no contexto «ordem» a afirmação falsa troca dois processos da própria cadeia; nos outros, o processo falso não está nela
-      if (!p.correta && p.contexto !== 'ordem') assert.ok(!cadeia.includes(p.dados.afirma), id + ' ' + p.semente + ': afirmação falsa com um processo da cadeia');
-      if (p.correta) assert.ok(cadeia.includes(p.dados.afirma));
+      if (!p.correta && p.contexto !== 'numero') assert.ok(!cadeia.includes(p.dados.afirma), id + ' ' + p.semente + ': afirmação falsa com um processo da cadeia');
+      if (p.correta && p.contexto !== 'numero') assert.ok(cadeia.includes(p.dados.afirma));
     }
   }
   // os 13 processos com exemplo na evolução e os 7 do uso aparecem como resposta certa
@@ -543,8 +543,6 @@ const DEFATR = {
     crioulo: 'ter ou não crioulo e a data de adesão à CPLP são propriedades do país, e o país é a matéria que o item pergunta',
     cplp: 'ter ou não crioulo e a data de adesão à CPLP são propriedades do país, e o país é a matéria que o item pergunta',
   },
-  'processos-fonologicos-evolucao': { passos: 'o número de etapas vem no enunciado e, com o corpus pequeno, alguns processos só existem numa palavra (dissimilação, epêntese, metátese): limitação do corpus da spec, não pista de forma (medido 0,395)' },
-  'processos-fonologicos-conjunto': { passos: 'idem: o par de processos de uma cadeia curta ou longa só existe nas poucas palavras com essa cadeia (medido 0,633 em V/F)' },
   'etimo-semantica-classe': { nPalavras: 'o número de palavras do par é a definição de convergentes e divergentes que o item testa (um par de étimos iguais ou diferentes)' },
   'etimo-semantica-valor': { mudanca: 'o tipo de mudança de sentido é a própria matéria do item e identifica os sentidos de cada entrada' },
 };
@@ -707,7 +705,7 @@ test('I5: o mapa de exclusões (assimilação, síncope em ouro/roupa, nasaliza�
   for (const id of PROC_IDS) for (const p of itens(id, 800)) {
     const ex = id === 'processos-fonologicos-evolucao' ? excluidosEtapa(p.dados.id, p.dados.passo) : excluidosDe(p.dados.id);
     if (p.formato === 'escolha') p.opcoes.forEach((o, i) => { if (i !== p.correta) assert.ok(!ex.has(nomeProc(o)), id + ' ' + p.dados.id + ': ' + o); });
-    else if (!p.correta && p.contexto !== 'ordem') assert.ok(!ex.has(p.dados.afirma), id + ' ' + p.dados.id + ': ' + p.enunciado);
+    else if (!p.correta && p.contexto !== 'numero') assert.ok(!ex.has(p.dados.afirma), id + ' ' + p.dados.id + ': ' + p.enunciado);
   }
   // os itens concretos que a revisão apontou
   for (const alvo of ['uso-oro', 'uso-ropa']) for (const p of itens('processos-fonologicos-uso', 1500)) {
@@ -721,23 +719,35 @@ test('I5: o mapa de exclusões (assimilação, síncope em ouro/roupa, nasaliza�
   }
 });
 
-test('I3: o contexto «ordem» testa mesmo a ordem: só cadeias com ≥ 2 processos distintos e a afirmação falsa troca dois processos da mesma cadeia', () => {
+test('N2: o contexto «ordem» já não existe; «numero» e «conjunto» testam a cadeia (quantos processos, e quais)', () => {
+  assert.deepEqual(G.contextosDe(G.obter('processos-fonologicos-conjunto')), ['conjunto', 'numero']);
+  assert.ok(!('ordem_dos_processos_trocada' in M.painel.EXCECOES) && !('ordem_verdadeira_dada_como_falsa' in M.painel.EXCECOES));
+  assert.ok(!/ordem_dos_processos_trocada/.test(fs.readFileSync(path.join(__dirname, 'fixtures', 'erros-humanizados.txt'), 'utf8')));
   let falsas = 0, verdadeiras = 0;
-  for (const p of itens('processos-fonologicos-conjunto', 1500, ['vf']).filter((q) => q.contexto === 'ordem')) {
-    const cadeia = P.processosDe(p.dados.id);
-    assert.ok(new Set(cadeia).size >= 2, p.enunciado);
-    assert.ok(cadeia.includes(p.dados.p) && cadeia.includes(p.dados.q) && p.dados.p !== p.dados.q, p.enunciado);
-    assert.ok(cadeia.includes(p.dados.afirma), 'a afirmação tem de ser sobre processos da própria cadeia: ' + p.enunciado);
-    const antes = cadeia.indexOf(p.dados.afirma) < cadeia.indexOf(p.dados.p === p.dados.afirma ? p.dados.q : p.dados.p);
-    assert.equal(p.correta, antes, p.enunciado);
-    assert.match(p.enunciado, /ocorre antes da/);
-    if (p.correta) { verdadeiras++; assert.equal(p.errosTipicos[0].codigo, 'ordem_verdadeira_dada_como_falsa'); } else { falsas++; assert.equal(p.errosTipicos[0].codigo, 'ordem_dos_processos_trocada'); }
+  for (const p of itens('processos-fonologicos-conjunto', 1500, ['vf']).filter((q) => q.contexto === 'numero')) {
+    const n = P.processosDe(p.dados.id).length;
+    assert.equal(p.correta, p.dados.afirma === n, p.enunciado);
+    if (p.correta) { verdadeiras++; assert.equal(p.errosTipicos[0].codigo, 'numero_de_processos_verdadeiro_dado_como_falso'); } else { falsas++; assert.equal(p.errosTipicos[0].codigo, 'numero_de_processos_errado'); }
   }
   assert.ok(falsas > 300 && verdadeiras > 300, falsas + '/' + verdadeiras);
-  // e o contexto «conjunto» continua a ser outra coisa: o falso é um processo de fora da cadeia
   for (const p of itens('processos-fonologicos-conjunto', 600, ['vf']).filter((q) => q.contexto === 'conjunto' && !q.correta)) {
     assert.equal(p.errosTipicos[0].codigo, 'processo_fora_da_cadeia_dado_como_verdadeiro');
   }
+});
+
+test('N1: o enunciado da evolução tem um só modelo, que não diz nem deixa adivinhar quantas etapas a palavra tem', () => {
+  const ESC = /^Na passagem de «\*\*[^*]+ > [^*]+\*\*», que processo fonológico ocorre\?$/;
+  const VF = /^Na passagem de «\*\*[^*]+ > [^*]+\*\*» ocorre a [a-zçãáâéêóíúô]+\.$/;
+  let vistos = 0;
+  for (const p of itens('processos-fonologicos-evolucao', 800)) {
+    assert.ok(!/etapa|várias|duas|vem do étimo/.test(p.enunciado), p.enunciado);
+    assert.match(p.enunciado, p.formato === 'escolha' ? ESC : VF);
+    vistos++;
+  }
+  assert.ok(vistos > 1000);
+  // o número de etapas não aparece como atributo da entrada: nenhuma exceção DEFATR esconde um adivinho acima do limite
+  for (const e of corpusDe('processos-fonologicos-evolucao')) assert.deepEqual(Object.keys(e.attrs), []);
+  assert.deepEqual(Object.keys(DEFATR).filter((id) => /processos-fonologicos/.test(id)), []);
 });
 
 test('I4: a mudança de sentido diz o que é (sem «houve mudança de sentido» solto) e a restrição nunca é a resposta', () => {

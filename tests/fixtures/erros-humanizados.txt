@@ -1161,6 +1161,8 @@ nasalizacao_como_vocalizacao → Tomou a nasalização pela vocalização
 negou_as_ondas_s_antes_da_sombra → Julgou que as ondas S não chegam antes do início da zona de sombra
 nucleo_como_exclusivo_das_vegetais → Julgou que o núcleo é exclusivo das células vegetais
 nucleotido_com_aminoacido → Tomou o nucleótido por aminoácido
+numero_de_processos_errado → Contou mal os processos que ocorrem na passagem do étimo à palavra
+numero_de_processos_verdadeiro_dado_como_falso → Julgou falso o número certo de processos de uma palavra
 o2_aceitador_na_formacao_de_acetil_coa → Julgou que o O₂ se junta aos eletrões na formação de acetil-CoA
 o2_aceitador_na_glicolise → Julgou que o O₂ se junta aos eletrões na glicólise
 o2_aceitador_no_ciclo_de_krebs → Julgou que o O₂ se junta aos eletrões no ciclo de Krebs
@@ -1176,10 +1178,8 @@ ondas_l_como_mais_rapidas → Julgou que as ondas L chegam antes das ondas P
 ondas_r_como_mais_rapidas → Julgou que as ondas R chegam antes das ondas P
 ondas_s_alem_da_sombra_das_s → Julgou que as ondas S chegam para lá do início da zona de sombra
 ordem_das_operacoes → Fez a soma antes da multiplicação
-ordem_dos_processos_trocada → Trocou a ordem em que dois processos ocorrem na mesma palavra
 ordem_invertida → Deu os pontos pela ordem inversa
 ordem_trocada → Subtraiu os pontos pela ordem trocada
-ordem_verdadeira_dada_como_falsa → Julgou falsa a ordem certa de dois processos da mesma palavra
 ordenada_como_corrente_de_curto_circuito → Confundiu a ordenada na origem com a corrente de curto-circuito
 ordenada_como_declive → Tomou a ordenada na origem por declive
 ordenada_como_fronteira → Tomou a ordenada na origem por fronteira

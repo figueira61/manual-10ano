@@ -226,8 +226,8 @@ globalThis.Manual = globalThis.Manual || {};
   const textoProc = (ctx, v) => 'O processo que ocorre é a ' + v + '.';
   const evolucao = () => P().fonologia.filter((e) => !e.uso);
   const forma = (e) => e.cadeia[0].de + ' > ' + e.cadeia[e.cadeia.length - 1].para;
-  const COD_CADEIA = { conjunto: 'processo_fora_da_cadeia_dado_como_verdadeiro', ordem: 'ordem_dos_processos_trocada' };
-  const COD_CADEIA_V = { conjunto: 'processo_verdadeiro_dado_como_falso', ordem: 'ordem_verdadeira_dada_como_falsa' };
+  const COD_CADEIA = { conjunto: 'processo_fora_da_cadeia_dado_como_verdadeiro', numero: 'numero_de_processos_errado' };
+  const COD_CADEIA_V = { conjunto: 'processo_verdadeiro_dado_como_falso', numero: 'numero_de_processos_verdadeiro_dado_como_falso' };
   const ETAPA = 'Uma mesma palavra pode passar por **vários processos**, um a seguir ao outro.';
 
   // Explicação de um distrator de processo: a definição do processo escolhido e a do certo.
@@ -370,10 +370,11 @@ globalThis.Manual = globalThis.Manual || {};
   const entradaEtapa = (e, k, c, elig, extra) => Object.assign({
     certo: c, elig, e, k, multi: e.cadeia.length > 1, passo: e.cadeia[k],
     materia: e.etimo + ' ' + e.palavra + ' ' + e.cadeia.map((s) => s.de + ' ' + s.para).join(' '),
-    attrs: { passos: e.cadeia.length, posicao: k === 0 ? 'primeiro' : k === e.cadeia.length - 1 ? 'ultimo' : 'meio' },
+    // sem atributos: o enunciado é o mesmo para qualquer etapa e não diz quantas etapas a palavra tem
+    attrs: {},
   }, extra);
-  const etapaTexto = (x) => '«**' + x.passo.de + ' > ' + x.passo.para + '**»';
-  const ondeEtapa = (x) => (x.multi ? 'na etapa ' + x.passo.de + ' > ' + x.passo.para : 'na passagem ' + x.e.etimo + ' > ' + x.e.palavra);
+  const passoTexto = (x) => '«**' + x.passo.de + ' > ' + x.passo.para + '**»';
+  const ondeEtapa = (x) => 'na passagem ' + x.passo.de + ' > ' + x.passo.para;
   registarClasse({
     subtema: 'processos-fonologicos', tipo: 'evolucao', nome: 'Processo que ocorre na passagem do étimo à palavra',
     formatos: ['escolha', 'vf'],
@@ -391,12 +392,9 @@ globalThis.Manual = globalThis.Manual || {};
     },
     texto: textoProc,
     valores: valoresProc,
-    enunciado: (ctx, x) => (x.multi
-      ? 'A palavra ' + x.e.palavra + ' vem do étimo ' + x.e.etimo + ' depois de ' + (x.e.cadeia.length === 2 ? 'duas' : 'várias') + ' etapas. Na etapa ' + etapaTexto(x) + ', que processo fonológico ocorre?'
-      : 'Na passagem de «**' + x.e.etimo + ' > ' + x.e.palavra + '**», que processo fonológico ocorre?'),
-    vfEnunciado: (ctx, x, a) => (x.multi
-      ? 'Na evolução de ' + x.e.etimo + ' para ' + x.e.palavra + ', na etapa ' + etapaTexto(x) + ' ocorre a ' + a + '.'
-      : 'Na passagem de «**' + x.e.etimo + ' > ' + x.e.palavra + '**» ocorre a ' + a + '.'),
+    // Um só modelo para qualquer etapa de qualquer palavra: o enunciado não diz (nem deixa adivinhar) quantas etapas há.
+    enunciado: (ctx, x) => 'Na passagem de ' + passoTexto(x) + ', que processo fonológico ocorre?',
+    vfEnunciado: (ctx, x, a) => 'Na passagem de ' + passoTexto(x) + ' ocorre a ' + a + '.',
     criterio: (ctx, x) => criterioProc(x.certo, x.multi),
     aplica: (ctx, x) => aplicaProc(x.certo, '«' + x.passo.de + ' > ' + x.passo.para + '»'),
     explicaCerto: (ctx, x) => cap(x.certo) + ': ' + minus(dProc(x.certo)),
@@ -409,47 +407,52 @@ globalThis.Manual = globalThis.Manual || {};
   });
 
   // ---------------------------------------------------------------- ordem e conjunto de processos de uma cadeia
-  // «conjunto»: um processo que não faz parte da cadeia dado como se ocorresse nela. «ordem»: dois processos da mesma cadeia, com a ordem
-  // certa (verdadeira) ou trocada (falsa). Só em V/F: com os processos de uma cadeia nunca há quatro opções todas falsas e todas possíveis.
+  // «conjunto»: um processo que não faz parte da cadeia dado como se ocorresse nela. «numero»: quantos processos ocorrem (um só ou vários).
+  // Só em V/F: com os processos de uma cadeia nunca há quatro opções todas falsas e todas possíveis. (O contexto «ordem», com dois
+  // processos da mesma cadeia por ordem trocada, saiu: a ordem adivinhava-se pelo par de processos, 0,965.)
+  const CONTAGENS = () => [...new Set(evolucao().map((e) => e.cadeia.length))].sort();
+  const NUM = { 1: 'um só', 2: 'dois', 3: 'três', 4: 'quatro', 5: 'cinco' };
+  const fraseNum = (n) => (n === 1 ? 'ocorre um só processo' : 'ocorrem ' + NUM[n] + ' processos');
   registarClasse({
-    subtema: 'processos-fonologicos', tipo: 'conjunto', nome: 'Processos de uma cadeia: quais ocorrem e por que ordem',
-    formatos: ['vf'], contextos: ['conjunto', 'ordem'],
+    subtema: 'processos-fonologicos', tipo: 'conjunto', nome: 'Processos de uma cadeia: quais ocorrem e quantos são',
+    formatos: ['vf'], contextos: ['conjunto', 'numero'],
     entradas(ctx) {
       const r = [];
+      if (ctx === 'numero') {
+        for (const e of evolucao()) {
+          const chain = e.cadeia.map((st) => st.processo);
+          r.push({ certo: chain.length, elig: CONTAGENS().filter((x) => x !== chain.length), soVf: true, e, cadeia: chain, materia: e.etimo + ' ' + e.palavra + ' ' + chain.join(' '), attrs: {}, dados: { id: e.id } });
+        }
+        return r;
+      }
       for (const e of evolucao().filter((x) => x.cadeia.length >= 2)) {
         const chain = e.cadeia.map((st) => st.processo);
         const n = chain.length;
-        const base = { soVf: true, e, cadeia: chain, materia: e.etimo + ' ' + e.palavra + ' ' + chain.join(' '), attrs: { passos: n } };
-        if (ctx === 'conjunto') {
-          for (let k = 0; k < n; k++) {
-            const elig = poolEvolucao(chain[k], e.id, chain, true, chain);
-            if (elig.length >= 3) for (let m = 0; m < n; m++) if (m !== k) r.push(Object.assign({ certo: chain[k], elig, dado: chain[m], dados: { id: e.id, k, m } }, base));
-          }
-        } else {
-          for (let i = 0; i < n; i++) for (let j = i + 1; j < n; j++) {
-            if (chain[i] !== chain[j]) r.push(Object.assign({ certo: chain[i], elig: [chain[j]], p: chain[i], q: chain[j], dados: { id: e.id, p: chain[i], q: chain[j] } }, base));
-          }
+        const base = { soVf: true, e, cadeia: chain, materia: e.etimo + ' ' + e.palavra + ' ' + chain.join(' '), attrs: {} };
+        for (let k = 0; k < n; k++) {
+          const elig = poolEvolucao(chain[k], e.id, chain, true, chain);
+          if (elig.length >= 3) for (let m = 0; m < n; m++) if (m !== k) r.push(Object.assign({ certo: chain[k], elig, dado: chain[m], dados: { id: e.id, k, m } }, base));
         }
       }
       return r;
     },
-    texto: textoProc,
-    valores: valoresProc,
-    vfEnunciado: (ctx, x, a) => (ctx === 'conjunto'
-      ? 'Na passagem de «**' + forma(x.e) + '**» ocorrem a ' + x.dado + ' e a ' + a + '.'
-      : 'Na passagem de «**' + forma(x.e) + '**», a ' + a + ' ocorre antes da ' + (a === x.p ? x.q : x.p) + '.'),
+    texto: (ctx, v) => (ctx === 'numero' ? 'O número de processos é ' + v + '.' : textoProc(ctx, v)),
+    valores: (ctx) => (ctx === 'numero' ? CONTAGENS() : valoresProc()),
+    vfEnunciado: (ctx, x, a) => (ctx === 'numero'
+      ? 'Na passagem de «**' + forma(x.e) + '**» ' + fraseNum(a) + '.'
+      : 'Na passagem de «**' + forma(x.e) + '**» ocorrem a ' + x.dado + ' e a ' + a + '.'),
     criterio: (ctx, x) => ['Vários processos, um a seguir ao outro', ETAPA],
     aplica: (ctx, x) => ['Seguir a cadeia do étimo à palavra', 'De ' + x.e.etimo + ' a ' + x.e.palavra + ' ocorrem, por esta ordem: ' + lista(x.cadeia) + '.'],
     explicaCerto: (ctx, x) => 'De ' + x.e.etimo + ' a ' + x.e.palavra + ' ocorrem, por esta ordem: ' + lista(x.cadeia) + '.',
     explicaErro: (ctx, x, d) => (ctx === 'conjunto'
       ? 'A ' + d + ' não ocorre na passagem de ' + x.e.etimo + ' a ' + x.e.palavra + ': ' + minus(dProc(d)) + ' Ocorrem, por esta ordem: ' + lista(x.cadeia) + '.'
-      : 'A ordem está trocada: a ' + x.p + ' ocorre antes da ' + x.q + ', e não depois. Ocorrem, por esta ordem: ' + lista(x.cadeia) + '.'),
+      : 'Na passagem de ' + x.e.etimo + ' a ' + x.e.palavra + ' ' + fraseNum(x.certo) + ': ' + lista(x.cadeia) + '.'),
     codigo: (ctx) => COD_CADEIA[ctx],
     codigoVerdadeira: (ctx) => COD_CADEIA_V[ctx],
     recalcula: (ctx, dados) => {
       const chain = P().processosDe(dados.id);
       if (ctx === 'conjunto') return chain[dados.k];
-      return chain.indexOf(dados.p) < chain.indexOf(dados.q) ? dados.p : dados.q;
+      return chain.length;
     },
     elegivel: (ctx, dados, x) => elegivelProc(dados, x, GRUPO_POS.concat(GRUPO_ALT), (d) => P().processosDe(d.id)),
     passoVer: () => 'Procurar o processo na cadeia do étimo à palavra',
@@ -685,8 +688,8 @@ globalThis.Manual = globalThis.Manual || {};
     { codigo: 'nasalizacao_como_palatalizacao' },
     { codigo: 'nasalizacao_como_sonorizacao' },
     { codigo: 'nasalizacao_como_vocalizacao' },
-    { codigo: 'ordem_dos_processos_trocada' },
-    { codigo: 'ordem_verdadeira_dada_como_falsa' },
+    { codigo: 'numero_de_processos_errado' },
+    { codigo: 'numero_de_processos_verdadeiro_dado_como_falso' },
     { codigo: 'origem_verdadeira_dada_como_falsa' },
     { codigo: 'pais_em_continente_errado' },
     { codigo: 'palatalizacao_como_crase' },
