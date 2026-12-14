@@ -23,6 +23,7 @@ acido_por_ter_oh → Julgou ácido carboxílico um composto só por ter −OH
 acido_sem_oh → Escolheu ácido carboxílico sem haver −OH no carbono do C=O
 acidos_nucleicos_como_protidos → Tomou os ácidos nucleicos pelos prótidos
 acucar_conduzido_pelo_xilema → Julgou que o açúcar, em vez da água com sais minerais, é conduzido pelo xilema
+adjetiva_relativa_como_completiva → Tomou uma oração adjetiva relativa por completiva, confundindo o «que» pronome com o «que» conjunção
 adormecido_como_ativo → Tomou um vulcão adormecido por ativo
 adormecido_como_extinto → Tomou um vulcão adormecido por extinto
 aferese_como_apocope → Tomou a aférese pela apócope
@@ -66,6 +67,8 @@ animal_em_meio_hipertonico_turgida → Julgou que a célula animal fica túrgida
 animal_em_meio_hipotonico_enrugada → Julgou que a célula animal em meio hipotónico fica enrugada, quando incha e sofre lise
 animal_em_meio_hipotonico_turgida → Julgou que a célula animal em meio hipotónico fica túrgida, quando, sem parede celular, sofre lise
 animal_em_meio_isotonico_flacida → Julgou que a célula animal em meio isotónico fica flácida, quando se mantém normal
+antecedente_o_complemento_direto → Tomou o complemento direto da frase anterior pelo antecedente do pronome
+antecedente_o_lugar → Tomou o lugar da frase anterior pelo antecedente do pronome
 aorta_com_sangue_venoso → Julgou que a aorta leva sangue venoso
 aplicou_a_carga_aos_neutroes → Aplicou a carga do ião ao número de neutrões
 aplicou_a_fracao_uma_so_vez → Aplicou a fração da energia que se mantém uma só vez, em vez de uma vez por ressalto
@@ -162,6 +165,7 @@ capilares_impedem_a_difusao → Julgou que os capilares impedem a difusão dos g
 capitalizacao_anual → Usou capitalização anual quando os juros se juntam várias vezes por ano
 carne_mais_dificil_de_digerir_que_a_celulose → Julgou que a carne é mais difícil de digerir do que a celulose
 carnivoro_com_tubo_longo → Julgou que um carnívoro tem o tubo digestivo longo, quando o dos carnívoros é mais curto
+catafora_como_anafora → Tomou a catáfora pela anáfora
 catorze_meses → Contou os 14 pagamentos como meses de trabalho
 caule_com_xilema_e_floema_alternados → Julgou que no caule o xilema e o floema são alternados, como na raiz
 caule_como_folha → Tomou o corte de um caule, com feixes em anel ou dispersos, pelo de uma folha
@@ -212,6 +216,14 @@ colisao_num_limite_divergente → Pôs uma cadeia de colisão num limite diverge
 comensalismo_como_mutualismo → Tomou o comensalismo por mutualismo
 comparou_distancia_com_r2 → Comparou a distância com r² em vez de r
 competicao_como_predacao → Tomou a competição por predação
+complemento_direto_como_complemento_indireto → Tomou o complemento direto pelo complemento indireto
+complemento_direto_como_complemento_obliquo → Tomou o complemento direto pelo complemento oblíquo
+complemento_do_adjetivo_como_complemento_do_nome → Tomou o complemento do adjetivo pelo complemento do nome
+complemento_do_adjetivo_como_complemento_obliquo → Tomou o complemento do adjetivo pelo complemento oblíquo
+complemento_obliquo_como_complemento_direto → Tomou o complemento oblíquo pelo complemento direto
+complemento_obliquo_como_modificador_do_grupo_verbal → Tomou o complemento oblíquo pelo modificador do grupo verbal
+completiva_como_relativa_restritiva → Tomou a oração completiva por relativa restritiva, confundindo o «que» conjunção com o «que» pronome
+completiva_como_relativa_substantiva → Tomou a oração completiva por relativa substantiva
 completou_o_nivel_ganhando_eletroes → Completou o nível ganhando eletrões em vez de os perder
 complexo_de_golgi_como_re_rugoso → Tomou o complexo de Golgi pelo retículo endoplasmático rugoso
 comprimento_independente_da_ordem → Achou que o comprimento da ligação não depende do número de pares partilhados
@@ -222,6 +234,8 @@ comunidade_como_populacao → Tomou a comunidade por uma população
 concavidade_trocada → Trocou o sentido da concavidade
 concentracao_de_menor_variacao_como_isotonica → Tomou a concentração de menor variação de massa pelo ponto isotónico
 concentracao_do_primeiro_valor_negativo_como_isotonica → Tomou a primeira concentração com variação negativa pelo ponto isotónico
+conclusiva_como_copulativa → Tomou a oração coordenada conclusiva pela copulativa
+conclusiva_como_explicativa → Tomou a oração coordenada conclusiva pela explicativa
 conducao_em_vez_de_conveccao → Confundiu convecção com condução
 conducao_em_vez_de_radiacao → Indicou condução onde a energia passa por radiação
 conducao_no_vazio → Achou que há condução no vazio
@@ -273,6 +287,8 @@ confundiu_saturado_com_insaturado → Confundiu hidrocarboneto saturado com insa
 confundiu_sistema_fechado_com_isolado → Confundiu sistema fechado com sistema isolado
 conglomerado_como_arenito → Tomou um conglomerado por arenito
 conjunto_de_chegada → Deu o conjunto de chegada em vez do pedido
+consecutiva_como_causal → Tomou a oração consecutiva pela causal
+consecutiva_como_comparativa → Tomou a oração consecutiva pela comparativa
 consumidor_de_1_ordem_como_de_2 → Tomou um consumidor de 1.ª ordem por um de 2.ª ordem
 consumidor_de_1_ordem_como_de_3 → Tomou um consumidor de 1.ª ordem por um de 3.ª ordem
 consumidor_de_2_ordem_como_de_1 → Tomou um consumidor de 2.ª ordem por um de 1.ª ordem
@@ -517,6 +533,8 @@ elemento_de_vaso_como_celula_de_companhia → Tomou o elemento de vaso (xilema) 
 elemento_de_vaso_como_fibra → Tomou o elemento de vaso, que forma o tubo condutor, por uma fibra, que só dá sustentação
 elemento_de_vaso_como_tubo_crivoso → Tomou o elemento de vaso (xilema) por um tubo crivoso (floema)
 elevou_a_resistencia_ao_quadrado → Elevou a resistência ao quadrado em vez da corrente
+elipse_como_anafora_pronominal → Tomou a anáfora por elipse (sujeito nulo) pela anáfora pronominal
+elipse_como_repeticao → Tomou a anáfora por elipse (sujeito nulo) pela anáfora por repetição
 em_perigo_como_criticamente_em_perigo → Tomou «em perigo» por «criticamente em perigo»
 emissao_ambiente_no_visivel → Julgou que à temperatura ambiente os corpos emitem sobretudo luz visível
 emparelhou_antes_de_ocupar_as_orbitais → Emparelhou os eletrões antes de ocupar as orbitais vazias
@@ -712,6 +730,8 @@ excluiu_extremo → Excluiu o extremo em «no máximo»
 excluiu_pontos_de_igualdade → Deixou de fora os pontos em que f(x) = k, numa desigualdade larga
 exotermica_absorve → Julgou que uma reação exotérmica absorve energia
 expoente_em_anos → Pôs o número de anos no expoente, em vez do de períodos
+expressao_nominal_como_retoma_do_complemento → Julgou que a expressão nominal retoma só o complemento da frase anterior, quando retoma a frase toda
+expressao_nominal_como_retoma_do_sujeito → Julgou que a expressão nominal retoma só o sujeito da frase anterior, quando retoma a frase toda
 extincao_do_permico_com_a_do_cretacico → Trocou a extinção do fim do Pérmico com a do fim do Cretácico
 extinta_como_extinta_na_natureza → Tomou «extinta» por «extinta na natureza»
 extinta_na_natureza_como_extinta → Tomou «extinta na natureza» por «extinta»
@@ -812,6 +832,8 @@ hidrosfera_como_atmosfera → Pôs na atmosfera água líquida ou sólida (é da
 hidrosfera_como_biosfera → Pôs na biosfera a água onde vivem seres vivos (é da hidrosfera)
 hidrosfera_como_geosfera → Pôs na geosfera água líquida ou gelo (é da hidrosfera)
 hipertonico_como_hipotonico_na_celula_vegetal → Julgou que a célula vegetal fica túrgida em meio hipertónico (a água sai, não entra)
+hiponimia_como_hiperonimia → Tomou a anáfora por hiponímia pela anáfora por hiperonímia
+hiponimia_como_sinonimia → Tomou a anáfora por hiponímia pela anáfora por sinonímia
 hipotenusa_como_raio → Tomou a hipotenusa por raio
 hipotonico_como_hipertonico_na_celula_vegetal → Julgou que a célula vegetal fica plasmolisada em meio hipotónico (a água entra, não sai)
 humidade_como_area → Julgou que ser húmida é ser grande
@@ -923,6 +945,7 @@ lisossoma_como_vesicula_de_secrecao → Tomou o lisossoma pela vesícula de secr
 lisossoma_na_via_de_secrecao → Pôs o lisossoma na via de secreção das enzimas
 lisossomas_como_organelo_sem_membrana → Julgou que os lisossomas não têm membrana
 litosfera_continental_julgada_mais_densa → Julgou que a litosfera continental é mais densa do que a oceânica
+locucao_verbal_como_duas_oracoes → Contou o auxiliar de uma locução verbal como uma oração à parte
 luz_como_limitante_no_patamar → Julgou que a luz limita a taxa no patamar
 madeira_produz_calor → Achou que a madeira produz calor
 magma_empurra_as_placas → Julgou que o magma das dorsais empurra as placas
@@ -986,6 +1009,10 @@ mitocondria_como_cloroplasto → Tomou a mitocôndria pelo cloroplasto
 mitocondrias_como_exclusivas_das_vegetais → Julgou que as mitocôndrias são exclusivas das células vegetais
 mitocondrias_como_organelo_sem_membrana → Julgou que as mitocôndrias não têm membrana
 mocambique_como_adesao_de_2002 → Julgou que Moçambique aderiu à CPLP em 2002, quando foi um dos países que a criaram
+modificador_apositivo_como_complemento_do_nome → Tomou o modificador do nome apositivo pelo complemento do nome
+modificador_apositivo_como_restritivo → Tomou o modificador do nome apositivo (entre vírgulas) pelo restritivo
+modificador_de_frase_como_modificador_do_grupo_verbal → Tomou o modificador de frase pelo modificador do grupo verbal
+modificador_de_frase_como_vocativo → Tomou o modificador de frase pelo vocativo
 molecula_apolar_com_dipolo_dipolo → Viu interações dipolo–dipolo entre moléculas apolares
 molecula_de_atomos_radicais → Disse que os átomos de uma molécula de cloro são radicais
 monotonia_pelo_b → Deduziu a monotonia a partir de b
@@ -1186,6 +1213,8 @@ pouco_preocupante_como_quase_ameacada → Tomou «pouco preocupante» por «quas
 predacao_como_competicao → Tomou a predação por competição
 predacao_como_parasitismo → Tomou a predação por parasitismo
 predador_direto_como_aumenta → Julgou que a população do predador direto aumenta ao retirar a presa
+predicativo_do_sujeito_como_complemento_direto → Tomou o predicativo do sujeito pelo complemento direto
+predicativo_do_sujeito_como_modificador_do_grupo_verbal → Tomou o predicativo do sujeito pelo modificador do grupo verbal
 preencheu_3d_antes_de_4s → Preencheu o 3d antes do 4s
 prefixo_errado → Usou o prefixo errado para o número de carbonos
 pregas_diminuem_a_area_de_troca → Julgou que as pregas da superfície respiratória diminuem a área de troca
@@ -1253,6 +1282,7 @@ refletiu_em_oy → Refletiu no eixo Oy
 regiao_trocada → Trocou a região do conjunto-solução
 rejeitou_uma_relacao_de_idade_correta → Rejeitou uma relação de idade correta num corte geológico
 relativa_acumulada → Deu a frequência relativa acumulada
+relativa_substantiva_como_adjetiva → Tomou a relativa sem antecedente («quem») por uma relativa adjetiva
 rendimento_maior_do_que_1 → Obteve um rendimento superior a 100 %
 reserva_natural_como_ex_situ → Tomou uma reserva natural por conservação ex situ
 resolveu_para_x → Resolveu para x em vez de y
@@ -1263,6 +1293,7 @@ respiracao_so_com_o_atp_da_cadeia → Contou só o ATP da cadeia transportadora 
 respondeu_em_joules → Respondeu em joules quando se pedia em quilojoules
 respondeu_em_joules_em_vez_de_kwh → Respondeu em joules quando se pedia em kWh
 resposta_voluntaria → Julgou aleatória uma amostra de resposta voluntária
+restritiva_como_explicativa → Tomou a oração relativa restritiva (sem vírgula) pela explicativa
 reta_ab → Deu a reta AB em vez da mediatriz
 reta_duas_condicoes → Deu uma reta em vez de um plano
 reta_paralela_ao_eixo → Deu a reta paralela ao eixo em vez do plano
@@ -1314,6 +1345,8 @@ sinal_no_zero_do_2_ramo → Errou o sinal do zero do 2.º ramo
 sinal_produto → Errou o sinal do produto de dois números negativos
 sinal_trocado → Não trocou o sinal ao passar para o outro membro
 sinal_trocado_formadas_menos_quebradas → Fez ligações formadas menos quebradas em vez do contrário
+sinonimia_como_hiperonimia → Tomou a anáfora por sinonímia pela anáfora por hiperonímia
+sinonimia_como_repeticao → Tomou a anáfora por sinonímia pela anáfora por repetição
 sismologia_como_metodo_direto → Tomou a sismologia por um método direto
 sistema_fechado_como_aberto → Tomou um sistema de transporte fechado (minhoca e vertebrados) por aberto
 situou_no_cenozoico → Situou no Cenozoico um acontecimento de outra divisão
@@ -1389,6 +1422,7 @@ subtraiu_percentagem → Retirou a percentagem ao montante em vez de dividir
 subtraiu_quadrados → Subtraiu os quadrados em vez de os somar
 subtraiu_sempre_a_mesma_altura → Tirou sempre a mesma altura em cada ressalto
 subtraiu_taxa → Multiplicou por 1 − taxa em vez de dividir por 1 + taxa
+sujeito_e_predicado_como_oracoes → Tomou o sujeito e o predicado por duas orações diferentes
 superficie_respiratoria_seca → Julgou que uma superfície respiratória eficiente é seca, quando tem de ser húmida
 supos_que_todo_o_gelo_funde → Supôs que todo o gelo funde
 taxa_1_1 → Pôs um zero a mais ao converter a taxa para decimal

@@ -7,11 +7,14 @@ const { carregar } = require('./ajuda.js');
 const RAIZ = path.join(__dirname, '..');
 const existeFicheiro = (c) => fs.existsSync(path.join(RAIZ, c));
 
-// Índice forçado (o índice publicado ainda tem port indisponível até à Task 8): tema «gramatica» só com os 3 subtemas da Task 4.
+// Índice forçado (o índice publicado ainda tem port indisponível até à Task 8): tema «gramatica» com os 6 subtemas (Tasks 4 e 5).
 const SUBTEMAS = [
   { id: 'origem-portugues', titulo: 'Origem e evolução do português', palavras: ['latim vulgar', 'substrato', 'superstrato', 'galego-português', 'CPLP', 'crioulo'] },
   { id: 'processos-fonologicos', titulo: 'Processos fonológicos', palavras: ['prótese', 'epêntese', 'aférese', 'síncope', 'apócope', 'sonorização', 'palatalização'] },
   { id: 'etimo-semantica', titulo: 'Étimo e valores semânticos', palavras: ['étimo', 'divergentes', 'convergentes', 'via popular', 'via erudita', 'alargamento'] },
+  { id: 'funcoes-sintaticas', titulo: 'Funções sintáticas', palavras: ['sujeito', 'predicado', 'complemento direto', 'complemento indireto', 'complemento oblíquo', 'modificador do grupo verbal'] },
+  { id: 'oracoes', titulo: 'Divisão e classificação de orações', palavras: ['oração', 'subordinante', 'coordenada', 'subordinada', 'completiva', 'relativa'] },
+  { id: 'coesao-anafora', titulo: 'Anáfora e coesão', palavras: ['anáfora', 'antecedente', 'coesão', 'catáfora', 'elipse', 'hiperonímia'] },
 ];
 const FRASES_AE = [
   'Conhecer a origem, a evolução e a distribuição geográfica do Português no mundo.',
@@ -45,18 +48,17 @@ test('Manual.ae.port: as 5 frases da spec §2, pela ordem oficial, e cada uma ap
   for (const f of FRASES_AE) assert.ok(oficial.includes(norm(f)), 'não está no texto oficial: ' + f);
 });
 
-test('o validador não dá erros com o índice forçado e as frases 1, 2 e 4 (R1: 3 e 5 ficam para as Tasks 5)', () => {
+test('o validador não dá erros com o índice forçado e as 5 frases AE todas cobertas', () => {
   const { Manual, tema } = carregarTudo();
   delete require.cache[require.resolve('../tools/validar-conteudos.js')];
   const { validar } = require('../tools/validar-conteudos.js');
   const disc = { id: 'port', nome: 'Português', disponivel: true, porFazer: [], temas: [{ id: 'gramatica', titulo: 'Gramática', subtemas: SUBTEMAS }] };
-  const f = Manual.ae.port;
-  assert.deepEqual(validar({ indice: [disc], temas: { port: [tema] }, ae: { port: [f[0], f[1], f[3]] }, existeFicheiro }), []);
-  // com as 5 frases faltam só as da Task 5
-  const erros = validar({ indice: [disc], temas: { port: [tema] }, ae: { port: f }, existeFicheiro });
-  assert.equal(erros.length, 2, erros.join('\n'));
-  assert.ok(erros[0].includes('Analisar com segurança') && erros[1].includes('anáfora'));
+  assert.deepEqual(validar({ indice: [disc], temas: { port: [tema] }, ae: { port: Manual.ae.port }, existeFicheiro }), []);
   assert.deepEqual(tema.subtemas.map((s) => [s.id, s.titulo]), SUBTEMAS.map((s) => [s.id, s.titulo]));
+  // sem as frases 3 e 5 (por exemplo, sem os subtemas da Task 5) o validador queixava-se
+  const sem5 = { ...tema, subtemas: tema.subtemas.slice(0, 3) };
+  const erros = validar({ indice: [{ ...disc, temas: [{ ...disc.temas[0], subtemas: SUBTEMAS.slice(0, 3) }] }], temas: { port: [sem5] }, ae: { port: Manual.ae.port }, existeFicheiro });
+  assert.equal(erros.length, 2, erros.join(' | '));
 });
 
 test('o índice publicado continua com port indisponível e sem temas', () => {
@@ -66,18 +68,29 @@ test('o índice publicado continua com port indisponível e sem temas', () => {
   assert.deepEqual(d.temas, []);
 });
 
-test('cada subtema tem minutos, essencial, resumo, quadro-síntese, 4–6 perguntas e a sua frase AE (1, 2 e 4)', () => {
+test('cada subtema tem minutos, essencial, resumo, quadro-síntese, 4–6 perguntas e a sua frase AE (as 5 ficam cobertas)', () => {
   const { Manual } = carregarTudo();
   const f = Manual.ae.port;
   const s = porId();
   assert.deepEqual(s['origem-portugues'].ae, [f[0]]);
   assert.deepEqual(s['processos-fonologicos'].ae, [f[1]]);
   assert.deepEqual(s['etimo-semantica'].ae, [f[3]]);
+  assert.deepEqual(s['funcoes-sintaticas'].ae, [f[2]]);
+  assert.deepEqual(s.oracoes.ae, [f[2]]);
+  assert.deepEqual(s['coesao-anafora'].ae, [f[4]]);
+  assert.deepEqual([...new Set(subtemas().flatMap((x) => x.ae))].sort(), [...f].sort());
   for (const x of subtemas()) {
     assert.ok(x.minutos > 0 && x.essencial.length >= 5 && x.resumo.length >= 4, x.id);
     assert.ok(x.essencial.some((b) => b.tipo === 'quadro'), x.id + ': sem quadro');
     assert.ok(x.quiz.length >= 4 && x.quiz.length <= 6, x.id + ': ' + x.quiz.length + ' perguntas');
-    assert.ok(x.essencial.every((b) => b.tipo !== 'esquema'), x.id + ': sem figuras nem esquemas na gramática');
+    // sem figuras na gramática; o único esquema é o quadro de funções, na página das funções sintáticas
+    const esq = x.essencial.filter((b) => b.tipo === 'esquema');
+    if (x.id === 'funcoes-sintaticas') {
+      assert.equal(esq.length, 1);
+      assert.equal(esq[0].id, 'pt-funcoes');
+      assert.ok(existeFicheiro('esquemas/port/pt-funcoes.js'));
+      assert.ok(esq[0].legenda.length > 40);
+    } else assert.equal(esq.length, 0, x.id + ': sem figuras nem esquemas');
   }
 });
 
@@ -375,7 +388,7 @@ test('nenhuma opção se destaca pelo comprimento (0,8 a 1,25 da média das outr
 
 test('as V/F não se adivinham respondendo sempre o mesmo (≤ 0,6)', () => {
   const vf = subtemas().flatMap((s) => s.quiz).filter((p) => p.tipo === 'vf');
-  assert.ok(vf.length >= 4);
+  assert.ok(vf.length >= 7);
   assert.ok(vf.filter((p) => p.correta === false).length / vf.length <= 0.6);
   assert.ok(vf.filter((p) => p.correta === true).length / vf.length <= 0.6);
 });
@@ -396,8 +409,313 @@ test('terminologia: processos e termos fixos do subtema', () => {
   for (const n of ['via popular', 'via erudita', 'divergentes', 'convergentes', 'alargamento', 'restrição', 'étimo']) assert.ok(e.includes(n), n);
   const o = tudo(porId()['origem-portugues']);
   for (const n of ['substrato', 'superstrato', 'latim vulgar', 'CPLP', 'galego-português']) assert.ok(o.includes(n), n);
+  const fs5 = tudo(porId()['funcoes-sintaticas']);
+  for (const n of ['sujeito', 'predicado', 'vocativo', 'modificador de frase', 'complemento direto', 'complemento indireto', 'complemento oblíquo', 'complemento agente da passiva', 'predicativo do sujeito', 'predicativo do complemento direto', 'modificador do grupo verbal', 'complemento do nome', 'complemento do adjetivo', 'modificador do nome restritivo', 'modificador do nome apositivo', 'nulo subentendido', 'nulo indeterminado', 'nulo expletivo', 'grupo adjetival']) assert.ok(fs5.includes(n), n);
+  const or5 = tudo(porId().oracoes);
+  for (const n of ['subordinante', 'copulativa', 'adversativa', 'disjuntiva', 'conclusiva', 'explicativa', 'completiva', 'relativa', 'restritiva', 'causal', 'final', 'temporal', 'concessiva', 'condicional', 'consecutiva', 'comparativa', 'tão', 'tanto', 'tal', 'infinitivo', 'gerúndio', 'particípio']) assert.ok(or5.includes(n), n);
+  const an5 = tudo(porId()['coesao-anafora']);
+  for (const n of ['anáfora', 'antecedente', 'coesão', 'progressão', 'catáfora', 'pronominal', 'repetição', 'sinonímia', 'hiperonímia', 'hiponímia', 'expressão nominal', 'elipse']) assert.ok(an5.includes(n), n);
   // os destaques com aspas: «**…**» uma só vez no enunciado
   for (const q of subtemas().flatMap((s) => s.quiz)) {
     for (const m of q.enunciado.matchAll(/«\*\*([^*]+)\*\*»/g)) assert.equal([...q.enunciado.matchAll(new RegExp('(?<!\\p{L})' + m[1] + '(?!\\p{L})', 'gu'))].length, 1, q.id + ': destaque repetido');
   }
+});
+
+// ---------- Task 5: funções sintáticas, orações e anáfora (tudo verificado contra os corpora) ----------
+const semPont = (t) => t.replace(/[,.;:!?]+$/, '');
+const textosDoCorpus = (P) => [...P.frases.map((f) => f.texto), ...P.complexas.map((c) => c.texto), ...P.anaforas.map((a) => a.texto)];
+const achaFraseTexto = (P, texto) => P.frases.find((f) => f.texto === texto) || P.complexas.find((c) => c.texto === texto) || null;
+// todas as cadeias de texto de um subtema (essencial, resumo e quiz)
+function cadeias(s) {
+  const out = [];
+  const visita = (v) => { if (typeof v === 'string') out.push(v); else if (Array.isArray(v)) v.forEach(visita); else if (v && typeof v === 'object') Object.values(v).forEach(visita); };
+  visita([s.essencial, s.resumo, s.quiz]);
+  return out;
+}
+const PERMITIDOS = ['O Pedro ofereceu-o à Rita', 'O Pedro ofereceu-lhe um livro', 'Ele quer sair', 'para eles estudarem', 'o qual', 'a qual', 'o quê', 'falta de sujeito'];
+
+test('Task 5: todo texto entre «» das 3 páginas novas é uma frase do corpus (com pontuação final) ou um fragmento do corpus', () => {
+  const { P } = carregarTudo();
+  const corpus = textosDoCorpus(P);
+  const minus = corpus.map((t) => t.toLowerCase());
+  let nFrases = 0;
+  // as definições e os testes de FUNCOES (copiados para os quadros) já têm teste próprio
+  const deFuncoes = new Set(P.FUNCOES.flatMap((x) => [x.definicao, x.teste]));
+  // as opções dos itens aparecem entre «» nas explicações dos erros
+  const opcoesDoQuiz = new Set(subtemas().flatMap((s) => s.quiz).flatMap((q) => q.opcoes || []));
+  for (const id of ['funcoes-sintaticas', 'oracoes', 'coesao-anafora']) {
+    for (const c of cadeias(porId()[id])) {
+      if (deFuncoes.has(c)) continue;
+      for (const m of semNegrito([...opcoesDoQuiz].reduce((acc, o) => acc.split("«" + o + "»").join(""), c)).matchAll(/«([^»]+)»/g)) {
+        const x = m[1].trim();
+        if (x.includes('…') || /^\S+$/.test(x) || P.FUNCOES.some((f) => f.nome === x) || opcoesDoQuiz.has(x) || x.startsWith('subordinada ') || x.startsWith('coordenada ')) continue;
+        const palavras = x.split(/\s+/).length;
+        if (/[.!?]$/.test(x) && palavras >= 3) {
+          assert.ok(corpus.includes(x), id + ': frase fora do corpus: ' + x);
+          nFrases++;
+        } else if (palavras >= 2 && !/[?]$/.test(x)) {
+          assert.ok(PERMITIDOS.includes(x) || minus.some((t) => t.includes(x.toLowerCase())), id + ': fragmento fora do corpus: ' + x);
+        }
+      }
+    }
+  }
+  assert.ok(nFrases >= 25, 'poucas frases do corpus: ' + nFrases);
+});
+
+test('funções: os quadros usam as definições e os testes de FUNCOES, uma linha por função, por nível', () => {
+  const { P } = carregarTudo();
+  const qs = quadros('funcoes-sintaticas');
+  const porNivel = { frase: [], 'grupo verbal': [], 'grupo nominal': [] };
+  for (const q of qs) {
+    if (q.cabecalho[0] !== 'Função') continue;
+    for (const l of q.linhas) {
+      const f = P.FUNCOES.find((x) => x.nome === semNegrito(l[0]));
+      assert.ok(f, 'função fora de FUNCOES: ' + l[0]);
+      assert.equal(l[1], f.definicao);
+      assert.equal(l[2], f.teste);
+      porNivel[f.nivel].push(f.nome);
+    }
+  }
+  assert.deepEqual(porNivel.frase, P.FUNCOES.filter((f) => f.nivel === 'frase').map((f) => f.nome));
+  assert.deepEqual(porNivel['grupo verbal'], P.FUNCOES.filter((f) => f.nivel === 'grupo verbal').map((f) => f.nome));
+  assert.deepEqual(porNivel['grupo nominal'], P.FUNCOES.filter((f) => f.nivel === 'grupo nominal').map((f) => f.nome));
+  assert.equal(P.FUNCOES.length, 15);
+});
+
+test('funções: os tipos de sujeito têm exemplos do corpus com a análise certa', () => {
+  const { P } = carregarTudo();
+  const q = quadros('funcoes-sintaticas').find((x) => x.cabecalho[0] === 'Tipo de sujeito');
+  const nulo = { simples: null, composto: null, 'nulo subentendido': 'subentendido', 'nulo indeterminado': 'indeterminado', 'nulo expletivo': 'expletivo' };
+  assert.deepEqual(q.linhas.map((l) => semNegrito(l[0])), Object.keys(nulo));
+  for (const l of q.linhas) {
+    const tipo = semNegrito(l[0]);
+    const txt = l[2].replace(/^«|»$/g, '');
+    const fr = achaFraseTexto(P, semNegrito(txt));
+    assert.ok(fr && P.frases.includes(fr), 'frase fora do corpus: ' + txt);
+    assert.equal(fr.sujeitoNulo, nulo[tipo], tipo);
+    const dest = txt.match(/\*\*([^*]+)\*\*/);
+    if (nulo[tipo] === null) {
+      assert.equal(P.funcaoDe(fr.id, dest[1]), 'sujeito', tipo);
+      assert.equal(/\se\s/.test(dest[1]), tipo === 'composto', tipo);
+    } else assert.equal(dest, null);
+  }
+});
+
+test('funções: os exemplos resolvidos dão as funções do corpus (por outro caminho: funcaoDe)', () => {
+  const { P } = carregarTudo();
+  const nomes = P.FUNCOES.map((f) => f.nome);
+  const ex = porId()['funcoes-sintaticas'].essencial.filter((b) => b.tipo === 'exemplo');
+  assert.equal(ex.length, 2);
+  for (const b of ex) {
+    const texto = b.enunciado.match(/«([^»]+)»/)[1];
+    const fr = achaFraseTexto(P, texto);
+    assert.ok(fr, texto);
+    let n = 0;
+    for (const l of b.resolucao) for (const m of l.matchAll(/\*\*([^*]+)\*\* \(([^)]+)\)/g)) {
+      if (!nomes.includes(m[2])) continue;
+      assert.equal(P.funcaoDe(fr.id, m[1]), m[2], texto + ': ' + m[1]);
+      n++;
+    }
+    assert.ok(n >= 3, texto);
+    assert.ok(b.resolucao[b.resolucao.length - 1].startsWith('Resposta:'));
+  }
+});
+
+test('funções: os itens destacam um constituinte do corpus, a opção certa é a sua função e os distratores nunca a podem ser', () => {
+  const { P } = carregarTudo();
+  const qs = porId()['funcoes-sintaticas'].quiz;
+  assert.equal(qs.length, 6);
+  const alvos = new Set();
+  for (const q of qs) {
+    const frase = q.enunciado.match(/«([^»]+)»/)[1];
+    const bold = [...frase.matchAll(/\*\*([^*]+)\*\*/g)].map((m) => m[1]);
+    assert.equal(bold.length, 1, q.id);
+    const limpa = semNegrito(frase);
+    const fr = P.frases.find((f) => f.texto === limpa);
+    assert.ok(fr, q.id + ': frase fora do corpus');
+    assert.equal(limpa.split(bold[0]).length - 1, 1, q.id + ': destaque repetido na frase');
+    const funcoes = (opcao) => opcao.split(' (')[0].toLowerCase();
+    assert.equal(funcoes(q.opcoes[q.correta]), P.funcaoDe(fr.id, bold[0]), q.id);
+    const k = fr.constituintes.find((c) => semPont(c.t) === bold[0]) || fr.constituintes.flatMap((c) => c.internos || []).find((c) => semPont(c.t) === bold[0]);
+    assert.ok(k && !k.ambiguo, q.id + ': constituinte ambíguo ou inexistente');
+    q.opcoes.forEach((o, i) => {
+      if (i === q.correta) return;
+      assert.ok(P.FUNCOES.some((f) => f.nome === funcoes(o)), q.id + ': distrator que não é função: ' + o);
+      assert.notEqual(funcoes(o), P.funcaoDe(fr.id, bold[0]));
+      assert.ok(!(k.alternativas || []).includes(funcoes(o)), q.id + ': distrator é alternativa');
+    });
+    alvos.add(P.funcaoDe(fr.id, bold[0]));
+  }
+  // cobrem os erros típicos da spec: CI/CD, oblíquo/modificador, predicativo, apositivo/restritivo, MF/MGV, complemento do adjetivo
+  for (const n of ['complemento direto', 'predicativo do sujeito', 'complemento oblíquo', 'modificador do nome apositivo', 'modificador de frase', 'complemento do adjetivo']) assert.ok(alvos.has(n), n);
+});
+
+test('funções: o critério do modificador de frase, o grupo adjetival e as divergências estão na página', () => {
+  const t = semNegrito(tudo(porId()['funcoes-sintaticas']));
+  assert.ok(t.includes('não responde a «Quando?», «Onde?», «Como?»; comenta a frase toda'));
+  assert.ok(/complemento do adjetivo[^.]*grupo adjetival|grupo adjetival[^.]*complemento do adjetivo/.test(t));
+  assert.ok(t.includes('os manuais divergem') && t.includes('Estes casos não entram nos exercícios'));
+  assert.ok(t.includes('Os alunos viajaram para Paris.'));
+  const { P } = carregarTudo();
+  assert.ok(P.frases.find((f) => f.texto === 'Os alunos viajaram para Paris.').constituintes.some((c) => c.ambiguo));
+  for (const s of ['substituição pronominal', 'passiva', 'pergunta', 'deslocação', 'eliminação']) assert.ok(t.toLowerCase().includes(s), s);
+});
+
+// ---------- orações ----------
+const TIPO_LINHA = {
+  copulativa: 'coordenada copulativa', adversativa: 'coordenada adversativa', disjuntiva: 'coordenada disjuntiva', conclusiva: 'coordenada conclusiva',
+  explicativa: 'coordenada explicativa', completiva: 'subordinada substantiva completiva', relativa: 'subordinada substantiva relativa',
+  causal: 'subordinada adverbial causal', final: 'subordinada adverbial final', temporal: 'subordinada adverbial temporal',
+  concessiva: 'subordinada adverbial concessiva', condicional: 'subordinada adverbial condicional', consecutiva: 'subordinada adverbial consecutiva',
+  comparativa: 'subordinada adverbial comparativa',
+};
+
+test('orações: cada tipo tem os conectores do corpus e um exemplo cuja oração destacada tem esse tipo no corpus', () => {
+  const { P } = carregarTudo();
+  const qs = quadros('oracoes').filter((q) => q.cabecalho[0] === 'Tipo');
+  assert.equal(qs.length, 4);
+  const [coord, subst, adj, adv] = qs;
+  assert.deepEqual(coord.linhas.map((l) => semNegrito(l[0])), ['copulativa', 'adversativa', 'disjuntiva', 'conclusiva', 'explicativa']);
+  assert.deepEqual(subst.linhas.map((l) => semNegrito(l[0]).replace(/ \(.*\)$/, '')), ['completiva', 'relativa']);
+  assert.deepEqual(adj.linhas.map((l) => semNegrito(l[0])), ['restritiva', 'explicativa']);
+  assert.deepEqual(adv.linhas.map((l) => semNegrito(l[0])), ['causal', 'final', 'temporal', 'concessiva', 'condicional', 'consecutiva', 'comparativa']);
+  const completo = (nome, grupo) => (grupo === adj ? 'subordinada adjetiva relativa ' + nome : TIPO_LINHA[nome]);
+  for (const [grupo, linhas] of [[coord, coord.linhas], [subst, subst.linhas], [adj, adj.linhas], [adv, adv.linhas]]) {
+    for (const l of linhas) {
+      const nome = semNegrito(l[0]).replace(/ \(.*\)$/, '');
+      const tipo = completo(nome, grupo);
+      const dest = l[2].match(/\*\*([^*]+)\*\*/)[1];
+      const frase = l[2].replace(/^«/, '').replace(/».*$/, '');
+      const cx = achaFraseTexto(P, semNegrito(frase));
+      assert.ok(cx && P.complexas.includes(cx), 'frase fora do corpus: ' + frase);
+      assert.equal(P.classeDe(cx.id, dest), tipo, nome + ': ' + dest);
+      // conectores da linha: os do corpus para esse tipo estão todos na célula
+      const dosCorpus = new Set(P.complexas.flatMap((c) => c.oracoes.filter((o) => o.tipo === tipo).map((o) => o.conector)));
+      for (const k of dosCorpus) assert.ok(l[1].includes(k), nome + ': falta o conector ' + k);
+      const antec = l[2].match(/antecedente: ([^)]+)\)/);
+      if (antec) assert.equal(cx.oracoes.find((o) => semPont(o.t) === dest).antecedente, antec[1]);
+    }
+  }
+  // as relativas substantivas não têm antecedente e as adjetivas têm
+  for (const c of P.complexas) for (const o of c.oracoes) assert.equal(Boolean(o.antecedente), o.tipo.startsWith('subordinada adjetiva'), c.id);
+});
+
+test('orações: exemplo resolvido, contagem e orações não finitas', () => {
+  const { P } = carregarTudo();
+  const b = porId().oracoes.essencial.find((x) => x.tipo === 'exemplo');
+  const cx = achaFraseTexto(P, b.enunciado.match(/«([^»]+)»/)[1]);
+  assert.ok(cx && cx.id);
+  assert.equal(P.contarOracoes(cx.id), 2);
+  assert.ok(b.resolucao[0].includes('duas orações'));
+  for (const l of b.resolucao) for (const m of l.matchAll(/\*\*([^*]+)\*\* \(([^)]+)\)/g)) {
+    const o = cx.oracoes.find((x) => semPont(x.t) === m[1]);
+    assert.ok(o, m[1]);
+    assert.equal(o.tipo, m[2]);
+  }
+  const t = semNegrito(tudo(porId().oracoes));
+  assert.equal(P.contarOracoes(P.frases.find((f) => f.texto === 'O Pedro tem estudado muito.').id), 1);
+  assert.ok(t.includes('O Pedro tem estudado muito.') && t.includes('Quando chegou, jantou.'));
+  assert.equal(P.contarOracoes(P.complexas.find((c) => c.texto === 'Quando chegou, jantou.').id), 2);
+  // não finitas: explicadas, nunca em itens de contagem; infinitivo flexionado nunca como infinitivo simples
+  assert.ok(/orações não finitas/i.test(t) && t.includes('infinitivo') && t.includes('gerúndio') && t.includes('particípio'));
+  assert.ok(t.includes('nenhum exercício de contar ou de dividir orações depende delas'));
+  assert.ok(!/estudares/.test(t));
+  assert.ok(/infinitivo flexionado/.test(t));
+  assert.ok(!/infinitivo (simples|impessoal)/.test(t));
+  // consecutivas com o correlativo; «coordenada» neutra
+  for (const k of ['tão', 'tanto', 'tal']) assert.ok(t.includes(k), k);
+  assert.ok(t.includes('tão … que') && t.includes('tanto … que') && t.includes('tal … que'));
+  assert.ok(t.includes('nome a confirmar com o manual'));
+  // explicativa vs causal: o critério está explicado
+  assert.ok(/justifica o que acabaste de dizer/.test(t) && /não passa para o início/.test(t) && /pode vir antes/.test(t));
+});
+
+test('orações: os itens batem com o corpus (contagem, classificação e V/F) e nenhum é uma frase só com orações não finitas', () => {
+  const { P } = carregarTudo();
+  const qs = porId().oracoes.quiz;
+  const NUM = { Uma: 1, Duas: 2, 'Três': 3 };
+  const q1 = qs[0];
+  const f1 = q1.enunciado.match(/«([^»]+)»/)[1];
+  const fr1 = achaFraseTexto(P, f1);
+  assert.ok(fr1);
+  assert.equal(NUM[q1.opcoes[q1.correta].split(' ')[0]], P.contarOracoes(fr1.id));
+  const alvos = [];
+  for (const q of qs.filter((x) => x.tipo === 'escolha' && x.id !== 'oracoes-q01')) {
+    const frase = q.enunciado.match(/«([^»]+)»/)[1];
+    const bold = frase.match(/\*\*([^*]+)\*\*/)[1];
+    const cx = achaFraseTexto(P, semNegrito(frase));
+    assert.ok(cx && P.complexas.includes(cx), q.id);
+    assert.equal(semNegrito(frase).split(bold).length - 1, 1, q.id + ': destaque repetido');
+    const tipo = P.classeDe(cx.id, bold);
+    assert.equal(q.opcoes[q.correta].toLowerCase(), tipo, q.id);
+    for (const o of q.opcoes) if (o !== q.opcoes[q.correta]) assert.notEqual(o.toLowerCase(), tipo);
+    alvos.push(tipo);
+  }
+  // as opções erradas são classificações reais do corpus
+  const tipos = new Set(P.complexas.flatMap((c) => c.oracoes.map((o) => o.tipo)));
+  for (const q of qs.filter((x) => x.tipo === 'escolha' && x.id !== 'oracoes-q01')) for (const o of q.opcoes) assert.ok(tipos.has(o.toLowerCase()), o);
+  for (const k of ['subordinada adjetiva relativa restritiva', 'subordinada adverbial consecutiva', 'coordenada conclusiva', 'subordinada substantiva completiva']) assert.ok(alvos.includes(k), k);
+  // V/F: Quem estuda
+  const vf = qs.find((q) => q.tipo === 'vf');
+  assert.equal(vf.correta, true);
+  assert.equal(P.classeDe('c40', 'Quem estuda'), 'subordinada substantiva relativa');
+  assert.equal(P.complexas.find((c) => c.id === 'c40').oracoes[0].antecedente, undefined);
+  assert.ok(vf.enunciado.includes(P.complexas.find((c) => c.id === 'c40').texto));
+});
+
+// ---------- anáfora ----------
+test('anáfora: cada exemplo do quadro é um texto do corpus, com a mesma expressão, antecedente e tipo; sete tipos', () => {
+  const { P } = carregarTudo();
+  const q = quadros('coesao-anafora')[0];
+  assert.deepEqual(q.linhas.map((l) => semNegrito(l[0])), ['pronominal', 'repetição', 'sinonímia', 'hiperonímia', 'hiponímia', 'expressão nominal', 'elipse']);
+  for (const l of q.linhas) {
+    const frase = l[2].replace(/^«|»$/g, '');
+    const a = P.anaforas.find((x) => x.texto === semNegrito(frase));
+    assert.ok(a, 'texto fora do corpus: ' + frase);
+    assert.equal(a.expressao, frase.match(/\*\*([^*]+)\*\*/)[1]);
+    assert.equal(a.antecedente, l[3]);
+    assert.equal(a.tipo, semNegrito(l[0]));
+    assert.equal(a.catafora, false);
+  }
+  const cat = P.anaforas.find((a) => a.catafora && a.texto === 'Quando ele chegou a casa, o Rui estava cansado.');
+  assert.ok(cat && cat.expressao === 'ele' && cat.antecedente === 'o Rui');
+  assert.ok(semNegrito(tudo(porId()['coesao-anafora'])).includes(cat.texto));
+});
+
+test('anáfora: o exemplo resolvido e os itens batem com o corpus', () => {
+  const { P } = carregarTudo();
+  const s = porId()['coesao-anafora'];
+  const b = s.essencial.find((x) => x.tipo === 'exemplo');
+  const a = P.anaforas.find((x) => x.id === 'an-nom-2');
+  assert.ok(b.enunciado.includes(a.texto));
+  assert.ok(b.resolucao.join(' ').includes('**' + a.expressao + '**') && b.resolucao.join(' ').includes('**' + a.antecedente + '**'));
+  assert.ok(b.resolucao[b.resolucao.length - 1].includes('expressão nominal'));
+  const info = (q) => {
+    const frase = q.enunciado.match(/«([^»]+)»/)[1];
+    const bold = frase.match(/\*\*([^*]+)\*\*/)[1];
+    const texto = semNegrito(frase);
+    assert.equal(texto.split(bold).length - 1, 1, q.id + ': destaque repetido');
+    const an = P.anaforas.find((x) => x.texto === texto && x.expressao === bold);
+    assert.ok(an, q.id + ': fora do corpus');
+    return an;
+  };
+  const q = Object.fromEntries(s.quiz.map((x) => [x.id.slice(-3), x]));
+  const certa = (x) => x.opcoes[x.correta].toLowerCase();
+  assert.ok(certa(q.q01).startsWith(info(q.q01).antecedente.toLowerCase() + ' ('));
+  for (const o of q.q01.opcoes) if (o !== q.q01.opcoes[q.q01.correta]) assert.ok(!o.toLowerCase().startsWith(info(q.q01).antecedente.toLowerCase() + ' ('), o);
+  for (const k of ['q02', 'q03', 'q04']) {
+    const an = info(q[k]);
+    assert.equal(certa(q[k]), 'anáfora por ' + an.tipo, k);
+    for (const o of q[k].opcoes) if (o !== q[k].opcoes[q[k].correta]) assert.ok(!o.toLowerCase().endsWith(an.tipo), o);
+  }
+  const an6 = info(q.q06);
+  assert.equal(an6.tipo, 'expressão nominal');
+  // o antecedente é a primeira frase toda (e não só um dos seus nomes)
+  assert.equal(an6.antecedente + '.', an6.texto.split('. ')[0] + '.');
+  assert.ok(certa(q.q06).startsWith('toda a primeira frase'));
+  const an5 = info(q.q05);
+  assert.equal(an5.catafora, true);
+  assert.equal(q.q05.correta, true);
+  // os tipos pedidos nos itens: sinonímia, hiperonímia, elipse
+  assert.deepEqual(['q02', 'q03', 'q04'].map((k) => info(q[k]).tipo), ['sinonímia', 'hiponímia', 'elipse']);
 });
