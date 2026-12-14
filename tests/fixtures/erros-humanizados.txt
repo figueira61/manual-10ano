@@ -462,11 +462,10 @@ direto_como_indireto → Tomou um método direto por indireto
 discreta_como_continua → Tomou uma variável discreta por contínua
 discreta_como_qualitativa → Tomou uma variável discreta por qualitativa
 dissimilacao_como_assimilacao → Tomou a dissimilação pela assimilação
-dissimilacao_como_palatalizacao → Tomou a dissimilação pela palatalização
 dissimilacao_como_sonorizacao → Tomou a dissimilação pela sonorização
+dissimilacao_como_vocalizacao → Tomou a dissimilação pela vocalização
 distancia_do_baricentro → Deu a distância do baricentro ao lado
 divergentes_como_convergentes → Tomou palavras divergentes por convergentes
-divergentes_como_palavras_iguais → Tomou palavras divergentes pela mesma palavra
 dividiu_a_fem_pela_corrente → Dividiu a força eletromotriz pela corrente para obter r
 dividiu_a_massa_molar_por_n → Dividiu a massa molar pela quantidade de matéria
 dividiu_a_meia_vida_pelo_numero_de_meias_vidas → Dividiu a meia-vida pelo número de meias-vidas em vez de multiplicar

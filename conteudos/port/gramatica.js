@@ -129,7 +129,7 @@ globalThis.Manual = globalThis.Manual || {};
           'Há crioulos de base portuguesa, como o cabo-verdiano.',
         ],
         quiz: (() => {
-          const o1 = ['guerra', 'azeite', 'cerveja', 'cantar'];
+          const o1 = ['arroz', 'roubar', 'carro', 'amigo'];
           const o2 = [
             'Substrato: a língua desaparecida deixa palavras na língua que ficou no lugar.',
             'Superstrato: a língua que chega depois deixa palavras sem substituir a que já existe.',
@@ -143,12 +143,12 @@ globalThis.Manual = globalThis.Manual || {};
               tipo: 'escolha',
               enunciado: 'Uma destas palavras tem origem no árabe. Qual?',
               opcoes: o1,
-              correta: 1,
-              explicacao: 'A palavra «azeite» vem do árabe az-zayt, como «arroz» e «alface». Os árabes chegaram à Península a partir do século VIII e deixaram muitas palavras ao português.',
+              correta: 0,
+              explicacao: 'A palavra «arroz» vem do árabe ar-ruzz, como «azeite» e «alface». Os árabes chegaram à Península a partir do século VIII e deixaram muitas palavras ao português.',
               errosTipicos: [
-                erroOpcao({ codigo: 'palavra_pre_romana_como_arabe' }, o1, 2, 'A palavra «cerveja» vem de uma língua pré-romana (céltica), e não do árabe.'),
-                erroOpcao({ codigo: 'palavra_germanica_como_arabe' }, o1, 0, 'A palavra «guerra» vem de uma língua germânica, e não do árabe.'),
-                erroOpcao({ codigo: 'palavra_latina_como_arabe' }, o1, 3, 'A palavra «cantar» vem do latim (cantare), e não do árabe.'),
+                erroOpcao({ codigo: 'palavra_pre_romana_como_arabe' }, o1, 2, 'A palavra «carro» vem de uma língua pré-romana (céltica), e não do árabe.'),
+                erroOpcao({ codigo: 'palavra_germanica_como_arabe' }, o1, 1, 'A palavra «roubar» vem de uma língua germânica, e não do árabe.'),
+                erroOpcao({ codigo: 'palavra_latina_como_arabe' }, o1, 3, 'A palavra «amigo» vem do latim (amicu-), e não do árabe, embora comece por a-.'),
               ],
             },
             {
@@ -265,9 +265,9 @@ globalThis.Manual = globalThis.Manual || {};
         ],
         quiz: (() => {
           const o1 = ['Sonorização', 'Vocalização', 'Palatalização', 'Assimilação'];
-          const o2 = ['Síncope', 'Prótese', 'Aférese', 'Apócope'];
+          const o2 = ['Síncope', 'Prótese', 'Apócope', 'Aférese'];
           const o3 = ['Sonorização', 'Vocalização', 'Palatalização', 'Assimilação'];
-          const o4 = ['Assimilação', 'Palatalização', 'Sonorização', 'Dissimilação'];
+          const o4 = ['Assimilação', 'Vocalização', 'Sonorização', 'Dissimilação'];
           return [
             {
               id: 'processos-fonologicos-q01',
@@ -275,7 +275,7 @@ globalThis.Manual = globalThis.Manual || {};
               enunciado: 'Na passagem de «**filiu- > filho**», o grupo li passa a lh. Que processo é?',
               opcoes: o1,
               correta: 2,
-              explicacao: 'Quando um som passa a ser pronunciado no palato (li > lh), o processo é a palatalização.',
+              explicacao: 'Quando o grupo li passa a lh, o som passa a ser pronunciado no palato: o processo chama-se palatalização (aqui não basta dizer que o som imita um vizinho).',
               errosTipicos: [
                 erroOpcao({ codigo: 'palatalizacao_como_sonorizacao' }, o1, 0, 'Na sonorização uma consoante surda passa a sonora (p > b); aqui o som passa ao palato.'),
                 erroOpcao({ codigo: 'palatalizacao_como_vocalizacao' }, o1, 1, 'Na vocalização uma consoante passa a vogal ou semivogal; aqui não há vogal nova, o som passa ao palato.'),
@@ -285,13 +285,13 @@ globalThis.Manual = globalThis.Manual || {};
             {
               id: 'processos-fonologicos-q02',
               tipo: 'escolha',
-              enunciado: 'Na fala corrente, «**está**» pronuncia-se muitas vezes «**tá**». Que processo explica a queda da primeira sílaba?',
+              enunciado: 'Na fala corrente, «**está**» pronuncia-se muitas vezes «**tá**». Que processo explica a queda da sílaba inicial?',
               opcoes: o2,
-              correta: 2,
-              explicacao: 'Cai um som no início da palavra (es-): é a aférese.',
+              correta: 3,
+              explicacao: 'Cai a sílaba inicial (es-), no início da palavra: é a aférese.',
               errosTipicos: [
                 erroOpcao({ codigo: 'aferese_como_sincope' }, o2, 0, 'Na síncope o som cai no interior da palavra; aqui cai no início.'),
-                erroOpcao({ codigo: 'aferese_como_apocope' }, o2, 3, 'Na apócope o som cai no fim da palavra; aqui cai no início.'),
+                erroOpcao({ codigo: 'aferese_como_apocope' }, o2, 2, 'Na apócope o som cai no fim da palavra; aqui cai no início.'),
                 erroOpcao({ codigo: 'aferese_como_protese' }, o2, 1, 'Na prótese acrescenta-se um som no início; aqui um som cai.'),
               ],
             },
@@ -317,7 +317,7 @@ globalThis.Manual = globalThis.Manual || {};
               explicacao: 'Um som que se torna diferente de outro semelhante sofre dissimilação (r ... r > l ... r).',
               errosTipicos: [
                 erroOpcao({ codigo: 'dissimilacao_como_assimilacao' }, o4, 0, 'Na assimilação os sons ficam mais parecidos; aqui o r passa a l e ficam diferentes.'),
-                erroOpcao({ codigo: 'dissimilacao_como_palatalizacao' }, o4, 1, 'Na palatalização o som passa a ser pronunciado no palato; aqui o r passa a l, e fica diferente do outro r.'),
+                erroOpcao({ codigo: 'dissimilacao_como_vocalizacao' }, o4, 1, 'Na vocalização uma consoante passa a vogal ou semivogal; aqui o r passa a l, que também é uma consoante.'),
                 erroOpcao({ codigo: 'dissimilacao_como_sonorizacao' }, o4, 2, 'Na sonorização uma consoante surda passa a sonora; o r e o l são ambos sonoros.'),
               ],
             },
@@ -417,33 +417,26 @@ globalThis.Manual = globalThis.Manual || {};
           'Para classificar a mudança, compara o sentido do étimo com o sentido atual.',
         ],
         quiz: (() => {
-          const o1 = [
-            'Divergentes: mesmo étimo, formas e sentidos diferentes.',
-            'Convergentes: vêm de étimos diferentes e têm a mesma forma.',
-            'Iguais: vêm do mesmo étimo e têm a mesma forma e o mesmo sentido.',
-          ];
           const o2 = ['inteiro', 'estrito', 'cadeira', 'estreito'];
           const o3 = [
             'Restrição, porque o sentido ficou mais específico.',
-            'Mudança, porque o sentido passou a ser completamente outro.',
-            'Alargamento, porque o sentido ficou muito mais geral.',
+            'Mudança, porque o sentido passou a ser outro.',
+            'Alargamento, porque o sentido ficou mais geral.',
           ];
           const o4 = [
-            'Mudança, porque o sentido passou a ser completamente outro.',
+            'Mudança, porque o sentido passou a ser diferente do antigo.',
             'Alargamento, porque o sentido ficou mais geral.',
             'Restrição, porque o sentido ficou mais específico.',
           ];
           return [
             {
               id: 'etimo-semantica-q01',
-              tipo: 'escolha',
-              enunciado: '«Cheio» e «pleno» vêm do étimo plenu-. Como se classificam estas palavras?',
-              opcoes: o1,
-              correta: 0,
-              explicacao: 'Palavras do mesmo étimo que ficaram com formas e sentidos diferentes são divergentes (cheio, via popular; pleno, via erudita).',
+              tipo: 'vf',
+              enunciado: '«Cheio» e «pleno» vêm do mesmo étimo, plenu-, e por isso são palavras convergentes.',
+              correta: false,
+              explicacao: 'Palavras do mesmo étimo que ficaram com formas e sentidos diferentes são divergentes (cheio, via popular; pleno, via erudita). As convergentes vêm de étimos diferentes.',
               errosTipicos: [
-                erroOpcao({ codigo: 'divergentes_como_convergentes' }, o1, 1, 'As convergentes vêm de étimos diferentes; cheio e pleno vêm do mesmo étimo, plenu-.'),
-                erroOpcao({ codigo: 'divergentes_como_palavras_iguais' }, o1, 2, 'Cheio e pleno têm formas e sentidos diferentes, e por isso não são a mesma palavra.'),
+                { codigo: 'divergentes_como_convergentes', explicacao: 'As convergentes vêm de étimos diferentes e têm a mesma forma; cheio e pleno vêm do mesmo étimo, plenu-, e têm formas diferentes.' },
               ],
             },
             {

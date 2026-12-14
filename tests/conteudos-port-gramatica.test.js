@@ -268,10 +268,13 @@ test('as opções certas dos itens de processos têm o processo na cadeia da pal
   assert.ok(P.temProcesso('mar', 'apócope') && !P.temProcesso('mar', 'síncope'));
   // palavras do mini-quiz de origem e de étimo
   const po = P.origem.filter((o) => o.tipo === 'palavra');
-  assert.equal(po.find((x) => x.palavra === 'azeite').lingua, 'árabe');
+  assert.equal(po.find((x) => x.palavra === 'arroz').lingua, 'árabe');
   assert.equal(po.find((x) => x.palavra === 'guerra').lingua, 'germânico');
   assert.ok(po.find((x) => x.palavra === 'cerveja').lingua.startsWith('pré-romano'));
-  assert.ok(P.fonologia.some((e) => e.palavra === 'cantar' && e.etimo === 'cantare'));
+  assert.ok(P.fonologia.some((e) => e.palavra === 'amigo' && e.etimo === 'amicu-'));
+  const po2 = P.origem.filter((o) => o.tipo === 'palavra');
+  assert.equal(po2.find((x) => x.palavra === 'roubar').lingua, 'germânico');
+  assert.ok(po2.find((x) => x.palavra === 'carro').lingua.startsWith('pré-romano'));
   assert.equal(P.origem.find((o) => o.id === 'timor-leste').cplp, 2002);
   for (const id of ['mocambique', 'cabo-verde', 'guine-bissau']) assert.equal(P.origem.find((o) => o.id === id).cplp, 1996);
   const m = P.origem.find((o) => o.id === 'port-medio');
