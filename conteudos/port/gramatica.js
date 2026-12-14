@@ -94,7 +94,7 @@ globalThis.Manual = globalThis.Manual || {};
               ['**Galego-português**', 'do séc. IX ao séc. XIV', 'língua comum do noroeste peninsular; cantigas medievais'],
               ['**Português antigo**', 'do séc. XII ao séc. XIV', 'primeiros textos escritos em português; cantigas trovadorescas'],
               ['**Português médio**', 'do séc. XIV ao séc. XVI', 'crónicas de Fernão Lopes; início dos Descobrimentos'],
-              ['**Português clássico**', 'do séc. XVI ao séc. XVIII', 'gramática de Fernão de Oliveira (1536); Os Lusíadas (1572)'],
+              ['**Português clássico**', 'do séc. XVI ao séc. XVIII', 'Sermões do Padre António Vieira (séc. XVII); Os Lusíadas (1572)'],
               ['**Português moderno**', 'do séc. XVIII à atualidade', 'normalização ortográfica; acordos ortográficos'],
             ],
           },

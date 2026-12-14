@@ -201,13 +201,33 @@ globalThis.Manual = globalThis.Manual || {};
   const GRUPO_POS = ['prótese', 'epêntese', 'síncope', 'apócope'];
   const GRUPO_ALT = ['sonorização', 'palatalização', 'vocalização', 'assimilação', 'dissimilação', 'metátese', 'nasalização', 'desnasalização', 'crase'];
   const GRUPO_USO = ['prótese', 'epêntese', 'síncope', 'apócope', 'aférese', 'sinérese', 'monotongação'];
-  const poolEvolucao = (c) => (GRUPO_POS.includes(c) ? GRUPO_POS : GRUPO_ALT).filter((x) => x !== c);
-  const poolUso = (c) => GRUPO_USO.filter((x) => x !== c);
+  // Distratores que a definição da própria página torna defensáveis para uma palavra, e por isso nunca saem como opção nem como
+  // afirmação falsa (revisão da Task 6):
+  //  - a assimilação («um som torna-se semelhante a outro som vizinho») serve à letra à sonorização intervocálica (lupu- > lobo), à
+  //    nasalização (a vogal torna-se semelhante à consoante nasal vizinha) e à palatalização (filiu- > filho); o inverso vale igual;
+  //  - a síncope («queda de um som no interior da palavra») serve à letra a ouro > oro e roupa > ropa, em que cai a semivogal;
+  //  - muito (multu- > muito): a nasalização é defensável para quem ouve a vogal nasal de «muito».
+  const EXCLUI_DO_PROCESSO = {
+    'sonorização': ['assimilação'],
+    'nasalização': ['assimilação'],
+    'palatalização': ['assimilação'],
+    'assimilação': ['sonorização', 'nasalização', 'palatalização'],
+  };
+  const EXCLUI_DA_PALAVRA = { 'uso-oro': ['síncope'], 'uso-ropa': ['síncope'], muito: ['nasalização'] };
+  const excluidos = (id, cadeia) => new Set(cadeia.flatMap((p) => EXCLUI_DO_PROCESSO[p] || []).concat(EXCLUI_DA_PALAVRA[id] || []));
+  // Na escolha a assimilação nem sequer entra como opção (nem como resposta): com as exclusões acima, uma opção só podia coexistir com
+  // as outras três em certos conjuntos, e isso deixava adivinhar a resposta pelo conjunto de opções. Fica em V/F (comAssim).
+  // `ref`: os processos com que o distrator não pode ser confundido (só o certo numa etapa; toda a cadeia numa afirmação sobre a cadeia).
+  const poolEvolucao = (c, id, chain, comAssim, ref) => (GRUPO_POS.includes(c) ? GRUPO_POS : GRUPO_ALT).filter((x) => x !== c && !chain.includes(x) && !excluidos(id, ref).has(x) && (comAssim || x !== 'assimilação'));
+  const poolUso = (c, id) => GRUPO_USO.filter((x) => x !== c && !excluidos(id, [c]).has(x));
+  const elegivelProc = (dados, x, grupo, ref) => !P().temProcesso(dados.id, x) && grupo.includes(x) && !excluidos(dados.id, ref(dados)).has(x);
   const dProc = (nome) => P().PROCESSOS.find((p) => p.nome === nome).definicao;
   const codProc = (c, d) => sem(c).replace(/ /g, '_') + '_como_' + sem(d).replace(/ /g, '_');
   const textoProc = (ctx, v) => 'O processo que ocorre é a ' + v + '.';
   const evolucao = () => P().fonologia.filter((e) => !e.uso);
   const forma = (e) => e.cadeia[0].de + ' > ' + e.cadeia[e.cadeia.length - 1].para;
+  const COD_CADEIA = { conjunto: 'processo_fora_da_cadeia_dado_como_verdadeiro', ordem: 'ordem_dos_processos_trocada' };
+  const COD_CADEIA_V = { conjunto: 'processo_verdadeiro_dado_como_falso', ordem: 'ordem_verdadeira_dada_como_falsa' };
   const ETAPA = 'Uma mesma palavra pode passar por **vários processos**, um a seguir ao outro.';
 
   // Explicação de um distrator de processo: a definição do processo escolhido e a do certo.
@@ -222,6 +242,10 @@ globalThis.Manual = globalThis.Manual || {};
   const PER_IDS = ['port-antigo', 'port-medio', 'port-classico', 'port-moderno'];
   const periodos = () => PER_IDS.map((id) => P().origem.find((x) => x.id === id));
   const CANTIGAS = /cantigas/;
+  // Marcos que as datas da própria página tornam defensáveis para dois períodos ficam fora dos itens (nenhum item os usa nem como certos
+  // nem como falsos): Os Lusíadas (1572) cai no séc. XVI, em que o português médio (séc. XIV ao XVI) e o clássico (séc. XVI ao XVIII) se
+  // sobrepõem. Cada marco que fica cai sem dúvida num só período pelas datas da página (séc. XV, séc. XVII, séc. XX…).
+  const MARCO_AMBIGUO = /Lusíadas|\(15\d\d\)/;
   const slugPer = (nome) => sem(nome.replace('Português ', '')).toLowerCase();
   const codPer = (c, d) => 'portugues_' + slugPer(c) + '_como_' + slugPer(d);
   const datas = (p) => 'do ' + p.inicio + (p.fim === 'atualidade' ? ' à atualidade' : ' ao ' + p.fim);
@@ -233,7 +257,7 @@ globalThis.Manual = globalThis.Manual || {};
     entradas() {
       const ps = periodos();
       const nomes = ps.map((p) => p.nome);
-      return ps.flatMap((p) => p.marcos.filter((m) => !CANTIGAS.test(m)).map((m) => ({
+      return ps.flatMap((p) => p.marcos.filter((m) => !CANTIGAS.test(m) && !MARCO_AMBIGUO.test(m)).map((m) => ({
         certo: p.nome, elig: nomes.filter((x) => x !== p.nome), marco: m, per: p, materia: m, attrs: { posicao: nomes.indexOf(p.nome) },
         dados: { marco: m },
       })));
@@ -301,8 +325,13 @@ globalThis.Manual = globalThis.Manual || {};
   // Príncipe/São Tomé davam a resposta pelo eco) e que não são Timor-Leste (Díli, de longe a capital mais curta, deixava adivinhar pelo
   // comprimento): as cinco capitais que sobram são as únicas opções, todas podem ser a certa. Em V/F entram os nove países.
   const SO_VF_CAPITAL = ['brasil', 'guine-bissau', 'sao-tome', 'timor-leste'];
-  const DE = (p) => (p.nome === 'Brasil' ? 'do ' : 'de ') + p.nome;
-  const O = (p) => (p.nome === 'Brasil' ? 'O ' : '');
+  // O artigo guarda-se por país e as contrações saem dele (de + a = da, em + a = na…): «a Guiné-Bissau», «a Guiné Equatorial», «o Brasil».
+  const ARTIGO = { brasil: 'o', 'guine-bissau': 'a', 'guine-equatorial': 'a' };
+  const artigo = (p) => ARTIGO[p.id] || '';
+  const com = (p) => (artigo(p) ? artigo(p) + ' ' : '');
+  const Com = (p) => cap(com(p));
+  const DE = (p) => ({ o: 'do ', a: 'da ', '': 'de ' })[artigo(p)];
+  const COD_PAIS = { capital: 'capital_de_outro_pais', continente: 'pais_em_continente_errado' };
   registarClasse({
     subtema: 'origem-portugues', tipo: 'pais', nome: 'Capital e continente de um país de língua oficial portuguesa',
     formatos: ['escolha', 'vf'], contextos: ['capital', 'continente'],
@@ -317,16 +346,16 @@ globalThis.Manual = globalThis.Manual || {};
     },
     texto: (ctx, v) => (ctx === 'capital' ? 'A capital é ' + v + '.' : 'O país fica ' + EM[v] + '.'),
     valores: (ctx) => (ctx === 'capital' ? paises().map((p) => p.capital) : CONTINENTES),
-    enunciado: (ctx, e) => (ctx === 'capital' ? 'Qual é a capital ' + (e.pais.nome === 'Brasil' ? 'do ' : 'de ') + dest(e.pais.nome) + '?' : 'Em que continente fica ' + O(e.pais).toLowerCase() + dest(e.pais.nome) + '?'),
-    vfEnunciado: (ctx, e, a) => (ctx === 'capital' ? 'A capital ' + (e.pais.nome === 'Brasil' ? 'do ' : 'de ') + dest(e.pais.nome) + ' é ' + a + '.' : O(e.pais) + dest(e.pais.nome) + ' fica ' + EM[a] + '.'),
+    enunciado: (ctx, e) => (ctx === 'capital' ? 'Qual é a capital ' + DE(e.pais) + dest(e.pais.nome) + '?' : 'Em que continente fica ' + com(e.pais) + dest(e.pais.nome) + '?'),
+    vfEnunciado: (ctx, e, a) => (ctx === 'capital' ? 'A capital ' + DE(e.pais) + dest(e.pais.nome) + ' é ' + a + '.' : Com(e.pais) + dest(e.pais.nome) + ' fica ' + EM[a] + '.'),
     criterio: () => ['Os países de língua oficial portuguesa', 'O português é língua oficial de nove países, em quatro continentes.'],
     aplica: (ctx, e) => ['Procurar o país no quadro', ctx === 'capital' ? e.pais.nome + ': capital ' + e.pais.capital + ' (' + e.pais.continente + ').' : e.pais.nome + ': ' + e.pais.continente + ' (capital ' + e.pais.capital + ').'],
-    explicaCerto: (ctx, e) => (ctx === 'capital' ? 'A capital ' + DE(e.pais) + ' é ' + e.pais.capital + '.' : O(e.pais) + e.pais.nome + ' fica ' + EM[e.pais.continente] + '.'),
+    explicaCerto: (ctx, e) => (ctx === 'capital' ? 'A capital ' + DE(e.pais) + e.pais.nome + ' é ' + e.pais.capital + '.' : Com(e.pais) + e.pais.nome + ' fica ' + EM[e.pais.continente] + '.'),
     explicaErro: (ctx, e, d) => {
-      if (ctx === 'capital') return d + ' é a capital ' + DE(paises().find((p) => p.capital === d)) + '; a capital ' + DE(e.pais) + ' é ' + e.pais.capital + '.';
-      return O(e.pais) + e.pais.nome + ' fica ' + EM[e.pais.continente] + ', e não ' + EM[d] + '.';
+      if (ctx === 'capital') { const o = paises().find((p) => p.capital === d); return d + ' é a capital ' + DE(o) + o.nome + '; a capital ' + DE(e.pais) + e.pais.nome + ' é ' + e.pais.capital + '.'; }
+      return Com(e.pais) + e.pais.nome + ' fica ' + EM[e.pais.continente] + ', e não ' + EM[d] + '.';
     },
-    codigo: (ctx) => (ctx === 'capital' ? 'capital_de_outro_pais' : 'pais_em_continente_errado'),
+    codigo: (ctx) => COD_PAIS[ctx],
     codigoVerdadeira: () => 'dado_do_pais_verdadeiro_dado_como_falso',
     recalcula: (ctx, dados) => {
       const p = paises().find((x) => x.id === dados.id);
@@ -353,8 +382,9 @@ globalThis.Manual = globalThis.Manual || {};
       for (const e of evolucao()) {
         const chain = e.cadeia.map((s) => s.processo);
         e.cadeia.forEach((s, k) => {
-          const elig = poolEvolucao(s.processo).filter((x) => !chain.includes(x));
-          if (elig.length >= 3) r.push(entradaEtapa(e, k, s.processo, elig, { dados: { id: e.id, passo: k } }));
+          const elig = poolEvolucao(s.processo, e.id, chain, false, [s.processo]);
+          const eligVf = poolEvolucao(s.processo, e.id, chain, true, [s.processo]);
+          if (eligVf.length >= 3) r.push(entradaEtapa(e, k, s.processo, elig, { eligVf, soVf: s.processo === 'assimilação', dados: { id: e.id, passo: k } }));
         });
       }
       return r;
@@ -362,7 +392,7 @@ globalThis.Manual = globalThis.Manual || {};
     texto: textoProc,
     valores: valoresProc,
     enunciado: (ctx, x) => (x.multi
-      ? 'A palavra ' + x.e.palavra + ' vem do étimo ' + x.e.etimo + ' depois de várias etapas. Na etapa ' + etapaTexto(x) + ', que processo fonológico ocorre?'
+      ? 'A palavra ' + x.e.palavra + ' vem do étimo ' + x.e.etimo + ' depois de ' + (x.e.cadeia.length === 2 ? 'duas' : 'várias') + ' etapas. Na etapa ' + etapaTexto(x) + ', que processo fonológico ocorre?'
       : 'Na passagem de «**' + x.e.etimo + ' > ' + x.e.palavra + '**», que processo fonológico ocorre?'),
     vfEnunciado: (ctx, x, a) => (x.multi
       ? 'Na evolução de ' + x.e.etimo + ' para ' + x.e.palavra + ', na etapa ' + etapaTexto(x) + ' ocorre a ' + a + '.'
@@ -374,52 +404,54 @@ globalThis.Manual = globalThis.Manual || {};
     codigo: (ctx, x, d) => codProc(x.certo, d),
     codigoVerdadeira: () => 'processo_verdadeiro_dado_como_falso',
     recalcula: (ctx, dados) => P().processosDe(dados.id)[dados.passo],
-    elegivel: (ctx, dados, x) => !P().temProcesso(dados.id, x) && ['prótese', 'epêntese', 'síncope', 'apócope'].concat(GRUPO_ALT).includes(x),
+    elegivel: (ctx, dados, x) => elegivelProc(dados, x, GRUPO_POS.concat(GRUPO_ALT), (d) => [P().processosDe(d.id)[d.passo]]),
     passoVer: () => 'Procurar o processo na cadeia do étimo à palavra',
   });
 
   // ---------------------------------------------------------------- ordem e conjunto de processos de uma cadeia
+  // «conjunto»: um processo que não faz parte da cadeia dado como se ocorresse nela. «ordem»: dois processos da mesma cadeia, com a ordem
+  // certa (verdadeira) ou trocada (falsa). Só em V/F: com os processos de uma cadeia nunca há quatro opções todas falsas e todas possíveis.
   registarClasse({
-    subtema: 'processos-fonologicos', tipo: 'conjunto', nome: 'Outro processo da mesma cadeia, ou processo que ocorre em primeiro ou em último lugar',
+    subtema: 'processos-fonologicos', tipo: 'conjunto', nome: 'Processos de uma cadeia: quais ocorrem e por que ordem',
     formatos: ['vf'], contextos: ['conjunto', 'ordem'],
     entradas(ctx) {
       const r = [];
       for (const e of evolucao().filter((x) => x.cadeia.length >= 2)) {
-        const chain = e.cadeia.map((s) => s.processo);
+        const chain = e.cadeia.map((st) => st.processo);
         const n = chain.length;
-        const mk = (k, extra) => {
-          const elig = poolEvolucao(chain[k]).filter((x) => !chain.includes(x));
-          if (elig.length >= 3) r.push(Object.assign({ certo: chain[k], elig, soVf: true, e, cadeia: chain, materia: e.etimo + ' ' + e.palavra + ' ' + chain.join(' '), attrs: { passos: n } }, extra));
-        };
+        const base = { soVf: true, e, cadeia: chain, materia: e.etimo + ' ' + e.palavra + ' ' + chain.join(' '), attrs: { passos: n } };
         if (ctx === 'conjunto') {
-          for (let k = 0; k < n; k++) for (let m = 0; m < n; m++) if (m !== k) mk(k, { dado: chain[m], dados: { id: e.id, k, m } });
+          for (let k = 0; k < n; k++) {
+            const elig = poolEvolucao(chain[k], e.id, chain, true, chain);
+            if (elig.length >= 3) for (let m = 0; m < n; m++) if (m !== k) r.push(Object.assign({ certo: chain[k], elig, dado: chain[m], dados: { id: e.id, k, m } }, base));
+          }
         } else {
-          mk(0, { lugar: 'primeiro', dados: { id: e.id, lugar: 'primeiro' } });
-          mk(n - 1, { lugar: 'último', dados: { id: e.id, lugar: 'último' } });
+          for (let i = 0; i < n; i++) for (let j = i + 1; j < n; j++) {
+            if (chain[i] !== chain[j]) r.push(Object.assign({ certo: chain[i], elig: [chain[j]], p: chain[i], q: chain[j], dados: { id: e.id, p: chain[i], q: chain[j] } }, base));
+          }
         }
       }
       return r;
     },
     texto: textoProc,
     valores: valoresProc,
-    enunciado: (ctx, x) => (ctx === 'conjunto'
-      ? 'Na passagem de «**' + forma(x.e) + '**» ocorre a ' + x.dado + '. Que outro processo ocorre também nessa passagem?'
-      : 'Na passagem de «**' + forma(x.e) + '**», que processo ocorre em ' + x.lugar + ' lugar?'),
     vfEnunciado: (ctx, x, a) => (ctx === 'conjunto'
       ? 'Na passagem de «**' + forma(x.e) + '**» ocorrem a ' + x.dado + ' e a ' + a + '.'
-      : 'Na passagem de «**' + forma(x.e) + '**», a ' + a + ' ocorre em ' + x.lugar + ' lugar.'),
+      : 'Na passagem de «**' + forma(x.e) + '**», a ' + a + ' ocorre antes da ' + (a === x.p ? x.q : x.p) + '.'),
     criterio: (ctx, x) => ['Vários processos, um a seguir ao outro', ETAPA],
     aplica: (ctx, x) => ['Seguir a cadeia do étimo à palavra', 'De ' + x.e.etimo + ' a ' + x.e.palavra + ' ocorrem, por esta ordem: ' + lista(x.cadeia) + '.'],
     explicaCerto: (ctx, x) => 'De ' + x.e.etimo + ' a ' + x.e.palavra + ' ocorrem, por esta ordem: ' + lista(x.cadeia) + '.',
-    explicaErro: (ctx, x, d) => explicaProc(x.certo, d, 'na passagem ' + x.e.etimo + ' > ' + x.e.palavra) + ' A cadeia é: ' + lista(x.cadeia) + '.',
-    codigo: (ctx, x, d) => codProc(x.certo, d),
-    codigoVerdadeira: () => 'processo_verdadeiro_dado_como_falso',
+    explicaErro: (ctx, x, d) => (ctx === 'conjunto'
+      ? 'A ' + d + ' não ocorre na passagem de ' + x.e.etimo + ' a ' + x.e.palavra + ': ' + minus(dProc(d)) + ' Ocorrem, por esta ordem: ' + lista(x.cadeia) + '.'
+      : 'A ordem está trocada: a ' + x.p + ' ocorre antes da ' + x.q + ', e não depois. Ocorrem, por esta ordem: ' + lista(x.cadeia) + '.'),
+    codigo: (ctx) => COD_CADEIA[ctx],
+    codigoVerdadeira: (ctx) => COD_CADEIA_V[ctx],
     recalcula: (ctx, dados) => {
       const chain = P().processosDe(dados.id);
       if (ctx === 'conjunto') return chain[dados.k];
-      return dados.lugar === 'primeiro' ? chain[0] : chain[chain.length - 1];
+      return chain.indexOf(dados.p) < chain.indexOf(dados.q) ? dados.p : dados.q;
     },
-    elegivel: (ctx, dados, x) => !P().temProcesso(dados.id, x) && ['prótese', 'epêntese', 'síncope', 'apócope'].concat(GRUPO_ALT).includes(x),
+    elegivel: (ctx, dados, x) => elegivelProc(dados, x, GRUPO_POS.concat(GRUPO_ALT), (d) => P().processosDe(d.id)),
     passoVer: () => 'Procurar o processo na cadeia do étimo à palavra',
   });
 
@@ -430,7 +462,7 @@ globalThis.Manual = globalThis.Manual || {};
     entradas() {
       return P().fonologia.filter((e) => e.uso).map((e) => {
         const c = e.cadeia[0].processo;
-        return { certo: c, elig: poolUso(c), e, materia: e.padrao + ' ' + e.fala, attrs: {}, dados: { id: e.id } };
+        return { certo: c, elig: poolUso(c, e.id), e, materia: e.padrao + ' ' + e.fala, attrs: {}, dados: { id: e.id } };
       });
     },
     texto: textoProc,
@@ -444,7 +476,7 @@ globalThis.Manual = globalThis.Manual || {};
     codigo: (ctx, x, d) => codProc(x.certo, d),
     codigoVerdadeira: () => 'processo_na_fala_verdadeiro_dado_como_falso',
     recalcula: (ctx, dados) => P().processosDe(dados.id)[0],
-    elegivel: (ctx, dados, x) => !P().temProcesso(dados.id, x) && GRUPO_USO.includes(x),
+    elegivel: (ctx, dados, x) => elegivelProc(dados, x, GRUPO_USO, (d) => P().processosDe(d.id)),
     passoVer: () => 'Procurar o processo da mudança na fala',
   });
 
@@ -464,12 +496,14 @@ globalThis.Manual = globalThis.Manual || {};
   const etimosPar = (par) => lista(par.etimos);
   const semanticaAlvo = () => P().semantica.filter((x) => x.mudanca !== 'restrição');
   const MUDANCAS = ['alargamento', 'mudança'];
-  const FRASE_MUDA = { alargamento: 'Houve alargamento do sentido.', 'mudança': 'Houve mudança de sentido.' };
+  // «mudança» é a mudança de sentido em sentido estrito (a palavra passa a ter outro sentido), que não é alargamento nem restrição:
+  // dizer só «houve mudança de sentido» seria verdadeiro também para um alargamento.
+  const FRASE_MUDA = { alargamento: 'O sentido alargou-se: ficou mais geral.', 'mudança': 'O sentido passou a ser outro, sem se alargar nem se restringir.' };
 
   // ---------------------------------------------------------------- divergentes ou convergentes, étimo, mudança de sentido (só V/F)
   registarClasse({
-    subtema: 'etimo-semantica', tipo: 'classe', nome: 'Palavras divergentes ou convergentes, étimo de uma palavra e mudança de sentido',
-    formatos: ['vf'], contextos: ['classe', 'etimo', 'mudanca'],
+    subtema: 'etimo-semantica', tipo: 'classe', nome: 'Palavras divergentes ou convergentes e mudança de sentido',
+    formatos: ['vf'], contextos: ['classe', 'mudanca'],
     entradas(ctx) {
       if (ctx === 'classe') {
         return P().pares.filter((x) => x.id !== 'vao').map((par) => ({
@@ -477,92 +511,83 @@ globalThis.Manual = globalThis.Manual || {};
           attrs: { nPalavras: par.palavras.length }, dados: { id: par.id },
         }));
       }
-      if (ctx === 'etimo') {
-        const ets = divergentes().map((p) => p.etimos[0]);
-        return divergentes().flatMap((par) => par.palavras.map((pl) => ({
-          certo: par.etimos[0], elig: ets.filter((x) => x !== par.etimos[0]), par, palavra: pl.palavra, via: pl.via, materia: pl.palavra + ' ' + par.etimos[0],
-          attrs: { via: pl.via }, dados: { id: par.id, palavra: pl.palavra },
-        })));
-      }
       return semanticaAlvo().map((s) => ({
         certo: s.mudanca, elig: MUDANCAS.filter((x) => x !== s.mudanca), s, materia: s.palavra + ' ' + s.etimo + ' ' + s.sentidoEtimo + ' ' + s.sentidoAtual,
         attrs: {}, dados: { id: s.id },
       }));
     },
     texto: (ctx, v) => v,
-    valores: (ctx) => (ctx === 'classe' ? ['divergentes', 'convergentes'] : ctx === 'etimo' ? divergentes().map((p) => p.etimos[0]) : MUDANCAS),
+    valores: (ctx) => (ctx === 'classe' ? ['divergentes', 'convergentes'] : MUDANCAS),
     vfEnunciado: (ctx, x, a) => {
       if (ctx === 'classe') return 'As palavras ' + dest(nomesPar(x.par)) + ', ' + (x.par.etimos.length === 1 ? 'do étimo ' : 'dos étimos ') + etimosPar(x.par) + ', são ' + classeTexto[a] + '.';
-      if (ctx === 'etimo') return 'O étimo de ' + dest(x.palavra) + ' é ' + a + '.';
       return 'O étimo ' + x.s.etimo + ' significava «' + x.s.sentidoEtimo + '» e hoje ' + dest(x.s.palavra) + ' designa «' + x.s.sentidoAtual + '». ' + FRASE_MUDA[a];
     },
     criterio: (ctx, x) => {
       if (ctx === 'classe') return ['Divergentes e convergentes', CRIT_DIV + ' ' + CRIT_CONV];
-      if (ctx === 'etimo') return ['O que é o étimo', CRIT_ETIMO];
       return ['Como mudam os sentidos', CRIT_MUDA];
     },
     aplica: (ctx, x) => {
       if (ctx === 'classe') return ['Contar os étimos', x.certo === 'divergentes' ? 'As palavras vêm do mesmo étimo, ' + x.par.etimos[0] + ', e têm formas diferentes: são divergentes.' : 'As palavras vêm de étimos diferentes (' + etimosPar(x.par) + ') e têm a mesma forma: são convergentes.'];
-      if (ctx === 'etimo') return ['Procurar o étimo', 'A palavra «' + x.palavra + '» vem do étimo ' + x.certo + '.'];
       return ['Comparar os dois sentidos', 'De «' + x.s.sentidoEtimo + '» a «' + x.s.sentidoAtual + '»: ' + minus(FRASE_MUDA[x.certo])];
     },
     explicaCerto: (ctx, x) => {
       if (ctx === 'classe') return x.certo === 'divergentes' ? 'As palavras vêm do mesmo étimo, ' + x.par.etimos[0] + ', e têm formas diferentes: são divergentes.' : 'As palavras vêm de étimos diferentes (' + etimosPar(x.par) + ') e têm a mesma forma: são convergentes.';
-      if (ctx === 'etimo') return 'A palavra «' + x.palavra + '» vem do étimo ' + x.certo + '.';
       return FRASE_MUDA[x.certo];
     },
     explicaErro: (ctx, x, a) => {
       if (ctx === 'classe') return x.certo === 'divergentes' ? 'As palavras vêm do mesmo étimo, ' + x.par.etimos[0] + ', e têm formas diferentes: são divergentes, e não convergentes.' : 'As palavras vêm de étimos diferentes (' + etimosPar(x.par) + ') e têm a mesma forma: são convergentes, e não divergentes.';
-      if (ctx === 'etimo') return 'A palavra «' + x.palavra + '» vem do étimo ' + x.certo + ', e não de ' + a + '.';
-      return x.certo === 'alargamento' ? 'O sentido ficou mais geral: houve alargamento, e não mudança de sentido.' : 'O sentido passou a ser outro, sem ficar mais geral: houve mudança, e não alargamento.';
+      return x.certo === 'alargamento' ? 'O sentido ficou mais geral: alargou-se, e não passou a ser outro.' : 'O sentido passou a ser outro, sem ficar mais geral: não se alargou.';
     },
     codigo: (ctx, x, a) => {
       if (ctx === 'classe') return x.certo === 'divergentes' ? 'divergentes_como_convergentes' : 'convergentes_como_divergentes';
-      if (ctx === 'etimo') return 'etimo_de_outro_par';
       return x.certo === 'alargamento' ? 'alargamento_como_mudanca' : 'mudanca_como_alargamento';
     },
     codigoVerdadeira: () => 'afirmacao_sobre_palavras_dada_como_falsa',
     recalcula: (ctx, dados) => {
       if (ctx === 'classe') return P().pares.find((x) => x.id === dados.id).tipo;
-      if (ctx === 'etimo') return P().pares.find((x) => x.id === dados.id).etimos[0];
       return P().semantica.find((x) => x.id === dados.id).mudanca;
     },
     elegivel: () => true,
-    passoVer: (ctx) => (ctx === 'classe' ? 'Comparar os étimos das palavras' : ctx === 'etimo' ? 'Procurar o étimo no quadro dos pares' : 'Procurar a mudança de sentido no quadro'),
+    passoVer: (ctx) => (ctx === 'classe' ? 'Comparar os étimos das palavras' : 'Procurar a mudança de sentido no quadro'),
   });
 
   // ---------------------------------------------------------------- via popular e via erudita do mesmo étimo
+  const VIAS = ['popular', 'erudita'];
+  const outraVia = (v) => (v === 'popular' ? 'erudita' : 'popular');
+  const frasePar = (par) => 'O étimo ' + par.etimos[0] + ' deu «' + palavraVia(par, 'popular').palavra + '» (via popular) e «' + palavraVia(par, 'erudita').palavra + '» (via erudita).';
+  // O erro típico é trocar a via de uma palavra pela da outra do mesmo par (cheio/pleno, direito/direto…), por isso a afirmação falsa
+  // troca sempre as duas vias dentro do par; nunca se usam palavras de outros pares (que se adivinhavam pela semelhança das letras).
   registarClasse({
-    subtema: 'etimo-semantica', tipo: 'via', nome: 'Forma popular ou erudita do mesmo étimo',
-    formatos: ['escolha', 'vf'], contextos: ['erudita', 'popular'],
+    subtema: 'etimo-semantica', tipo: 'via', nome: 'Via popular ou erudita de uma palavra do par',
+    formatos: ['vf'], contextos: ['forma', 'par'],
     entradas(ctx) {
-      const via = ctx === 'erudita' ? 'erudita' : 'popular';
-      const dada = ctx === 'erudita' ? 'popular' : 'erudita';
-      const alvos = divergentes().map((p) => palavraVia(p, via).palavra);
-      return divergentes().map((par) => {
-        const c = palavraVia(par, via).palavra;
-        return { certo: c, elig: alvos.filter((x) => x !== c), par, dada: palavraVia(par, dada).palavra, via, vDada: dada, materia: par.palavras.map((x) => x.palavra).join(' ') + ' ' + par.etimos[0], attrs: {}, dados: { id: par.id } };
-      });
+      const r = [];
+      for (const par of divergentes()) {
+        for (const w of par.palavras) {
+          const o = par.palavras.find((x) => x !== w);
+          const comum = { certo: w.via, elig: [outraVia(w.via)], par, w, o, materia: par.palavras.map((x) => x.palavra).join(' ') + ' ' + par.etimos[0], attrs: {} };
+          r.push(ctx === 'forma' ? Object.assign({ dados: { id: par.id, palavra: w.palavra } }, comum) : Object.assign({ dados: { id: par.id, primeira: w.palavra } }, comum));
+        }
+      }
+      return r;
     },
-    texto: (ctx, v) => 'A forma ' + (ctx === 'erudita' ? 'erudita' : 'popular') + ' é ' + v + '.',
-    valores: (ctx) => divergentes().map((p) => palavraVia(p, ctx === 'erudita' ? 'erudita' : 'popular').palavra),
-    enunciado: (ctx, x) => 'A palavra ' + dest(x.dada) + ' é de via ' + x.vDada + '. Qual destas palavras é a forma ' + x.via + ' do mesmo étimo?',
-    vfEnunciado: (ctx, x, a) => 'A palavra ' + dest(x.dada) + ' é de via ' + x.vDada + ', e «' + a + '» é a forma ' + x.via + ' do mesmo étimo.',
+    texto: (ctx, v) => v,
+    valores: () => VIAS,
+    vfEnunciado: (ctx, x, a) => (ctx === 'forma'
+      ? 'A palavra ' + dest(x.w.palavra) + ' é a forma ' + a + ' do étimo ' + x.par.etimos[0] + '.'
+      : 'As palavras ' + dest(x.w.palavra + ' e ' + x.o.palavra) + ' vêm do mesmo étimo, ' + x.par.etimos[0] + ', e a primeira é a forma ' + a + '.'),
     criterio: () => ['Via popular e via erudita', CRIT_VIA],
-    aplica: (ctx, x) => ['Procurar o par no quadro', 'O étimo ' + x.par.etimos[0] + ' deu «' + palavraVia(x.par, 'popular').palavra + '» (via popular) e «' + palavraVia(x.par, 'erudita').palavra + '» (via erudita).'],
-    explicaCerto: (ctx, x) => 'O étimo ' + x.par.etimos[0] + ' deu «' + palavraVia(x.par, 'popular').palavra + '» (via popular) e «' + palavraVia(x.par, 'erudita').palavra + '» (via erudita).',
-    explicaErro: (ctx, x, d) => {
-      const outro = divergentes().find((p) => palavraVia(p, x.via).palavra === d);
-      return '«' + d + '» vem de outro étimo, ' + outro.etimos[0] + '; do étimo ' + x.par.etimos[0] + ' vêm «' + x.dada + '» e «' + x.certo + '».';
-    },
-    codigo: () => 'palavra_de_outro_etimo',
-    codigoVerdadeira: () => 'par_de_vias_dado_como_falso',
+    aplica: (ctx, x) => ['Procurar o par no quadro', frasePar(x.par)],
+    explicaCerto: (ctx, x) => frasePar(x.par),
+    explicaErro: (ctx, x, d) => 'As vias estão trocadas: «' + x.w.palavra + '» é a forma ' + x.certo + ', e não a ' + d + '. ' + frasePar(x.par),
+    codigo: (ctx, x, d) => x.certo + '_como_' + d,
+    codigoVerdadeira: () => 'via_verdadeira_dada_como_falsa',
     recalcula: (ctx, dados) => {
       const par = P().pares.find((x) => x.id === dados.id);
-      return par.palavras.find((x) => x.via === (ctx === 'erudita' ? 'erudita' : 'popular')).palavra;
+      return par.palavras.find((x) => x.palavra === (dados.palavra || dados.primeira)).via;
     },
-    elegivel: (ctx, dados, x) => P().pares.some((p) => p.tipo === 'divergentes' && p.palavras.some((w) => w.palavra === x && w.via === (ctx === 'erudita' ? 'erudita' : 'popular'))),
-    passoVer: () => 'Procurar o par de palavras do mesmo étimo',
+    elegivel: () => true,
+    passoVer: () => 'Procurar a palavra no quadro dos pares',
   });
 
   // ---------------------------------------------------------------- valor semântico pelo étimo: o sentido atual de uma palavra
@@ -611,10 +636,8 @@ globalThis.Manual = globalThis.Manual || {};
     { codigo: 'assimilacao_como_desnasalizacao' },
     { codigo: 'assimilacao_como_dissimilacao' },
     { codigo: 'assimilacao_como_metatese' },
-    { codigo: 'assimilacao_como_nasalizacao' },
-    { codigo: 'assimilacao_como_palatalizacao' },
-    { codigo: 'assimilacao_como_sonorizacao' },
     { codigo: 'assimilacao_como_vocalizacao' },
+    { codigo: 'capital_de_outro_pais' },
     { codigo: 'crase_como_assimilacao' },
     { codigo: 'crase_como_desnasalizacao' },
     { codigo: 'crase_como_dissimilacao' },
@@ -642,7 +665,7 @@ globalThis.Manual = globalThis.Manual || {};
     { codigo: 'epentese_como_protese' },
     { codigo: 'epentese_como_sincope' },
     { codigo: 'epentese_como_sinerese' },
-    { codigo: 'etimo_de_outro_par' },
+    { codigo: 'erudita_como_popular' },
     { codigo: 'metatese_como_crase' },
     { codigo: 'metatese_como_desnasalizacao' },
     { codigo: 'metatese_como_dissimilacao' },
@@ -654,9 +677,7 @@ globalThis.Manual = globalThis.Manual || {};
     { codigo: 'monotongacao_como_apocope' },
     { codigo: 'monotongacao_como_epentese' },
     { codigo: 'monotongacao_como_protese' },
-    { codigo: 'monotongacao_como_sincope' },
     { codigo: 'monotongacao_como_sinerese' },
-    { codigo: 'nasalizacao_como_assimilacao' },
     { codigo: 'nasalizacao_como_crase' },
     { codigo: 'nasalizacao_como_desnasalizacao' },
     { codigo: 'nasalizacao_como_dissimilacao' },
@@ -664,7 +685,10 @@ globalThis.Manual = globalThis.Manual || {};
     { codigo: 'nasalizacao_como_palatalizacao' },
     { codigo: 'nasalizacao_como_sonorizacao' },
     { codigo: 'nasalizacao_como_vocalizacao' },
+    { codigo: 'ordem_dos_processos_trocada' },
+    { codigo: 'ordem_verdadeira_dada_como_falsa' },
     { codigo: 'origem_verdadeira_dada_como_falsa' },
+    { codigo: 'pais_em_continente_errado' },
     { codigo: 'palatalizacao_como_crase' },
     { codigo: 'palatalizacao_como_desnasalizacao' },
     { codigo: 'palatalizacao_como_dissimilacao' },
@@ -674,8 +698,8 @@ globalThis.Manual = globalThis.Manual || {};
     { codigo: 'palavra_arabe_como_latina' },
     { codigo: 'palavra_germanica_como_latina' },
     { codigo: 'palavra_latina_como_germanica' },
-    { codigo: 'par_de_vias_dado_como_falso' },
     { codigo: 'periodo_verdadeiro_dado_como_falso' },
+    { codigo: 'popular_como_erudita' },
     { codigo: 'portugues_antigo_como_classico' },
     { codigo: 'portugues_antigo_como_medio' },
     { codigo: 'portugues_antigo_como_moderno' },
@@ -685,6 +709,7 @@ globalThis.Manual = globalThis.Manual || {};
     { codigo: 'portugues_moderno_como_antigo' },
     { codigo: 'portugues_moderno_como_classico' },
     { codigo: 'portugues_moderno_como_medio' },
+    { codigo: 'processo_fora_da_cadeia_dado_como_verdadeiro' },
     { codigo: 'processo_na_fala_verdadeiro_dado_como_falso' },
     { codigo: 'processo_verdadeiro_dado_como_falso' },
     { codigo: 'protese_como_aferese' },
@@ -706,7 +731,6 @@ globalThis.Manual = globalThis.Manual || {};
     { codigo: 'sinerese_como_monotongacao' },
     { codigo: 'sinerese_como_protese' },
     { codigo: 'sinerese_como_sincope' },
-    { codigo: 'sonorizacao_como_assimilacao' },
     { codigo: 'sonorizacao_como_crase' },
     { codigo: 'sonorizacao_como_desnasalizacao' },
     { codigo: 'sonorizacao_como_dissimilacao' },
@@ -714,6 +738,7 @@ globalThis.Manual = globalThis.Manual || {};
     { codigo: 'sonorizacao_como_nasalizacao' },
     { codigo: 'sonorizacao_como_palatalizacao' },
     { codigo: 'sonorizacao_como_vocalizacao' },
+    { codigo: 'via_verdadeira_dada_como_falsa' },
     { codigo: 'vocalizacao_como_crase' },
     { codigo: 'vocalizacao_como_desnasalizacao' },
     { codigo: 'vocalizacao_como_dissimilacao' },

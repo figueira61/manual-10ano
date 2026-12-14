@@ -171,7 +171,7 @@ Manual.portugues = Object.assign(Manual.portugues || {}, (function () {
     per('galego-portugues', 'Galego-português', 'séc. IX', 'séc. XIV', ['língua comum do noroeste peninsular', 'cantigas medievais']),
     per('port-antigo', 'Português antigo', 'séc. XII', 'séc. XIV', ['primeiros textos escritos em português', 'cantigas trovadorescas']),
     per('port-medio', 'Português médio', 'séc. XIV', 'séc. XVI', ['crónicas de Fernão Lopes', 'início dos Descobrimentos']),
-    per('port-classico', 'Português clássico', 'séc. XVI', 'séc. XVIII', ['gramática de Fernão de Oliveira (1536)', 'Os Lusíadas (1572)']),
+    per('port-classico', 'Português clássico', 'séc. XVI', 'séc. XVIII', ['Sermões do Padre António Vieira (séc. XVII)', 'Os Lusíadas (1572)']),
     per('port-moderno', 'Português moderno', 'séc. XVIII', 'atualidade', ['normalização ortográfica', 'acordos ortográficos']),
     pal('azeite', 'azeite', 'árabe', 'superstrato', 'az-zayt', 'óleo extraído da azeitona'),
     pal('alface', 'alface', 'árabe', 'superstrato', 'al-khass', 'planta hortícola de folhas'),
