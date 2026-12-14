@@ -67,9 +67,9 @@ animal_em_meio_hipertonico_turgida → Julgou que a célula animal fica túrgida
 animal_em_meio_hipotonico_enrugada → Julgou que a célula animal em meio hipotónico fica enrugada, quando incha e sofre lise
 animal_em_meio_hipotonico_turgida → Julgou que a célula animal em meio hipotónico fica túrgida, quando, sem parede celular, sofre lise
 animal_em_meio_isotonico_flacida → Julgou que a célula animal em meio isotónico fica flácida, quando se mantém normal
+antecedente_as_duas_pessoas → Tomou as duas pessoas da frase anterior pelo antecedente do pronome, quando o pronome retoma só uma
 antecedente_o_complemento_direto → Tomou o complemento direto da frase anterior pelo antecedente do pronome
 antecedente_o_lugar → Tomou o lugar da frase anterior pelo antecedente do pronome
-antecedente_os_dois_nomes → Tomou os dois nomes da frase anterior pelo antecedente do pronome, quando o pronome retoma só uma pessoa
 aorta_com_sangue_venoso → Julgou que a aorta leva sangue venoso
 aplicou_a_carga_aos_neutroes → Aplicou a carga do ião ao número de neutrões
 aplicou_a_fracao_uma_so_vez → Aplicou a fração da energia que se mantém uma só vez, em vez de uma vez por ressalto
@@ -1299,7 +1299,7 @@ respondeu_em_joules → Respondeu em joules quando se pedia em quilojoules
 respondeu_em_joules_em_vez_de_kwh → Respondeu em joules quando se pedia em kWh
 resposta_voluntaria → Julgou aleatória uma amostra de resposta voluntária
 restritiva_como_explicativa → Tomou a oração relativa restritiva (sem vírgula) pela explicativa
-restritiva_como_substantiva_relativa → Tomou a relativa adjetiva restritiva (com antecedente) pela substantiva relativa
+restritiva_como_substantiva_relativa → Tomou a adjetiva relativa restritiva (com antecedente) pela substantiva relativa
 reta_ab → Deu a reta AB em vez da mediatriz
 reta_duas_condicoes → Deu uma reta em vez de um plano
 reta_paralela_ao_eixo → Deu a reta paralela ao eixo em vez do plano
