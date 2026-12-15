@@ -263,6 +263,9 @@ globalThis.Manual = globalThis.Manual || {};
   const dFun = (nome) => FUN(nome).definicao;
 
   // ================================================================ funcoes-sintaticas
+  // Contextos em que a vírgula é o critério ensinado (apositivo, adjetiva explicativa): o estrato só usa a posição do alvo.
+  const ESTRATO_SEM_VIRGULA = ['grupo', 'mr-ma', 'subordinadas'];
+  const estratoDe = (ctx, e) => (ESTRATO_SEM_VIRGULA.includes(ctx) ? e.attrs.posicao : Object.values(e.attrs || {}).join('|') || 'x');
   const F = {
     suj: 'sujeito', voc: 'vocativo', mf: 'modificador de frase', cd: 'complemento direto', ci: 'complemento indireto', obl: 'complemento oblíquo',
     ag: 'complemento agente da passiva', ps: 'predicativo do sujeito', pcd: 'predicativo do complemento direto', mgv: 'modificador do grupo verbal',
@@ -291,9 +294,9 @@ globalThis.Manual = globalThis.Manual || {};
     predicativo: [F.ps, F.pcd, F.cd, F.mgv],
     frase: [F.suj, F.voc, F.mf, F.mgv],
     passiva: [F.ag, F.suj, F.obl, F.cd],
-    // «modificador do nome apositivo» fica fora: é o único com vírgulas e as vírgulas são o próprio critério (a página: «entre vírgulas»),
-    // por isso um item com ele só se resolveria a ler as vírgulas (regra 18). Fica nos mini-quizes da página.
-    grupo: [F.cn, F.ca, F.mr, F.mgv],
+    // As vírgulas são o critério que a página ensina para o apositivo («entre vírgulas»): neste contexto o estrato só usa a posição (ver
+    // ESTRATO_SEM_VIRGULA) e o teste isenta o adivinho por vírgula, com a razão escrita (DEFATR).
+    grupo: [F.cn, F.ca, F.mr, F.ma],
   };
   // Alvos que ficam fora, cada um com a razão: «muito» (O Pedro tem estudado muito) responde a «Quanto?», e a página só dá «Quando?»,
   // «Onde?» e «Como?» como critério do modificador do grupo verbal; fica por isso entre o modificador do grupo verbal e o de frase.
@@ -324,7 +327,7 @@ globalThis.Manual = globalThis.Manual || {};
 
   registarClasse({
     subtema: 'funcoes-sintaticas', tipo: 'funcao', nome: 'Função sintática do constituinte destacado',
-    formatos: ['escolha', 'vf'], contextos: Object.keys(CTX_F),
+    formatos: ['escolha', 'vf'], contextos: Object.keys(CTX_F), estrato: estratoDe,
     entradas: eFun,
     texto: textoF,
     valores: (ctx) => CTX_F[ctx],
@@ -389,14 +392,14 @@ globalThis.Manual = globalThis.Manual || {};
   // ---------------------------------------------------------------- pares difíceis (só V/F: «é A, e não B»)
   const PARES = {
     'cd-ci': [F.cd, F.ci], 'obl-mgv': [F.obl, F.mgv], 'ps-cd': [F.ps, F.cd], 'mf-mgv': [F.mf, F.mgv],
-    'cn-mr': [F.cn, F.mr],
+    'cn-mr': [F.cn, F.mr], 'mr-ma': [F.mr, F.ma],
   };
   registarClasse({
     subtema: 'funcoes-sintaticas', tipo: 'par', nome: 'Distinguir funções que se confundem',
-    formatos: ['vf'], contextos: Object.keys(PARES),
+    formatos: ['vf'], contextos: Object.keys(PARES), estrato: estratoDe,
     entradas(ctx) {
       const [a, b] = PARES[ctx];
-      const interno = ctx === 'cn-mr';
+      const interno = ctx === 'cn-mr' || ctx === 'mr-ma';
       const r = [];
       for (const fr of P().frases) {
         const todos = interno ? fr.constituintes.flatMap((k) => k.internos || []) : fr.constituintes;
@@ -568,14 +571,15 @@ globalThis.Manual = globalThis.Manual || {};
   const critT = (t) => CRIT_T[t] || CRIT_ADV;
 
   // Orações com locução verbal que inclui um infinitivo saem dos itens (não aparece nenhuma oração não finita).
-  const temLocucao = (c) => c.oracoes.some((q) => /\s/.test(q.verbo));
+  const temLocucao = (c) => c.oracoes.some((q) => /\s\S*(r|ndo)$/.test(q.verbo));
   // c03 («Chegámos a casa e jantámos logo»): «logo» é advérbio de tempo, mas a página lista «logo» como conector conclusivo.
   const FORA_ORACOES = ['c03'];
   const complexasBoas = () => P().complexas.filter((c) => !temLocucao(c) && !FORA_ORACOES.includes(c.id));
   const CTX_T = {
-    // A coordenada disjuntiva (um só exemplo) e a adjetiva explicativa (as vírgulas são o critério) ficam fora dos itens: ver o relatório.
+    // A coordenada disjuntiva (um só exemplo utilizável) fica fora dos itens: ver o relatório. Na adjetiva explicativa as vírgulas são o
+    // critério da página, por isso `subordinadas` não estratifica pela vírgula (ESTRATO_SEM_VIRGULA).
     coordenadas: [T.cop, T.adv, T.con, T.exp],
-    subordinadas: [T.comp, T.rel, T.res, T.fin],
+    subordinadas: [T.comp, T.rel, T.res, T.aex],
     'adverbiais-a': [T.cau, T.fin, T.cns, T.cmp],
     'adverbiais-b': [T.tem, T.cce, T.cnd, T.cau],
     pares: [T.exp, T.cau, T.con, T.adv],
@@ -591,7 +595,7 @@ globalThis.Manual = globalThis.Manual || {};
     return r;
   };
   const nomeT = (t) => 'uma oração ' + t;
-  const explicaErroT = (ctx, e, d) => cap(d) + ': ' + GLOSA_T[d] + '. Aqui, «' + e.alvo + '» é ' + e.certo + ' (conector «' + e.q.conector + '»): ' + GLOSA_T[e.certo] + '. '
+  const explicaErroT = (ctx, e, d) => cap(d) + ': ' + GLOSA_T[d] + '. Aqui, «' + e.alvo + '» é ' + e.certo + ' (introduzida por «' + e.q.conector + '»): ' + GLOSA_T[e.certo] + '. '
     + critT(e.certo);
   const aplicaConector = (e) => ['Aplicar o critério', 'A oração «' + e.alvo + '» é ' + e.certo + ': o conector é «' + e.q.conector + '»'
     + (e.certo === T.cns ? ', com «tão … que» (ou «tanto … que»).' : '.')];
@@ -603,7 +607,7 @@ globalThis.Manual = globalThis.Manual || {};
 
   registarClasse({
     subtema: 'oracoes', tipo: 'classificacao', nome: 'Classificação da oração destacada',
-    formatos: ['escolha', 'vf'], contextos: Object.keys(CTX_T),
+    formatos: ['escolha', 'vf'], contextos: Object.keys(CTX_T), estrato: estratoDe,
     entradas: eT,
     texto: textoT,
     valores: (ctx) => CTX_T[ctx],
@@ -611,7 +615,7 @@ globalThis.Manual = globalThis.Manual || {};
     vfEnunciado: (ctx, e, a) => 'Em «' + e.marcada + '», a oração destacada é ' + nomeT(a) + '.',
     criterio: (ctx, e) => ['Como se reconhece: ' + e.certo, critT(e.certo)],
     aplica: (ctx, e) => aplicaConector(e),
-    explicaCerto: (ctx, e) => 'A oração «' + e.alvo + '» é ' + e.certo + ' (conector «' + e.q.conector + '»).',
+    explicaCerto: (ctx, e) => 'A oração «' + e.alvo + '» é ' + e.certo + ' (introduzida por «' + e.q.conector + '»).',
     explicaErro: explicaErroT,
     codigo: (ctx, e, d) => codPar(e.certo, d),
     codigoVerdadeira: () => 'classificacao_verdadeira_dada_como_falsa',
@@ -624,7 +628,7 @@ globalThis.Manual = globalThis.Manual || {};
   const CTX_C = CTX_T;
   registarClasse({
     subtema: 'oracoes', tipo: 'conector', nome: 'Palavra que introduz a oração e tipo de oração',
-    formatos: ['vf'], contextos: Object.keys(CTX_C),
+    formatos: ['vf'], contextos: Object.keys(CTX_C), estrato: estratoDe,
     entradas(ctx) {
       const r = [];
       for (const c of complexasBoas()) for (const q of c.oracoes) {
@@ -642,8 +646,8 @@ globalThis.Manual = globalThis.Manual || {};
     valores: (ctx) => CTX_C[ctx],
     vfEnunciado: (ctx, e, a) => 'Em «' + e.marcada + '», a expressão destacada introduz ' + nomeT(a) + '.',
     criterio: (ctx, e) => ['Como se reconhece: ' + e.certo, critT(e.certo)],
-    aplica: (ctx, e) => ['Ligar o conector à oração', 'O conector «' + e.conector + '» introduz a oração «' + e.alvo + '», que é ' + e.certo + (e.certo === T.cns ? ', com «tão … que» (ou «tanto … que»).' : '.')],
-    explicaCerto: (ctx, e) => 'O conector «' + e.conector + '» introduz a oração «' + e.alvo + '», que é ' + e.certo + '.',
+    aplica: (ctx, e) => ['Ligar a palavra à oração', 'A palavra «' + e.conector + '» introduz a oração «' + e.alvo + '», que é ' + e.certo + (e.certo === T.cns ? ', com «tão … que» (ou «tanto … que»).' : '.')],
+    explicaCerto: (ctx, e) => 'A palavra «' + e.conector + '» introduz a oração «' + e.alvo + '», que é ' + e.certo + '.',
     explicaErro: explicaErroT,
     codigo: (ctx, e, d) => codPar(e.certo, d),
     codigoVerdadeira: () => 'conector_verdadeiro_dado_como_falso',
@@ -668,7 +672,7 @@ globalThis.Manual = globalThis.Manual || {};
     'c52', 'c54', 'c56', 'c57', 'c58', 'c60', 'c66', 'c82', 'c83', 'c84', 'c85', 'c86', 'c87', 'c88',
     'c93', 'c94', 'c95', 'c96', 'c97', 'c98', 'c99', 'c100',
   ];
-  const primeiraOk = (c) => TRUNCAR_OK.includes(c.id) && c.oracoes[0].conector === null && !/\s/.test(c.oracoes[0].verbo);
+  const primeiraOk = (c) => TRUNCAR_OK.includes(c.id) && c.oracoes[0].conector === null && !/\s\S*(r|ndo)$/.test(c.oracoes[0].verbo);
   const fragmento = (c) => c.oracoes[0].t.replace(/[,;]$/, '') + '.';
   // só entram frases sem vírgulas (o número de vírgulas não aponta a resposta)
   const partesN = () => {
@@ -886,9 +890,9 @@ globalThis.Manual = globalThis.Manual || {};
     criterio: (ctx, e) => (e.certo === 'catáfora' || e.certo === 'depois'
       ? ['Catáfora', 'Na catáfora, a expressão antecipa uma referência que só aparece depois, ao contrário da anáfora, que retoma o que veio antes.']
       : ['O que é uma anáfora', CRIT_ANA]),
-    aplica: (ctx, e) => ['Situar o antecedente', 'O antecedente «' + e.a.antecedente + '» vem ' + direcao(e.a) + ' de «' + e.a.expressao + '»: é ' + (direcao(e.a) === 'antes' ? 'uma anáfora' : 'uma catáfora') + '.'],
-    explicaCerto: (ctx, e) => 'O antecedente «' + e.a.antecedente + '» vem ' + direcao(e.a) + ' de «' + e.a.expressao + '»: é ' + (direcao(e.a) === 'antes' ? 'uma anáfora' : 'uma catáfora') + '.',
-    explicaErro: (ctx, e) => 'O antecedente «' + e.a.antecedente + '» vem ' + direcao(e.a) + ' de «' + e.a.expressao + '»: é ' + (direcao(e.a) === 'antes' ? 'uma anáfora' : 'uma catáfora') + '.',
+    aplica: (ctx, e) => ['Situar o que a expressão retoma', 'Aquilo a que «' + e.a.expressao + '» se refere, «' + e.a.antecedente + '», vem ' + direcao(e.a) + ' dela: é ' + (direcao(e.a) === 'antes' ? 'uma anáfora' : 'uma catáfora') + '.'],
+    explicaCerto: (ctx, e) => 'Aquilo a que «' + e.a.expressao + '» se refere, «' + e.a.antecedente + '», vem ' + direcao(e.a) + ' dela: é ' + (direcao(e.a) === 'antes' ? 'uma anáfora' : 'uma catáfora') + '.',
+    explicaErro: (ctx, e) => 'Aquilo a que «' + e.a.expressao + '» se refere, «' + e.a.antecedente + '», vem ' + direcao(e.a) + ' dela: é ' + (direcao(e.a) === 'antes' ? 'uma anáfora' : 'uma catáfora') + '.',
     codigo: (ctx, e, d) => (ctx === 'relacao' ? (e.certo === 'anáfora' ? 'anafora_como_catafora' : 'catafora_como_anafora') : 'antecedente_' + e.certo + '_como_' + d),
     codigoVerdadeira: (ctx) => (ctx === 'relacao' ? 'anafora_ou_catafora_verdadeira_dada_como_falsa' : 'ordem_do_antecedente_verdadeira_dada_como_falsa'),
     recalcula: (ctx, dados) => {
@@ -937,10 +941,10 @@ globalThis.Manual = globalThis.Manual || {};
     { codigo: 'complemento_direto_como_predicativo_do_complemento_direto' },
     { codigo: 'complemento_direto_como_predicativo_do_sujeito' },
     { codigo: 'complemento_direto_como_sujeito' },
-    { codigo: 'complemento_do_adjetivo_como_modificador_do_grupo_verbal' },
+    { codigo: 'complemento_do_adjetivo_como_modificador_apositivo' },
     { codigo: 'complemento_do_adjetivo_como_modificador_restritivo' },
     { codigo: 'complemento_do_nome_como_complemento_do_adjetivo' },
-    { codigo: 'complemento_do_nome_como_modificador_do_grupo_verbal' },
+    { codigo: 'complemento_do_nome_como_modificador_apositivo' },
     { codigo: 'complemento_do_nome_como_modificador_restritivo' },
     { codigo: 'complemento_indireto_como_complemento_direto' },
     { codigo: 'complemento_indireto_como_complemento_obliquo' },
@@ -949,7 +953,7 @@ globalThis.Manual = globalThis.Manual || {};
     { codigo: 'complemento_obliquo_como_complemento_agente_da_passiva' },
     { codigo: 'complemento_obliquo_como_complemento_indireto' },
     { codigo: 'complemento_obliquo_como_sujeito' },
-    { codigo: 'completiva_como_final' },
+    { codigo: 'completiva_como_explicativa_adjetiva' },
     { codigo: 'concessiva_como_causal' },
     { codigo: 'concessiva_como_condicional' },
     { codigo: 'concessiva_como_temporal' },
@@ -962,6 +966,9 @@ globalThis.Manual = globalThis.Manual || {};
     { codigo: 'copulativa_como_conclusiva' },
     { codigo: 'copulativa_como_explicativa' },
     { codigo: 'elipse_como_expressao_nominal' },
+    { codigo: 'explicativa_adjetiva_como_completiva' },
+    { codigo: 'explicativa_adjetiva_como_relativa_substantiva' },
+    { codigo: 'explicativa_adjetiva_como_restritiva' },
     { codigo: 'explicativa_como_adversativa' },
     { codigo: 'explicativa_como_causal' },
     { codigo: 'explicativa_como_conclusiva' },
@@ -971,29 +978,24 @@ globalThis.Manual = globalThis.Manual || {};
     { codigo: 'expressao_nominal_como_repeticao' },
     { codigo: 'final_como_causal' },
     { codigo: 'final_como_comparativa' },
-    { codigo: 'final_como_completiva' },
     { codigo: 'final_como_consecutiva' },
-    { codigo: 'final_como_relativa_substantiva' },
-    { codigo: 'final_como_restritiva' },
     { codigo: 'funcao_verdadeira_dada_como_falsa' },
     { codigo: 'hiperonimia_como_hiponimia' },
     { codigo: 'hiperonimia_como_repeticao' },
     { codigo: 'hiperonimia_como_sinonimia' },
+    { codigo: 'modificador_apositivo_como_complemento_do_adjetivo' },
     { codigo: 'modificador_de_frase_como_sujeito' },
     { codigo: 'modificador_do_grupo_verbal_como_complemento_direto' },
-    { codigo: 'modificador_do_grupo_verbal_como_complemento_do_adjetivo' },
-    { codigo: 'modificador_do_grupo_verbal_como_complemento_do_nome' },
     { codigo: 'modificador_do_grupo_verbal_como_complemento_indireto' },
     { codigo: 'modificador_do_grupo_verbal_como_complemento_obliquo' },
     { codigo: 'modificador_do_grupo_verbal_como_modificador_de_frase' },
-    { codigo: 'modificador_do_grupo_verbal_como_modificador_restritivo' },
     { codigo: 'modificador_do_grupo_verbal_como_predicativo_do_complemento_direto' },
     { codigo: 'modificador_do_grupo_verbal_como_predicativo_do_sujeito' },
     { codigo: 'modificador_do_grupo_verbal_como_sujeito' },
     { codigo: 'modificador_do_grupo_verbal_como_vocativo' },
     { codigo: 'modificador_restritivo_como_complemento_do_adjetivo' },
     { codigo: 'modificador_restritivo_como_complemento_do_nome' },
-    { codigo: 'modificador_restritivo_como_modificador_do_grupo_verbal' },
+    { codigo: 'modificador_restritivo_como_modificador_apositivo' },
     { codigo: 'ordem_do_antecedente_verdadeira_dada_como_falsa' },
     { codigo: 'par_de_funcoes_verdadeiro_dado_como_falso' },
     { codigo: 'predicativo_do_complemento_direto_como_complemento_direto' },
@@ -1004,7 +1006,7 @@ globalThis.Manual = globalThis.Manual || {};
     { codigo: 'pronominal_como_expressao_nominal' },
     { codigo: 'pronominal_como_repeticao' },
     { codigo: 'relativa_substantiva_como_completiva' },
-    { codigo: 'relativa_substantiva_como_final' },
+    { codigo: 'relativa_substantiva_como_explicativa_adjetiva' },
     { codigo: 'relativa_substantiva_como_restritiva' },
     { codigo: 'repeticao_como_elipse' },
     { codigo: 'repeticao_como_expressao_nominal' },
@@ -1012,7 +1014,6 @@ globalThis.Manual = globalThis.Manual || {};
     { codigo: 'repeticao_como_hiponimia' },
     { codigo: 'repeticao_como_pronominal' },
     { codigo: 'repeticao_como_sinonimia' },
-    { codigo: 'restritiva_como_final' },
     { codigo: 'sujeito_como_complemento_agente_da_passiva' },
     { codigo: 'sujeito_como_complemento_direto' },
     { codigo: 'sujeito_como_complemento_indireto' },

@@ -33,6 +33,7 @@ const AUXILIARES = [
   'vou', 'vais', 'vai', 'vamos', 'vão', 'ia', 'ias', 'íamos', 'iam',
   'hei', 'hás', 'há', 'havemos', 'hão',
   'posso', 'podes', 'pode', 'podemos', 'podem', 'devo', 'deves', 'deve', 'devemos', 'devem',
+  'foi', 'foram', 'é', 'são', 'era', 'eram',
 ];
 const CONECTORES = {
   'coordenada copulativa': ['e', 'nem'],

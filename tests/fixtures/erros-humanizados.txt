@@ -272,10 +272,10 @@ complemento_direto_como_predicativo_do_sujeito → Tomou «complemento direto» 
 complemento_direto_como_sujeito → Tomou «complemento direto» por «sujeito»
 complemento_do_adjetivo_como_complemento_do_nome → Tomou o complemento do adjetivo pelo complemento do nome
 complemento_do_adjetivo_como_complemento_obliquo → Tomou o complemento do adjetivo pelo complemento oblíquo
-complemento_do_adjetivo_como_modificador_do_grupo_verbal → Tomou «complemento do adjetivo» por «modificador do grupo verbal»
+complemento_do_adjetivo_como_modificador_apositivo → Tomou «complemento do adjetivo» por «modificador do nome apositivo»
 complemento_do_adjetivo_como_modificador_restritivo → Tomou «complemento do adjetivo» por «modificador do nome restritivo»
 complemento_do_nome_como_complemento_do_adjetivo → Tomou «complemento do nome» por «complemento do adjetivo»
-complemento_do_nome_como_modificador_do_grupo_verbal → Tomou «complemento do nome» por «modificador do grupo verbal»
+complemento_do_nome_como_modificador_apositivo → Tomou «complemento do nome» por «modificador do nome apositivo»
 complemento_do_nome_como_modificador_restritivo → Tomou «complemento do nome» por «modificador do nome restritivo»
 complemento_indireto_como_complemento_direto → Tomou «complemento indireto» por «complemento direto»
 complemento_indireto_como_complemento_obliquo → Tomou «complemento indireto» por «complemento oblíquo»
@@ -286,7 +286,7 @@ complemento_obliquo_como_complemento_direto → Tomou o complemento oblíquo pel
 complemento_obliquo_como_complemento_indireto → Tomou «complemento oblíquo» por «complemento indireto»
 complemento_obliquo_como_modificador_do_grupo_verbal → Tomou o complemento oblíquo pelo modificador do grupo verbal
 complemento_obliquo_como_sujeito → Tomou «complemento oblíquo» por «sujeito»
-completiva_como_final → Tomou a oração subordinada substantiva completiva pela oração subordinada adverbial final
+completiva_como_explicativa_adjetiva → Tomou a oração subordinada substantiva completiva pela oração subordinada adjetiva relativa explicativa
 completiva_como_relativa_restritiva → Tomou a oração completiva por relativa restritiva, confundindo o «que» conjunção com o «que» pronome
 completiva_como_relativa_substantiva → Tomou a oração completiva por relativa substantiva
 completou_o_nivel_ganhando_eletroes → Completou o nível ganhando eletrões em vez de os perder
@@ -830,6 +830,9 @@ excitado_julgado_de_outro_atomo → Julgou de outro átomo a configuração de u
 excluiu_extremo → Excluiu o extremo em «no máximo»
 excluiu_pontos_de_igualdade → Deixou de fora os pontos em que f(x) = k, numa desigualdade larga
 exotermica_absorve → Julgou que uma reação exotérmica absorve energia
+explicativa_adjetiva_como_completiva → Tomou a oração subordinada adjetiva relativa explicativa pela oração subordinada substantiva completiva
+explicativa_adjetiva_como_relativa_substantiva → Tomou a oração subordinada adjetiva relativa explicativa pela oração subordinada substantiva relativa
+explicativa_adjetiva_como_restritiva → Tomou a oração subordinada adjetiva relativa explicativa pela oração subordinada adjetiva relativa restritiva
 explicativa_como_adversativa → Tomou a oração coordenada explicativa pela oração coordenada adversativa
 explicativa_como_causal → Tomou a oração coordenada explicativa pela oração subordinada adverbial causal
 explicativa_como_conclusiva → Tomou a oração coordenada explicativa pela oração coordenada conclusiva
@@ -874,10 +877,7 @@ fermentacao_sem_glicose → Julgou que há fermentação num tubo sem glicose
 fibra_como_elemento_de_vaso → Tomou a fibra, que só dá sustentação, por um elemento de vaso, que forma o tubo da seiva xilémica
 final_como_causal → Tomou a oração subordinada adverbial final pela oração subordinada adverbial causal
 final_como_comparativa → Tomou a oração subordinada adverbial final pela oração subordinada adverbial comparativa
-final_como_completiva → Tomou a oração subordinada adverbial final pela oração subordinada substantiva completiva
 final_como_consecutiva → Tomou a oração subordinada adverbial final pela oração subordinada adverbial consecutiva
-final_como_relativa_substantiva → Tomou a oração subordinada adverbial final pela oração subordinada substantiva relativa
-final_como_restritiva → Tomou a oração subordinada adverbial final pela oração subordinada adjetiva relativa restritiva
 floema_com_seiva_bruta → Julgou que o floema conduz seiva bruta, quando conduz seiva elaborada
 floema_como_xilema → Tomou o floema, assinalado na figura, pelo xilema
 floema_movido_pela_pressao_radicular → Julgou que a seiva floémica é movida pela pressão radicular
@@ -1133,25 +1133,23 @@ mitocondria_como_cloroplasto → Tomou a mitocôndria pelo cloroplasto
 mitocondrias_como_exclusivas_das_vegetais → Julgou que as mitocôndrias são exclusivas das células vegetais
 mitocondrias_como_organelo_sem_membrana → Julgou que as mitocôndrias não têm membrana
 mocambique_como_adesao_de_2002 → Julgou que Moçambique aderiu à CPLP em 2002, quando foi um dos países que a criaram
+modificador_apositivo_como_complemento_do_adjetivo → Tomou «modificador do nome apositivo» por «complemento do adjetivo»
 modificador_apositivo_como_complemento_do_nome → Tomou o modificador do nome apositivo pelo complemento do nome
 modificador_apositivo_como_restritivo → Tomou o modificador do nome apositivo (entre vírgulas) pelo restritivo
 modificador_de_frase_como_modificador_do_grupo_verbal → Tomou o modificador de frase pelo modificador do grupo verbal
 modificador_de_frase_como_sujeito → Tomou «modificador de frase» por «sujeito»
 modificador_de_frase_como_vocativo → Tomou o modificador de frase pelo vocativo
 modificador_do_grupo_verbal_como_complemento_direto → Tomou «modificador do grupo verbal» por «complemento direto»
-modificador_do_grupo_verbal_como_complemento_do_adjetivo → Tomou «modificador do grupo verbal» por «complemento do adjetivo»
-modificador_do_grupo_verbal_como_complemento_do_nome → Tomou «modificador do grupo verbal» por «complemento do nome»
 modificador_do_grupo_verbal_como_complemento_indireto → Tomou «modificador do grupo verbal» por «complemento indireto»
 modificador_do_grupo_verbal_como_complemento_obliquo → Tomou «modificador do grupo verbal» por «complemento oblíquo»
 modificador_do_grupo_verbal_como_modificador_de_frase → Tomou «modificador do grupo verbal» por «modificador de frase»
-modificador_do_grupo_verbal_como_modificador_restritivo → Tomou «modificador do grupo verbal» por «modificador do nome restritivo»
 modificador_do_grupo_verbal_como_predicativo_do_complemento_direto → Tomou «modificador do grupo verbal» por «predicativo do complemento direto»
 modificador_do_grupo_verbal_como_predicativo_do_sujeito → Tomou «modificador do grupo verbal» por «predicativo do sujeito»
 modificador_do_grupo_verbal_como_sujeito → Tomou «modificador do grupo verbal» por «sujeito»
 modificador_do_grupo_verbal_como_vocativo → Tomou «modificador do grupo verbal» por «vocativo»
 modificador_restritivo_como_complemento_do_adjetivo → Tomou «modificador do nome restritivo» por «complemento do adjetivo»
 modificador_restritivo_como_complemento_do_nome → Tomou «modificador do nome restritivo» por «complemento do nome»
-modificador_restritivo_como_modificador_do_grupo_verbal → Tomou «modificador do nome restritivo» por «modificador do grupo verbal»
+modificador_restritivo_como_modificador_apositivo → Tomou «modificador do nome restritivo» por «modificador do nome apositivo»
 molecula_apolar_com_dipolo_dipolo → Viu interações dipolo–dipolo entre moléculas apolares
 molecula_de_atomos_radicais → Disse que os átomos de uma molécula de cloro são radicais
 monotongacao_como_aferese → Tomou a monotongação pela aférese
@@ -1476,7 +1474,7 @@ rejeitou_uma_relacao_de_idade_correta → Rejeitou uma relação de idade corret
 relativa_acumulada → Deu a frequência relativa acumulada
 relativa_substantiva_como_adjetiva → Tomou a relativa sem antecedente («quem») por uma adjetiva relativa
 relativa_substantiva_como_completiva → Tomou a oração subordinada substantiva relativa pela oração subordinada substantiva completiva
-relativa_substantiva_como_final → Tomou a oração subordinada substantiva relativa pela oração subordinada adverbial final
+relativa_substantiva_como_explicativa_adjetiva → Tomou a oração subordinada substantiva relativa pela oração subordinada adjetiva relativa explicativa
 relativa_substantiva_como_restritiva → Tomou a oração subordinada substantiva relativa pela oração subordinada adjetiva relativa restritiva
 rendimento_maior_do_que_1 → Obteve um rendimento superior a 100 %
 repeticao_como_elipse → Tomou a anáfora por repetição pela elipse (sujeito nulo)
@@ -1495,7 +1493,6 @@ respondeu_em_joules → Respondeu em joules quando se pedia em quilojoules
 respondeu_em_joules_em_vez_de_kwh → Respondeu em joules quando se pedia em kWh
 resposta_voluntaria → Julgou aleatória uma amostra de resposta voluntária
 restritiva_como_explicativa → Tomou a oração relativa restritiva (sem vírgula) pela explicativa
-restritiva_como_final → Tomou a oração subordinada adjetiva relativa restritiva pela oração subordinada adverbial final
 restritiva_como_substantiva_relativa → Tomou a adjetiva relativa restritiva (com antecedente) pela substantiva relativa
 reta_ab → Deu a reta AB em vez da mediatriz
 reta_duas_condicoes → Deu uma reta em vez de um plano

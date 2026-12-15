@@ -229,7 +229,7 @@ test('o tipo de sujeito: as 5 opções aparecem sempre, simples e composto saem 
 });
 
 test('orações: nenhuma frase com locução verbal e nenhuma oração não finita; a 1.ª oração «coordenada» nunca é resposta nem opção', () => {
-  const locucoes = P.complexas.filter((c) => c.oracoes.some((q) => /\s/.test(q.verbo))).map((c) => c.id);
+  const locucoes = P.complexas.filter((c) => c.oracoes.some((q) => /\s\S*(r|ndo)$/.test(q.verbo))).map((c) => c.id);
   assert.ok(locucoes.length >= 5);
   for (const id of ['oracoes-classificacao', 'oracoes-conector', 'oracoes-numero']) for (const p of itens(id, 500)) {
     const t = JSON.stringify([p.enunciado, p.opcoes, p.resolucaoDetalhada]);
@@ -333,9 +333,9 @@ test('nenhum enunciado dá a resposta: o enunciado não contém a opção certa'
 test('os erros típicos aparecem quando os dados os produzem', () => {
   const codigos = (id) => { const s = new Set(); for (const p of itens(id, 3000)) p.errosTipicos.forEach((e) => s.add(e.codigo)); return s; };
   const fu = codigos('funcoes-sintaticas-funcao');
-  for (const c of ['complemento_direto_como_complemento_indireto', 'complemento_obliquo_como_modificador_do_grupo_verbal', 'predicativo_do_sujeito_como_complemento_direto', 'modificador_de_frase_como_vocativo']) assert.ok(fu.has(c), c);
+  for (const c of ['complemento_direto_como_complemento_indireto', 'complemento_obliquo_como_modificador_do_grupo_verbal', 'predicativo_do_sujeito_como_complemento_direto', 'modificador_de_frase_como_vocativo', 'modificador_apositivo_como_restritivo']) assert.ok(fu.has(c), c);
   const or = codigos('oracoes-classificacao');
-  for (const c of ['consecutiva_como_causal', 'conclusiva_como_explicativa', 'completiva_como_relativa_substantiva', 'final_como_restritiva']) assert.ok(or.has(c), c);
+  for (const c of ['consecutiva_como_causal', 'conclusiva_como_explicativa', 'completiva_como_relativa_substantiva', 'restritiva_como_explicativa']) assert.ok(or.has(c), c);
   const an = codigos('coesao-anafora-tipo');
   for (const c of ['sinonimia_como_hiponimia', 'hiponimia_como_hiperonimia', 'elipse_como_anafora_pronominal']) assert.ok(an.has(c), c);
   const nu = codigos('oracoes-numero');
@@ -634,7 +634,13 @@ test('V/F: «sempre verdadeiro», «sempre falso» e um adivinho que aprende pel
 });
 
 // Atributos que são a própria matéria do item (um adivinho que os use só repete o que a página ensina); cada um com a razão escrita.
-const DEFATR = {};
+const RAZAO_VIRGULA = 'a vírgula é o critério que a página ensina para o apositivo («entre vírgulas») e para a adjetiva explicativa: o item pergunta exatamente o que a vírgula identifica';
+const DEFATR = {
+  'funcoes-sintaticas-funcao [grupo]': { virgula: RAZAO_VIRGULA },
+  'funcoes-sintaticas-par [mr-ma]': { virgula: RAZAO_VIRGULA },
+  'oracoes-classificacao [subordinadas]': { virgula: RAZAO_VIRGULA },
+  'oracoes-conector [subordinadas]': { virgula: RAZAO_VIRGULA },
+};
 
 test('um adivinho aprendido por cada atributo da entrada (treino num lote de sementes, teste noutro) acerta ≤ 0,35 (escolha) e ≤ 0,6 (V/F), fora os atributos definidores', () => {
   const falhas = [], tab = {};
@@ -658,14 +664,16 @@ test('um adivinho aprendido por cada atributo da entrada (treino num lote de sem
       const tv = vf.length ? vf.reduce((q, p) => q + ((prediz(p) === p.dados.afirma) === p.correta ? 1 : 0), 0) / vf.length : 0;
       const te = esc.length ? esc.reduce((q, p) => { const t = d.texto(ctx, prediz(p)); return q + (p.opcoes[p.correta] === t ? 1 : p.opcoes.includes(t) ? 0 : 1 / p.opcoes.length); }, 0) / esc.length : 0;
       tab[id + ' [' + ctx + '] ' + a] = te.toFixed(3) + ' / ' + tv.toFixed(3);
-      const def = DEFATR[id] && DEFATR[id][a];
+      const def = DEFATR[id + ' [' + ctx + ']'] && DEFATR[id + ' [' + ctx + ']'][a];
       if (!def && te > 0.35) falhas.push(id + ' [' + ctx + '] ' + a + ' escolha ' + te.toFixed(3));
       if (!def && tv > 0.6) falhas.push(id + ' [' + ctx + '] ' + a + ' V/F ' + tv.toFixed(3));
     }
   }
   if (process.env.MOSTRAR_ADIVINHOS) console.log('por atributo: ' + JSON.stringify(tab, null, 1));
   assert.deepEqual(falhas, []);
-  for (const [id, m] of Object.entries(DEFATR)) for (const [a, r] of Object.entries(m)) assert.ok(r.length > 20, id + ' ' + a + ': razão em falta');
+  for (const [id, m] of Object.entries(DEFATR)) for (const [a, r] of Object.entries(m)) { assert.ok(r.length > 20, id + ' ' + a + ': razão em falta'); assert.equal(a, 'virgula', id); }
+  // só a vírgula é isentada, só nestes 4 contextos; a posição continua ≤ 0,35 / 0,6 (ver acima) e nenhum outro adivinho tem isenção
+  assert.deepEqual(Object.keys(DEFATR).sort(), ['funcoes-sintaticas-funcao [grupo]', 'funcoes-sintaticas-par [mr-ma]', 'oracoes-classificacao [subordinadas]', 'oracoes-conector [subordinadas]']);
 });
 
 // ------------------------------------------------------------------------------------------------ códigos de erro
