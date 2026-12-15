@@ -7,7 +7,7 @@ const { carregar } = require('./ajuda.js');
 const RAIZ = path.join(__dirname, '..');
 const existeFicheiro = (c) => fs.existsSync(path.join(RAIZ, c));
 
-// Índice forçado (o índice publicado ainda tem port indisponível até à Task 8): tema «gramatica» com os 6 subtemas (Tasks 4 e 5).
+// Subtemas esperados do tema «gramatica» (o índice real é verificado contra esta lista de ids e títulos).
 const SUBTEMAS = [
   { id: 'origem-portugues', titulo: 'Origem e evolução do português', palavras: ['latim vulgar', 'substrato', 'superstrato', 'galego-português', 'CPLP', 'crioulo'] },
   { id: 'processos-fonologicos', titulo: 'Processos fonológicos', palavras: ['prótese', 'epêntese', 'aférese', 'síncope', 'apócope', 'sonorização', 'palatalização'] },
@@ -48,11 +48,11 @@ test('Manual.ae.port: as 5 frases da spec §2, pela ordem oficial, e cada uma ap
   for (const f of FRASES_AE) assert.ok(oficial.includes(norm(f)), 'não está no texto oficial: ' + f);
 });
 
-test('o validador não dá erros com o índice forçado e as 5 frases AE todas cobertas', () => {
+test('o validador não dá erros com o índice real e as 5 frases AE todas cobertas', () => {
   const { Manual, tema } = carregarTudo();
   delete require.cache[require.resolve('../tools/validar-conteudos.js')];
   const { validar } = require('../tools/validar-conteudos.js');
-  const disc = { id: 'port', nome: 'Português', disponivel: true, porFazer: [], temas: [{ id: 'gramatica', titulo: 'Gramática', subtemas: SUBTEMAS }] };
+  const disc = Manual.indice.find((x) => x.id === 'port');
   assert.deepEqual(validar({ indice: [disc], temas: { port: [tema] }, ae: { port: Manual.ae.port }, existeFicheiro }), []);
   assert.deepEqual(tema.subtemas.map((s) => [s.id, s.titulo]), SUBTEMAS.map((s) => [s.id, s.titulo]));
   // sem as frases 3 e 5 (por exemplo, sem os subtemas da Task 5) o validador queixava-se
@@ -61,11 +61,21 @@ test('o validador não dá erros com o índice forçado e as 5 frases AE todas c
   assert.equal(erros.length, 2, erros.join(' | '));
 });
 
-test('o índice publicado continua com port indisponível e sem temas', () => {
+test('o índice publicado tem port disponível, com o tema gramatica e os 6 subtemas pela ordem da spec', () => {
   const { Manual } = carregarTudo();
   const d = Manual.indice.find((x) => x.id === 'port');
-  assert.equal(d.disponivel, false);
-  assert.deepEqual(d.temas, []);
+  assert.equal(d.disponivel, true);
+  assert.deepEqual(d.porFazer, ['Poesia trovadoresca', 'Fernão Lopes, Crónica de D. João I', 'Escrita']);
+  assert.deepEqual(d.temas.map((t) => [t.id, t.titulo]), [['gramatica', 'Gramática']]);
+  assert.deepEqual(d.temas[0].subtemas.map((s) => [s.id, s.titulo]), SUBTEMAS.map((s) => [s.id, s.titulo]));
+});
+
+test('as palavras do índice encontram sujeito, complemento direto, síncope, oração relativa e anáfora', () => {
+  const { Manual } = carregarTudo();
+  const subs = Manual.indice.find((x) => x.id === 'port').temas[0].subtemas;
+  assert.ok(subs.every((s) => Array.isArray(s.palavras) && s.palavras.length));
+  const tem = (txt) => subs.some((s) => s.palavras.some((p) => p.toLowerCase() === txt));
+  for (const w of ['sujeito', 'complemento direto', 'síncope', 'oração relativa', 'anáfora']) assert.ok(tem(w), w);
 });
 
 test('cada subtema tem minutos, essencial, resumo, quadro-síntese, 4–6 perguntas e a sua frase AE (as 5 ficam cobertas)', () => {
