@@ -26,6 +26,10 @@ acucar_conduzido_pelo_xilema → Julgou que o açúcar, em vez da água com sais
 adjetiva_relativa_como_completiva → Tomou uma oração adjetiva relativa por completiva, confundindo o «que» pronome com o «que» conjunção
 adormecido_como_ativo → Tomou um vulcão adormecido por ativo
 adormecido_como_extinto → Tomou um vulcão adormecido por extinto
+adversativa_como_conclusiva → Tomou a oração coordenada adversativa pela oração coordenada conclusiva
+adversativa_como_copulativa → Tomou a oração coordenada adversativa pela oração coordenada copulativa
+adversativa_como_disjuntiva → Tomou a oração coordenada adversativa pela oração coordenada disjuntiva
+adversativa_como_explicativa → Tomou a oração coordenada adversativa pela oração coordenada explicativa
 aferese_como_apocope → Tomou a aférese pela apócope
 aferese_como_epentese → Tomou a aférese pela epêntese
 aferese_como_monotongacao → Tomou a aférese pela monotongação
@@ -59,6 +63,8 @@ amostra_como_populacao → Tomou a amostra como se fosse a população
 amostra_como_variavel → Tomou a amostra como se fosse a variável
 amperimetro_em_paralelo → Ligou o amperímetro em paralelo em vez de em série
 amplitude_total → Deu a amplitude em vez da amplitude interquartil
+anafora_como_catafora → Tomou a anáfora pela catáfora
+anafora_ou_catafora_verdadeira_dada_como_falsa → Julgou falsa uma afirmação verdadeira sobre a anáfora ou a catáfora
 anfibio_com_circulacao_dupla_completa → Julgou que a circulação do anfíbio é dupla completa, quando o sangue se mistura no ventrículo
 anfibio_com_uma_auricula → Julgou que o coração do anfíbio tem uma só aurícula
 anfibio_so_com_pulmoes → Julgou que o anfíbio respira só por pulmões, sem a pele
@@ -71,9 +77,18 @@ animal_em_meio_hipertonico_turgida → Julgou que a célula animal fica túrgida
 animal_em_meio_hipotonico_enrugada → Julgou que a célula animal em meio hipotónico fica enrugada, quando incha e sofre lise
 animal_em_meio_hipotonico_turgida → Julgou que a célula animal em meio hipotónico fica túrgida, quando, sem parede celular, sofre lise
 animal_em_meio_isotonico_flacida → Julgou que a célula animal em meio isotónico fica flácida, quando se mantém normal
+antecedente_antes_como_depois → Julgou que o antecedente vem depois da expressão, quando vem antes
 antecedente_as_duas_pessoas → Tomou as duas pessoas da frase anterior pelo antecedente do pronome, quando o pronome retoma só uma
+antecedente_complemento_como_frase → Julgou que a expressão retoma a primeira frase toda, quando retoma o complemento direto da primeira frase
+antecedente_complemento_como_sujeito → Julgou que a expressão retoma o sujeito da primeira frase, quando retoma o complemento direto da primeira frase
+antecedente_depois_como_antes → Julgou que o antecedente vem antes da expressão, quando vem depois
+antecedente_frase_como_complemento → Julgou que a expressão retoma o complemento direto da primeira frase, quando retoma a primeira frase toda
+antecedente_frase_como_sujeito → Julgou que a expressão retoma o sujeito da primeira frase, quando retoma a primeira frase toda
 antecedente_o_complemento_direto → Tomou o complemento direto da frase anterior pelo antecedente do pronome
 antecedente_o_lugar → Tomou o lugar da frase anterior pelo antecedente do pronome
+antecedente_sujeito_como_complemento → Julgou que a expressão retoma o complemento direto da primeira frase, quando retoma o sujeito da primeira frase
+antecedente_sujeito_como_frase → Julgou que a expressão retoma a primeira frase toda, quando retoma o sujeito da primeira frase
+antecedente_verdadeiro_dado_como_falso → Julgou falsa uma afirmação verdadeira sobre o que a expressão retoma
 aorta_com_sangue_venoso → Julgou que a aorta leva sangue venoso
 aplicou_a_carga_aos_neutroes → Aplicou a carga do ião ao número de neutrões
 aplicou_a_fracao_uma_so_vez → Aplicou a fração da energia que se mantém uma só vez, em vez de uma vez por ressalto
@@ -185,6 +200,14 @@ catafora_como_anafora → Tomou a catáfora pela anáfora
 catorze_meses → Contou os 14 pagamentos como meses de trabalho
 caule_com_xilema_e_floema_alternados → Julgou que no caule o xilema e o floema são alternados, como na raiz
 caule_como_folha → Tomou o corte de um caule, com feixes em anel ou dispersos, pelo de uma folha
+causal_como_comparativa → Tomou a oração subordinada adverbial causal pela oração subordinada adverbial comparativa
+causal_como_concessiva → Tomou a oração subordinada adverbial causal pela oração subordinada adverbial concessiva
+causal_como_conclusiva → Tomou a oração subordinada adverbial causal pela oração coordenada conclusiva
+causal_como_condicional → Tomou a oração subordinada adverbial causal pela oração subordinada adverbial condicional
+causal_como_consecutiva → Tomou a oração subordinada adverbial causal pela oração subordinada adverbial consecutiva
+causal_como_explicativa → Tomou a oração subordinada adverbial causal pela oração coordenada explicativa
+causal_como_final → Tomou a oração subordinada adverbial causal pela oração subordinada adverbial final
+causal_como_temporal → Tomou a oração subordinada adverbial causal pela oração subordinada adverbial temporal
 causalidade → Concluiu que x causa y
 cavidade_gastrovascular_como_sem_sistema → Tomou uma cavidade gastrovascular por ausência de sistema digestivo
 cavidade_gastrovascular_como_tubo_completo → Tomou uma cavidade gastrovascular (como a da hidra ou da planária) por um tubo digestivo completo, com ânus
@@ -208,6 +231,7 @@ ciclo_de_krebs_nas_cristas → Julgou que o ciclo de Krebs ocorre nas cristas da
 circuncentro → Deu o circuncentro em vez do ponto pedido
 classe_da_mediana → Deu a classe da mediana em vez da classe modal
 classe_do_valor_mais_frequente → Deu a classe do valor mais repetido em vez da classe modal
+classificacao_verdadeira_dada_como_falsa → Julgou falsa uma afirmação verdadeira sobre a classificação de uma oração
 classificou_como_argumento_litologico → Classificou como litológico um argumento de outro tipo
 classificou_como_argumento_morfologico → Classificou como morfológico um argumento de outro tipo
 classificou_como_argumento_paleoclimatico → Classificou como paleoclimático um argumento de outro tipo
@@ -230,15 +254,40 @@ coletor_trocou_com_o_vidro → No coletor solar, trocou a função de uma peça 
 coletor_trocou_com_os_tubos → No coletor solar, trocou a função de uma peça com a dos tubos com fluido
 colisao_num_limite_divergente → Pôs uma cadeia de colisão num limite divergente
 comensalismo_como_mutualismo → Tomou o comensalismo por mutualismo
+comparativa_como_causal → Tomou a oração subordinada adverbial comparativa pela oração subordinada adverbial causal
+comparativa_como_concessiva → Tomou a oração subordinada adverbial comparativa pela oração subordinada adverbial concessiva
+comparativa_como_condicional → Tomou a oração subordinada adverbial comparativa pela oração subordinada adverbial condicional
+comparativa_como_consecutiva → Tomou a oração subordinada adverbial comparativa pela oração subordinada adverbial consecutiva
+comparativa_como_final → Tomou a oração subordinada adverbial comparativa pela oração subordinada adverbial final
+comparativa_como_temporal → Tomou a oração subordinada adverbial comparativa pela oração subordinada adverbial temporal
 comparou_distancia_com_r2 → Comparou a distância com r² em vez de r
 competicao_como_predacao → Tomou a competição por predação
+complemento_agente_da_passiva_como_complemento_direto → Tomou «complemento agente da passiva» por «complemento direto»
+complemento_agente_da_passiva_como_complemento_obliquo → Tomou «complemento agente da passiva» por «complemento oblíquo»
+complemento_agente_da_passiva_como_sujeito → Tomou «complemento agente da passiva» por «sujeito»
+complemento_direto_como_complemento_agente_da_passiva → Tomou «complemento direto» por «complemento agente da passiva»
 complemento_direto_como_complemento_indireto → Tomou o complemento direto pelo complemento indireto
 complemento_direto_como_complemento_obliquo → Tomou o complemento direto pelo complemento oblíquo
 complemento_direto_como_modificador_do_grupo_verbal → Tomou o complemento direto pelo modificador do grupo verbal
+complemento_direto_como_predicativo_do_complemento_direto → Tomou «complemento direto» por «predicativo do complemento direto»
+complemento_direto_como_predicativo_do_sujeito → Tomou «complemento direto» por «predicativo do sujeito»
+complemento_direto_como_sujeito → Tomou «complemento direto» por «sujeito»
 complemento_do_adjetivo_como_complemento_do_nome → Tomou o complemento do adjetivo pelo complemento do nome
 complemento_do_adjetivo_como_complemento_obliquo → Tomou o complemento do adjetivo pelo complemento oblíquo
+complemento_do_adjetivo_como_modificador_apositivo → Tomou «complemento do adjetivo» por «modificador do nome apositivo»
+complemento_do_adjetivo_como_modificador_restritivo → Tomou «complemento do adjetivo» por «modificador do nome restritivo»
+complemento_do_nome_como_complemento_do_adjetivo → Tomou «complemento do nome» por «complemento do adjetivo»
+complemento_do_nome_como_modificador_apositivo → Tomou «complemento do nome» por «modificador do nome apositivo»
+complemento_do_nome_como_modificador_restritivo → Tomou «complemento do nome» por «modificador do nome restritivo»
+complemento_indireto_como_complemento_direto → Tomou «complemento indireto» por «complemento direto»
+complemento_indireto_como_complemento_obliquo → Tomou «complemento indireto» por «complemento oblíquo»
+complemento_indireto_como_modificador_do_grupo_verbal → Tomou «complemento indireto» por «modificador do grupo verbal»
+complemento_obliquo_como_complemento_agente_da_passiva → Tomou «complemento oblíquo» por «complemento agente da passiva»
 complemento_obliquo_como_complemento_direto → Tomou o complemento oblíquo pelo complemento direto
+complemento_obliquo_como_complemento_indireto → Tomou «complemento oblíquo» por «complemento indireto»
 complemento_obliquo_como_modificador_do_grupo_verbal → Tomou o complemento oblíquo pelo modificador do grupo verbal
+complemento_obliquo_como_sujeito → Tomou «complemento oblíquo» por «sujeito»
+completiva_como_explicativa_adjetiva → Tomou a oração subordinada substantiva completiva pela oração subordinada adjetiva relativa explicativa
 completiva_como_relativa_restritiva → Tomou a oração completiva por relativa restritiva, confundindo o «que» conjunção com o «que» pronome
 completiva_como_relativa_substantiva → Tomou a oração completiva por relativa substantiva
 completou_o_nivel_ganhando_eletroes → Completou o nível ganhando eletrões em vez de os perder
@@ -251,12 +300,28 @@ comunidade_como_populacao → Tomou a comunidade por uma população
 concavidade_trocada → Trocou o sentido da concavidade
 concentracao_de_menor_variacao_como_isotonica → Tomou a concentração de menor variação de massa pelo ponto isotónico
 concentracao_do_primeiro_valor_negativo_como_isotonica → Tomou a primeira concentração com variação negativa pelo ponto isotónico
+concessiva_como_causal → Tomou a oração subordinada adverbial concessiva pela oração subordinada adverbial causal
+concessiva_como_comparativa → Tomou a oração subordinada adverbial concessiva pela oração subordinada adverbial comparativa
+concessiva_como_condicional → Tomou a oração subordinada adverbial concessiva pela oração subordinada adverbial condicional
+concessiva_como_consecutiva → Tomou a oração subordinada adverbial concessiva pela oração subordinada adverbial consecutiva
+concessiva_como_final → Tomou a oração subordinada adverbial concessiva pela oração subordinada adverbial final
+concessiva_como_temporal → Tomou a oração subordinada adverbial concessiva pela oração subordinada adverbial temporal
 conclusiva_como_adversativa → Tomou a oração coordenada conclusiva pela adversativa
+conclusiva_como_causal → Tomou a oração coordenada conclusiva pela oração subordinada adverbial causal
+conclusiva_como_consecutiva → Tomou a oração coordenada conclusiva pela oração subordinada adverbial consecutiva
 conclusiva_como_copulativa → Tomou a oração coordenada conclusiva pela copulativa
+conclusiva_como_disjuntiva → Tomou a oração coordenada conclusiva pela oração coordenada disjuntiva
 conclusiva_como_explicativa → Tomou a oração coordenada conclusiva pela explicativa
+condicional_como_causal → Tomou a oração subordinada adverbial condicional pela oração subordinada adverbial causal
+condicional_como_comparativa → Tomou a oração subordinada adverbial condicional pela oração subordinada adverbial comparativa
+condicional_como_concessiva → Tomou a oração subordinada adverbial condicional pela oração subordinada adverbial concessiva
+condicional_como_consecutiva → Tomou a oração subordinada adverbial condicional pela oração subordinada adverbial consecutiva
+condicional_como_final → Tomou a oração subordinada adverbial condicional pela oração subordinada adverbial final
+condicional_como_temporal → Tomou a oração subordinada adverbial condicional pela oração subordinada adverbial temporal
 conducao_em_vez_de_conveccao → Confundiu convecção com condução
 conducao_em_vez_de_radiacao → Indicou condução onde a energia passa por radiação
 conducao_no_vazio → Achou que há condução no vazio
+conector_verdadeiro_dado_como_falso → Julgou falso um conector que introduz mesmo a oração indicada
 configuracao_de_estado_excitado → Escolheu a configuração de um estado excitado
 confundiu_alcool_com_aldeido → Confundiu álcool com aldeído
 confundiu_aldeido_com_cetona → Confundiu aldeído com cetona
@@ -307,7 +372,12 @@ conglomerado_como_arenito → Tomou um conglomerado por arenito
 conjunto_de_chegada → Deu o conjunto de chegada em vez do pedido
 consecutiva_como_causal → Tomou a oração consecutiva pela causal
 consecutiva_como_comparativa → Tomou a oração consecutiva pela comparativa
+consecutiva_como_concessiva → Tomou a oração subordinada adverbial consecutiva pela oração subordinada adverbial concessiva
+consecutiva_como_conclusiva → Tomou a oração subordinada adverbial consecutiva pela oração coordenada conclusiva
+consecutiva_como_condicional → Tomou a oração subordinada adverbial consecutiva pela oração subordinada adverbial condicional
+consecutiva_como_explicativa → Tomou a oração subordinada adverbial consecutiva pela oração coordenada explicativa
 consecutiva_como_final → Tomou a oração consecutiva pela final
+consecutiva_como_temporal → Tomou a oração subordinada adverbial consecutiva pela oração subordinada adverbial temporal
 consumidor_de_1_ordem_como_de_2 → Tomou um consumidor de 1.ª ordem por um de 2.ª ordem
 consumidor_de_1_ordem_como_de_3 → Tomou um consumidor de 1.ª ordem por um de 3.ª ordem
 consumidor_de_2_ordem_como_de_1 → Tomou um consumidor de 2.ª ordem por um de 1.ª ordem
@@ -372,6 +442,10 @@ converteu_minutos_em_segundos_com_3600 → Converteu minutos em segundos multipl
 converteu_nm_como_micrometro → Usou 1 nm = 10⁻⁶ m
 coordenada_errada → Usou a coordenada errada
 coordenadas_trocadas → Trocou as coordenadas
+copulativa_como_adversativa → Tomou a oração coordenada copulativa pela oração coordenada adversativa
+copulativa_como_conclusiva → Tomou a oração coordenada copulativa pela oração coordenada conclusiva
+copulativa_como_disjuntiva → Tomou a oração coordenada copulativa pela oração coordenada disjuntiva
+copulativa_como_explicativa → Tomou a oração coordenada copulativa pela oração coordenada explicativa
 coracao_do_peixe_com_camaras_para_cada_sangue → Julgou que o coração do peixe tem câmaras separadas para o sangue venoso e o arterial
 coracao_do_peixe_com_mistura_de_sangue → Julgou que no coração do peixe o sangue venoso e o arterial se misturam
 coracao_do_peixe_com_sangue_arterial → Julgou que o coração do peixe recebe sangue arterial
@@ -508,6 +582,10 @@ direcao_trocada → Aplicou o efeito na direção errada
 direto_como_indireto → Tomou um método direto por indireto
 discreta_como_continua → Tomou uma variável discreta por contínua
 discreta_como_qualitativa → Tomou uma variável discreta por qualitativa
+disjuntiva_como_adversativa → Tomou a oração coordenada disjuntiva pela oração coordenada adversativa
+disjuntiva_como_conclusiva → Tomou a oração coordenada disjuntiva pela oração coordenada conclusiva
+disjuntiva_como_copulativa → Tomou a oração coordenada disjuntiva pela oração coordenada copulativa
+disjuntiva_como_explicativa → Tomou a oração coordenada disjuntiva pela oração coordenada explicativa
 dissimilacao_como_assimilacao → Tomou a dissimilação pela assimilação
 dissimilacao_como_metatese → Tomou a dissimilação pela metátese
 dissimilacao_como_nasalizacao → Tomou a dissimilação pela nasalização
@@ -568,6 +646,7 @@ elemento_de_vaso_como_fibra → Tomou o elemento de vaso, que forma o tubo condu
 elemento_de_vaso_como_tubo_crivoso → Tomou o elemento de vaso (xilema) por um tubo crivoso (floema)
 elevou_a_resistencia_ao_quadrado → Elevou a resistência ao quadrado em vez da corrente
 elipse_como_anafora_pronominal → Tomou a anáfora por elipse (sujeito nulo) pela anáfora pronominal
+elipse_como_expressao_nominal → Tomou a elipse (sujeito nulo) pela anáfora por expressão nominal
 elipse_como_repeticao → Tomou a anáfora por elipse (sujeito nulo) pela anáfora por repetição
 em_perigo_como_criticamente_em_perigo → Tomou «em perigo» por «criticamente em perigo»
 emissao_ambiente_no_visivel → Julgou que à temperatura ambiente os corpos emitem sobretudo luz visível
@@ -770,7 +849,19 @@ excitado_julgado_de_outro_atomo → Julgou de outro átomo a configuração de u
 excluiu_extremo → Excluiu o extremo em «no máximo»
 excluiu_pontos_de_igualdade → Deixou de fora os pontos em que f(x) = k, numa desigualdade larga
 exotermica_absorve → Julgou que uma reação exotérmica absorve energia
+explicativa_adjetiva_como_completiva → Tomou a oração subordinada adjetiva relativa explicativa pela oração subordinada substantiva completiva
+explicativa_adjetiva_como_relativa_substantiva → Tomou a oração subordinada adjetiva relativa explicativa pela oração subordinada substantiva relativa
+explicativa_adjetiva_como_restritiva → Tomou a oração subordinada adjetiva relativa explicativa pela oração subordinada adjetiva relativa restritiva
+explicativa_como_adversativa → Tomou a oração coordenada explicativa pela oração coordenada adversativa
+explicativa_como_causal → Tomou a oração coordenada explicativa pela oração subordinada adverbial causal
+explicativa_como_conclusiva → Tomou a oração coordenada explicativa pela oração coordenada conclusiva
+explicativa_como_consecutiva → Tomou a oração coordenada explicativa pela oração subordinada adverbial consecutiva
+explicativa_como_copulativa → Tomou a oração coordenada explicativa pela oração coordenada copulativa
+explicativa_como_disjuntiva → Tomou a oração coordenada explicativa pela oração coordenada disjuntiva
 expoente_em_anos → Pôs o número de anos no expoente, em vez do de períodos
+expressao_nominal_como_elipse → Tomou a anáfora por expressão nominal pela elipse (sujeito nulo)
+expressao_nominal_como_pronominal → Tomou a anáfora por expressão nominal pela anáfora pronominal
+expressao_nominal_como_repeticao → Tomou a anáfora por expressão nominal pela anáfora por repetição
 expressao_nominal_como_retoma_do_complemento → Julgou que a expressão nominal retoma só o complemento da frase anterior, quando retoma a frase toda
 expressao_nominal_como_retoma_do_sujeito → Julgou que a expressão nominal retoma só o sujeito da frase anterior, quando retoma a frase toda
 extincao_do_permico_com_a_do_cretacico → Trocou a extinção do fim do Pérmico com a do fim do Cretácico
@@ -805,6 +896,12 @@ fermentacao_nula_a_temperatura_baixa → Julgou que a fermentação deixa de oco
 fermentacao_sem_glicolise → Julgou que a fermentação não tem glicólise
 fermentacao_sem_glicose → Julgou que há fermentação num tubo sem glicose
 fibra_como_elemento_de_vaso → Tomou a fibra, que só dá sustentação, por um elemento de vaso, que forma o tubo da seiva xilémica
+final_como_causal → Tomou a oração subordinada adverbial final pela oração subordinada adverbial causal
+final_como_comparativa → Tomou a oração subordinada adverbial final pela oração subordinada adverbial comparativa
+final_como_concessiva → Tomou a oração subordinada adverbial final pela oração subordinada adverbial concessiva
+final_como_condicional → Tomou a oração subordinada adverbial final pela oração subordinada adverbial condicional
+final_como_consecutiva → Tomou a oração subordinada adverbial final pela oração subordinada adverbial consecutiva
+final_como_temporal → Tomou a oração subordinada adverbial final pela oração subordinada adverbial temporal
 floema_com_seiva_bruta → Julgou que o floema conduz seiva bruta, quando conduz seiva elaborada
 floema_como_xilema → Tomou o floema, assinalado na figura, pelo xilema
 floema_movido_pela_pressao_radicular → Julgou que a seiva floémica é movida pela pressão radicular
@@ -833,6 +930,7 @@ frio_transferido → Achou que é o frio que se transfere
 fronteira_estrita → Errou se a fronteira pertence à região
 fronteira_na_classe_anterior → Pôs na classe anterior um valor igual ao limite da seguinte
 fumarola_como_vulcanismo_primario → Julgou que uma fumarola lança magma
+funcao_verdadeira_dada_como_falsa → Julgou falsa uma afirmação verdadeira sobre a função de um constituinte
 fundamental_como_excitado → Tomou o estado fundamental por um estado excitado
 fundamental_como_impossivel → Julgou impossível a configuração do estado fundamental
 fungo_como_celula_animal → Tomou uma célula de fungo por uma célula animal
@@ -872,6 +970,9 @@ herbivoros_comem_poucas_vezes → Julgou que os herbívoros comem poucas vezes e
 hidrosfera_como_atmosfera → Pôs na atmosfera água líquida ou sólida (é da hidrosfera)
 hidrosfera_como_biosfera → Pôs na biosfera a água onde vivem seres vivos (é da hidrosfera)
 hidrosfera_como_geosfera → Pôs na geosfera água líquida ou gelo (é da hidrosfera)
+hiperonimia_como_hiponimia → Tomou a anáfora por hiperonímia pela anáfora por hiponímia
+hiperonimia_como_repeticao → Tomou a anáfora por hiperonímia pela anáfora por repetição
+hiperonimia_como_sinonimia → Tomou a anáfora por hiperonímia pela anáfora por sinonímia
 hipertonico_como_hipotonico_na_celula_vegetal → Julgou que a célula vegetal fica túrgida em meio hipertónico (a água sai, não entra)
 hiponimia_como_hiperonimia → Tomou a anáfora por hiponímia pela anáfora por hiperonímia
 hiponimia_como_repeticao → Tomou a anáfora por hiponímia pela anáfora por repetição
@@ -1056,10 +1157,23 @@ mitocondria_como_cloroplasto → Tomou a mitocôndria pelo cloroplasto
 mitocondrias_como_exclusivas_das_vegetais → Julgou que as mitocôndrias são exclusivas das células vegetais
 mitocondrias_como_organelo_sem_membrana → Julgou que as mitocôndrias não têm membrana
 mocambique_como_adesao_de_2002 → Julgou que Moçambique aderiu à CPLP em 2002, quando foi um dos países que a criaram
+modificador_apositivo_como_complemento_do_adjetivo → Tomou «modificador do nome apositivo» por «complemento do adjetivo»
 modificador_apositivo_como_complemento_do_nome → Tomou o modificador do nome apositivo pelo complemento do nome
 modificador_apositivo_como_restritivo → Tomou o modificador do nome apositivo (entre vírgulas) pelo restritivo
 modificador_de_frase_como_modificador_do_grupo_verbal → Tomou o modificador de frase pelo modificador do grupo verbal
+modificador_de_frase_como_sujeito → Tomou «modificador de frase» por «sujeito»
 modificador_de_frase_como_vocativo → Tomou o modificador de frase pelo vocativo
+modificador_do_grupo_verbal_como_complemento_direto → Tomou «modificador do grupo verbal» por «complemento direto»
+modificador_do_grupo_verbal_como_complemento_indireto → Tomou «modificador do grupo verbal» por «complemento indireto»
+modificador_do_grupo_verbal_como_complemento_obliquo → Tomou «modificador do grupo verbal» por «complemento oblíquo»
+modificador_do_grupo_verbal_como_modificador_de_frase → Tomou «modificador do grupo verbal» por «modificador de frase»
+modificador_do_grupo_verbal_como_predicativo_do_complemento_direto → Tomou «modificador do grupo verbal» por «predicativo do complemento direto»
+modificador_do_grupo_verbal_como_predicativo_do_sujeito → Tomou «modificador do grupo verbal» por «predicativo do sujeito»
+modificador_do_grupo_verbal_como_sujeito → Tomou «modificador do grupo verbal» por «sujeito»
+modificador_do_grupo_verbal_como_vocativo → Tomou «modificador do grupo verbal» por «vocativo»
+modificador_restritivo_como_complemento_do_adjetivo → Tomou «modificador do nome restritivo» por «complemento do adjetivo»
+modificador_restritivo_como_complemento_do_nome → Tomou «modificador do nome restritivo» por «complemento do nome»
+modificador_restritivo_como_modificador_apositivo → Tomou «modificador do nome restritivo» por «modificador do nome apositivo»
 molecula_apolar_com_dipolo_dipolo → Viu interações dipolo–dipolo entre moléculas apolares
 molecula_de_atomos_radicais → Disse que os átomos de uma molécula de cloro são radicais
 monotongacao_como_aferese → Tomou a monotongação pela aférese
@@ -1166,7 +1280,10 @@ oh_como_og → Tomou OH como OG
 ondas_l_como_mais_rapidas → Julgou que as ondas L chegam antes das ondas P
 ondas_r_como_mais_rapidas → Julgou que as ondas R chegam antes das ondas P
 ondas_s_alem_da_sombra_das_s → Julgou que as ondas S chegam para lá do início da zona de sombra
+oracoes_contadas_a_mais → Contou mais orações do que os verbos que há
+oracoes_contadas_a_menos → Contou menos orações do que as que há, deixando um verbo por contar
 ordem_das_operacoes → Fez a soma antes da multiplicação
+ordem_do_antecedente_verdadeira_dada_como_falsa → Julgou falsa uma afirmação verdadeira sobre a ordem do antecedente e da expressão
 ordem_invertida → Deu os pontos pela ordem inversa
 ordem_trocada → Subtraiu os pontos pela ordem trocada
 ordenada_como_corrente_de_curto_circuito → Confundiu a ordenada na origem com a corrente de curto-circuito
@@ -1209,6 +1326,7 @@ palavra_latina_como_germanica → Tomou uma palavra de origem latina por uma pal
 palavra_pre_romana_como_arabe → Tomou uma palavra de origem pré-romana por uma palavra de origem árabe
 papa_como_gases_do_magma → Na simulação, tomou a papa pelos gases do magma
 papa_espessa_como_lava_basica → Na simulação, tomou a papa espessa por uma lava básica
+par_de_funcoes_verdadeiro_dado_como_falso → Julgou falsa uma afirmação verdadeira que distingue duas funções que se confundem
 par_so_um_valor → Usou só um valor quando há dois ao meio
 paralelo_aumenta_resistencia_equivalente → Achou que mais um ramo em paralelo aumenta a resistência equivalente
 parasitismo_como_comensalismo → Tomou o parasitismo por comensalismo
@@ -1293,8 +1411,12 @@ pouco_preocupante_como_quase_ameacada → Tomou «pouco preocupante» por «quas
 predacao_como_competicao → Tomou a predação por competição
 predacao_como_parasitismo → Tomou a predação por parasitismo
 predador_direto_como_aumenta → Julgou que a população do predador direto aumenta ao retirar a presa
+predicativo_do_complemento_direto_como_complemento_direto → Tomou «predicativo do complemento direto» por «complemento direto»
+predicativo_do_complemento_direto_como_modificador_do_grupo_verbal → Tomou «predicativo do complemento direto» por «modificador do grupo verbal»
+predicativo_do_complemento_direto_como_predicativo_do_sujeito → Tomou «predicativo do complemento direto» por «predicativo do sujeito»
 predicativo_do_sujeito_como_complemento_direto → Tomou o predicativo do sujeito pelo complemento direto
 predicativo_do_sujeito_como_modificador_do_grupo_verbal → Tomou o predicativo do sujeito pelo modificador do grupo verbal
+predicativo_do_sujeito_como_predicativo_do_complemento_direto → Tomou «predicativo do sujeito» por «predicativo do complemento direto»
 preencheu_3d_antes_de_4s → Preencheu o 3d antes do 4s
 prefixo_errado → Usou o prefixo errado para o número de carbonos
 pregas_diminuem_a_area_de_troca → Julgou que as pregas da superfície respiratória diminuem a área de troca
@@ -1315,6 +1437,9 @@ processo_verdadeiro_dado_como_falso → Julgou falso um processo que ocorre mesm
 produto_dos_seres_vivos_como_biosfera → Pôs na biosfera um produto dos seres vivos (o oxigénio é da atmosfera)
 produto_sobre_soma_com_tres → Usou o produto sobre a soma com três resistências
 produtor_como_consumidor → Tomou um produtor por um consumidor
+pronominal_como_elipse → Tomou a anáfora pronominal pela elipse (sujeito nulo)
+pronominal_como_expressao_nominal → Tomou a anáfora pronominal pela anáfora por expressão nominal
+pronominal_como_repeticao → Tomou a anáfora pronominal pela anáfora por repetição
 proporcional_restos_maiores → Usou o método dos restos maiores
 propria_da_fotossintese_como_comum → Julgou que uma característica própria da fotossíntese é comum aos dois processos
 propria_da_quimiossintese_como_comum → Julgou que uma característica própria da quimiossíntese é comum aos dois processos
@@ -1372,7 +1497,16 @@ regiao_trocada → Trocou a região do conjunto-solução
 rejeitou_uma_relacao_de_idade_correta → Rejeitou uma relação de idade correta num corte geológico
 relativa_acumulada → Deu a frequência relativa acumulada
 relativa_substantiva_como_adjetiva → Tomou a relativa sem antecedente («quem») por uma adjetiva relativa
+relativa_substantiva_como_completiva → Tomou a oração subordinada substantiva relativa pela oração subordinada substantiva completiva
+relativa_substantiva_como_explicativa_adjetiva → Tomou a oração subordinada substantiva relativa pela oração subordinada adjetiva relativa explicativa
+relativa_substantiva_como_restritiva → Tomou a oração subordinada substantiva relativa pela oração subordinada adjetiva relativa restritiva
 rendimento_maior_do_que_1 → Obteve um rendimento superior a 100 %
+repeticao_como_elipse → Tomou a anáfora por repetição pela elipse (sujeito nulo)
+repeticao_como_expressao_nominal → Tomou a anáfora por repetição pela anáfora por expressão nominal
+repeticao_como_hiperonimia → Tomou a anáfora por repetição pela anáfora por hiperonímia
+repeticao_como_hiponimia → Tomou a anáfora por repetição pela anáfora por hiponímia
+repeticao_como_pronominal → Tomou a anáfora por repetição pela anáfora pronominal
+repeticao_como_sinonimia → Tomou a anáfora por repetição pela anáfora por sinonímia
 reserva_natural_como_ex_situ → Tomou uma reserva natural por conservação ex situ
 resolveu_para_x → Resolveu para x em vez de y
 respiracao_aerobia_como_fermentacao → Julgou que a respiração aeróbia é fermentação
@@ -1534,7 +1668,33 @@ subtraiu_percentagem → Retirou a percentagem ao montante em vez de dividir
 subtraiu_quadrados → Subtraiu os quadrados em vez de os somar
 subtraiu_sempre_a_mesma_altura → Tirou sempre a mesma altura em cada ressalto
 subtraiu_taxa → Multiplicou por 1 − taxa em vez de dividir por 1 + taxa
+sujeito_como_complemento_agente_da_passiva → Tomou «sujeito» por «complemento agente da passiva»
+sujeito_como_complemento_direto → Tomou «sujeito» por «complemento direto»
+sujeito_como_complemento_obliquo → Tomou «sujeito» por «complemento oblíquo»
+sujeito_como_modificador_de_frase → Tomou «sujeito» por «modificador de frase»
+sujeito_como_modificador_do_grupo_verbal → Tomou «sujeito» por «modificador do grupo verbal»
+sujeito_como_vocativo → Tomou «sujeito» por «vocativo»
+sujeito_composto_como_sujeito_nulo_expletivo → Tomou o sujeito composto por sujeito nulo expletivo
+sujeito_composto_como_sujeito_nulo_indeterminado → Tomou o sujeito composto por sujeito nulo indeterminado
+sujeito_composto_como_sujeito_nulo_subentendido → Tomou o sujeito composto por sujeito nulo subentendido
+sujeito_composto_como_sujeito_simples → Tomou o sujeito composto por sujeito simples
 sujeito_e_predicado_como_oracoes → Tomou o sujeito e o predicado por duas orações diferentes
+sujeito_nulo_expletivo_como_sujeito_composto → Tomou o sujeito nulo expletivo por sujeito composto
+sujeito_nulo_expletivo_como_sujeito_nulo_indeterminado → Tomou o sujeito nulo expletivo por sujeito nulo indeterminado
+sujeito_nulo_expletivo_como_sujeito_nulo_subentendido → Tomou o sujeito nulo expletivo por sujeito nulo subentendido
+sujeito_nulo_expletivo_como_sujeito_simples → Tomou o sujeito nulo expletivo por sujeito simples
+sujeito_nulo_indeterminado_como_sujeito_composto → Tomou o sujeito nulo indeterminado por sujeito composto
+sujeito_nulo_indeterminado_como_sujeito_nulo_expletivo → Tomou o sujeito nulo indeterminado por sujeito nulo expletivo
+sujeito_nulo_indeterminado_como_sujeito_nulo_subentendido → Tomou o sujeito nulo indeterminado por sujeito nulo subentendido
+sujeito_nulo_indeterminado_como_sujeito_simples → Tomou o sujeito nulo indeterminado por sujeito simples
+sujeito_nulo_subentendido_como_sujeito_composto → Tomou o sujeito nulo subentendido por sujeito composto
+sujeito_nulo_subentendido_como_sujeito_nulo_expletivo → Tomou o sujeito nulo subentendido por sujeito nulo expletivo
+sujeito_nulo_subentendido_como_sujeito_nulo_indeterminado → Tomou o sujeito nulo subentendido por sujeito nulo indeterminado
+sujeito_nulo_subentendido_como_sujeito_simples → Tomou o sujeito nulo subentendido por sujeito simples
+sujeito_simples_como_sujeito_composto → Tomou o sujeito simples por sujeito composto
+sujeito_simples_como_sujeito_nulo_expletivo → Tomou o sujeito simples por sujeito nulo expletivo
+sujeito_simples_como_sujeito_nulo_indeterminado → Tomou o sujeito simples por sujeito nulo indeterminado
+sujeito_simples_como_sujeito_nulo_subentendido → Tomou o sujeito simples por sujeito nulo subentendido
 superficie_respiratoria_seca → Julgou que uma superfície respiratória eficiente é seca, quando tem de ser húmida
 supos_que_todo_o_gelo_funde → Supôs que todo o gelo funde
 taxa_1_1 → Pôs um zero a mais ao converter a taxa para decimal
@@ -1549,11 +1709,19 @@ temperatura_otima_como_limitante → Julgou que a temperatura limita o patamar q
 temperatura_otima_das_enzimas_errada → Errou a temperatura ótima das enzimas
 tempo_em_minutos → Usou o tempo em minutos em vez de segundos
 tempo_em_minutos_em_vez_de_horas → Usou o tempo em minutos em vez de horas no cálculo em kWh
+temporal_como_causal → Tomou a oração subordinada adverbial temporal pela oração subordinada adverbial causal
+temporal_como_comparativa → Tomou a oração subordinada adverbial temporal pela oração subordinada adverbial comparativa
+temporal_como_concessiva → Tomou a oração subordinada adverbial temporal pela oração subordinada adverbial concessiva
+temporal_como_condicional → Tomou a oração subordinada adverbial temporal pela oração subordinada adverbial condicional
+temporal_como_consecutiva → Tomou a oração subordinada adverbial temporal pela oração subordinada adverbial consecutiva
+temporal_como_final → Tomou a oração subordinada adverbial temporal pela oração subordinada adverbial final
 terminacao_eno_num_alcano → Usou a terminação -eno num alcano
 terminacao_ino_num_alcano → Usou a terminação -ino num alcano
 termografia_com_luz_visivel → Julgou que a termografia usa a luz visível refletida
 terra_como_sistema_aberto → Julgou que a Terra é um sistema aberto
 tilacoides_como_estroma → Tomou os tilacoides pelo estroma
+tipo_de_anafora_verdadeiro_dado_como_falso → Julgou falsa uma afirmação verdadeira sobre o tipo de anáfora
+tipo_de_sujeito_verdadeiro_dado_como_falso → Julgou falsa uma afirmação verdadeira sobre o tipo de sujeito de uma frase
 tirou_10_por_cento_em_vez_de_passar_10_por_cento → Tirou 10 % em cada nível, em vez de passar só 10 %
 tirou_3d_antes_de_4s → Tirou os eletrões 3d antes dos 4s
 todos_normais_por_olhar_so_o_maximo → Julgou que todos os valores estão normais por olhar só ao máximo e esquecer o mínimo
@@ -1768,6 +1936,9 @@ vocalizacao_como_metatese → Tomou a vocalização pela metátese
 vocalizacao_como_nasalizacao → Tomou a vocalização pela nasalização
 vocalizacao_como_palatalizacao → Tomou a vocalização pela palatalização
 vocalizacao_como_sonorizacao → Tomou a vocalização pela sonorização
+vocativo_como_modificador_de_frase → Tomou «vocativo» por «modificador de frase»
+vocativo_como_modificador_do_grupo_verbal → Tomou «vocativo» por «modificador do grupo verbal»
+vocativo_como_sujeito → Tomou «vocativo» por «sujeito»
 voltimetro_em_serie → Ligou o voltímetro em série em vez de em paralelo
 volume_em_ml → Usou o volume em mL em vez de dm³
 volume_molar_depende_do_gas → Achou que o volume molar depende do gás
