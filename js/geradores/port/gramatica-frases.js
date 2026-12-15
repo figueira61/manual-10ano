@@ -708,11 +708,11 @@ globalThis.Manual = globalThis.Manual || {};
     const texto = partes.map((p) => p.texto).join(' ');
     return texto.length >= faixa && texto.length < faixa + LARG_N ? partes : null;
   }
-  // Os pesos calculam-se uma vez, por simulação com sementes fixas: cada parte é usada em proporção inversa à frequência com que o
-  // comprimento a deixa entrar, até o uso ficar próximo do uniforme.
-  let pesosCache = null;
-  const pesosN = () => {
-    if (pesosCache) return pesosCache;
+  // Os pesos vêm da tabela PESOS_N (abaixo), calculada fora da app por simulação com sementes fixas: cada parte é usada em proporção
+  // inversa à frequência com que o comprimento a deixa entrar, até o uso ficar próximo do uniforme. A simulação custava cerca de 6 s no
+  // 1.º item; agora só corre em `tools/gerar-pesos-n.js` e no teste que compara o resultado com a tabela (falha se o corpus mudar sem
+  // regenerar: `node tools/gerar-pesos-n.js`).
+  const calcularPesosN = () => {
     const pools = partesN();
     const todas = pools.inteiras.concat(pools.primeiras).map(chaveParte);
     const pesos = {};
@@ -730,9 +730,97 @@ globalThis.Manual = globalThis.Manual || {};
       const media = Object.values(uso).reduce((a, b) => a + b, 0) / todas.length;
       for (const k of todas) pesos[k] = Math.min(60, Math.max(0.05, (pesos[k] || 1) * Math.pow(media / Math.max(uso[k] || 0, 1), 0.8)));
     }
-    pesosCache = pesos;
     return pesos;
   };
+  // PESOS_N:INICIO (gerado por tools/gerar-pesos-n.js; não editar à mão)
+  const PESOS_N = {
+    'c01:inteira': 8.420693968481851,
+    'c01:primeira': 0.2744934210864299,
+    'c02:inteira': 9.895892139208275,
+    'c02:primeira': 0.2811147677562223,
+    'c04:inteira': 11.020344355220237,
+    'c04:primeira': 0.26157287186365985,
+    'c05:inteira': 5.516600952344311,
+    'c05:primeira': 0.28878036396695633,
+    'c06:inteira': 9.310312110879622,
+    'c06:primeira': 0.3108586313017619,
+    'c07:primeira': 0.2708029076790526,
+    'c08:primeira': 0.2680363893064526,
+    'c09:primeira': 0.22796540817769329,
+    'c100:primeira': 0.2823322223024163,
+    'c10:primeira': 0.287290612353848,
+    'c11:primeira': 0.29038515697505485,
+    'c12:primeira': 0.24640136628931578,
+    'c13:primeira': 0.2685993823322078,
+    'c15:inteira': 5.256961638883057,
+    'c16:primeira': 0.2874600298139793,
+    'c18:primeira': 0.26862670762339663,
+    'c19:primeira': 0.2439038395584,
+    'c20:primeira': 0.266706390284644,
+    'c28:inteira': 5.59534725789989,
+    'c29:inteira': 7.20199190499634,
+    'c30:inteira': 7.532949412798892,
+    'c32:inteira': 5.923152209669992,
+    'c33:inteira': 9.975285479890726,
+    'c34:inteira': 4.946959391077883,
+    'c35:inteira': 10.21236564324573,
+    'c36:inteira': 5.607416312346488,
+    'c37:inteira': 4.765263257885389,
+    'c38:inteira': 6.085431177417062,
+    'c39:inteira': 5.625599381722352,
+    'c40:inteira': 5.495706822699541,
+    'c41:inteira': 9.293188339680714,
+    'c42:inteira': 8.633866315476862,
+    'c43:inteira': 10.618011347579449,
+    'c44:inteira': 7.438617137971121,
+    'c45:inteira': 6.286183807025881,
+    'c46:inteira': 7.633512157188721,
+    'c47:primeira': 0.279233873818338,
+    'c48:primeira': 0.3025079495823394,
+    'c49:primeira': 0.27065906135591733,
+    'c50:primeira': 0.26823904908680773,
+    'c51:primeira': 0.2582032935773049,
+    'c52:inteira': 7.339477540427923,
+    'c52:primeira': 0.26353322359524356,
+    'c54:inteira': 8.00835595155117,
+    'c54:primeira': 0.29395857189990987,
+    'c56:inteira': 8.689159445259488,
+    'c56:primeira': 0.3011061016447833,
+    'c57:inteira': 8.338721204097597,
+    'c57:primeira': 0.26315835626225675,
+    'c58:inteira': 7.6981954667861086,
+    'c58:primeira': 0.28913211661043026,
+    'c59:inteira': 8.880335393568673,
+    'c60:inteira': 60,
+    'c60:primeira': 0.28511418330769944,
+    'c66:inteira': 14.877708628494002,
+    'c66:primeira': 0.2900591171976246,
+    'c75:inteira': 6.894756465890598,
+    'c76:inteira': 7.116962168009952,
+    'c77:inteira': 6.277996649983095,
+    'c78:inteira': 12.055257830315128,
+    'c79:inteira': 10.920554363331426,
+    'c80:inteira': 15.108521274312755,
+    'c81:inteira': 10.435753489828551,
+    'c82:primeira': 0.2713105751386439,
+    'c83:primeira': 0.28930739460348,
+    'c84:primeira': 0.2988748088394719,
+    'c85:primeira': 0.3048909037988889,
+    'c86:primeira': 0.28635816120277297,
+    'c87:primeira': 0.2762661106394868,
+    'c88:primeira': 0.249473945190769,
+    'c91:inteira': 5.125029994328368,
+    'c92:inteira': 4.650903672434593,
+    'c93:primeira': 0.25254741161649774,
+    'c94:primeira': 0.3392921099277532,
+    'c95:primeira': 0.31662175535174175,
+    'c96:primeira': 0.3294895537740319,
+    'c97:primeira': 0.25489311076775173,
+    'c98:primeira': 0.317316670311371,
+    'c99:primeira': 0.30838830550913243,
+  };
+  // PESOS_N:FIM
+  const pesosN = () => PESOS_N;
   const defN = registar({
     subtema: 'oracoes', tipo: 'numero', nome: 'Número de orações de um texto', formatos: ['escolha'], contextos: ['texto'], nOpcoes: 4,
     gerar(semente, { rng }) {
@@ -784,6 +872,8 @@ globalThis.Manual = globalThis.Manual || {};
   });
   defN.texto = (ctx, v) => textoN(v);
   defN.valoresDe = () => VALS_N;
+  soLeitura(defN, 'pesosCalculados', calcularPesosN);
+  soLeitura(defN, 'pesosTabela', () => PESOS_N);
   soLeitura(defN, 'codigos', () => ['oracoes_contadas_a_menos', 'oracoes_contadas_a_mais']);
 
   // ================================================================ coesao-anafora

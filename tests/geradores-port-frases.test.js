@@ -24,6 +24,22 @@ const FICHEIRO = path.join(__dirname, '..', 'js', 'geradores', 'port', 'gramatic
 const PAGINA = path.join(__dirname, '..', 'conteudos', 'port', 'gramatica.js');
 const defs = () => G.todos().filter((d) => d.disciplina === 'port' && SUBTEMAS.includes(d.subtema));
 
+// Desempenho: o 1.º item de cada gerador port não pode congelar a página (o «número de orações» demorava cerca de 6 s). Este teste vem
+// primeiro, antes de qualquer outro gerar, para medir o arranque a frio; o limite é folgado (o real é de dezenas de ms).
+test('o 1.º item de cada gerador port demora menos de 1 s', () => {
+  for (const d of defs()) {
+    const t0 = Date.now();
+    G.gerar(d.id, 1, { formato: d.formatos[0], contexto: G.contextosDe(d)[0] });
+    const ms = Date.now() - t0;
+    assert.ok(ms < 1000, d.id + ' demorou ' + ms + ' ms no 1.º item');
+  }
+});
+
+test('a tabela PESOS_N é a da simulação (regenerar com node tools/gerar-pesos-n.js se o corpus mudar)', () => {
+  const d = G.obter('oracoes-numero');
+  assert.deepEqual(d.pesosTabela, d.pesosCalculados);
+});
+
 function* itens(id, sementes, formatos, inicio = 1) {
   const d = G.obter(id);
   for (const formato of d.formatos) {
