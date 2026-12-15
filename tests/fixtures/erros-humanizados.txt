@@ -82,8 +82,6 @@ antecedente_as_duas_pessoas → Tomou as duas pessoas da frase anterior pelo ant
 antecedente_complemento_como_frase → Julgou que a expressão retoma a primeira frase toda, quando retoma o complemento direto da primeira frase
 antecedente_complemento_como_sujeito → Julgou que a expressão retoma o sujeito da primeira frase, quando retoma o complemento direto da primeira frase
 antecedente_depois_como_antes → Julgou que o antecedente vem antes da expressão, quando vem depois
-antecedente_frase_como_complemento → Julgou que a expressão retoma o complemento direto da primeira frase, quando retoma a primeira frase toda
-antecedente_frase_como_sujeito → Julgou que a expressão retoma o sujeito da primeira frase, quando retoma a primeira frase toda
 antecedente_o_complemento_direto → Tomou o complemento direto da frase anterior pelo antecedente do pronome
 antecedente_o_lugar → Tomou o lugar da frase anterior pelo antecedente do pronome
 antecedente_sujeito_como_complemento → Julgou que a expressão retoma o complemento direto da primeira frase, quando retoma o sujeito da primeira frase

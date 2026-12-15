@@ -76,7 +76,7 @@ Manual.esquemas.registar('pt-funcoes', {
 
     if (!soVer) {
       if (!opcoes.fraseId) {
-        [[0, 'Todos os níveis'], [1, 'Nível 1'], [2, 'Nível 2'], [3, 'Nível 3']].forEach(([n, t]) => {
+        [[0, 'Todos os níveis'], [1, 'Nível 1: frases curtas'], [2, 'Nível 2: complementos e vocativos'], [3, 'Nível 3: passivas, predicativos e grupos']].forEach(([n, t]) => {
           const b = criar('button', 'botao pt-nivel', t);
           b.type = 'button';
           ouvir(b, 'click', () => { nivel = n; atualizarNivel(); novaFrase(); });
@@ -114,6 +114,8 @@ Manual.esquemas.registar('pt-funcoes', {
       botoesNivel.forEach((b, n) => b.setAttribute('aria-pressed', n === nivel ? 'true' : 'false'));
     }
     const norm = (t) => t.replace(/[,.;:!?]+$/, '');
+    // Frases `gerada` (as ordens da transferência) servem só aos geradores: no quadro seriam a mesma frase reordenada.
+    const sorteaveis = () => P.frases.filter((f) => !f.gerada);
     const aceites = (k) => [k.funcao].concat(k.ambiguo ? (k.alternativas || []) : []);
 
     function textoMarca(base, chave) {
@@ -151,7 +153,7 @@ Manual.esquemas.registar('pt-funcoes', {
             const ba = criar('button', 'botao pt-abrir', aberto ? 'fechar grupo' : 'abrir grupo');
             ba.type = 'button';
             ba.setAttribute('aria-expanded', aberto ? 'true' : 'false');
-            ba.setAttribute('aria-label', (aberto ? 'fechar' : 'abrir') + ' o grupo «' + norm(k.t) + '»');
+            ba.setAttribute('aria-label', (aberto ? 'fechar' : 'abrir') + ' grupo «' + norm(k.t) + '»');
             ligar(ba, null, () => {
               if (abertos.has(i)) { abertos.delete(i); if (selChave !== null && String(selChave).startsWith(i + '.')) selChave = null; } else abertos.add(i);
               desenharFrase();
@@ -235,7 +237,7 @@ Manual.esquemas.registar('pt-funcoes', {
         if (ok) certas += 1;
         let t = ok ? 'Certo: ' + m + '.' : (m ? 'Errado: marcaste «' + m + '»; a função certa é «' + k.funcao + '».' : 'Sem marca: a função certa é «' + k.funcao + '».');
         if (k.ambiguo) {
-          const outras = aceites(k).filter((a) => a !== m);
+          const outras = aceites(k).filter((a) => a !== m && (ok || a !== k.funcao));
           if (outras.length) t += ' Aqui também se aceita ' + outras.map((a) => '«' + a + '»').join(' ou ') + '.';
         }
         t += ' Teste: ' + k.teste;
@@ -258,8 +260,8 @@ Manual.esquemas.registar('pt-funcoes', {
       desenharFrase();
     }
     function novaFrase() {
-      const pool = P.frases.filter((f) => !nivel || f.nivel === nivel);
-      if (!pool.length) pool.push(...P.frases);
+      const pool = sorteaveis().filter((f) => !nivel || f.nivel === nivel);
+      if (!pool.length) pool.push(...sorteaveis());
       const outras = pool.length > 1 ? pool.filter((f) => !frase || f.id !== frase.id) : pool;
       fixarFrase(outras[Math.floor(rng() * outras.length)]);
       if (!soVer) (botoesConst[0] || zonaFrase).focus();
@@ -270,8 +272,8 @@ Manual.esquemas.registar('pt-funcoes', {
     const inicial = opcoes.fraseId ? P.frases.find((f) => f.id === opcoes.fraseId) : null;
     if (inicial) fixarFrase(inicial);
     else {
-      const pool = P.frases.filter((f) => !nivel || f.nivel === nivel);
-      if (!pool.length) pool.push(...P.frases);
+      const pool = sorteaveis().filter((f) => !nivel || f.nivel === nivel);
+      if (!pool.length) pool.push(...sorteaveis());
       fixarFrase(pool[Math.floor(rng() * pool.length)]);
     }
 

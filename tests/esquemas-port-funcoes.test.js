@@ -150,8 +150,8 @@ test('Outra frase limpa as marcas, muda de frase e põe o foco no quadro; o filt
   });
   // botão de filtro
   const { M: M2, el: e2 } = montar({ semente: 3 });
-  botoes(e2, 'pt-nivel').find((b) => b.textContent === 'Nível 3').click();
-  assert.equal(botoes(e2, 'pt-nivel').find((b) => b.textContent === 'Nível 3').getAttribute('aria-pressed'), 'true');
+  botoes(e2, 'pt-nivel').find((b) => b.textContent.startsWith('Nível 3')).click();
+  assert.equal(botoes(e2, 'pt-nivel').find((b) => b.textContent.startsWith('Nível 3')).getAttribute('aria-pressed'), 'true');
   const t3 = new Set(M2.portugues.frases.filter((f) => f.nivel === 3).map((f) => f.constituintes.map((k) => k.t).join('')));
   const lido = Array.from(e2.querySelector('.pt-frase').childNodes).map((i) => i.childNodes[0].textContent.replace(/ — .*$/, '')).join('');
   assert.ok(t3.has(lido));
@@ -277,4 +277,53 @@ test('a paleta não oferece «predicado»; o texto visível é limpo em todas as
     botoes(r, 'pt-verificar')[0].click();
     assert.ok(!/Manual[.]|undefined|null|[[]object/.test(r.textContent), f.id);
   });
+});
+
+test('o quadro nunca sorteia frases `gerada`, e cada nível tem pelo menos 15 frases sorteáveis', () => {
+  const { M } = montar();
+  const geradas = M.portugues.frases.filter((f) => f.gerada);
+  assert.ok(geradas.length > 0, 'as ordens da transferência continuam no corpus, para os geradores');
+  [0, 1, 2, 3].forEach((n) => {
+    const sorteaveis = M.portugues.frases.filter((f) => !f.gerada && (!n || f.nivel === n));
+    assert.ok(sorteaveis.length >= 15, 'nível ' + n + ': ' + sorteaveis.length);
+    const m = montar({ nivel: n, semente: 11 + n });
+    const vistas = new Set();
+    for (let k = 0; k < 150; k++) {
+      const texto = Array.from(m.el.querySelector('.pt-frase').childNodes).map((i) => i.childNodes[0].textContent.replace(/ — .*$/, '')).join('');
+      const fr = M.portugues.frases.filter((f) => f.constituintes.map((c) => c.t).join('') === texto);
+      assert.ok(fr.length && fr.every((f) => !f.gerada), 'nível ' + n + ' sorteou uma frase gerada: ' + texto);
+      vistas.add(texto);
+      botoes(m.el, 'pt-outra')[0].click();
+    }
+    assert.ok(vistas.size >= 10, 'nível ' + n + ' só mostrou ' + vistas.size + ' frases diferentes');
+  });
+});
+
+test('marca errada num constituinte ambíguo: a função certa não se repete em «também se aceita»', () => {
+  const { el } = montar({ fraseId: 'f68' });
+  paleta(el, 'vocativo').click();
+  constituintes(el)[1].click();
+  botoes(el, 'pt-verificar')[0].click();
+  const t = el.querySelectorAll('.pt-fb')[1].textContent.split(' Teste:')[0];
+  assert.ok(t.startsWith('Errado'), t);
+  for (const nome of ['complemento oblíquo', 'modificador do grupo verbal']) assert.equal(t.split(nome).length - 1, 1, nome + ' repetido: ' + t);
+});
+
+test('o aria-label do botão do grupo contém o texto visível («abrir grupo» / «fechar grupo»)', () => {
+  const { M } = montar();
+  const f = M.portugues.frases.find((x) => x.constituintes.some((k) => k.internos));
+  const { el } = montar({ fraseId: f.id });
+  const b = botoes(el, 'pt-abrir')[0];
+  assert.ok(b.getAttribute('aria-label').includes(b.textContent), b.getAttribute('aria-label'));
+  b.click();
+  const b2 = botoes(el, 'pt-abrir')[0];
+  assert.equal(b2.textContent, 'fechar grupo');
+  assert.ok(b2.getAttribute('aria-label').includes(b2.textContent), b2.getAttribute('aria-label'));
+});
+
+test('os botões de nível dizem o que é cada nível', () => {
+  const { el } = montar();
+  const ts = botoes(el, 'pt-nivel').map((b) => b.textContent);
+  assert.deepEqual(ts.slice(1).map((t) => t.split(':')[0]), ['Nível 1', 'Nível 2', 'Nível 3']);
+  assert.ok(ts.slice(1).every((t) => t.split(':')[1].trim().length > 5), ts.join(' | '));
 });

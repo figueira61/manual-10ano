@@ -757,7 +757,7 @@ globalThis.Manual = globalThis.Manual || {};
           },
           {
             tipo: 'texto',
-            texto: '**Orações subordinadas adjetivas relativas.** Modificam um nome da subordinante, o **antecedente**, e são introduzidas por um pronome ou advérbio relativo («que», «onde»). A **restritiva** não tem vírgula e restringe o antecedente: sem ela, não se sabe de que coisa se fala. A **explicativa** vem entre vírgulas e só acrescenta uma informação sobre o antecedente.',
+            texto: '**Orações subordinadas adjetivas relativas.** Modificam um nome da subordinante, o **antecedente**, e são introduzidas por um pronome ou advérbio relativo («que», «onde»). A **restritiva** não tem vírgula e restringe o antecedente: sem ela, não se sabe de que coisa se fala. A **explicativa** vem isolada por vírgula (entre vírgulas, ou entre vírgula e ponto final) e só acrescenta uma informação sobre o antecedente.',
           },
           {
             tipo: 'quadro',

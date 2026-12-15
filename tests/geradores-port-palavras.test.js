@@ -894,3 +894,37 @@ test('regra 18: o hífen à esquerda do passo não deixa adivinhar o processo (e
   if (process.env.MOSTRAR_ADIVINHOS) console.log('forma do passo: ' + JSON.stringify(tab, null, 1));
   assert.deepEqual(falhas, []);
 });
+
+// ------------------------------------------------------------------------------------------------ revisão final (vaga de correções)
+
+test('apócope: nunca é distrator em fé, pé e lã (fee > fé lê-se como queda do -e final, como mese > mês)', () => {
+  for (const id of PROC_IDS) for (const p of itens(id, 1500)) {
+    if (!['fe', 'pe', 'la'].includes(p.dados.id)) continue;
+    if (p.formato === 'escolha') p.opcoes.forEach((o, i) => { if (i !== p.correta) assert.ok(!/apócope/.test(o), id + ' ' + p.dados.id + ': ' + o); });
+    else if (!p.correta) assert.notEqual(p.dados.afirma, 'apócope', id + ' ' + p.dados.id);
+  }
+});
+
+test('a explicação do falso não cola a definição à palavra: a definição vem numa frase própria, depois da cadeia', () => {
+  let n = 0;
+  for (const p of itens('processos-fonologicos-conjunto', 800, ['vf'])) {
+    if (p.correta) continue;
+    n++;
+    const t = p.errosTipicos[0].explicacao;
+    assert.match(t, /^A [^ .:]+ não (ocorre|está entre os processos anotados) na passagem de [^:.]+ a [^:.]+\. (Ocorrem, por esta ordem|Anotados): [^:]+\. [A-ZÁÉÍÓÚÂÊÔÃÕÇ][^:]*: /, t);
+  }
+  assert.ok(n > 100);
+});
+
+test('EXCECOES não guarda códigos de processos que nenhum gerador nem quiz emite', () => {
+  const nomes = P.PROCESSOS.map((x) => x.nome.normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/ /g, '_'));
+  const emitidos = new Set();
+  for (const d of defs()) for (const c of d.codigos || []) emitidos.add(c);
+  const pagina = fs.readFileSync(PAGINA, 'utf8');
+  const painel = M.painel || require('../js/painel.js') && M.painel;
+  const orfaos = Object.keys(M.painel.EXCECOES).filter((c) => {
+    const m = /^([a-z]+)_como_([a-z]+)$/.exec(c);
+    return m && nomes.includes(m[1]) && nomes.includes(m[2]) && !emitidos.has(c) && !pagina.includes("'" + c + "'");
+  });
+  assert.deepEqual(orfaos, []);
+});

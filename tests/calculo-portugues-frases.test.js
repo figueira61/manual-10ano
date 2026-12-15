@@ -265,3 +265,19 @@ test('pronominalização: nenhuma forma enclítica mal formada a seguir a -r, -s
   const t = require('fs').readFileSync(require('path').join(__dirname, '..', 'esquemas', 'port', 'calculo-portugues-frases.js'), 'utf8');
   assert.doesNotMatch(t, /[rsz]-[oa]s?\b/);
 });
+
+test('o teste do complemento oblíquo refuta «o» e «lhe»; «vive em» fala de lugar ou de destino; o apositivo não exige duas vírgulas', () => {
+  const obl = P.frases.flatMap((f) => f.constituintes).filter((k) => k.funcao === 'complemento oblíquo' && !k.ambiguo);
+  assert.ok(obl.length > 3);
+  for (const k of obl) assert.ok(/nem por «lhe»/.test(k.teste), k.teste);
+  const sara = P.frases.find((f) => f.texto === 'A Sara vive em Évora.');
+  assert.ok(JSON.stringify(sara).includes('lugar ou o destino'));
+  assert.ok(P.FUNCOES.find((f) => f.nome === 'modificador do nome apositivo').definicao.includes('isolado por vírgula'));
+});
+
+test('as frases de transferência (9 ordens de cada modelo) vêm marcadas `gerada`; as outras não', () => {
+  const geradas = P.frases.filter((f) => f.gerada);
+  assert.equal(geradas.length, 72);
+  assert.ok(geradas.every((f) => f.nivel === 3));
+  assert.equal(P.frases.filter((f) => f.nivel === 3 && !f.gerada).length, 57);
+});

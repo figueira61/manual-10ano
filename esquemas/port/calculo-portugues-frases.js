@@ -33,7 +33,7 @@ globalThis.Manual = globalThis.Manual || {};
     { nome: 'complemento do nome', nivel: 'grupo nominal', definicao: 'Complemento selecionado pelo nome, que completa o seu sentido.', teste: 'O nome pede-o: «a construção da ponte» e «o medo do escuro».' },
     { nome: 'complemento do adjetivo', nivel: 'grupo nominal', definicao: 'Complemento selecionado pelo adjetivo, que completa o seu sentido.', teste: 'O adjetivo pede-o: «cheio de água» e «orgulhoso dos filhos».' },
     { nome: 'modificador do nome restritivo', nivel: 'grupo nominal', definicao: 'Modificador, sem vírgulas, que restringe a referência do nome.', teste: 'Sem vírgulas e sem ele o nome designa outra coisa: «o casaco azul».' },
-    { nome: 'modificador do nome apositivo', nivel: 'grupo nominal', definicao: 'Modificador entre vírgulas que acrescenta uma informação sobre o nome.', teste: 'Vem entre vírgulas e pode sair sem mudar a referência: «A minha tia, professora, chegou».' },
+    { nome: 'modificador do nome apositivo', nivel: 'grupo nominal', definicao: 'Modificador isolado por vírgula (entre vírgulas, ou entre vírgula e ponto final) que acrescenta uma informação sobre o nome.', teste: 'Vem entre vírgulas e pode sair sem mudar a referência: «A minha tia, professora, chegou».' },
   ];
 
   const sem = (t) => t.replace(/[,.;:!?]+$/, '');
@@ -49,7 +49,7 @@ globalThis.Manual = globalThis.Manual || {};
   const AG = (t, ex) => c(t, 'complemento agente da passiva', 'Passa a sujeito na frase ativa: «' + ex + '»');
   const PS = (t, verbo) => c(t, 'predicativo do sujeito', 'Atribui uma propriedade ao sujeito através do verbo copulativo «' + verbo + '» e concorda com ele em género e número.');
   const PCD = (t, cd) => c(t, 'predicativo do complemento direto', 'Atribui uma propriedade ao complemento direto «' + sem(cd) + '» e concorda com ele em género e número.');
-  const OBL = (t, sel) => c(t, 'complemento oblíquo', 'É selecionado pelo verbo «' + sel + '», que exige a preposição, e não se substitui por «o».');
+  const OBL = (t, sel) => c(t, 'complemento oblíquo', 'É selecionado pelo verbo «' + sel + '», que exige a preposição, e não se substitui por «o» nem por «lhe».');
   const MGV = (t, ex) => c(t, 'modificador do grupo verbal', 'O verbo não o exige e pode ser eliminado: «' + ex + '»');
   const MF = (t, ex) => c(t, 'modificador de frase', 'Exprime a atitude de quem fala sobre toda a frase, não responde a «Quando?», «Onde?» nem «Como?» e pode ser eliminado: «' + ex + '»');
   const VOC = (t, ex) => c(t, 'vocativo', 'Nomeia a pessoa a quem se fala, vem isolado por vírgula e pode ser eliminado: «' + ex + '»');
@@ -60,7 +60,7 @@ globalThis.Manual = globalThis.Manual || {};
   const COM = (...cs) => cs;
   const comInternos = (k, internos) => Object.assign(k, { internos });
 
-  const AMB_OBL = 'Se o verbo selecionar o destino, é complemento oblíquo; se for visto como circunstância, é modificador do grupo verbal. Os manuais divergem.';
+  const AMB_OBL = 'Se o verbo selecionar o lugar ou o destino, é complemento oblíquo; se for visto como circunstância, é modificador do grupo verbal. Os manuais divergem.';
 
   const f = (nivel, texto, sujeitoNulo, constituintes) => ({ nivel, texto, sujeitoNulo, constituintes });
   // frase passiva sem complemento agente (o campo `passiva` marca-a; com agente, o próprio complemento a marca)
@@ -101,9 +101,6 @@ globalThis.Manual = globalThis.Manual || {};
     for (const m of MODELOS) for (const ordem of ORDENS) {
       const texto = monta(m, ordem, [], m.V);
       const ligar = (p) => m.V + '-' + (/m$/.test(m.V) && /^(o|a|os|as)$/.test(p) ? 'n' : '') + p;
-      const plural = /s$|^às|^aos/.test(m.CI.split(' ')[0]) || /^(às|aos)$/.test(m.CI.split(' ')[0]);
-      const ci = ordem.indexOf('CI') < ordem.indexOf('S') ? m.CI + ',' : m.CI;
-      void ci;
       const antesDe = (x) => ordem.indexOf(x) < ordem.indexOf('S');
       const ultimo = ordem[ordem.length - 1];
       const t = (x) => {
@@ -122,8 +119,8 @@ globalThis.Manual = globalThis.Manual || {};
         else if (x === 'CI') cs.push(CI(t('CI'), monta(m, ordem, ['CI'], ligar(/^(às|aos)$/.test(m.CI.split(' ')[0]) ? 'lhes' : 'lhe'))));
         else cs.push(MGV(t('M'), monta(m, ordem, ['M'], m.V)));
       }
-      void plural;
-      r.push(f(3, texto, null, COM(...cs)));
+      // `gerada`: só serve os geradores (conjuntos de opções variados); o quadro de funções não a sorteia (as 9 ordens são a mesma frase)
+      r.push(Object.assign(f(3, texto, null, COM(...cs)), { gerada: true }));
     }
     return r;
   }

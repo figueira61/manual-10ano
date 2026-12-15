@@ -860,7 +860,9 @@ test('constituinte: as opções são os 4 constituintes da frase, tal como estã
     assert.equal(DERIVA['funcoes-sintaticas-constituinte'](p), p.opcoes[p.correta]);
     p.errosTipicos.forEach((e) => {
       const k = todos.find((c) => sp(c.t) === p.opcoes[e.opcao]);
-      assert.ok(e.codigo.endsWith('_como_' + k.funcao.normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/ /g, '_').replace(/^complemento_agente_da_passiva$/, 'complemento_agente_da_passiva')), e.codigo + ' ' + k.funcao);
+      // o código tem o sentido do erro da aluna: a função real da opção escolhida «como» a função pedida (X)
+      const sl = (t) => t.normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/ /g, '_');
+      assert.ok(e.codigo.startsWith(sl(k.funcao) + '_como_') && e.codigo.endsWith('_como_' + sl(X)), e.codigo + ': escolheu «' + k.funcao + '» quando se pedia «' + X + '»');
       assert.ok(e.explicacao.startsWith('Escolheste «' + p.opcoes[e.opcao] + '»'), e.explicacao);
     });
     const ordem = todos.map((k) => sp(k.t));
@@ -1003,3 +1005,54 @@ test('a verificação independente lê os corpora por Manual.portugues (funcaoDe
   assert.match(fonte, /P\(\)\.frases\.find\(/);
 });
 
+
+// ------------------------------------------------------------------------------------------------ revisão final (vaga de correções)
+
+test('constituinte: o painel lê o erro no sentido da aluna (modificador do grupo verbal pedido, complemento direto escolhido)', () => {
+  let visto = false;
+  for (const p of itens('funcoes-sintaticas-constituinte', 600, ['escolha'])) {
+    if (!p.enunciado.includes('função de modificador do grupo verbal')) continue;
+    for (const e of p.errosTipicos) {
+      if (e.codigo !== 'complemento_direto_como_modificador_do_grupo_verbal') continue;
+      visto = true;
+      assert.ok(/complemento direto/.test(p.opcoes[e.opcao]) || e.explicacao.includes('complemento direto'), e.explicacao);
+      assert.equal(M.painel.humanizarErro(e.codigo), 'Tomou o complemento direto pelo modificador do grupo verbal');
+    }
+  }
+  assert.ok(visto, 'nunca saiu o erro «complemento direto tomado por modificador do grupo verbal»');
+});
+
+test('antecedente: a frase tomada por sujeito ou complemento usa os códigos do mini-quiz (um erro, um código)', () => {
+  const codigos = new Set();
+  for (const p of itens('coesao-anafora-antecedente', 800, ['escolha'])) p.errosTipicos.forEach((e) => codigos.add(e.codigo));
+  for (const c of ['expressao_nominal_como_retoma_do_sujeito', 'expressao_nominal_como_retoma_do_complemento']) assert.ok(codigos.has(c), c);
+  for (const c of ['antecedente_frase_como_sujeito', 'antecedente_frase_como_complemento']) assert.ok(!codigos.has(c) && !(c in M.painel.EXCECOES), c);
+});
+
+test('elipse: quem retoma o antecedente é o sujeito nulo, não a forma verbal', () => {
+  let n = 0;
+  for (const id of ['coesao-anafora-antecedente', 'coesao-anafora-tipo']) {
+    for (const p of itens(id, 600)) {
+      const a = P.anaforas.find((x) => x.id === p.dados.id);
+      if (!a || a.tipo !== 'elipse') continue;
+      n++;
+      const txt = JSON.stringify([p.resolucao, p.errosTipicos.map((e) => e.explicacao)]);
+      assert.ok(!txt.includes('A expressão «' + a.expressao + '» retoma'), id + ': ' + txt);
+      assert.ok(txt.includes('O sujeito nulo de «' + a.expressao + '» retoma «' + a.antecedente + '»') || txt.includes('o sujeito nulo de «' + a.expressao + '» retoma'), id + ': ' + txt);
+    }
+  }
+  assert.ok(n > 0);
+});
+
+test('o apositivo e a explicativa não exigem duas vírgulas: «isolado por vírgula» na definição, na página e no critério', () => {
+  const pagina = fs.readFileSync(PAGINA, 'utf8');
+  const frase = 'A **explicativa** vem isolada por vírgula (entre vírgulas, ou entre vírgula e ponto final)';
+  assert.ok(pagina.includes(frase));
+  assert.ok(P.FUNCOES.find((f) => f.nome === 'modificador do nome apositivo').definicao.includes('isolado por vírgula'));
+  assert.ok(fs.readFileSync(FICHEIRO, 'utf8').includes('A explicativa vem isolada por vírgula (entre vírgulas, ou entre vírgula e ponto final)'));
+});
+
+test('nenhuma explicação em «frases» fala de «destino» a propósito de «vive em»', () => {
+  const f = P.frases.find((x) => x.texto === 'A Sara vive em Évora.');
+  if (f) assert.ok(JSON.stringify(f).includes('lugar ou o destino'));
+});

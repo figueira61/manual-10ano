@@ -129,7 +129,18 @@ globalThis.Manual = globalThis.Manual || {};
             const verdadeira = Math.floor(semente / A_.length) % 2 === 0;
             const cand = E.filter((e) => !e.soEscolha && (verdadeira ? verdVf(e) && e.certo === a : e.certo !== a && distVf(e).includes(a)));
             if (!cand.length) return null;
-            const e = escolher(rng, cand);
+            // `estrato` (opcional): o valor do estrato (aqui, o hífen do étimo, que se vê no enunciado) não pode dizer se a afirmação é
+            // verdadeira. Em 3 de 4 sorteios escolhe-se primeiro um estrato que exista nas afirmações verdadeiras e nas falsas deste valor
+            // (por igual), e só depois a entrada; no outro sorteio escolhe-se entre todas, para as entradas de um estrato só de um lado
+            // continuarem a sair. Sem estrato, escolhe-se entre todas como antes.
+            const estratosDe = (l) => new Set(l.filter((x) => x.estrato !== undefined).map((x) => x.estrato));
+            let pool = cand;
+            if (estratosDe(cand).size > 1 && inteiro(rng, 0, 3) > 0) {
+              const dosDois = E.filter((x) => !x.soEscolha && (verdadeira ? x.certo !== a && distVf(x).includes(a) : verdVf(x) && x.certo === a));
+              const comuns = [...estratosDe(cand)].filter((t) => estratosDe(dosDois).has(t)).sort();
+              if (comuns.length) { const t = comuns[inteiro(rng, 0, comuns.length - 1)]; pool = cand.filter((x) => x.estrato === t); }
+            }
+            const e = escolher(rng, pool);
             const enunciado = o.vfEnunciado(ctx, e, a);
             const erro = verdadeira
               ? { codigo: o.codigoVerdadeira(ctx, e), explicacao: 'Respondeste falso, mas é verdade. ' + o.explicaCerto(ctx, e) }
@@ -206,14 +217,16 @@ globalThis.Manual = globalThis.Manual || {};
   //  - a assimilação («um som torna-se semelhante a outro som vizinho») serve à letra à sonorização intervocálica (lupu- > lobo), à
   //    nasalização (a vogal torna-se semelhante à consoante nasal vizinha) e à palatalização (filiu- > filho); o inverso vale igual;
   //  - a síncope («queda de um som no interior da palavra») serve à letra a ouro > oro e roupa > ropa, em que cai a semivogal;
-  //  - muito (multu- > muito): a nasalização é defensável para quem ouve a vogal nasal de «muito».
+  //  - muito (multu- > muito): a nasalização é defensável para quem ouve a vogal nasal de «muito»;
+  //  - fé, pé e lã (fide- > fé, pede- > pé, lana- > lã): quem descreve fee > fé como queda do -e final ouve a apócope (o corpus analisa
+  //    mese > mês como apócope).
   const EXCLUI_DO_PROCESSO = {
     'sonorização': ['assimilação'],
     'nasalização': ['assimilação'],
     'palatalização': ['assimilação'],
     'assimilação': ['sonorização', 'nasalização', 'palatalização'],
   };
-  const EXCLUI_DA_PALAVRA = { 'uso-oro': ['síncope'], 'uso-ropa': ['síncope'], muito: ['nasalização'] };
+  const EXCLUI_DA_PALAVRA = { 'uso-oro': ['síncope'], 'uso-ropa': ['síncope'], muito: ['nasalização'], fe: ['apócope'], pe: ['apócope'], la: ['apócope'] };
   const excluidos = (id, cadeia) => new Set(cadeia.flatMap((p) => EXCLUI_DO_PROCESSO[p] || []).concat(EXCLUI_DA_PALAVRA[id] || []));
   // Na escolha a assimilação nem sequer entra como opção (nem como resposta): com as exclusões acima, uma opção só podia coexistir com
   // as outras três em certos conjuntos, e isso deixava adivinhar a resposta pelo conjunto de opções. Fica em V/F (comAssim).
@@ -431,7 +444,7 @@ globalThis.Manual = globalThis.Manual || {};
       if (ctx === 'processo') {
         for (const e of evolucao()) {
           const chain = e.cadeia.map((st) => st.processo);
-          const base = { soVf: true, e, cadeia: chain, materia: e.etimo + ' ' + e.palavra + ' ' + chain.join(' '), attrs: {} };
+          const base = { soVf: true, e, cadeia: chain, materia: e.etimo + ' ' + e.palavra + ' ' + chain.join(' '), attrs: {}, estrato: e.cadeia[0].de.endsWith('-') };
           chain.forEach((c, k) => {
             const elig = poolEvolucao(c, e.id, chain, true, chain);
             if (elig.length >= 3) r.push(Object.assign({ certo: c, elig, dados: { id: e.id, k } }, base));
@@ -459,8 +472,8 @@ globalThis.Manual = globalThis.Manual || {};
     aplica: (ctx, x) => ['Seguir a cadeia do étimo à palavra', 'De ' + x.e.etimo + ' a ' + x.e.palavra + ' ocorrem, por esta ordem: ' + lista(x.cadeia) + '.'],
     explicaCerto: (ctx, x) => 'De ' + x.e.etimo + ' a ' + x.e.palavra + ' ocorrem, por esta ordem: ' + lista(x.cadeia) + '.',
     explicaErro: (ctx, x, d) => (ctx === 'conjunto'
-      ? 'A ' + d + ' não ocorre na passagem de ' + x.e.etimo + ' a ' + x.e.palavra + ': ' + minus(dProc(d)) + ' Ocorrem, por esta ordem: ' + lista(x.cadeia) + '.'
-      : 'A ' + d + ' não está entre os processos anotados na passagem de ' + x.e.etimo + ' a ' + x.e.palavra + ': ' + minus(dProc(d)) + ' Anotados: ' + lista(x.cadeia) + '.'),
+      ? 'A ' + d + ' não ocorre na passagem de ' + x.e.etimo + ' a ' + x.e.palavra + '. Ocorrem, por esta ordem: ' + lista(x.cadeia) + '. ' + cap(d) + ': ' + minus(dProc(d))
+      : 'A ' + d + ' não está entre os processos anotados na passagem de ' + x.e.etimo + ' a ' + x.e.palavra + '. Anotados: ' + lista(x.cadeia) + '. ' + cap(d) + ': ' + minus(dProc(d))),
     codigo: (ctx) => COD_CADEIA[ctx],
     codigoVerdadeira: (ctx) => COD_CADEIA_V[ctx],
     recalcula: (ctx, dados) => {

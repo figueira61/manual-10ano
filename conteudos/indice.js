@@ -462,7 +462,7 @@ Manual.registarIndice([
           {
             id: 'processos-fonologicos',
             titulo: 'Processos fonológicos',
-            palavras: ['prótese', 'epêntese', 'paragoge', 'aférese', 'síncope', 'apócope', 'assimilação', 'dissimilação', 'metátese', 'sonorização', 'palatalização', 'vocalização', 'nasalização', 'desnasalização', 'ditongação', 'monotongação', 'crase', 'sinérese'],
+            palavras: ['prótese', 'epêntese', 'paragoge', 'aférese', 'síncope', 'apócope', 'assimilação', 'dissimilação', 'metátese', 'sonorização', 'palatalização', 'vocalização', 'nasalização', 'desnasalização', 'ditongação', 'monotongação', 'crase', 'sinérese', 'redução vocálica'],
           },
           {
             id: 'etimo-semantica',
@@ -472,12 +472,12 @@ Manual.registarIndice([
           {
             id: 'funcoes-sintaticas',
             titulo: 'Funções sintáticas',
-            palavras: ['sujeito', 'predicado', 'vocativo', 'modificador de frase', 'complemento direto', 'complemento indireto', 'complemento oblíquo', 'complemento agente da passiva', 'predicativo do sujeito', 'predicativo do complemento direto', 'modificador do grupo verbal', 'complemento do nome', 'complemento do adjetivo', 'modificador do nome', 'sujeito nulo', 'grupo nominal'],
+            palavras: ['sujeito', 'predicado', 'vocativo', 'modificador de frase', 'complemento direto', 'complemento indireto', 'complemento oblíquo', 'complemento agente da passiva', 'predicativo do sujeito', 'predicativo do complemento direto', 'modificador do grupo verbal', 'complemento do nome', 'complemento do adjetivo', 'modificador do nome', 'modificador do nome restritivo', 'modificador do nome apositivo', 'sujeito nulo', 'grupo nominal'],
           },
           {
             id: 'oracoes',
             titulo: 'Divisão e classificação de orações',
-            palavras: ['oração subordinante', 'oração coordenada', 'oração subordinada', 'oração completiva', 'oração relativa', 'oração relativa restritiva', 'oração relativa explicativa', 'oração causal', 'oração final', 'oração temporal', 'oração concessiva', 'oração condicional', 'oração consecutiva', 'oração comparativa', 'frase complexa'],
+            palavras: ['oração subordinante', 'oração coordenada', 'oração subordinada', 'oração completiva', 'oração relativa', 'oração relativa restritiva', 'oração relativa explicativa', 'oração causal', 'oração final', 'oração temporal', 'oração concessiva', 'oração condicional', 'oração consecutiva', 'oração comparativa', 'coordenada copulativa', 'coordenada adversativa', 'coordenada disjuntiva', 'coordenada conclusiva', 'coordenada explicativa', 'conector', 'frase complexa'],
           },
           {
             id: 'coesao-anafora',

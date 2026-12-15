@@ -285,7 +285,7 @@ globalThis.Manual = globalThis.Manual || {};
     'complemento do nome': 'selecionado pelo nome',
     'complemento do adjetivo': 'o adjetivo pede-o',
     'modificador do nome restritivo': 'sem vírgulas',
-    'modificador do nome apositivo': 'entre vírgulas',
+    'modificador do nome apositivo': 'isolado por vírgula',
   };
   // Cada contexto é um grupo de 4 confusões reais. Os distratores são sempre os outros 3 do grupo, por isso nenhuma opção só aparece
   // com certas outras (o conjunto de opções não aponta a resposta).
@@ -306,7 +306,7 @@ globalThis.Manual = globalThis.Manual || {};
     const r = [];
     const alf = CTX_F[ctx];
     for (const fr of P().frases) {
-      const todos = ctx === 'grupo' ? fr.constituintes.flatMap((k) => (k.internos || []).concat(k.funcao === F.mgv ? [k] : [])) : fr.constituintes;
+      const todos = ctx === 'grupo' ? fr.constituintes.flatMap((k) => k.internos || []) : fr.constituintes;
       for (const k of todos) {
         if (k.ambiguo || !alf.includes(k.funcao)) continue;
         const alvo = semPont(k.t);
@@ -503,7 +503,7 @@ globalThis.Manual = globalThis.Manual || {};
       const enunciado = 'Na frase «' + e.fr.texto + '», qual é o constituinte que desempenha a função de ' + X + '?';
       const textos = [textoK(e.k)].concat(e.ops.filter((o) => o !== e.k).map(textoK));
       const erros = e.ops.filter((o) => o !== e.k).map((o) => ({
-        codigo: codPar(X, o.funcao), texto: textoK(o),
+        codigo: codPar(o.funcao, X), texto: textoK(o),
         explicacao: 'Escolheste «' + textoK(o) + '», mas essa expressão é ' + o.funcao + ', não ' + X + '. ' + o.teste + ' O ' + X + ' é «' + textoK(e.k) + '»: ' + e.k.teste,
       }));
       const r = A.escolhaDeErros(rng, textos[0], erros, NOP_K);
@@ -534,7 +534,7 @@ globalThis.Manual = globalThis.Manual || {};
   defK.texto = (ctx, v) => v;
   defK.valoresDe = () => [...new Set(entradasK().map((e) => e.certo))].sort();
   soLeitura(defK, 'corpus', () => ({ frase: entradasK() }));
-  soLeitura(defK, 'codigos', () => [...new Set(entradasK().flatMap((e) => e.ops.filter((o) => o !== e.k).map((o) => codPar(e.k.funcao, o.funcao))))]);
+  soLeitura(defK, 'codigos', () => [...new Set(entradasK().flatMap((e) => e.ops.filter((o) => o !== e.k).map((o) => codPar(o.funcao, e.k.funcao))))]);
 
   // ================================================================ oracoes
   // ---------------------------------------------------------------- orações: tipos e glosses
@@ -549,7 +549,7 @@ globalThis.Manual = globalThis.Manual || {};
   const GLOSA_T = {
     [T.cop]: 'junta duas ideias', [T.adv]: 'opõe uma ideia à outra', [T.dis]: 'dá uma alternativa', [T.con]: 'a conclusão do que se disse',
     [T.exp]: 'justifica o que se disse',
-    [T.comp]: 'completa o verbo', [T.rel]: 'não tem antecedente', [T.res]: 'sem vírgula', [T.aex]: 'entre vírgulas',
+    [T.comp]: 'completa o verbo', [T.rel]: 'não tem antecedente', [T.res]: 'sem vírgula', [T.aex]: 'isolada por vírgula',
     [T.cau]: 'indica a causa do facto', [T.fin]: 'indica o objetivo da ação', [T.tem]: 'indica o tempo', [T.cce]: 'admite um obstáculo',
     [T.cnd]: 'indica a condição', [T.cns]: 'indica a consequência', [T.cmp]: 'compara duas coisas',
   };
@@ -563,7 +563,7 @@ globalThis.Manual = globalThis.Manual || {};
     [T.comp]: 'A completiva é introduzida por «que» ou «se», conjunções que ligam a oração ao verbo da subordinante.',
     [T.rel]: 'A relativa (a «subordinada substantiva relativa») é introduzida por um pronome relativo, como «quem», e não tem antecedente.',
     [T.res]: 'A restritiva não tem vírgula e restringe o antecedente: sem ela, não se sabe de que coisa se fala.',
-    [T.aex]: 'A explicativa vem entre vírgulas e só acrescenta uma informação sobre o antecedente.',
+    [T.aex]: 'A explicativa vem isolada por vírgula (entre vírgulas, ou entre vírgula e ponto final) e só acrescenta uma informação sobre o antecedente.',
     [T.cau]: 'A causal indica a causa de um facto da subordinante e pode vir antes.',
     [T.cns]: 'A consecutiva vem quase sempre com uma palavra de intensidade na subordinante, o correlativo: «tão … que», «tanto … que» ou «tal … que».',
   };
@@ -879,9 +879,6 @@ globalThis.Manual = globalThis.Manual || {};
   // ================================================================ coesao-anafora
   // Fora de todos os itens: «habitação» é sinónimo de «casa» para o corpus, mas, mais geral, também serviria à hiperonímia.
   const AN_FORA = { 'an-sin-3': '«habitação» podia passar por hiperónimo de «casa»' };
-  // Fora do gerador do antecedente: o antecedente não é nem o sujeito nem o complemento direto da primeira frase («Na praça havia um
-  // mercado», «Chegou um comboio atrasado»: sujeito posposto).
-  const ROLE_FORA = {};
   const anas = () => P().anaforas.filter((a) => !a.catafora);
   const unica = (a) => contaPalavra(a.texto, a.expressao) === 1;
   const primeiraFrase = (a) => semPont(a.texto.split(/(?<=[.?!])\s+/)[0]);
@@ -892,6 +889,12 @@ globalThis.Manual = globalThis.Manual || {};
   const NOME_PAPEL = { 'sujeito': 'sujeito', 'complemento direto': 'complemento', frase: 'frase' };
   const papel = (a) => NOME_PAPEL[a.papelAntecedente] || null;
   const CRIT_ANA = 'A anáfora é a expressão que retoma algo que já foi dito; aquilo que ela retoma chama-se antecedente.';
+  // Os dois erros «frase tomada por sujeito/complemento» são os do mini-quiz da página (coesao-anafora-q06): um só código por erro. Todos os
+  // itens com antecedente «frase» são expressões nominais, como no quiz. O erro «sujeito tomado por complemento» (q01) fala do pronome e o
+  // gerador também serve a sinonímia, hiperonímia e repetição, por isso mantém o código próprio.
+  const ALIAS_ANT = { 'frase>sujeito': 'expressao_nominal_como_retoma_do_sujeito', 'frase>complemento': 'expressao_nominal_como_retoma_do_complemento' };
+  // Na elipse a expressão é a forma verbal, e quem retoma o antecedente é o sujeito nulo (como diz a página).
+  const retoma = (e) => (e.a.tipo === 'elipse' ? 'O sujeito nulo de «' + e.a.expressao + '» retoma «' + e.a.antecedente + '»' : 'A expressão «' + e.a.expressao + '» retoma «' + e.a.antecedente + '»');
   const anaMarca = (a) => marca(a.texto, a.expressao);
 
   registarClasse({
@@ -907,10 +910,10 @@ globalThis.Manual = globalThis.Manual || {};
     enunciado: (ctx, e) => 'Em «' + e.marcada + '», o que retoma a expressão destacada?',
     vfEnunciado: (ctx, e, a) => 'Em «' + e.marcada + '», a expressão destacada retoma ' + NOME_R[a] + '.',
     criterio: () => ['O que é uma anáfora', CRIT_ANA],
-    aplica: (ctx, e) => ['Encontrar o antecedente', 'A expressão «' + e.a.expressao + '» retoma «' + e.a.antecedente + '», que é ' + NOME_R[e.certo] + '.'],
-    explicaCerto: (ctx, e) => 'A expressão «' + e.a.expressao + '» retoma «' + e.a.antecedente + '», que é ' + NOME_R[e.certo] + '.',
-    explicaErro: (ctx, e, d) => 'A expressão «' + e.a.expressao + '» retoma «' + e.a.antecedente + '», que é ' + NOME_R[e.certo] + ', e não ' + NOME_R[d] + '.',
-    codigo: (ctx, e, d) => 'antecedente_' + e.certo + '_como_' + d,
+    aplica: (ctx, e) => ['Encontrar o antecedente', retoma(e) + ', que é ' + NOME_R[e.certo] + '.'],
+    explicaCerto: (ctx, e) => retoma(e) + ', que é ' + NOME_R[e.certo] + '.',
+    explicaErro: (ctx, e, d) => retoma(e) + ', que é ' + NOME_R[e.certo] + ', e não ' + NOME_R[d] + '.',
+    codigo: (ctx, e, d) => ALIAS_ANT[e.certo + '>' + d] || 'antecedente_' + e.certo + '_como_' + d,
     codigoVerdadeira: () => 'antecedente_verdadeiro_dado_como_falso',
     recalcula: (ctx, dados) => papel(P().anaforas.find((x) => x.id === dados.id)),
     elegivel: (ctx, dados, x) => ROLES.includes(x),
@@ -949,9 +952,9 @@ globalThis.Manual = globalThis.Manual || {};
     enunciado: (ctx, e) => 'Em «' + e.marcada + '», que tipo de anáfora é a expressão destacada?',
     vfEnunciado: (ctx, e, a) => 'Em «' + e.marcada + '», a expressão destacada é uma ' + NOME_A[a] + '.',
     criterio: (ctx, e) => ['Como se retoma o antecedente', CRIT_A[e.certo]],
-    aplica: (ctx, e) => ['Comparar com o antecedente', 'A expressão «' + e.a.expressao + '» retoma «' + e.a.antecedente + '»: é ' + NOME_A[e.certo] + '.'],
-    explicaCerto: (ctx, e) => 'A expressão «' + e.a.expressao + '» retoma «' + e.a.antecedente + '»: é ' + NOME_A[e.certo] + '.',
-    explicaErro: (ctx, e, d) => 'Na ' + NOME_A[d] + ': ' + CRIT_A[d] + '. Aqui «' + e.a.expressao + '» retoma «' + e.a.antecedente + '» e é ' + NOME_A[e.certo] + ': ' + CRIT_A[e.certo] + '.',
+    aplica: (ctx, e) => ['Comparar com o antecedente', retoma(e) + ': é ' + NOME_A[e.certo] + '.'],
+    explicaCerto: (ctx, e) => retoma(e) + ': é ' + NOME_A[e.certo] + '.',
+    explicaErro: (ctx, e, d) => 'Na ' + NOME_A[d] + ': ' + CRIT_A[d] + '. Aqui ' + retoma(e).replace(/^A expressão /, '').replace(/^O sujeito nulo/, 'o sujeito nulo') + ' e é ' + NOME_A[e.certo] + ': ' + CRIT_A[e.certo] + '.',
     codigo: (ctx, e, d) => codPar(e.certo, d),
     codigoVerdadeira: () => 'tipo_de_anafora_verdadeiro_dado_como_falso',
     recalcula: (ctx, dados) => P().anaforas.find((x) => x.id === dados.id).tipo,
@@ -1006,8 +1009,6 @@ globalThis.Manual = globalThis.Manual || {};
     { codigo: 'antecedente_complemento_como_frase' },
     { codigo: 'antecedente_complemento_como_sujeito' },
     { codigo: 'antecedente_depois_como_antes' },
-    { codigo: 'antecedente_frase_como_complemento' },
-    { codigo: 'antecedente_frase_como_sujeito' },
     { codigo: 'antecedente_sujeito_como_complemento' },
     { codigo: 'antecedente_sujeito_como_frase' },
     { codigo: 'antecedente_verdadeiro_dado_como_falso' },

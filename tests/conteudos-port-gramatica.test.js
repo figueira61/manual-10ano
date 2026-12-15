@@ -78,6 +78,18 @@ test('as palavras do índice encontram sujeito, complemento direto, síncope, or
   for (const w of ['sujeito', 'complemento direto', 'síncope', 'oração relativa', 'anáfora']) assert.ok(tem(w), w);
 });
 
+test('a pesquisa (Manual.pesquisa.procurar) encontra os termos que a aluna procura, no subtema certo', () => {
+  const M = carregar('js/nucleo.js', 'js/router.js', 'js/pesquisa.js', 'conteudos/indice.js');
+  const esperado = {
+    adversativa: 'oracoes', copulativa: 'oracoes', conclusiva: 'oracoes', disjuntiva: 'oracoes', conector: 'oracoes',
+    apositivo: 'funcoes-sintaticas', restritivo: 'funcoes-sintaticas', 'redução vocálica': 'processos-fonologicos',
+  };
+  for (const [termo, sub] of Object.entries(esperado)) {
+    const r = M.pesquisa.procurar(M.indice, termo);
+    assert.ok(JSON.stringify(r).includes('"' + sub + '"') || JSON.stringify(r).includes(sub), termo + ' não encontra o subtema ' + sub + ': ' + JSON.stringify(r).slice(0, 200));
+  }
+});
+
 test('cada subtema tem minutos, essencial, resumo, quadro-síntese, 4–6 perguntas e a sua frase AE (as 5 ficam cobertas)', () => {
   const { Manual } = carregarTudo();
   const f = Manual.ae.port;
