@@ -260,3 +260,8 @@ test('nenhuma string contém $; o módulo é independente da ordem de carregamen
   assert.ok(Q.frases.length >= 60 && Q.fonologia.length >= 1 && Q.processosDe && Q.funcaoDe);
   assert.equal(Q.processosDe('lobo')[0], 'sonorização');
 });
+
+test('pronominalização: nenhuma forma enclítica mal formada a seguir a -r, -s ou -z', () => {
+  const t = require('fs').readFileSync(require('path').join(__dirname, '..', 'esquemas', 'port', 'calculo-portugues-frases.js'), 'utf8');
+  assert.doesNotMatch(t, /[rsz]-[oa]s?\b/);
+});

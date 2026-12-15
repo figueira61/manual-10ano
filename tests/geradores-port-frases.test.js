@@ -879,7 +879,6 @@ test('constituinte: adivinhos aprendidos (função pedida + forma da opção) ac
     'posição na frase (1.ª a 4.ª)': (p, o) => ordemFrase(p).indexOf(o),
     'posto por comprimento': (p, o) => p.opcoes.filter((x) => x.length < o.length).length,
     'número de palavras': (p, o) => o.split(' ').length,
-    'número de palavras': (p, o) => o.split(' ').length,
   };
   const tab = {};
   for (const [nome, f] of Object.entries(traços)) {
