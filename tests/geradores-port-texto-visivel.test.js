@@ -1,4 +1,4 @@
-// Texto visível ao aluno nos 18 geradores de Português (origem, processos fonológicos, étimo, funções sintáticas, orações e anáfora): sem identificadores internos, sem português
+// Texto visível ao aluno nos 19 geradores de Português (origem, processos fonológicos, étimo, funções sintáticas, orações e anáfora): sem identificadores internos, sem português
 // sem acentos e sem nomes de funções («Manual.…») no enunciado, nas opções, na resolução, nas explicações e na caixa de verificação.
 // Os étimos latinos (lupu-, directu-…) e as formas medievais não se verificam: não levam acento.
 const { test } = require('node:test');
@@ -29,8 +29,8 @@ function visivel(p) {
   return t.filter(Boolean).join('\n');
 }
 
-test('os 18 geradores de Português: nenhum identificador camelCase, nome de função nem português sem acentos no texto visível (80 sementes por formato e contexto)', () => {
-  assert.equal(IDS.length, 18);
+test('os 19 geradores de Português: nenhum identificador camelCase, nome de função nem português sem acentos no texto visível (80 sementes por formato e contexto)', () => {
+  assert.equal(IDS.length, 19);
   const falhas = new Map();
   for (const id of IDS) {
     const d = G.obter(id);
@@ -46,7 +46,7 @@ test('os 18 geradores de Português: nenhum identificador camelCase, nome de fun
   assert.equal(falhas.size, 0, [...falhas].map(([k, v]) => k + ' (' + v + ')').join('\n'));
 });
 
-test('os 18 geradores de Português: a caixa de verificação e os passos não trazem código nem marcas de formatação estranhas', () => {
+test('os 19 geradores de Português: a caixa de verificação e os passos não trazem código nem marcas de formatação estranhas', () => {
   for (const id of IDS) {
     const d = G.obter(id);
     for (const formato of d.formatos) for (const contexto of G.contextosDe(d)) for (let s = 1; s <= 40; s++) {

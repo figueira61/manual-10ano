@@ -63,6 +63,70 @@ globalThis.Manual = globalThis.Manual || {};
   const AMB_OBL = 'Se o verbo selecionar o destino, é complemento oblíquo; se for visto como circunstância, é modificador do grupo verbal. Os manuais divergem.';
 
   const f = (nivel, texto, sujeitoNulo, constituintes) => ({ nivel, texto, sujeitoNulo, constituintes });
+  // frase passiva sem complemento agente (o campo `passiva` marca-a; com agente, o próprio complemento a marca)
+  const passiva = (fr) => Object.assign(fr, { passiva: true });
+  // Frases de verbo de transferência (sujeito, complemento direto, complemento indireto e modificador do grupo verbal) montadas a partir de
+  // modelos e de ordens naturais, para o gerador «constituinte» ter conjuntos de opções com comprimentos diferentes e cada função em
+  // várias posições (o sujeito, por exemplo, não está sempre à frente: fica depois de um ou de dois constituintes antepostos, com vírgula).
+  // Cada teste (substituição por pronome, eliminação do modificador) refaz a frase sem o constituinte.
+  function transferencias() {
+    // sequência dos constituintes na frase (o verbo vem logo a seguir ao sujeito)
+    const ORDENS = [
+      ['S', 'CD', 'CI', 'M'], ['S', 'CI', 'CD', 'M'], ['S', 'M', 'CD', 'CI'], ['S', 'CD', 'M', 'CI'],
+      ['M', 'S', 'CD', 'CI'], ['CI', 'S', 'CD', 'M'], ['M', 'S', 'CI', 'CD'], ['M', 'CI', 'S', 'CD'], ['CI', 'M', 'S', 'CD'],
+    ];
+    // O número de palavras de cada constituinte é um quadrado latino (2 a 5 palavras): cada função tem constituintes de todos os tamanhos
+    // por igual, por isso o tamanho da resposta não aponta a função pedida.
+    const MODELOS = [
+      { S: 'o avô', V: 'contou', CD: 'uma velha história', p: 'a', CI: 'às crianças da vila', M: 'durante toda a longa noite' },
+      { S: 'a minha tia', V: 'mostrou', CD: 'as fotografias da viagem', p: 'as', CI: 'aos filhos do vizinho', M: 'em casa' },
+      { S: 'a professora de Português', V: 'deu', CD: 'as notas finais do teste', p: 'as', CI: 'à turma', M: 'logo de manhã' },
+      { S: 'os vizinhos do primeiro andar', V: 'ofereceram', CD: 'flores bonitas', p: 'as', CI: 'à avó Rita', M: 'durante a semana passada' },
+      { S: 'o Rui', V: 'entregou', CD: 'a velha carta de despedida', p: 'a', CI: 'ao seu primo', M: 'ao fim da tarde' },
+      { S: 'o nosso vizinho', V: 'emprestou', CD: 'bons livros', p: 'os', CI: 'aos colegas de turma', M: 'no último dia de aulas' },
+      { S: 'o treinador da equipa', V: 'explicou', CD: 'a nova tática', p: 'a', CI: 'aos melhores jogadores do clube', M: 'logo cedo' },
+      { S: 'os meus colegas de turma', V: 'trouxeram', CD: 'bolos de chocolate caseiros', p: 'os', CI: 'à professora', M: 'no último dia' },
+    ];
+    const maius = (t) => t.charAt(0).toUpperCase() + t.slice(1);
+    // monta a frase com os constituintes dados (tira os que estão em `sem`, e liga o pronome ao verbo se houver)
+    const monta = (m, ordem, sem, verbo) => {
+      const ps = ordem.filter((x) => !sem.includes(x));
+      const iS = ps.indexOf('S');
+      const antes = ps.slice(0, iS).map((x) => m[x] + ',');
+      const depois = ps.slice(iS + 1).map((x) => m[x]);
+      const partes = antes.concat([m.S, verbo], depois);
+      return maius(partes.join(' ')) + '.';
+    };
+    const r = [];
+    for (const m of MODELOS) for (const ordem of ORDENS) {
+      const texto = monta(m, ordem, [], m.V);
+      const ligar = (p) => m.V + '-' + (/m$/.test(m.V) && /^(o|a|os|as)$/.test(p) ? 'n' : '') + p;
+      const plural = /s$|^às|^aos/.test(m.CI.split(' ')[0]) || /^(às|aos)$/.test(m.CI.split(' ')[0]);
+      const ci = ordem.indexOf('CI') < ordem.indexOf('S') ? m.CI + ',' : m.CI;
+      void ci;
+      const antesDe = (x) => ordem.indexOf(x) < ordem.indexOf('S');
+      const ultimo = ordem[ordem.length - 1];
+      const t = (x) => {
+        const nome = x === 'S' ? m.S : m[x];
+        const comVirg = x !== 'S' && antesDe(x);
+        const txt = nome + (comVirg ? ',' : x === ultimo ? '.' : '');
+        return ordem[0] === x ? maius(txt) : txt;
+      };
+      const cs = [];
+      const iS = ordem.indexOf('S');
+      const seq = ordem.slice(0, iS + 1).map((x) => ({ x })).concat([{ x: 'V' }], ordem.slice(iS + 1).map((x) => ({ x })));
+      for (const { x } of seq) {
+        if (x === 'V') cs.push(V(m.V));
+        else if (x === 'S') cs.push(S(t('S')));
+        else if (x === 'CD') cs.push(CD(t('CD'), m.p, monta(m, ordem, ['CD'], ligar(m.p))));
+        else if (x === 'CI') cs.push(CI(t('CI'), monta(m, ordem, ['CI'], ligar(/^(às|aos)$/.test(m.CI.split(' ')[0]) ? 'lhes' : 'lhe'))));
+        else cs.push(MGV(t('M'), monta(m, ordem, ['M'], m.V)));
+      }
+      void plural;
+      r.push(f(3, texto, null, COM(...cs)));
+    }
+    return r;
+  }
   const brutas = [
     // ---- nível 1: sujeito, verbo e um só constituinte
     f(1, 'O Pedro lê o jornal.', null, COM(S('O Pedro'), V('lê'), CD('o jornal.', 'o', 'O Pedro lê-o.'))),
@@ -143,6 +207,35 @@ globalThis.Manual = globalThis.Manual || {};
     f(3, 'Maria, entregaste o trabalho à professora?', 'subentendido', COM(VOC('Maria,', 'Entregaste o trabalho à professora?'), V('entregaste'), CD('o trabalho', 'o', 'Maria, entregaste-o à professora?'), CI('à professora?', 'Maria, entregaste-lhe o trabalho?'))),
     f(3, 'Certamente, a Rita aceitou o convite.', null, COM(MF('Certamente,', 'A Rita aceitou o convite.'), S('a Rita'), V('aceitou'), CD('o convite.', 'o', 'Certamente, a Rita aceitou-o.'))),
     f(3, 'A Rita ofereceu ontem flores à avó.', null, COM(S('A Rita'), V('ofereceu'), MGV('ontem', 'A Rita ofereceu flores à avó.'), CD('flores', 'as', 'A Rita ofereceu-as ontem à avó.'), CI('à avó.', 'A Rita ofereceu-lhe ontem flores.'))),
+
+    // ---- acrescentadas na Task 7 (fix 1) para equilibrar a posição do alvo e as vírgulas nos geradores (regra 18); análise do DT sem dúvida
+    // adjuntos de tempo antepostos e entre vírgulas (modificador do grupo verbal: respondem a «Quando?»)
+    f(2, 'Ontem, o Pedro chegou tarde.', null, COM(MGV('Ontem,', 'O Pedro chegou tarde.'), S('o Pedro'), V('chegou'), MGV('tarde.', 'Ontem, o Pedro chegou.'))),
+    f(2, 'Hoje, a Ana estudou matemática.', null, COM(MGV('Hoje,', 'A Ana estudou matemática.'), S('a Ana'), V('estudou'), CD('matemática.', 'a', 'Hoje, a Ana estudou-a.'))),
+    f(2, 'O Pedro, ontem, chegou tarde.', null, COM(S('O Pedro,'), MGV('ontem,', 'O Pedro chegou tarde.'), V('chegou'), MGV('tarde.', 'O Pedro, ontem, chegou.'))),
+    f(2, 'A Ana, hoje, estudou matemática.', null, COM(S('A Ana,'), MGV('hoje,', 'A Ana estudou matemática.'), V('estudou'), CD('matemática.', 'a', 'A Ana, hoje, estudou-a.'))),
+    // modificadores de frase e vocativos no interior da frase
+    f(2, 'O Pedro, felizmente, chegou cedo.', null, COM(S('O Pedro,'), MF('felizmente,', 'O Pedro chegou cedo.'), V('chegou'), MGV('cedo.', 'O Pedro, felizmente, chegou.'))),
+    f(2, 'A Rita, infelizmente, perdeu o autocarro.', null, COM(S('A Rita,'), MF('infelizmente,', 'A Rita perdeu o autocarro.'), V('perdeu'), CD('o autocarro.', 'o', 'A Rita, infelizmente, perdeu-o.'))),
+    f(2, 'Escuta, Pedro, com atenção.', 'subentendido', COM(V('Escuta,'), VOC('Pedro,', 'Escuta com atenção.'), MGV('com atenção.', 'Escuta, Pedro.'))),
+    f(2, 'Responde, Ana, com calma.', 'subentendido', COM(V('Responde,'), VOC('Ana,', 'Responde com calma.'), MGV('com calma.', 'Responde, Ana.'))),
+    // passivas com o sujeito depois do verbo
+    passiva(f(3, 'Foi aprovada a proposta.', null, COM(V('Foi aprovada'), S('a proposta.')))),
+    passiva(f(3, 'Foram entregues os prémios.', null, COM(V('Foram entregues'), S('os prémios.')))),
+    passiva(f(3, 'Foi publicada a notícia.', null, COM(V('Foi publicada'), S('a notícia.')))),
+    passiva(f(3, 'Foram vendidos os bilhetes.', null, COM(V('Foram vendidos'), S('os bilhetes.')))),
+    // grupos nominais e adjetivais no fim da frase
+    f(3, 'A Rita tem medo de cães.', null, COM(S('A Rita'), V('tem'), comInternos(CD('medo de cães.', 'o', 'A Rita tem-no.'), [CN('de cães', 'medo')]))),
+    f(3, 'O Pedro tem saudades da avó.', null, COM(S('O Pedro'), V('tem'), comInternos(CD('saudades da avó.', 'as', 'O Pedro tem-nas.'), [CN('da avó', 'saudades')]))),
+    f(3, 'O Rui viu a construção da ponte.', null, COM(S('O Rui'), V('viu'), comInternos(CD('a construção da ponte.', 'a', 'O Rui viu-a.'), [CN('da ponte', 'construção')]))),
+    f(3, 'O Pedro está cheio de fome.', null, COM(S('O Pedro'), V('está'), comInternos(PS('cheio de fome.', 'estar'), [CA('de fome', 'cheio')]))),
+    f(3, 'A Joana é fiel aos amigos.', null, COM(S('A Joana'), V('é'), comInternos(PS('fiel aos amigos.', 'ser'), [CA('aos amigos', 'fiel')]))),
+    f(3, 'A sala está cheia de gente.', null, COM(S('A sala'), V('está'), comInternos(PS('cheia de gente.', 'estar'), [CA('de gente', 'cheia')]))),
+    f(3, 'O Pedro leu um livro interessante.', null, COM(S('O Pedro'), V('leu'), comInternos(CD('um livro interessante.', 'o', 'O Pedro leu-o.'), [MR('interessante', 'livro')]))),
+    f(3, 'A Ana vestiu uma camisola verde.', null, COM(S('A Ana'), V('vestiu'), comInternos(CD('uma camisola verde.', 'a', 'A Ana vestiu-a.'), [MR('verde', 'camisola')]))),
+    f(3, 'O Rui comprou um carro velho.', null, COM(S('O Rui'), V('comprou'), comInternos(CD('um carro velho.', 'o', 'O Rui comprou-o.'), [MR('velho', 'carro')]))),
+    // verbos de transferência montados com as ordens naturais dos 4 constituintes (ver «transferencias» acima)
+    ...transferencias(),
   ];
   const frases = brutas.map((x, k) => Object.assign({ id: 'f' + String(k + 1).padStart(2, '0') }, x));
 
@@ -260,6 +353,31 @@ globalThis.Manual = globalThis.Manual || {};
     x(null, o('A viagem foi mais longa', SUB, null, 'foi'), o('do que previmos.', adv('comparativa'), 'do que', 'previmos')),
     x(null, o('A Rita correu mais depressa', SUB, null, 'correu'), o('do que pensávamos.', adv('comparativa'), 'do que', 'pensávamos')),
     x(null, o('O exame foi mais fácil', SUB, null, 'foi'), o('do que eu esperava.', adv('comparativa'), 'do que', 'esperava')),
+
+    // ---- acrescentadas na Task 7 (fix 1): vírgulas equilibradas entre os tipos de coordenada (regra 18)
+    // copulativas com vírgula (sujeitos diferentes)
+    x(null, o('O Pedro lê um livro,', CO, null, 'lê'), o('e a Rita vê um filme.', COP, 'e', 'vê')),
+    x(null, o('A Ana canta,', CO, null, 'canta'), o('e o Rui toca guitarra.', COP, 'e', 'toca')),
+    x(null, o('A Rita estuda,', CO, null, 'estuda'), o('e a Ana trabalha.', COP, 'e', 'trabalha')),
+    x(null, o('O vento soprava,', CO, null, 'soprava'), o('e as folhas caíam.', COP, 'e', 'caíam')),
+    // causais com vírgula antes (visto que, já que, uma vez que)
+    x(null, o('O Rui ficou em casa,', SUB, null, 'ficou'), o('visto que chovia.', adv('causal'), 'visto que', 'chovia')),
+    x(null, o('A Ana não foi,', SUB, null, 'foi'), o('já que estava doente.', adv('causal'), 'já que', 'estava')),
+    x(null, o('O jogo foi adiado,', SUB, null, 'foi'), o('uma vez que choveu.', adv('causal'), 'uma vez que', 'choveu')),
+    x(null, o('Como chovia,', adv('causal'), 'como', 'chovia'), o('ficámos em casa.', SUB, null, 'ficámos')),
+    x(null, o('Já que estás aqui,', adv('causal'), 'já que', 'estás'), o('ajuda-me.', SUB, null, 'ajuda')),
+    // relativas substantivas
+    x(null, o('Respeito', SUB, null, 'Respeito'), o('quem trabalha.', REL, 'quem', 'trabalha')),
+    x(null, o('Admiro', SUB, null, 'Admiro'), o('quem ajuda.', REL, 'quem', 'ajuda')),
+    // primeiras orações compridas (o número de orações de um texto precisa de frases com comprimentos variados)
+    x(null, o('A turma visitou o museu da cidade,', CO, null, 'visitou'), o('mas não gostou da exposição.', ADV, 'mas', 'gostou')),
+    x(null, o('O Pedro comprou dois bilhetes para o concerto,', CO, null, 'comprou'), o('mas perdeu-os.', ADV, 'mas', 'perdeu')),
+    x(null, o('A professora corrigiu todos os testes da turma,', CO, null, 'corrigiu'), o('porém esqueceu-se das notas.', ADV, 'porém', 'esqueceu')),
+    x(null, o('Os vizinhos plantaram várias árvores no quintal,', CO, null, 'plantaram'), o('por isso o jardim ficou bonito.', CON, 'por isso', 'ficou')),
+    x(null, o('O Rui estudou durante toda a tarde,', CO, null, 'estudou'), o('portanto passou no teste.', CON, 'portanto', 'passou')),
+    x(null, o('A equipa treinou todos os dias no estádio,', CO, null, 'treinou'), o('por isso venceu o campeonato.', CON, 'por isso', 'venceu')),
+    x(null, o('A Ana escreveu uma carta muito longa ao avô,', CO, null, 'escreveu'), o('mas ele não respondeu.', ADV, 'mas', 'respondeu')),
+    x(null, o('Os turistas visitaram o castelo da vila,', SUB, null, 'visitaram'), o('visto que estava aberto.', adv('causal'), 'visto que', 'estava')),
   ];
   const complexas = brutasC.map((y, k) => Object.assign({ id: 'c' + String(k + 1).padStart(2, '0') }, y));
 

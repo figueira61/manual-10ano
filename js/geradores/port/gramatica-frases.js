@@ -48,6 +48,17 @@ globalThis.Manual = globalThis.Manual || {};
     return i < 0 ? null : texto.slice(0, i) + '**' + alvo + '**' + texto.slice(i + alvo.length);
   }
 
+  // Atributos de forma do alvo na frase: posição (início, meio, fim) e vírgula junto dele. Servem para estratificar a amostragem e para o
+  // teste dos adivinhos (regra 18); não são critério linguístico.
+  function atrs(texto, alvo) {
+    const i = texto.indexOf(alvo);
+    const fim = i + alvo.length;
+    return {
+      posicao: i === 0 ? 'ini' : /^[.?!]?$/.test(texto.slice(fim)) ? 'fim' : 'meio',
+      virgula: texto.slice(Math.max(0, i - 2), i) === ', ' || texto[fim] === ',' ? 'v' : 'n',
+    };
+  }
+
   function registar(def) {
     return G.registar(Object.assign({ disciplina: 'port', tema: 'gramatica', id: def.subtema + '-' + def.tipo }, def));
   }
@@ -102,7 +113,34 @@ globalThis.Manual = globalThis.Manual || {};
       for (const e of E) {
         e.vfInv = new Set(comVf ? o.valores(ctx).filter((a) => !destaqueUnico(o.vfEnunciado(ctx, e, a), o.semDestaque)) : []);
         e.escInv = !comEscolha || !destaqueUnico(o.enunciado(ctx, e), o.semDestaque);
+        e.estrato = o.estrato ? o.estrato(ctx, e) : (Object.values(e.attrs || {}).join('|') || 'x');
       }
+      // Estratos (regra 18): cada entrada tem atributos de forma (posição do alvo, vírgulas, nº de palavras) que não são critério
+      // linguístico. Sorteia-se primeiro um estrato, igual para todas as respostas, e só entram os estratos em que todas as respostas
+      // existem: assim nenhum atributo aponta a resposta. As entradas dos estratos que ficam de fora não se usam.
+      const dv = (e) => (e.eligVf || e.elig).filter((a) => !e.vfInv.has(a));
+      const vd = (e) => !e.soEscolha && !e.vfInv.has(e.certo);
+      const eo = (e) => !e.soVf && !e.escInv && e.elig.length >= n - 1;
+      const estratos = [...new Set(E.map((e) => e.estrato))].sort();
+      const valsEsc = [...new Set(E.filter(eo).map((e) => e.certo))];
+      const afV = (() => {
+        const Q = E.filter((e) => !e.soEscolha);
+        const verd = new Set(Q.filter(vd).map((e) => e.certo));
+        const falsas = new Set(Q.flatMap((e) => dv(e)));
+        return [...verd].filter((a) => falsas.has(a));
+      })();
+      // cada resposta tem de ter pelo menos MIN_CELULA entradas no estrato (senão uma só frase dominaria os itens)
+      const MIN_CELULA = 3;
+      const n_ = (fn) => E.filter(fn).length;
+      const sEsc = comEscolha ? estratos.filter((st) => valsEsc.every((v) => n_((e) => eo(e) && e.estrato === st && e.certo === v) >= MIN_CELULA)) : [];
+      const sVf = comVf ? estratos.filter((st) => afV.every((a) => n_((e) => e.estrato === st && vd(e) && e.certo === a) >= MIN_CELULA
+        && n_((e) => e.estrato === st && !e.soEscolha && e.certo !== a && dv(e).includes(a)) >= MIN_CELULA)) : [];
+      for (const e of E) {
+        e.foraEsc = !(eo(e) && sEsc.includes(e.estrato));
+        e.foraVf = !(sVf.includes(e.estrato) && !e.soEscolha && ((vd(e) && afV.includes(e.certo)) || dv(e).some((a) => afV.includes(a))));
+      }
+      E.sEsc = sEsc.length ? sEsc : estratos;
+      E.sVf = sVf.length ? sVf : estratos;
       return E;
     };
     const entradas = (ctx) => (cache[ctx] = cache[ctx] || prepara(ctx));
@@ -120,6 +158,7 @@ globalThis.Manual = globalThis.Manual || {};
       gerar(semente, { formato, contexto, rng }) {
         const ctx = contexto;
         const E = entradas(ctx);
+        const estrato = escolher(rng, formato === 'vf' ? E.sVf : E.sEsc);
         return tentar(() => {
           const base = (e) => ({
             resolucao: [{ passo: o.criterio(ctx, e)[0], porque: o.criterio(ctx, e)[1] }, { passo: o.aplica(ctx, e)[0], porque: o.aplica(ctx, e)[1] }],
@@ -129,7 +168,7 @@ globalThis.Manual = globalThis.Manual || {};
             const A_ = afirmaveis(ctx);
             const a = A_[semente % A_.length];
             const verdadeira = Math.floor(semente / A_.length) % 2 === 0;
-            const cand = E.filter((e) => !e.soEscolha && (verdadeira ? verdVf(e) && e.certo === a : e.certo !== a && distVf(e).includes(a)));
+            const cand = E.filter((e) => e.estrato === estrato && !e.soEscolha && (verdadeira ? verdVf(e) && e.certo === a : e.certo !== a && distVf(e).includes(a)));
             if (!cand.length) return null;
             const e = escolher(rng, cand);
             const enunciado = o.vfEnunciado(ctx, e, a);
@@ -143,16 +182,16 @@ globalThis.Manual = globalThis.Manual || {};
               verificacao: { passo: o.passoVer(ctx), calculo: txt(o.texto(ctx, o.recalcula(ctx, e.dados))), valor: o.recalcula(ctx, e.dados) === a },
             });
           }
-          const vals = [...new Set(E.filter(escOk).map((e) => e.certo))].sort();
+          const vals = [...new Set(E.filter((x) => escOk(x) && x.estrato === estrato).map((e) => e.certo))].sort();
           const v = vals[semente % vals.length];
-          const e = escolher(rng, E.filter((x) => escOk(x) && x.certo === v));
+          const e = escolher(rng, E.filter((x) => escOk(x) && x.estrato === estrato && x.certo === v));
           const enunciado = o.enunciado(ctx, e);
           const ds = baralhar(rng, e.elig).slice(0, n - 1);
           const textos = [v].concat(ds).map((x) => o.texto(ctx, x));
           if (!opcoesBoas(textos, enunciado)) return null;
           const erros = ds.map((d) => ({
             codigo: o.codigo(ctx, e, d), texto: o.texto(ctx, d),
-            explicacao: 'Escolheste «' + semPonto(o.texto(ctx, d)) + '». ' + o.explicaErro(ctx, e, d),
+            explicacao: 'Escolheste «' + semPonto(o.texto(ctx, d)).split(' (')[0] + '». ' + o.explicaErro(ctx, e, d),
           }));
           const ex = Object.assign(base(e), { enunciado, verificacao: { passo: o.passoVer(ctx), calculo: txt(o.texto(ctx, o.recalcula(ctx, e.dados))) } });
           const r = A.escolhaDeErros(rng, textos[0], erros, n);
@@ -233,20 +272,18 @@ globalThis.Manual = globalThis.Manual || {};
     'sujeito': 'concorda com o verbo em pessoa e número',
     'vocativo': 'nomeia quem ouve, entre vírgulas',
     'modificador de frase': 'comenta a frase toda',
-    'complemento direto': 'substitui-se por «o» ou «a»',
+    'complemento direto': 'substitui-se por «o», «a», «os» ou «as»',
     'complemento indireto': 'substitui-se por «lhe»',
     'complemento oblíquo': 'o verbo exige a preposição',
     'complemento agente da passiva': 'passa a sujeito na ativa',
-    'predicativo do sujeito': 'concorda com o sujeito',
-    'predicativo do complemento direto': 'concorda com ele',
-    'modificador do grupo verbal': 'pode ser eliminado',
+    'predicativo do sujeito': 'concorda com o sujeito da frase',
+    'predicativo do complemento direto': 'concorda com o complemento direto',
+    'modificador do grupo verbal': 'diz quando, onde ou como',
     'complemento do nome': 'selecionado pelo nome',
     'complemento do adjetivo': 'o adjetivo pede-o',
     'modificador do nome restritivo': 'sem vírgulas',
     'modificador do nome apositivo': 'entre vírgulas',
   };
-  const ART = { 'sujeito': 'o', 'vocativo': 'o', 'modificador de frase': 'o' };
-  void ART;
   // Cada contexto é um grupo de 4 confusões reais. Os distratores são sempre os outros 3 do grupo, por isso nenhuma opção só aparece
   // com certas outras (o conjunto de opções não aponta a resposta).
   const CTX_F = {
@@ -254,17 +291,19 @@ globalThis.Manual = globalThis.Manual || {};
     predicativo: [F.ps, F.pcd, F.cd, F.mgv],
     frase: [F.suj, F.voc, F.mf, F.mgv],
     passiva: [F.ag, F.suj, F.obl, F.cd],
-    grupo: [F.cn, F.ca, F.mr, F.ma],
+    // «modificador do nome apositivo» fica fora: é o único com vírgulas e as vírgulas são o próprio critério (a página: «entre vírgulas»),
+    // por isso um item com ele só se resolveria a ler as vírgulas (regra 18). Fica nos mini-quizes da página.
+    grupo: [F.cn, F.ca, F.mr, F.mgv],
   };
   // Alvos que ficam fora, cada um com a razão: «muito» (O Pedro tem estudado muito) responde a «Quanto?», e a página só dá «Quando?»,
   // «Onde?» e «Como?» como critério do modificador do grupo verbal; fica por isso entre o modificador do grupo verbal e o de frase.
   const ALVO_FORA = ['muito'];
-  const passiva = (fr) => fr.constituintes.some((k) => k.funcao === F.ag);
+  const passiva = (fr) => !!fr.passiva || fr.constituintes.some((k) => k.funcao === F.ag);
   const alvosDe = (ctx) => {
     const r = [];
     const alf = CTX_F[ctx];
     for (const fr of P().frases) {
-      const todos = ctx === 'grupo' ? fr.constituintes.flatMap((k) => k.internos || []) : fr.constituintes;
+      const todos = ctx === 'grupo' ? fr.constituintes.flatMap((k) => (k.internos || []).concat(k.funcao === F.mgv ? [k] : [])) : fr.constituintes;
       for (const k of todos) {
         if (k.ambiguo || !alf.includes(k.funcao)) continue;
         const alvo = semPont(k.t);
@@ -277,7 +316,7 @@ globalThis.Manual = globalThis.Manual || {};
     return r;
   };
   const eFun = (ctx) => alvosDe(ctx).map(({ fr, k, alvo, m }) => ({
-    certo: k.funcao, elig: CTX_F[ctx].filter((x) => x !== k.funcao), fr, k, alvo, marcada: m, materia: fr.texto, attrs: {}, dados: { id: fr.id, alvo },
+    certo: k.funcao, elig: CTX_F[ctx].filter((x) => x !== k.funcao), fr, k, alvo, marcada: m, materia: fr.texto, attrs: atrs(fr.texto, alvo), dados: { id: fr.id, alvo },
   }));
   const textoF = (ctx, v) => cap(v) + ' (' + GLOSA_F[v] + ')';
   const explicaErroF = (ctx, e, d) => cap(d) + ': ' + minus(dFun(d)) + ' Aqui, «' + e.alvo + '» é ' + e.certo + '. ' + e.k.teste;
@@ -350,14 +389,14 @@ globalThis.Manual = globalThis.Manual || {};
   // ---------------------------------------------------------------- pares difíceis (só V/F: «é A, e não B»)
   const PARES = {
     'cd-ci': [F.cd, F.ci], 'obl-mgv': [F.obl, F.mgv], 'ps-cd': [F.ps, F.cd], 'mf-mgv': [F.mf, F.mgv],
-    'mr-ma': [F.mr, F.ma], 'cn-mr': [F.cn, F.mr],
+    'cn-mr': [F.cn, F.mr],
   };
   registarClasse({
     subtema: 'funcoes-sintaticas', tipo: 'par', nome: 'Distinguir funções que se confundem',
     formatos: ['vf'], contextos: Object.keys(PARES),
     entradas(ctx) {
       const [a, b] = PARES[ctx];
-      const interno = ctx === 'mr-ma' || ctx === 'cn-mr';
+      const interno = ctx === 'cn-mr';
       const r = [];
       for (const fr of P().frases) {
         const todos = interno ? fr.constituintes.flatMap((k) => k.internos || []) : fr.constituintes;
@@ -366,7 +405,7 @@ globalThis.Manual = globalThis.Manual || {};
           const alvo = semPont(k.t);
           if (ALVO_FORA.includes(alvo)) continue;
           const m = marca(fr.texto, alvo);
-          if (m) r.push({ certo: k.funcao, elig: [a, b].filter((x) => x !== k.funcao), fr, k, alvo, marcada: m, materia: fr.texto, attrs: {}, dados: { id: fr.id, alvo } });
+          if (m) r.push({ certo: k.funcao, elig: [a, b].filter((x) => x !== k.funcao), fr, k, alvo, marcada: m, materia: fr.texto, attrs: atrs(fr.texto, alvo), dados: { id: fr.id, alvo } });
         }
       }
       return r;
@@ -385,6 +424,115 @@ globalThis.Manual = globalThis.Manual || {};
     passoVer: () => 'Procurar o constituinte na análise da frase',
   });
 
+  // ---------------------------------------------------------------- constituinte que desempenha a função (spec §7; só escolha)
+  // «Na frase «…», qual é o constituinte que desempenha a função de X?» As opções são os outros constituintes da mesma frase, tal como
+  // aparecem nela (sem a pontuação final). Só entram frases com 4 constituintes que servem de opção (todos com função, nenhum ambíguo, nenhum
+  // cujas `alternativas` incluam a função pedida, nenhum cujo texto ocorra duas vezes). A posição do constituinte certo entre as 4 opções
+  // (pela ordem da frase) sorteia-se, depois da função pedida, uniforme entre as posições em que ela aparece. As frases vêm de
+  // `transferencias()` (esquemas/port/calculo-portugues-frases.js): oito modelos, cada um em nove ordens naturais, com o número de palavras
+  // de cada constituinte num quadrado latino, para que nem a função, nem a posição, nem o tamanho da resposta a apontem.
+  const NOP_K = 4;
+  const opcoesK = (fr) => fr.constituintes.filter((k) => k.funcao && !k.ambiguo && contaPalavra(fr.texto, semPont(k.t)) === 1);
+  let entradasCacheK = null;
+  const entradasK = () => {
+    if (entradasCacheK) return entradasCacheK;
+    const r = [];
+    for (const fr of P().frases) {
+      const ops = opcoesK(fr);
+      if (ops.length !== NOP_K) continue;
+      ops.forEach((k, rank) => {
+        if (ops.some((o) => o !== k && ((o.alternativas || []).includes(k.funcao) || o.funcao === k.funcao))) return;
+        if (ops.some((o) => o !== k && (semPont(o.t).includes(semPont(k.t)) || semPont(k.t).includes(semPont(o.t))))) return;
+        r.push({
+          certo: semPont(k.t), elig: ops.filter((o) => o !== k).map((o) => semPont(o.t)), fr, k, rank, ops, materia: fr.texto, attrs: { posicao: rank },
+          dados: { id: fr.id, funcao: k.funcao, alvo: k.t },
+        });
+      });
+    }
+    entradasCacheK = r;
+    return r;
+  };
+  const textoK = (k) => semPont(k.t);
+  // Traços de forma da resposta: posição na frase, número de palavras (até 5) e posto por comprimento entre as 4 opções.
+  const tracosK = (x) => [['p', x.rank], ['n', Math.min(5, x.certo.split(' ').length)], ['c', x.elig.filter((t) => t.length < x.certo.length).length]];
+  let pesosCacheK = null;
+  function pesosK(E) {
+    if (pesosCacheK && pesosCacheK.E === E) return pesosCacheK.w;
+    const w = new Map(E.map((x) => [x, 1]));
+    for (let it = 0; it < 400; it++) {
+      const alvo = new Map();
+      for (const x of E) for (const [t, v] of tracosK(x)) {
+        const k = x.k.funcao + '|' + t + '|' + v;
+        alvo.set(k, (alvo.get(k) || 0) + w.get(x));
+      }
+      const porX = {};
+      for (const x of E) porX[x.k.funcao] = (porX[x.k.funcao] || 0) + w.get(x);
+      const nVals = {};
+      for (const k of alvo.keys()) { const g = k.split('|').slice(0, 2).join('|'); nVals[g] = (nVals[g] || 0) + 1; }
+      for (const x of E) {
+        let f = 1;
+        for (const [t, v] of tracosK(x)) {
+          const k = x.k.funcao + '|' + t + '|' + v;
+          const g = x.k.funcao + '|' + t;
+          const p = alvo.get(k) / porX[x.k.funcao];
+          f *= Math.pow((1 / nVals[g]) / p, 0.3);
+        }
+        w.set(x, Math.min(40, Math.max(0.02, w.get(x) * f)));
+      }
+    }
+    pesosCacheK = { E, w };
+    return w;
+  }
+  const defK = registar({
+    subtema: 'funcoes-sintaticas', tipo: 'constituinte', nome: 'Constituinte que desempenha uma função', formatos: ['escolha'], contextos: ['frase'], nOpcoes: NOP_K,
+    gerar(semente, { rng }) {
+      const E = entradasK();
+      // Sorteia-se a função pedida (uniforme) e depois a frase, com pesos (pesosK) que igualam, para cada função, a posição da resposta na
+      // frase, o seu número de palavras e o seu posto por comprimento: nem a função nem a forma da resposta a apontam (o sujeito, por exemplo,
+      // não está sempre à frente nem é sempre o mais curto).
+      const funcoesK = [...new Set(E.map((x) => x.k.funcao))].sort();
+      const X0 = funcoesK[inteiro(rng, 0, funcoesK.length - 1)];
+      const doX = E.filter((x) => x.k.funcao === X0);
+      const ranks = [...new Set(doX.map((x) => x.rank))].sort();
+      const r0 = ranks[inteiro(rng, 0, ranks.length - 1)];
+      const e = escolher(rng, doX.filter((x) => x.rank === r0));
+      const X = e.k.funcao;
+      const enunciado = 'Na frase «' + e.fr.texto + '», qual é o constituinte que desempenha a função de ' + X + '?';
+      const textos = [textoK(e.k)].concat(e.ops.filter((o) => o !== e.k).map(textoK));
+      const erros = e.ops.filter((o) => o !== e.k).map((o) => ({
+        codigo: codPar(X, o.funcao), texto: textoK(o),
+        explicacao: 'Escolheste «' + textoK(o) + '», mas essa expressão é ' + o.funcao + ', não ' + X + '. ' + o.teste + ' O ' + X + ' é «' + textoK(e.k) + '»: ' + e.k.teste,
+      }));
+      const r = A.escolhaDeErros(rng, textos[0], erros, NOP_K);
+      return Object.assign({
+        enunciado,
+        resolucao: [
+          { passo: 'Definição de ' + X, porque: dFun(X) },
+          { passo: 'Aplicar o teste', porque: 'Em «' + textoK(e.k) + '»: ' + e.k.teste },
+        ],
+        dados: { contexto: 'frase', id: e.fr.id, funcao: X, alvo: e.k.t },
+        verificacao: { passo: 'Procurar a função de cada constituinte na análise da frase', calculo: txt(textoK(e.k)), valor: r.opcoes.findIndex((t) => A.chave(t) === A.chave(textos[0])) },
+      }, r);
+    },
+    verificarIndependente(p) {
+      const { id, funcao, alvo } = p.dados;
+      let f;
+      try { f = P().funcaoDe(id, alvo); } catch (err) { return false; }
+      const fr = P().frases.find((x) => x.id === id);
+      if (!fr || f !== funcao || p.opcoes[p.correta] !== semPont(alvo)) return false;
+      return p.opcoes.every((t, i) => {
+        if (i === p.correta) return true;
+        const k = fr.constituintes.find((c) => semPont(c.t) === t);
+        return !!k && !!k.funcao && !k.ambiguo && k.funcao !== funcao && !(k.alternativas || []).includes(funcao);
+      }) && new Set(p.opcoes).size === p.opcoes.length;
+    },
+    limites(p) { try { return P().funcaoDe(p.dados.id, p.dados.alvo) === p.dados.funcao; } catch (err) { return false; } },
+  });
+  defK.texto = (ctx, v) => v;
+  defK.valoresDe = () => [...new Set(entradasK().map((e) => e.certo))].sort();
+  soLeitura(defK, 'corpus', () => ({ frase: entradasK() }));
+  soLeitura(defK, 'codigos', () => [...new Set(entradasK().flatMap((e) => e.ops.filter((o) => o !== e.k).map((o) => codPar(e.k.funcao, o.funcao))))]);
+
   // ================================================================ oracoes
   // ---------------------------------------------------------------- orações: tipos e glosses
   const T = {
@@ -396,7 +544,7 @@ globalThis.Manual = globalThis.Manual || {};
     cmp: 'subordinada adverbial comparativa',
   };
   const GLOSA_T = {
-    [T.cop]: 'junta duas ideias', [T.adv]: 'opõe duas ideias', [T.dis]: 'dá uma alternativa', [T.con]: 'a conclusão do que se disse',
+    [T.cop]: 'junta duas ideias', [T.adv]: 'opõe uma ideia à outra', [T.dis]: 'dá uma alternativa', [T.con]: 'a conclusão do que se disse',
     [T.exp]: 'justifica o que se disse',
     [T.comp]: 'completa o verbo', [T.rel]: 'não tem antecedente', [T.res]: 'sem vírgula', [T.aex]: 'entre vírgulas',
     [T.cau]: 'indica a causa do facto', [T.fin]: 'indica o objetivo da ação', [T.tem]: 'indica o tempo', [T.cce]: 'admite um obstáculo',
@@ -413,15 +561,11 @@ globalThis.Manual = globalThis.Manual || {};
     [T.rel]: 'A relativa (a «subordinada substantiva relativa») é introduzida por um pronome relativo, como «quem», e não tem antecedente.',
     [T.res]: 'A restritiva não tem vírgula e restringe o antecedente: sem ela, não se sabe de que coisa se fala.',
     [T.aex]: 'A explicativa vem entre vírgulas e só acrescenta uma informação sobre o antecedente.',
-    [T.cau]: 'Nela, a subordinada exprime a consequência; na causal, a subordinada exprime a causa.',
-    [T.cns]: 'Nela, a subordinada exprime a consequência; na causal, a subordinada exprime a causa.',
+    [T.cau]: 'A causal indica a causa de um facto da subordinante e pode vir antes.',
+    [T.cns]: 'A consecutiva vem quase sempre com uma palavra de intensidade na subordinante, o correlativo: «tão … que», «tanto … que» ou «tal … que».',
   };
   const CRIT_ADV = 'Fazem o papel de um advérbio: indicam a causa, o fim, o tempo, a concessão, a condição, a consequência ou a comparação em relação à subordinante.';
   const critT = (t) => CRIT_T[t] || CRIT_ADV;
-  // Passo do critério: o que a página diz do conector (consecutivas: «tão … que»).
-  const DICA_T = {
-    [T.cns]: 'A consecutiva vem quase sempre com uma palavra de intensidade na subordinante, o correlativo: «tão … que», «tanto … que» ou «tal … que».',
-  };
 
   // Orações com locução verbal que inclui um infinitivo saem dos itens (não aparece nenhuma oração não finita).
   const temLocucao = (c) => c.oracoes.some((q) => /\s/.test(q.verbo));
@@ -429,11 +573,12 @@ globalThis.Manual = globalThis.Manual || {};
   const FORA_ORACOES = ['c03'];
   const complexasBoas = () => P().complexas.filter((c) => !temLocucao(c) && !FORA_ORACOES.includes(c.id));
   const CTX_T = {
-    coordenadas: [T.cop, T.adv, T.dis, T.con, T.exp],
-    subordinadas: [T.comp, T.rel, T.res, T.aex],
+    // A coordenada disjuntiva (um só exemplo) e a adjetiva explicativa (as vírgulas são o critério) ficam fora dos itens: ver o relatório.
+    coordenadas: [T.cop, T.adv, T.con, T.exp],
+    subordinadas: [T.comp, T.rel, T.res, T.fin],
     'adverbiais-a': [T.cau, T.fin, T.cns, T.cmp],
     'adverbiais-b': [T.tem, T.cce, T.cnd, T.cau],
-    pares: [T.exp, T.cau, T.con, T.cns],
+    pares: [T.exp, T.cau, T.con, T.adv],
   };
   const clausulas = (tipos) => {
     const r = [];
@@ -447,12 +592,12 @@ globalThis.Manual = globalThis.Manual || {};
   };
   const nomeT = (t) => 'uma oração ' + t;
   const explicaErroT = (ctx, e, d) => cap(d) + ': ' + GLOSA_T[d] + '. Aqui, «' + e.alvo + '» é ' + e.certo + ' (conector «' + e.q.conector + '»): ' + GLOSA_T[e.certo] + '. '
-    + (CRIT_T[e.certo] || '') + (DICA_T[e.certo] ? ' ' + DICA_T[e.certo] : '');
+    + critT(e.certo);
   const aplicaConector = (e) => ['Aplicar o critério', 'A oração «' + e.alvo + '» é ' + e.certo + ': o conector é «' + e.q.conector + '»'
-    + (DICA_T[e.certo] ? ', com «tão … que» (ou «tanto … que»). ' + DICA_T[e.certo] : '.')];
+    + (e.certo === T.cns ? ', com «tão … que» (ou «tanto … que»).' : '.')];
   const textoT = (ctx, v) => cap(v) + ' (' + GLOSA_T[v] + ')';
   const eT = (ctx) => clausulas(CTX_T[ctx]).map((x) => ({
-    certo: x.q.tipo, elig: CTX_T[ctx].filter((t) => t !== x.q.tipo), c: x.c, q: x.q, alvo: x.alvo, marcada: x.marcada, materia: x.c.texto, attrs: {},
+    certo: x.q.tipo, elig: CTX_T[ctx].filter((t) => t !== x.q.tipo), c: x.c, q: x.q, alvo: x.alvo, marcada: x.marcada, materia: x.c.texto, attrs: atrs(x.c.texto, x.alvo),
     dados: { id: x.c.id, alvo: x.alvo },
   }));
 
@@ -476,13 +621,9 @@ globalThis.Manual = globalThis.Manual || {};
   });
 
   // ---------------------------------------------------------------- conector e valor (só V/F: o conector destacado e o tipo da oração que introduz)
-  const CTX_C = {
-    coordenadas: [T.cop, T.adv, T.dis, T.con, T.exp],
-    subordinadas: [T.comp, T.rel, T.res, T.aex],
-    adverbiais: [T.cau, T.fin, T.tem, T.cce, T.cnd, T.cns, T.cmp],
-  };
+  const CTX_C = CTX_T;
   registarClasse({
-    subtema: 'oracoes', tipo: 'conector', nome: 'Conector e tipo de oração que introduz',
+    subtema: 'oracoes', tipo: 'conector', nome: 'Palavra que introduz a oração e tipo de oração',
     formatos: ['vf'], contextos: Object.keys(CTX_C),
     entradas(ctx) {
       const r = [];
@@ -493,15 +634,15 @@ globalThis.Manual = globalThis.Manual || {};
         const i = c.texto.indexOf(q.t);
         const conector = q.t.slice(0, q.conector.length);
         const marcada = c.texto.slice(0, i) + '**' + conector + '**' + c.texto.slice(i + conector.length);
-        r.push({ certo: q.tipo, elig: CTX_C[ctx].filter((t) => t !== q.tipo), c, q, alvo: semPont(q.t), conector, marcada, materia: c.texto, attrs: {}, dados: { id: c.id, alvo: semPont(q.t) } });
+        r.push({ certo: q.tipo, elig: CTX_C[ctx].filter((t) => t !== q.tipo), c, q, alvo: semPont(q.t), conector, marcada, materia: c.texto, attrs: atrs(c.texto, semPont(q.t)), dados: { id: c.id, alvo: semPont(q.t) } });
       }
       return r;
     },
     texto: (ctx, v) => cap(v),
     valores: (ctx) => CTX_C[ctx],
-    vfEnunciado: (ctx, e, a) => 'Em «' + e.marcada + '», o conector destacado introduz ' + nomeT(a) + '.',
+    vfEnunciado: (ctx, e, a) => 'Em «' + e.marcada + '», a expressão destacada introduz ' + nomeT(a) + '.',
     criterio: (ctx, e) => ['Como se reconhece: ' + e.certo, critT(e.certo)],
-    aplica: (ctx, e) => ['Ligar o conector à oração', 'O conector «' + e.conector + '» introduz a oração «' + e.alvo + '», que é ' + e.certo + (DICA_T[e.certo] ? ', com «tão … que» (ou «tanto … que»). ' + DICA_T[e.certo] : '.')],
+    aplica: (ctx, e) => ['Ligar o conector à oração', 'O conector «' + e.conector + '» introduz a oração «' + e.alvo + '», que é ' + e.certo + (e.certo === T.cns ? ', com «tão … que» (ou «tanto … que»).' : '.')],
     explicaCerto: (ctx, e) => 'O conector «' + e.conector + '» introduz a oração «' + e.alvo + '», que é ' + e.certo + '.',
     explicaErro: explicaErroT,
     codigo: (ctx, e, d) => codPar(e.certo, d),
@@ -514,16 +655,22 @@ globalThis.Manual = globalThis.Manual || {};
   // ---------------------------------------------------------------- número de orações (só escolha; só orações das `complexas`)
   // Todas as complexas têm 2 orações; para o número variar, o texto junta 3 frases, cada uma uma complexa inteira (2 orações) ou só a sua
   // primeira oração, quando ela é uma frase simples (1 oração). A resposta é a soma; o comprimento do texto fica numa faixa estreita
-  // para não deixar adivinhar pelo tamanho.
+  // para não deixar adivinhar pelo tamanho, e nenhuma frase pode dominar os itens (pesos).
   const NUM = { 3: 'Três', 4: 'Quatro', 5: 'Cinco', 6: 'Seis' };
   const VALS_N = [3, 4, 5, 6];
   const textoN = (v) => NUM[v] + ' orações.';
-  const primeiraOk = (c) => {
-    const a = c.oracoes[0];
-    const b = c.oracoes[1];
-    return a.conector === null && !/substantiva|consecutiva|comparativa/.test(b.tipo) && !/\s/.test(a.verbo);
-  };
+  // Primeiras orações que podem aparecer sozinhas como frase (cada uma é uma afirmação completa e não muda de sentido ao ficar só). Ficam
+  // de fora, com a razão: c15 «Queres chá.» (pergunta, passaria a afirmação), c17 «Penso.» (só faz sentido com «logo existo»), as
+  // imperativas c22, c25, c26, c27 e c59 (a coordenada explicativa e a final dependem delas), e as das relativas restritivas c41 a c46 (sem a
+  // restritiva já não se sabe de que coisa se fala).
+  const TRUNCAR_OK = [
+    'c01', 'c02', 'c04', 'c05', 'c06', 'c07', 'c08', 'c09', 'c10', 'c11', 'c12', 'c13', 'c16', 'c18', 'c19', 'c20', 'c47', 'c48', 'c49', 'c50', 'c51',
+    'c52', 'c54', 'c56', 'c57', 'c58', 'c60', 'c66', 'c82', 'c83', 'c84', 'c85', 'c86', 'c87', 'c88',
+    'c93', 'c94', 'c95', 'c96', 'c97', 'c98', 'c99', 'c100',
+  ];
+  const primeiraOk = (c) => TRUNCAR_OK.includes(c.id) && c.oracoes[0].conector === null && !/\s/.test(c.oracoes[0].verbo);
   const fragmento = (c) => c.oracoes[0].t.replace(/[,;]$/, '') + '.';
+  // só entram frases sem vírgulas (o número de vírgulas não aponta a resposta)
   const partesN = () => {
     const bons = complexasBoas();
     return {
@@ -531,39 +678,84 @@ globalThis.Manual = globalThis.Manual || {};
       primeiras: bons.filter((c) => primeiraOk(c) && !/,/.test(fragmento(c))).map((c) => ({ id: c.id, n: 'primeira', texto: fragmento(c) })),
     };
   };
-  // só entram frases sem vírgulas (o número de vírgulas não aponta a resposta); o comprimento do texto cai sempre numa de 4 faixas de 5 letras, sorteada antes e igual para todos os números: o tamanho não aponta a resposta
-const FAIXAS_N = [74, 79, 84];
+  // o comprimento do texto cai sempre numa de 3 faixas de 5 letras, sorteada antes e igual para todos os números: o tamanho não aponta a resposta
+  const FAIXAS_N = [62, 72, 82];
+  const LARG_N = 10;
   const contaN = (partes) => partes.reduce((s, p) => s + (p.n === 'inteira' ? P().contarOracoes(p.id) : 1), 0);
   const verbosDe = (p) => { const c = P().complexas.find((x) => x.id === p.id); return p.n === 'inteira' ? c.oracoes.map((q) => q.verbo) : [c.oracoes[0].verbo]; };
+  const chaveParte = (p) => p.id + ':' + p.n;
+  // Monta um texto de 3 frases (v - 3 inteiras e as outras primeiras orações) na faixa de comprimento; `pesos` serve para que nenhuma frase
+  // domine os itens (a faixa estreita deixa poucas combinações possíveis).
+  function montaN(rng, v, faixa, pools, pesos) {
+    const cheias = v - 3;
+    const ids = new Set();
+    const partes = [];
+    const tipos = baralhar(rng, [0, 1, 2].map((i) => (i < cheias ? 'inteira' : 'primeira')));
+    for (const t of tipos) {
+      const pool = t === 'inteira' ? pools.inteiras : pools.primeiras;
+      const tot = pool.reduce((s, p) => s + (pesos[chaveParte(p)] || 1), 0);
+      let r = rng() * tot;
+      let p = pool[pool.length - 1];
+      for (const q of pool) { r -= pesos[chaveParte(q)] || 1; if (r <= 0) { p = q; break; } }
+      if (ids.has(p.id)) return null;
+      ids.add(p.id);
+      partes.push(p);
+    }
+    const texto = partes.map((p) => p.texto).join(' ');
+    return texto.length >= faixa && texto.length < faixa + LARG_N ? partes : null;
+  }
+  // Os pesos calculam-se uma vez, por simulação com sementes fixas: cada parte é usada em proporção inversa à frequência com que o
+  // comprimento a deixa entrar, até o uso ficar próximo do uniforme.
+  let pesosCache = null;
+  const pesosN = () => {
+    if (pesosCache) return pesosCache;
+    const pools = partesN();
+    const todas = pools.inteiras.concat(pools.primeiras).map(chaveParte);
+    const pesos = {};
+    for (let it = 0; it < 6; it++) {
+      const rng = Manual.aleatorio.criar(7001 + it);
+      const uso = {};
+      let n = 0;
+      for (let k = 0; k < 40000 && n < 4000; k++) {
+        const v = VALS_N[k % VALS_N.length];
+        const partes = montaN(rng, v, FAIXAS_N[k % FAIXAS_N.length], pools, pesos);
+        if (!partes) continue;
+        n++;
+        for (const p of partes) uso[chaveParte(p)] = (uso[chaveParte(p)] || 0) + 1;
+      }
+      const media = Object.values(uso).reduce((a, b) => a + b, 0) / todas.length;
+      for (const k of todas) pesos[k] = Math.min(60, Math.max(0.05, (pesos[k] || 1) * Math.pow(media / Math.max(uso[k] || 0, 1), 0.8)));
+    }
+    pesosCache = pesos;
+    return pesos;
+  };
   const defN = registar({
     subtema: 'oracoes', tipo: 'numero', nome: 'Número de orações de um texto', formatos: ['escolha'], contextos: ['texto'], nOpcoes: 4,
     gerar(semente, { rng }) {
       const v = VALS_N[semente % VALS_N.length];
       const faixa = FAIXAS_N[inteiro(rng, 0, FAIXAS_N.length - 1)];
-      const { inteiras, primeiras } = partesN();
+      const pools = partesN();
+      const pesos = pesosN();
       const uma = () => {
-        // três frases em todos os textos (o número de frases não aponta a resposta): v - 3 são complexas inteiras (2 orações) e as outras,
-        // a primeira oração de uma complexa (1 oração)
-        const cheias = v - 3;
-        const ids = new Set();
-        const partes = [];
-        const tipos = baralhar(rng, [0, 1, 2].map((i) => (i < cheias ? 'inteira' : 'primeira')));
-        for (const t of tipos) {
-          const p = escolher(rng, t === 'inteira' ? inteiras : primeiras);
-          if (ids.has(p.id)) return null;
-          ids.add(p.id);
-          partes.push(p);
-        }
+        const partes = montaN(rng, v, faixa, pools, pesos);
+        if (!partes) return null;
         const texto = partes.map((p) => p.texto).join(' ');
-        if (texto.length < faixa || texto.length >= faixa + 5) return null;
         const enunciado = 'Quantas orações tem o texto «' + texto + '»?';
         const ds = baralhar(rng, VALS_N.filter((x) => x !== v));
         const textos = [v].concat(ds).map(textoN);
         if (!opcoesBoas(textos, enunciado)) return null;
         const verbos = partes.map((p, i) => 'frase ' + (i + 1) + ': ' + lista(verbosDe(p)) + ' (' + verbosDe(p).length + (verbosDe(p).length === 1 ? ' oração)' : ' orações)'));
+        // a explicação depende do sentido e do tamanho do erro (1, 2 ou 3 de diferença)
+        const explicaN = (d) => {
+          const g = Math.abs(d - v);
+          return (d < v
+            ? 'Faltou contar ' + g + (g === 1 ? ' verbo' : ' verbos')
+            : 'Contaste ' + g + (g === 1 ? ' oração a mais' : ' orações a mais'))
+            + ': cada oração tem um verbo, e há ' + v + ' verbos, por isso ' + v + ' orações (' + verbos.join('; ') + ').';
+        };
         const erros = ds.map((d) => ({
           codigo: d < v ? 'oracoes_contadas_a_menos' : 'oracoes_contadas_a_mais', texto: textoN(d),
-          explicacao: 'Escolheste «' + semPonto(textoN(d)) + '». ' + (d < v ? 'Faltou contar um verbo: ' : 'Contaste mais do que os verbos: ') + 'cada oração tem um verbo, e há ' + v + ' verbos, por isso ' + v + ' orações (' + verbos.join('; ') + ').',
+          explicacao: 'Escolheste «' + semPonto(textoN(d)) + '». ' + explicaN(d),
         }));
         const r = A.escolhaDeErros(rng, textos[0], erros, 4);
         return Object.assign({
@@ -595,14 +787,16 @@ const FAIXAS_N = [74, 79, 84];
   const AN_FORA = { 'an-sin-3': '«habitação» podia passar por hiperónimo de «casa»' };
   // Fora do gerador do antecedente: o antecedente não é nem o sujeito nem o complemento direto da primeira frase («Na praça havia um
   // mercado», «Chegou um comboio atrasado»: sujeito posposto).
-  const ROLE_FORA = { 'an-rep-1': 1, 'an-rep-3': 1 };
+  const ROLE_FORA = {};
   const anas = () => P().anaforas.filter((a) => !a.catafora);
   const unica = (a) => contaPalavra(a.texto, a.expressao) === 1;
   const primeiraFrase = (a) => semPont(a.texto.split(/(?<=[.?!])\s+/)[0]);
   const ROLES = ['sujeito', 'complemento', 'frase'];
   const GLOSA_R = { sujeito: 'O sujeito da primeira frase (concorda com o verbo)', complemento: 'O complemento direto da primeira frase (sem preposição)', frase: 'A primeira frase toda (o facto que ela conta)' };
   const NOME_R = { sujeito: 'o sujeito da primeira frase', complemento: 'o complemento direto da primeira frase', frase: 'a primeira frase toda' };
-  const papel = (a) => (a.antecedente === primeiraFrase(a) ? 'frase' : a.texto.startsWith(a.antecedente) ? 'sujeito' : 'complemento');
+  // O papel vem da anotação `papelAntecedente` do corpus (escrita à mão), não se deduz do texto.
+  const NOME_PAPEL = { 'sujeito': 'sujeito', 'complemento direto': 'complemento', frase: 'frase' };
+  const papel = (a) => NOME_PAPEL[a.papelAntecedente] || null;
   const CRIT_ANA = 'A anáfora é a expressão que retoma algo que já foi dito; aquilo que ela retoma chama-se antecedente.';
   const anaMarca = (a) => marca(a.texto, a.expressao);
 
@@ -610,7 +804,7 @@ const FAIXAS_N = [74, 79, 84];
     subtema: 'coesao-anafora', tipo: 'antecedente', nome: 'Antecedente de uma expressão anafórica',
     formatos: ['escolha', 'vf'], nOpcoes: 3,
     entradas() {
-      return anas().filter((a) => !AN_FORA[a.id] && !ROLE_FORA[a.id] && unica(a)).map((a) => ({
+      return anas().filter((a) => !AN_FORA[a.id] && papel(a) && unica(a)).map((a) => ({
         certo: papel(a), elig: ROLES.filter((r) => r !== papel(a)), a, marcada: anaMarca(a), materia: a.texto + ' ' + a.antecedente, attrs: {}, dados: { id: a.id },
       }));
     },
@@ -688,7 +882,7 @@ const FAIXAS_N = [74, 79, 84];
     valores: (ctx) => (ctx === 'relacao' ? ['anáfora', 'catáfora'] : ['antes', 'depois']),
     vfEnunciado: (ctx, e, a) => (ctx === 'relacao'
       ? 'Em «' + e.marcada + '», a expressão destacada é uma ' + a + '.'
-      : 'Em «' + e.marcada + '», o antecedente da expressão destacada vem ' + a + ' dela.'),
+      : 'Em «' + e.marcada + '», aquilo a que a expressão destacada se refere vem ' + a + ' dela.'),
     criterio: (ctx, e) => (e.certo === 'catáfora' || e.certo === 'depois'
       ? ['Catáfora', 'Na catáfora, a expressão antecipa uma referência que só aparece depois, ao contrário da anáfora, que retoma o que veio antes.']
       : ['O que é uma anáfora', CRIT_ANA]),
@@ -708,9 +902,9 @@ const FAIXAS_N = [74, 79, 84];
   // Códigos de erro emitidos por este ficheiro e que saem de tabelas, escritos por extenso (o painel e os testes leem-nos de forma
   // estática). O texto de cada um está em EXCECOES (js/painel.js). Os que já estão escritos nas páginas não se repetem aqui.
   const CODIGOS_ESCRITOS = [
+    { codigo: 'adversativa_como_causal' },
     { codigo: 'adversativa_como_conclusiva' },
     { codigo: 'adversativa_como_copulativa' },
-    { codigo: 'adversativa_como_disjuntiva' },
     { codigo: 'adversativa_como_explicativa' },
     { codigo: 'anafora_como_catafora' },
     { codigo: 'anafora_ou_catafora_verdadeira_dada_como_falsa' },
@@ -723,6 +917,7 @@ const FAIXAS_N = [74, 79, 84];
     { codigo: 'antecedente_sujeito_como_complemento' },
     { codigo: 'antecedente_sujeito_como_frase' },
     { codigo: 'antecedente_verdadeiro_dado_como_falso' },
+    { codigo: 'causal_como_adversativa' },
     { codigo: 'causal_como_comparativa' },
     { codigo: 'causal_como_concessiva' },
     { codigo: 'causal_como_conclusiva' },
@@ -733,11 +928,8 @@ const FAIXAS_N = [74, 79, 84];
     { codigo: 'causal_como_temporal' },
     { codigo: 'classificacao_verdadeira_dada_como_falsa' },
     { codigo: 'comparativa_como_causal' },
-    { codigo: 'comparativa_como_concessiva' },
-    { codigo: 'comparativa_como_condicional' },
     { codigo: 'comparativa_como_consecutiva' },
     { codigo: 'comparativa_como_final' },
-    { codigo: 'comparativa_como_temporal' },
     { codigo: 'complemento_agente_da_passiva_como_complemento_direto' },
     { codigo: 'complemento_agente_da_passiva_como_complemento_obliquo' },
     { codigo: 'complemento_agente_da_passiva_como_sujeito' },
@@ -745,83 +937,63 @@ const FAIXAS_N = [74, 79, 84];
     { codigo: 'complemento_direto_como_predicativo_do_complemento_direto' },
     { codigo: 'complemento_direto_como_predicativo_do_sujeito' },
     { codigo: 'complemento_direto_como_sujeito' },
-    { codigo: 'complemento_do_adjetivo_como_modificador_apositivo' },
+    { codigo: 'complemento_do_adjetivo_como_modificador_do_grupo_verbal' },
     { codigo: 'complemento_do_adjetivo_como_modificador_restritivo' },
     { codigo: 'complemento_do_nome_como_complemento_do_adjetivo' },
-    { codigo: 'complemento_do_nome_como_modificador_apositivo' },
+    { codigo: 'complemento_do_nome_como_modificador_do_grupo_verbal' },
     { codigo: 'complemento_do_nome_como_modificador_restritivo' },
     { codigo: 'complemento_indireto_como_complemento_direto' },
     { codigo: 'complemento_indireto_como_complemento_obliquo' },
     { codigo: 'complemento_indireto_como_modificador_do_grupo_verbal' },
+    { codigo: 'complemento_indireto_como_sujeito' },
     { codigo: 'complemento_obliquo_como_complemento_agente_da_passiva' },
     { codigo: 'complemento_obliquo_como_complemento_indireto' },
     { codigo: 'complemento_obliquo_como_sujeito' },
-    { codigo: 'completiva_como_explicativa_adjetiva' },
+    { codigo: 'completiva_como_final' },
     { codigo: 'concessiva_como_causal' },
-    { codigo: 'concessiva_como_comparativa' },
     { codigo: 'concessiva_como_condicional' },
-    { codigo: 'concessiva_como_consecutiva' },
-    { codigo: 'concessiva_como_final' },
     { codigo: 'concessiva_como_temporal' },
     { codigo: 'conclusiva_como_causal' },
-    { codigo: 'conclusiva_como_consecutiva' },
-    { codigo: 'conclusiva_como_disjuntiva' },
     { codigo: 'condicional_como_causal' },
-    { codigo: 'condicional_como_comparativa' },
     { codigo: 'condicional_como_concessiva' },
-    { codigo: 'condicional_como_consecutiva' },
-    { codigo: 'condicional_como_final' },
     { codigo: 'condicional_como_temporal' },
     { codigo: 'conector_verdadeiro_dado_como_falso' },
-    { codigo: 'consecutiva_como_concessiva' },
-    { codigo: 'consecutiva_como_conclusiva' },
-    { codigo: 'consecutiva_como_condicional' },
-    { codigo: 'consecutiva_como_explicativa' },
-    { codigo: 'consecutiva_como_temporal' },
     { codigo: 'copulativa_como_adversativa' },
     { codigo: 'copulativa_como_conclusiva' },
-    { codigo: 'copulativa_como_disjuntiva' },
     { codigo: 'copulativa_como_explicativa' },
-    { codigo: 'disjuntiva_como_adversativa' },
-    { codigo: 'disjuntiva_como_conclusiva' },
-    { codigo: 'disjuntiva_como_copulativa' },
-    { codigo: 'disjuntiva_como_explicativa' },
     { codigo: 'elipse_como_expressao_nominal' },
-    { codigo: 'explicativa_adjetiva_como_completiva' },
-    { codigo: 'explicativa_adjetiva_como_relativa_substantiva' },
-    { codigo: 'explicativa_adjetiva_como_restritiva' },
     { codigo: 'explicativa_como_adversativa' },
     { codigo: 'explicativa_como_causal' },
     { codigo: 'explicativa_como_conclusiva' },
-    { codigo: 'explicativa_como_consecutiva' },
     { codigo: 'explicativa_como_copulativa' },
-    { codigo: 'explicativa_como_disjuntiva' },
     { codigo: 'expressao_nominal_como_elipse' },
     { codigo: 'expressao_nominal_como_pronominal' },
     { codigo: 'expressao_nominal_como_repeticao' },
     { codigo: 'final_como_causal' },
     { codigo: 'final_como_comparativa' },
-    { codigo: 'final_como_concessiva' },
-    { codigo: 'final_como_condicional' },
+    { codigo: 'final_como_completiva' },
     { codigo: 'final_como_consecutiva' },
-    { codigo: 'final_como_temporal' },
+    { codigo: 'final_como_relativa_substantiva' },
+    { codigo: 'final_como_restritiva' },
     { codigo: 'funcao_verdadeira_dada_como_falsa' },
     { codigo: 'hiperonimia_como_hiponimia' },
     { codigo: 'hiperonimia_como_repeticao' },
     { codigo: 'hiperonimia_como_sinonimia' },
-    { codigo: 'modificador_apositivo_como_complemento_do_adjetivo' },
     { codigo: 'modificador_de_frase_como_sujeito' },
     { codigo: 'modificador_do_grupo_verbal_como_complemento_direto' },
+    { codigo: 'modificador_do_grupo_verbal_como_complemento_do_adjetivo' },
+    { codigo: 'modificador_do_grupo_verbal_como_complemento_do_nome' },
     { codigo: 'modificador_do_grupo_verbal_como_complemento_indireto' },
     { codigo: 'modificador_do_grupo_verbal_como_complemento_obliquo' },
     { codigo: 'modificador_do_grupo_verbal_como_modificador_de_frase' },
+    { codigo: 'modificador_do_grupo_verbal_como_modificador_restritivo' },
     { codigo: 'modificador_do_grupo_verbal_como_predicativo_do_complemento_direto' },
     { codigo: 'modificador_do_grupo_verbal_como_predicativo_do_sujeito' },
     { codigo: 'modificador_do_grupo_verbal_como_sujeito' },
     { codigo: 'modificador_do_grupo_verbal_como_vocativo' },
     { codigo: 'modificador_restritivo_como_complemento_do_adjetivo' },
     { codigo: 'modificador_restritivo_como_complemento_do_nome' },
-    { codigo: 'modificador_restritivo_como_modificador_apositivo' },
+    { codigo: 'modificador_restritivo_como_modificador_do_grupo_verbal' },
     { codigo: 'ordem_do_antecedente_verdadeira_dada_como_falsa' },
     { codigo: 'par_de_funcoes_verdadeiro_dado_como_falso' },
     { codigo: 'predicativo_do_complemento_direto_como_complemento_direto' },
@@ -832,7 +1004,7 @@ const FAIXAS_N = [74, 79, 84];
     { codigo: 'pronominal_como_expressao_nominal' },
     { codigo: 'pronominal_como_repeticao' },
     { codigo: 'relativa_substantiva_como_completiva' },
-    { codigo: 'relativa_substantiva_como_explicativa_adjetiva' },
+    { codigo: 'relativa_substantiva_como_final' },
     { codigo: 'relativa_substantiva_como_restritiva' },
     { codigo: 'repeticao_como_elipse' },
     { codigo: 'repeticao_como_expressao_nominal' },
@@ -840,8 +1012,10 @@ const FAIXAS_N = [74, 79, 84];
     { codigo: 'repeticao_como_hiponimia' },
     { codigo: 'repeticao_como_pronominal' },
     { codigo: 'repeticao_como_sinonimia' },
+    { codigo: 'restritiva_como_final' },
     { codigo: 'sujeito_como_complemento_agente_da_passiva' },
     { codigo: 'sujeito_como_complemento_direto' },
+    { codigo: 'sujeito_como_complemento_indireto' },
     { codigo: 'sujeito_como_complemento_obliquo' },
     { codigo: 'sujeito_como_modificador_de_frase' },
     { codigo: 'sujeito_como_modificador_do_grupo_verbal' },
@@ -867,11 +1041,8 @@ const FAIXAS_N = [74, 79, 84];
     { codigo: 'sujeito_simples_como_sujeito_nulo_indeterminado' },
     { codigo: 'sujeito_simples_como_sujeito_nulo_subentendido' },
     { codigo: 'temporal_como_causal' },
-    { codigo: 'temporal_como_comparativa' },
     { codigo: 'temporal_como_concessiva' },
     { codigo: 'temporal_como_condicional' },
-    { codigo: 'temporal_como_consecutiva' },
-    { codigo: 'temporal_como_final' },
     { codigo: 'tipo_de_anafora_verdadeiro_dado_como_falso' },
     { codigo: 'tipo_de_sujeito_verdadeiro_dado_como_falso' },
     { codigo: 'vocativo_como_modificador_de_frase' },

@@ -201,7 +201,18 @@ Manual.portugues = Object.assign(Manual.portugues || {}, (function () {
     pais('timor-leste', 'Timor-Leste', 'Díli', 'Ásia', 2002, null),
   ];
 
-  const an = (id, texto, expressao, antecedente, tipo, catafora) => ({ id, texto, expressao, antecedente, tipo, catafora: !!catafora, fonte: 'Texto escrito para o manual interativo' });
+  // Papel do antecedente na primeira frase do texto, anotado à mão: 'sujeito', 'complemento direto' ou 'frase' (a primeira frase toda). Fica
+  // de fora (null) o antecedente que não é nenhum destes (sujeito posposto, «Na praça havia um mercado») e as catáforas.
+  const PAPEIS = {
+    'an-pron-1': 'sujeito', 'an-pron-2': 'complemento direto', 'an-pron-3': 'sujeito', 'an-pron-4': 'complemento direto',
+    'an-rep-2': 'complemento direto', 'an-rep-4': 'complemento direto',
+    'an-sin-1': 'sujeito', 'an-sin-2': 'complemento direto', 'an-sin-3': 'complemento direto', 'an-sin-4': 'sujeito',
+    'an-hiper-1': 'complemento direto', 'an-hiper-2': 'complemento direto', 'an-hiper-3': 'complemento direto', 'an-hiper-4': 'complemento direto',
+    'an-hipo-1': 'complemento direto', 'an-hipo-2': 'complemento direto', 'an-hipo-3': 'complemento direto', 'an-hipo-4': 'complemento direto',
+    'an-nom-1': 'frase', 'an-nom-2': 'frase', 'an-nom-3': 'frase', 'an-nom-4': 'frase',
+    'an-el-1': 'sujeito', 'an-el-2': 'sujeito', 'an-el-3': 'sujeito', 'an-el-4': 'sujeito', 'an-el-5': 'sujeito',
+  };
+  const an = (id, texto, expressao, antecedente, tipo, catafora) => ({ id, texto, expressao, antecedente, tipo, catafora: !!catafora, papelAntecedente: PAPEIS[id] || null, fonte: 'Texto escrito para o manual interativo' });
   const anaforas = [
     an('an-pron-1', 'O Rui encontrou uma velha amiga na estação. Ele não a via há dez anos.', 'Ele', 'O Rui', 'pronominal'),
     an('an-pron-2', 'O João comprou uma bicicleta. Ela é azul.', 'Ela', 'uma bicicleta', 'pronominal'),

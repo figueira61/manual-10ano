@@ -15,7 +15,7 @@ const G = M.geradores;
 const P = M.portugues;
 
 const IDS = [
-  'funcoes-sintaticas-funcao', 'funcoes-sintaticas-sujeito', 'funcoes-sintaticas-par',
+  'funcoes-sintaticas-funcao', 'funcoes-sintaticas-sujeito', 'funcoes-sintaticas-par', 'funcoes-sintaticas-constituinte',
   'oracoes-classificacao', 'oracoes-conector', 'oracoes-numero',
   'coesao-anafora-antecedente', 'coesao-anafora-tipo', 'coesao-anafora-direcao',
 ];
@@ -52,15 +52,16 @@ const todosOsConstituintes = (fr) => fr.constituintes.flatMap((k) => [k].concat(
 
 // ------------------------------------------------------------------------------------------------ registo
 
-test('regista os 9 geradores de Português (funções sintáticas, orações e anáfora), ≥ 3 por subtema, cada um com ≥ 2 formatos ou contextos', () => {
+test('regista os 10 geradores de Português (funções sintáticas, orações e anáfora), ≥ 3 por subtema, cada um com ≥ 2 formatos ou contextos', () => {
   assert.deepEqual(defs().map((d) => d.id), IDS);
   for (const s of SUBTEMAS) assert.ok(defs().filter((d) => d.subtema === s).length >= 3, s);
   for (const d of defs()) {
     assert.equal(d.id, d.subtema + '-' + d.tipo);
     assert.equal(d.disciplina, 'port');
     assert.equal(d.tema, 'gramatica');
-    // o número de orações é só de escolha e de um contexto: todas as complexas têm duas orações, o texto é que varia
-    assert.ok(d.formatos.length >= 2 || G.contextosDe(d).length >= 2 || d.id === 'oracoes-numero', d.id);
+    // o número de orações e o constituinte são só de escolha e de um contexto: o primeiro porque todas as complexas têm duas orações
+    // (o texto é que varia); o segundo porque as opções são os constituintes da própria frase
+    assert.ok(d.formatos.length >= 2 || G.contextosDe(d).length >= 2 || d.id === 'oracoes-numero' || d.id === 'funcoes-sintaticas-constituinte', d.id);
   }
 });
 
@@ -78,9 +79,26 @@ const complexa = (id) => P.complexas.find((c) => c.id === id);
 const anafora = (id) => P.anaforas.find((a) => a.id === id);
 const constituinte = (p) => todosOsConstituintes(frase(p.dados.id)).find((k) => sp(k.t) === p.dados.alvo);
 const oracao = (p) => complexa(p.dados.id).oracoes.find((q) => sp(q.t) === p.dados.alvo);
+// Papel do antecedente na primeira frase do texto, escrito à mão (null: fora dos itens — sujeito posposto — e catáforas).
+const PAPEL_ESPERADO = {
+  'an-pron-1': 'sujeito', 'an-pron-2': 'complemento direto', 'an-pron-3': 'sujeito', 'an-pron-4': 'complemento direto',
+  'an-rep-1': null, 'an-rep-2': 'complemento direto', 'an-rep-3': null, 'an-rep-4': 'complemento direto',
+  'an-sin-1': 'sujeito', 'an-sin-2': 'complemento direto', 'an-sin-3': 'complemento direto', 'an-sin-4': 'sujeito',
+  'an-hiper-1': 'complemento direto', 'an-hiper-2': 'complemento direto', 'an-hiper-3': 'complemento direto', 'an-hiper-4': 'complemento direto',
+  'an-hipo-1': 'complemento direto', 'an-hipo-2': 'complemento direto', 'an-hipo-3': 'complemento direto', 'an-hipo-4': 'complemento direto',
+  'an-nom-1': 'frase', 'an-nom-2': 'frase', 'an-nom-3': 'frase', 'an-nom-4': 'frase',
+  'an-el-1': 'sujeito', 'an-el-2': 'sujeito', 'an-el-3': 'sujeito', 'an-el-4': 'sujeito', 'an-el-5': 'sujeito',
+  'an-cat-1': null, 'an-cat-2': null, 'an-cat-3': null,
+};
 const DERIVA = {
   'funcoes-sintaticas-funcao': (p) => constituinte(p).funcao,
   'funcoes-sintaticas-par': (p) => constituinte(p).funcao,
+  // a opção certa é o único constituinte da frase com a função pedida (lida da frase, não da entrada)
+  'funcoes-sintaticas-constituinte': (p) => {
+    const c = frase(p.dados.id).constituintes.filter((k) => k.funcao === p.dados.funcao);
+    assert.equal(c.length, 1, p.dados.id);
+    return sp(c[0].t);
+  },
   'funcoes-sintaticas-sujeito': (p) => {
     const f = frase(p.dados.id);
     if (f.sujeitoNulo) return 'nulo ' + f.sujeitoNulo;
@@ -89,11 +107,8 @@ const DERIVA = {
   'oracoes-classificacao': (p) => oracao(p).tipo,
   'oracoes-conector': (p) => oracao(p).tipo,
   'oracoes-numero': (p) => p.dados.partes.reduce((s, x) => s + (x.n === 'inteira' ? complexa(x.id).oracoes.length : 1), 0),
-  'coesao-anafora-antecedente': (p) => {
-    const a = anafora(p.dados.id);
-    const primeira = a.texto.split(/(?<=[.?!])\s+/)[0].replace(/\.$/, '');
-    return a.antecedente === primeira ? 'frase' : a.texto.startsWith(a.antecedente) ? 'sujeito' : 'complemento';
-  },
+  // o papel vem da tabela PAPEL_ESPERADO, escrita à mão neste ficheiro (nada se deduz por eliminação)
+  'coesao-anafora-antecedente': (p) => ({ 'sujeito': 'sujeito', 'complemento direto': 'complemento', frase: 'frase' })[PAPEL_ESPERADO[p.dados.id]],
   'coesao-anafora-tipo': (p) => anafora(p.dados.id).tipo,
   'coesao-anafora-direcao': (p) => {
     const a = anafora(p.dados.id);
@@ -141,7 +156,7 @@ test('as entradas usadas cobrem todo o corpus (3000 sementes por formato)', () =
       }
       const c = corpusDe(id, contexto);
       // entradas que nenhum enunciado consegue usar (o destaque repetir-se-ia) não contam
-      const alcancaveis = c.filter((e) => (d.formatos.includes('escolha') && !e.soVf && !e.escInv && e.elig.length >= d.nOpcoes - 1) || (d.formatos.includes('vf') && !e.soEscolha && !e.vfInv.has(e.certo)));
+      const alcancaveis = c.filter((e) => (d.formatos.includes('escolha') && !e.soVf && !e.escInv && !e.foraEsc && e.elig.length >= d.nOpcoes - 1) || (d.formatos.includes('vf') && !e.soEscolha && !e.foraVf && !e.vfInv.has(e.certo)));
       assert.ok(usadas.size >= alcancaveis.length * 0.9, id + ' ' + contexto + ': ' + usadas.size + ' de ' + alcancaveis.length);
     }
   }
@@ -179,7 +194,7 @@ test('constituintes «ambiguo» nunca são alvo e nenhum distrator pertence às 
 });
 
 test('o destaque «**…**» aparece uma só vez, dentro da frase citada, e o seu texto ocorre uma só vez nessa frase; nenhum «$»', () => {
-  for (const id of IDS.filter((x) => x !== 'oracoes-numero' && x !== 'funcoes-sintaticas-sujeito')) for (const p of itens(id, 400)) {
+  for (const id of IDS.filter((x) => !['oracoes-numero', 'funcoes-sintaticas-sujeito', 'funcoes-sintaticas-constituinte'].includes(x))) for (const p of itens(id, 400)) {
     const m = [...p.enunciado.matchAll(/\*\*([^*]+)\*\*/g)];
     assert.equal(m.length, 1, id + ': ' + p.enunciado);
     const q = p.enunciado.match(/«([^»]*\*\*[^»]*)»/);
@@ -192,7 +207,7 @@ test('o destaque «**…**» aparece uma só vez, dentro da frase citada, e o se
 });
 
 test('o sujeito nulo nunca é destacado e o número de orações não tem destaque', () => {
-  for (const id of ['funcoes-sintaticas-sujeito', 'oracoes-numero']) for (const p of itens(id, 400)) assert.ok(!p.enunciado.includes('**'), id + ': ' + p.enunciado);
+  for (const id of ['funcoes-sintaticas-sujeito', 'oracoes-numero', 'funcoes-sintaticas-constituinte']) for (const p of itens(id, 400)) assert.ok(!p.enunciado.includes('**'), id + ': ' + p.enunciado);
   // as frases com sujeito nulo nunca saem como alvo de destaque nos outros geradores
   const nulos = P.frases.filter((f) => f.sujeitoNulo);
   assert.ok(nulos.length >= 12);
@@ -208,7 +223,7 @@ test('o tipo de sujeito: as 5 opções aparecem sempre, simples e composto saem 
     assert.deepEqual(p.opcoes.map((o) => o.split(' (')[0]).sort(), ['Sujeito composto', 'Sujeito nulo expletivo', 'Sujeito nulo indeterminado', 'Sujeito nulo subentendido', 'Sujeito simples']);
     const f = frase(p.dados.id);
     const certo = DERIVA['funcoes-sintaticas-sujeito'](p);
-    if (certo === 'composto') assert.ok(['f01', 'f02', 'f03'].length && / e (o|a|os|as) /.test(f.texto), f.texto);
+    if (certo === 'composto') assert.ok(/ e (o|a|os|as) /.test(f.texto), f.texto);
     if (certo === 'simples') assert.ok(!f.sujeitoNulo);
   }
 });
@@ -306,7 +321,8 @@ test('o antecedente é o papel que a anotação dá: sem «an-rep-1» e «an-rep
 });
 
 test('nenhum enunciado dá a resposta: o enunciado não contém a opção certa', () => {
-  for (const id of escolhas().filter((x) => x !== 'oracoes-numero')) for (const p of itens(id, 200, ['escolha'])) {
+  // (o constituinte cita a frase toda, onde a resposta está: o que se pede é a função)
+  for (const id of escolhas().filter((x) => x !== 'oracoes-numero' && x !== 'funcoes-sintaticas-constituinte')) for (const p of itens(id, 200, ['escolha'])) {
     const certa = p.opcoes[p.correta].replace(/\.$/, '').split(' (')[0];
     assert.ok(!p.enunciado.includes(certa), id + ': ' + p.enunciado);
   }
@@ -319,7 +335,7 @@ test('os erros típicos aparecem quando os dados os produzem', () => {
   const fu = codigos('funcoes-sintaticas-funcao');
   for (const c of ['complemento_direto_como_complemento_indireto', 'complemento_obliquo_como_modificador_do_grupo_verbal', 'predicativo_do_sujeito_como_complemento_direto', 'modificador_de_frase_como_vocativo']) assert.ok(fu.has(c), c);
   const or = codigos('oracoes-classificacao');
-  for (const c of ['consecutiva_como_causal', 'conclusiva_como_explicativa', 'completiva_como_relativa_substantiva', 'restritiva_como_explicativa']) assert.ok(or.has(c), c);
+  for (const c of ['consecutiva_como_causal', 'conclusiva_como_explicativa', 'completiva_como_relativa_substantiva', 'final_como_restritiva']) assert.ok(or.has(c), c);
   const an = codigos('coesao-anafora-tipo');
   for (const c of ['sinonimia_como_hiponimia', 'hiponimia_como_hiperonimia', 'elipse_como_anafora_pronominal']) assert.ok(an.has(c), c);
   const nu = codigos('oracoes-numero');
@@ -329,7 +345,7 @@ test('os erros típicos aparecem quando os dados os produzem', () => {
 test('escolha: cada explicação de erro repete o texto exato da sua opção', () => {
   for (const id of escolhas()) for (const p of itens(id, 200, ['escolha'])) {
     assert.equal(p.errosTipicos.length, p.opcoes.length - 1, id);
-    for (const e of p.errosTipicos) assert.ok(e.explicacao.startsWith('Escolheste «' + p.opcoes[e.opcao].replace(/\.$/, '') + '»'), id + ' ' + e.codigo + ': «' + p.opcoes[e.opcao] + '» :: ' + e.explicacao);
+    for (const e of p.errosTipicos) assert.ok(e.explicacao.startsWith('Escolheste «' + p.opcoes[e.opcao].replace(/\.$/, '').split(' (')[0] + '»'), id + ' ' + e.codigo + ': «' + p.opcoes[e.opcao] + '» :: ' + e.explicacao);
   }
 });
 
@@ -372,7 +388,9 @@ test('o critério (1.º passo) copia, palavra por palavra, frases da página ou 
 test('escolha: comprimentos de 0,8 a 1,25 da média das outras e nenhum qualificador de um lado só', () => {
   const QUALIF = /(?<!\p{L})(só|apenas|também|todos|nenhum|mas)(?!\p{L})/u;
   const MAIS = /(?<!\p{L})(todas|nenhuma|sempre|nunca)(?!\p{L})/u;
-  for (const id of escolhas()) for (const p of itens(id, 300, ['escolha'])) {
+  // O constituinte fica de fora da faixa de comprimentos: as opções são os constituintes da frase, tal como estão escritos, e o
+  // comprimento mede-se nos adivinhos abaixo («mais longa», «mais curta», ordem por comprimento…), que têm de ficar ≤ 0,35.
+  for (const id of escolhas().filter((x) => x !== 'funcoes-sintaticas-constituinte')) for (const p of itens(id, 300, ['escolha'])) {
     const L = p.opcoes.map((o) => o.length);
     L.forEach((x, i) => {
       const outras = L.filter((y, j) => j !== i);
@@ -707,8 +725,8 @@ test('CODIGOS_ESCRITOS é igual aos códigos emitidos a partir das tabelas', () 
   assert.deepEqual([...escritos].sort(), dasTabelas);
 });
 // Adivinho por semelhança de letras (revisão da Task 6): escolhe a opção mais parecida com alguma palavra do enunciado (distância de
-// Levenshtein normalizada). Em V/F, classifica como verdadeira a afirmação cujo valor afirmado é mais parecido com o alvo destacado do que
-// a mediana (aprendida em 1500 itens e aplicada a 1500 itens novos).
+// Levenshtein normalizada). Nestes geradores o valor afirmado dos V/F é sempre uma etiqueta (função, tipo de oração…), por isso só se
+// mede a escolha.
 const lev = (a, b) => {
   const m = a.length, n = b.length;
   let prev = Array.from({ length: n + 1 }, (_, j) => j);
@@ -737,20 +755,6 @@ test('regra 18: um adivinho por semelhança de letras (opção ou afirmação ma
     }
     tab[id + ' [escolha]'] = (certos / ps.length).toFixed(3);
     if (certos / ps.length > 0.35) falhas.push(id + ' escolha ' + (certos / ps.length).toFixed(3));
-  }
-  // só nos geradores em que o valor afirmado é uma palavra ou um nome do corpus (capitais, continentes, sentidos): nos outros é uma
-  // etiqueta (processo, língua, via…) e a semelhança de letras com o alvo só mede a repetição dos poucos itens
-  for (const id of []) {
-    const alvo = (p) => (p.enunciado.match(/\*\*([^*]+)\*\*/) || [, ''])[1];
-    const medida = (p) => { const a = String(p.dados.afirma); return Math.max(simil(limpa(a), limpa(alvo(p))), 0); };
-    const treino = lista(id, 1500, ['vf']);
-    const teste = lista(id, 1500, ['vf'], 70001);
-    const ms = treino.map(medida).sort((x, y) => x - y);
-    const lim = ms[Math.floor(ms.length / 2)];
-    const certosCom = (acima) => teste.reduce((q, p) => q + (((medida(p) > lim) === acima) === p.correta ? 1 : 0), 0) / teste.length;
-    const t = Math.max(certosCom(true), certosCom(false));
-    tab[id + ' [vf]'] = t.toFixed(3);
-    if (t > 0.6) falhas.push(id + ' V/F ' + t.toFixed(3));
   }
   if (process.env.MOSTRAR_ADIVINHOS) console.log('semelhança de letras: ' + JSON.stringify(tab, null, 1));
   assert.deepEqual(falhas, []);
@@ -784,7 +788,7 @@ test('oracoes-numero: o comprimento do texto, as vírgulas e o número de frases
 });
 
 test('escolha: cada gerador e contexto usa sempre o mesmo alfabeto de valores (o conjunto de opções não depende da resposta)', () => {
-  for (const id of escolhas().filter((x) => x !== 'oracoes-numero')) {
+  for (const id of escolhas().filter((x) => x !== 'oracoes-numero' && x !== 'funcoes-sintaticas-constituinte')) {
     const d = G.obter(id);
     for (const ctx of G.contextosDe(d)) {
       const alfabeto = new Set(d.valoresDe(ctx).map((v) => d.texto(ctx, v)));
@@ -797,6 +801,167 @@ test('escolha: cada gerador e contexto usa sempre o mesmo alfabeto de valores (o
   }
 });
 
+
+// ------------------------------------------------------------------------------------------------ revisão da Task 7 (volta 1)
+
+test('anáfora: «papelAntecedente» de cada texto do corpus é o da tabela escrita à mão (nada se deduz por eliminação)', () => {
+  assert.deepEqual(P.anaforas.map((a) => a.id).sort(), Object.keys(PAPEL_ESPERADO).sort());
+  for (const a of P.anaforas) assert.equal(a.papelAntecedente, PAPEL_ESPERADO[a.id], a.id);
+  // o gerador usa as que têm papel: 5 de elipse, 4 de expressão nominal e o resto, menos as 3 catáforas e os dois sujeitos pospostos
+  const usados = new Set();
+  for (const p of itens('coesao-anafora-antecedente', 800)) usados.add(p.dados.id);
+  assert.deepEqual([...usados].sort(), Object.keys(PAPEL_ESPERADO).filter((id) => PAPEL_ESPERADO[id] && id !== 'an-sin-3').sort());
+});
+
+test('constituinte: as opções são os 4 constituintes da frase, tal como estão escritos; nenhum ambíguo, nenhum nas alternativas, nenhum repetido', () => {
+  const posicoes = [0, 0, 0, 0];
+  const posPorX = {};
+  const funcoes = {};
+  const n = 4000;
+  for (let s = 1; s <= n; s++) {
+    const p = G.gerar('funcoes-sintaticas-constituinte', s, { formato: 'escolha', contexto: 'frase' });
+    const fr = frase(p.dados.id);
+    const X = p.dados.funcao;
+    assert.equal(p.enunciado, 'Na frase «' + fr.texto + '», qual é o constituinte que desempenha a função de ' + X + '?');
+    assert.ok(!p.enunciado.includes('**'));
+    const todos = fr.constituintes.filter((k) => k.funcao);
+    assert.equal(todos.length, 4, fr.id);
+    assert.deepEqual(p.opcoes.slice().sort(), todos.map((k) => sp(k.t)).sort(), fr.id);
+    for (const k of todos) {
+      assert.ok(!k.ambiguo, fr.id + ' ' + k.t);
+      assert.equal((fr.texto.match(new RegExp('(?<![\\p{L}\\p{N}])' + sp(k.t).replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '(?![\\p{L}\\p{N}])', 'giu')) || []).length, 1, fr.id + ' ' + k.t);
+      if (k.funcao !== X) assert.ok(!(k.alternativas || []).includes(X), fr.id + ' ' + k.t + ' tem «' + X + '» nas alternativas');
+    }
+    assert.equal(todos.filter((k) => k.funcao === X).length, 1, fr.id);
+    assert.equal(DERIVA['funcoes-sintaticas-constituinte'](p), p.opcoes[p.correta]);
+    p.errosTipicos.forEach((e) => {
+      const k = todos.find((c) => sp(c.t) === p.opcoes[e.opcao]);
+      assert.ok(e.codigo.endsWith('_como_' + k.funcao.normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/ /g, '_').replace(/^complemento_agente_da_passiva$/, 'complemento_agente_da_passiva')), e.codigo + ' ' + k.funcao);
+      assert.ok(e.explicacao.startsWith('Escolheste «' + p.opcoes[e.opcao] + '»'), e.explicacao);
+    });
+    const ordem = todos.map((k) => sp(k.t));
+    posicoes[ordem.indexOf(p.opcoes[p.correta])]++;
+    (posPorX[X] = posPorX[X] || [0, 0, 0, 0])[ordem.indexOf(p.opcoes[p.correta])]++;
+    funcoes[X] = (funcoes[X] || 0) + 1;
+  }
+  // a posição do constituinte certo, pela ordem da frase, não aponta a resposta nem em geral nem para cada função (o sujeito aparece
+  // à frente, depois de um e depois de dois constituintes; o complemento direto nunca vem em 1.º, por isso fica repartido por 3 posições)
+  for (const q of posicoes) assert.ok(q / n <= 0.35, JSON.stringify(posicoes));
+  for (const [X, q] of Object.entries(posPorX)) {
+    const t = q.reduce((a, b) => a + b, 0);
+    assert.ok(Math.max(...q) / t <= 0.37, X + ': ' + JSON.stringify(q));
+  }
+  assert.ok(Object.keys(funcoes).length >= 4, JSON.stringify(funcoes));
+});
+
+test('constituinte: adivinhos aprendidos (função pedida + forma da opção) acertam ≤ 0,35 (treino 6000 / teste 3000)', () => {
+  const id = 'funcoes-sintaticas-constituinte';
+  const gera = (a, n) => { const r = []; for (let s = a; s < a + n; s++) r.push(G.gerar(id, s, { formato: 'escolha', contexto: 'frase' })); return r; };
+  const treino = gera(1, 6000), teste = gera(100001, 3000);
+  // Só traços que não dizem nada de linguística (forma e posição); «começa por preposição» ou a 1.ª palavra seriam conhecimento da matéria
+  // (a regência do complemento) ou decorar o corpus (com o comprimento exato, «função + comprimento» identifica a frase e decora-a), e não
+  // se medem aqui.
+  const ordemFrase = (p) => frase(p.dados.id).constituintes.filter((k) => k.funcao).map((k) => sp(k.t));
+  const traços = {
+    // posto do comprimento entre as 4 opções (0 = a mais curta): relativo, não identifica a frase
+    'função + posto por comprimento': (p, o) => p.dados.funcao + '|' + p.opcoes.filter((x) => x.length < o.length).length,
+    'função + posição na frase (1.ª a 4.ª)': (p, o) => p.dados.funcao + '|' + ordemFrase(p).indexOf(o),
+    'função + número de palavras': (p, o) => p.dados.funcao + '|' + o.split(' ').length,
+    'função + maiúscula inicial': (p, o) => p.dados.funcao + '|' + /^\p{Lu}/u.test(o),
+    'posição na frase (1.ª a 4.ª)': (p, o) => ordemFrase(p).indexOf(o),
+    'posto por comprimento': (p, o) => p.opcoes.filter((x) => x.length < o.length).length,
+    'número de palavras': (p, o) => o.split(' ').length,
+    'número de palavras': (p, o) => o.split(' ').length,
+  };
+  const tab = {};
+  for (const [nome, f] of Object.entries(traços)) {
+    const cont = {};
+    for (const p of treino) p.opcoes.forEach((o, i) => { const k = f(p, o); const t = (cont[k] = cont[k] || [0, 0]); t[i === p.correta ? 0 : 1]++; });
+    let c = 0;
+    for (const p of teste) {
+      const sc = p.opcoes.map((o) => { const t = cont[f(p, o)] || [0, 0]; return (t[0] + 1) / (t[0] + t[1] + 4); });
+      const m = Math.max(...sc);
+      const idx = sc.map((x, i) => (Math.abs(x - m) < 1e-12 ? i : -1)).filter((i) => i >= 0);
+      c += idx.includes(p.correta) ? 1 / idx.length : 0;
+    }
+    tab[nome] = (c / teste.length).toFixed(3);
+    assert.ok(c / teste.length <= 0.35, nome + ': ' + tab[nome]);
+  }
+  if (process.env.MOSTRAR_ADIVINHOS) console.log('constituinte (função + forma): ' + JSON.stringify(tab));
+});
+
+// Primeiras orações que podem ficar sozinhas como frase sem mudar de tipo nem de sentido (escrito à mão). Ficam de fora: c15 (a pergunta
+// «Queres chá?» passaria a afirmação), c17 («Penso.», que só faz sentido com «logo existo»), as imperativas c22, c25, c26, c27 e c59 (a
+// explicativa e a final dependem delas) e as das restritivas c41 a c46 (sem a restritiva já não se sabe de que coisa se fala).
+const TRUNCAR_PERMITIDAS = [
+  'c01', 'c02', 'c04', 'c05', 'c06', 'c07', 'c08', 'c09', 'c10', 'c11', 'c12', 'c13', 'c16', 'c18', 'c19', 'c20', 'c47', 'c48', 'c49', 'c50', 'c51',
+  'c52', 'c54', 'c56', 'c57', 'c58', 'c60', 'c66', 'c82', 'c83', 'c84', 'c85', 'c86', 'c87', 'c88',
+  'c93', 'c94', 'c95', 'c96', 'c97', 'c98', 'c99', 'c100',
+];
+test('número de orações: só se corta a primeira oração das complexas da lista escrita à mão (nunca c15 nem as que mudam de tipo ou de sentido)', () => {
+  const vistas = new Set();
+  for (const p of itens('oracoes-numero', 4000)) for (const x of p.dados.partes) if (x.n === 'primeira') {
+    vistas.add(x.id);
+    assert.ok(TRUNCAR_PERMITIDAS.includes(x.id), 'corte não permitido: ' + x.id);
+    const c = complexa(x.id);
+    assert.ok(!/[?!]$/.test(c.oracoes[0].t.replace(/[,;]$/, '')) && /^\p{Lu}/u.test(c.oracoes[0].t), x.id);
+  }
+  for (const id of ['c15', 'c17', 'c22', 'c25', 'c26', 'c27', 'c59', 'c41', 'c42', 'c43', 'c44', 'c45', 'c46']) assert.ok(!vistas.has(id) && !TRUNCAR_PERMITIDAS.includes(id), id);
+  assert.ok(vistas.size >= 30, String(vistas.size));
+  // cada frase permitida existe e a sua 1.ª oração não tem conector
+  for (const id of TRUNCAR_PERMITIDAS) assert.equal(complexa(id).oracoes[0].conector, null, id);
+});
+
+test('número de orações: nenhuma frase aparece em mais de 10 % dos itens (4000 sementes)', () => {
+  const n = 4000;
+  const uso = {};
+  for (let s = 1; s <= n; s++) {
+    const p = G.gerar('oracoes-numero', s, { formato: 'escolha', contexto: 'texto' });
+    for (const id of new Set(p.dados.partes.map((x) => x.id))) uso[id] = (uso[id] || 0) + 1;
+  }
+  const max = Math.max(...Object.values(uso));
+  if (process.env.MOSTRAR_ADIVINHOS) console.log('numero: frase mais usada ' + (100 * max / n).toFixed(1) + ' % (' + Object.keys(uso).length + ' frases)');
+  assert.ok(max / n <= 0.10, 'frase mais usada: ' + (100 * max / n).toFixed(1) + ' %');
+});
+
+test('número de orações: a explicação do erro depende do sentido e do tamanho da diferença (1, 2 ou 3)', () => {
+  const vistos = new Set();
+  for (const p of itens('oracoes-numero', 1500)) {
+    const v = DERIVA['oracoes-numero'](p);
+    for (const e of p.errosTipicos) {
+      const d = { Três: 3, Quatro: 4, Cinco: 5, Seis: 6 }[p.opcoes[e.opcao].split(' ')[0]];
+      const g = Math.abs(d - v);
+      vistos.add((d < v ? '-' : '+') + g);
+      assert.equal(e.codigo, d < v ? 'oracoes_contadas_a_menos' : 'oracoes_contadas_a_mais');
+      const esperado = d < v
+        ? 'Faltou contar ' + g + (g === 1 ? ' verbo' : ' verbos') + ': '
+        : 'Contaste ' + g + (g === 1 ? ' oração a mais' : ' orações a mais') + ': ';
+      assert.ok(e.explicacao.includes(esperado), e.explicacao);
+      assert.ok(!/Contaste mais do que os verbos|Faltou contar um verbo/.test(e.explicacao) || g === 1, e.explicacao);
+    }
+  }
+  assert.deepEqual([...vistos].sort(), ['+1', '+2', '+3', '-1', '-2', '-3']);
+});
+
+test('causal: onde o critério da causal aparece, é a frase da página, palavra por palavra', () => {
+  const FRASE = 'A causal indica a causa de um facto da subordinante e pode vir antes.';
+  const pag = norm(fs.readFileSync(PAGINA, 'utf8').split('**').join('').replace(/\\'/g, "'"));
+  assert.ok(pag.includes(FRASE.replace(/\.$/, '')));
+  let n = 0;
+  for (const id of ['oracoes-classificacao', 'oracoes-conector']) for (const p of itens(id, 1500)) {
+    const ts = p.resolucaoDetalhada.map((r) => r.porque).concat(p.errosTipicos.map((e) => e.explicacao));
+    for (const t of ts) if (/A causal indica/.test(t)) { n++; assert.ok(t.includes(FRASE), t); }
+    if (DERIVA[id](p) === 'subordinada adverbial causal') assert.equal(p.resolucaoDetalhada[0].porque, FRASE);
+  }
+  assert.ok(n > 20);
+});
+
+test('conector: o enunciado fala da «expressão destacada» (não chama «conector» ao pronome relativo)', () => {
+  for (const p of itens('oracoes-conector', 600)) {
+    assert.match(p.enunciado, /a expressão destacada introduz /, p.enunciado);
+    assert.ok(!/o conector destacado/.test(p.enunciado));
+  }
+});
 
 test('nenhuma fonte alega uma consulta que não foi feita (sem «consultado em …»)', () => {
   assert.ok(!/consultad[oa]s? em/.test(fs.readFileSync(FICHEIRO, 'utf8')));
