@@ -444,7 +444,50 @@ Manual.registarIndice([
       },
     ],
   },
-  { id: 'port', nome: 'Português', disponivel: false, temas: [] },
+  {
+    id: 'port',
+    nome: 'Português',
+    disponivel: true,
+    porFazer: ['Poesia trovadoresca', 'Fernão Lopes, Crónica de D. João I', 'Escrita'],
+    temas: [
+      {
+        id: 'gramatica',
+        titulo: 'Gramática',
+        subtemas: [
+          {
+            id: 'origem-portugues',
+            titulo: 'Origem e evolução do português',
+            palavras: ['latim vulgar', 'romanização', 'substrato', 'superstrato', 'galego-português', 'português antigo', 'CPLP', 'crioulo', 'países de língua oficial portuguesa'],
+          },
+          {
+            id: 'processos-fonologicos',
+            titulo: 'Processos fonológicos',
+            palavras: ['prótese', 'epêntese', 'paragoge', 'aférese', 'síncope', 'apócope', 'assimilação', 'dissimilação', 'metátese', 'sonorização', 'palatalização', 'vocalização', 'nasalização', 'desnasalização', 'ditongação', 'monotongação', 'crase', 'sinérese', 'redução vocálica'],
+          },
+          {
+            id: 'etimo-semantica',
+            titulo: 'Étimo e valores semânticos',
+            palavras: ['étimo', 'palavras divergentes', 'palavras convergentes', 'via popular', 'via erudita', 'alargamento de sentido', 'restrição de sentido', 'mudança de sentido'],
+          },
+          {
+            id: 'funcoes-sintaticas',
+            titulo: 'Funções sintáticas',
+            palavras: ['sujeito', 'predicado', 'vocativo', 'modificador de frase', 'complemento direto', 'complemento indireto', 'complemento oblíquo', 'complemento agente da passiva', 'predicativo do sujeito', 'predicativo do complemento direto', 'modificador do grupo verbal', 'complemento do nome', 'complemento do adjetivo', 'modificador do nome', 'modificador do nome restritivo', 'modificador do nome apositivo', 'sujeito nulo', 'grupo nominal'],
+          },
+          {
+            id: 'oracoes',
+            titulo: 'Divisão e classificação de orações',
+            palavras: ['oração subordinante', 'oração coordenada', 'oração subordinada', 'oração completiva', 'oração relativa', 'oração relativa restritiva', 'oração relativa explicativa', 'oração causal', 'oração final', 'oração temporal', 'oração concessiva', 'oração condicional', 'oração consecutiva', 'oração comparativa', 'coordenada copulativa', 'coordenada adversativa', 'coordenada disjuntiva', 'coordenada conclusiva', 'coordenada explicativa', 'conector', 'frase complexa'],
+          },
+          {
+            id: 'coesao-anafora',
+            titulo: 'Anáfora e coesão',
+            palavras: ['anáfora', 'antecedente', 'coesão referencial', 'anáfora pronominal', 'catáfora', 'elipse', 'hiperonímia', 'hiponímia', 'sinonímia'],
+          },
+        ],
+      },
+    ],
+  },
   { id: 'fil', nome: 'Filosofia', disponivel: false, temas: [] },
   { id: 'ing', nome: 'Inglês', disponivel: false, temas: [] },
 ]);

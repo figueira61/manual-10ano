@@ -253,3 +253,61 @@ test('treino: a escolha livre agrupa bg com os 20 subtemas', () => {
   assert.equal(caixas.length, 20);
   v.destruir();
 });
+
+// Fase 5A, tarefa 8: Português com o tema Gramática (6 subtemas) e 3 itens «em breve».
+const SUBTEMAS_PORT = ['origem-portugues', 'processos-fonologicos', 'etimo-semantica', 'funcoes-sintaticas', 'oracoes', 'coesao-anafora'];
+function juntarPort() {
+  const port = Manual.indice.find((d) => d.id === 'port');
+  assert.equal(port.disponivel, true);
+  for (const t of port.temas) {
+    for (const s of t.subtemas) {
+      Manual.geradores.registar({
+        id: 'port-teste-' + s.id, disciplina: 'port', tema: t.id, subtema: s.id, tipo: 'teste', nome: 'Falso',
+        formatos: ['numerica'], gerar: () => ({}), verificarIndependente: () => true, limites: () => true,
+      });
+    }
+  }
+  return port;
+}
+
+test('port: índice disponível, com o tema gramatica, 6 subtemas e 3 itens por fazer', () => {
+  const port = Manual.indice.find((d) => d.id === 'port');
+  assert.equal(port.disponivel, true);
+  assert.deepEqual(port.porFazer, ['Poesia trovadoresca', 'Fernão Lopes, Crónica de D. João I', 'Escrita']);
+  assert.deepEqual(port.temas.map((t) => t.id), ['gramatica']);
+  assert.deepEqual(port.temas[0].subtemas.map((s) => s.id), SUBTEMAS_PORT);
+});
+
+test('app: a página da disciplina port mostra Gramática com os 6 subtemas e as 3 notas "— em breve"', () => {
+  const principal = abrirApp('#/port');
+  assert.match(principal.textContent, /Português/);
+  assert.match(principal.textContent, /Gramática/);
+  for (const t of ['Origem e evolução do português', 'Processos fonológicos', 'Étimo e valores semânticos', 'Funções sintáticas', 'Divisão e classificação de orações', 'Anáfora e coesão']) assert.match(principal.textContent, new RegExp(t));
+  for (const n of ['Poesia trovadoresca', 'Fernão Lopes, Crónica de D. João I', 'Escrita']) {
+    const itens = Array.from(principal.querySelectorAll('li')).filter((li) => li.textContent === n + ' — em breve');
+    assert.equal(itens.length, 1, n);
+  }
+});
+
+test('teste: com a disciplina port escolhida, aparece o tema Gramática', () => {
+  juntarPort();
+  const principal = document.createElement('main');
+  const v = Manual.vistasEstudo.teste(principal);
+  const radios = Array.from(principal.querySelectorAll('input')).filter((i) => i.type === 'radio' && i.name === 'teste-disciplina');
+  assert.ok(radios.some((r) => r.value === 'port'));
+  escolherDisciplina(principal, 'port');
+  const ids = Array.from(principal.querySelectorAll('input')).filter((i) => i.type === 'checkbox' && /teste-tema/.test(i.id)).map((i) => i.id);
+  assert.deepEqual(ids, ['teste-tema-port-gramatica']);
+  v.destruir();
+});
+
+test('treino: a escolha livre agrupa port com os 6 subtemas', () => {
+  juntarPort();
+  const principal = document.createElement('main');
+  const v = Manual.vistasEstudo.treino(principal, {});
+  const titulos = Array.from(principal.querySelectorAll('h3')).map((h) => h.textContent);
+  assert.ok(titulos.includes('Português'), titulos.join('|'));
+  const caixas = Array.from(principal.querySelectorAll('input')).filter((i) => i.type === 'checkbox' && /^treino-port-/.test(i.id || ''));
+  assert.equal(caixas.length, 6);
+  v.destruir();
+});

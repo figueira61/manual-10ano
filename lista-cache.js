@@ -20,6 +20,8 @@ self.LISTA_CACHE = [
   "conteudos/mat-a/funcoes.js",
   "conteudos/mat-a/geometria-analitica.js",
   "conteudos/mat-a/geometria-sintetica.js",
+  "conteudos/port/ae.js",
+  "conteudos/port/gramatica.js",
   "css/base.css",
   "esquemas/bg/bg-ciclo-rochas.js",
   "esquemas/bg/bg-circulacao.js",
@@ -130,6 +132,9 @@ self.LISTA_CACHE = [
   "esquemas/nucleo/ponto.js",
   "esquemas/nucleo/proj3d.js",
   "esquemas/nucleo/referencial.js",
+  "esquemas/port/calculo-portugues-frases.js",
+  "esquemas/port/calculo-portugues.js",
+  "esquemas/port/pt-funcoes.js",
   "icone.svg",
   "index.html",
   "js/aleatorio.js",
@@ -156,6 +161,8 @@ self.LISTA_CACHE = [
   "js/geradores/mat-a/funcoes.js",
   "js/geradores/mat-a/geometria-analitica.js",
   "js/geradores/mat-a/geometria-sintetica.js",
+  "js/geradores/port/gramatica-frases.js",
+  "js/geradores/port/gramatica-palavras.js",
   "js/geradores/registo.js",
   "js/icones.js",
   "js/miniquiz.js",
@@ -202,4 +209,4 @@ self.LISTA_CACHE = [
   "vendor/supabase/LICENSE.txt",
   "vendor/supabase/supabase.js"
 ];
-self.VERSAO_CACHE = 'e668117e65';
+self.VERSAO_CACHE = 'a1550bd93d';
