@@ -56,7 +56,7 @@ globalThis.Manual = globalThis.Manual || {};
   const CN = (t, nome) => i(t, 'complemento do nome', 'É selecionado pelo nome «' + nome + '», que o exige para completar o sentido.');
   const CA = (t, adj) => i(t, 'complemento do adjetivo', 'É selecionado pelo adjetivo «' + adj + '», que o exige para completar o sentido.');
   const MR = (t, nome) => i(t, 'modificador do nome restritivo', 'Não tem vírgulas e restringe o nome «' + nome + '»: identifica de que ' + nome + ' se fala.');
-  const MA = (t, nome) => i(t, 'modificador do nome apositivo', 'Vem entre vírgulas e acrescenta uma informação sobre «' + nome + '», que pode ser retirada sem mudar a referência.');
+  const MA = (t, nome) => i(t, 'modificador do nome apositivo', 'Vem isolado por vírgula (entre vírgulas, ou entre vírgula e ponto final) e acrescenta uma informação sobre «' + nome + '», que pode ser retirada sem mudar a referência.');
   const COM = (...cs) => cs;
   const comInternos = (k, internos) => Object.assign(k, { internos });
 
